@@ -1,8 +1,12 @@
-const CACHE_NAME = 'radref-pwa-v3';
+const CACHE_NAME = "radref-pwa-v4";
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json'
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener('install', (event) => {
