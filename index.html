@@ -2750,6 +2750,102 @@
           </div>
 
           <div class="cards-grid">
+            <!-- ACR PE-RADS v2026 (TEP Agudo) -->
+            <article class="card span-2 searchable-card" data-keywords="pe-rads perads tep tromboembolismo pulmonar angiotc central lobar interlobar segmentar subsegmentar rv+ vd/ve t+ trombo transito acr 2026">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ACR PE-RADS v2026 — Tromboembolismo Pulmonar Agudo</h3>
+                  <div class="card-sub">Classificação pela localização mais proximal do êmbolo agudo + status do VD (RV+) e trombo em trânsito (T+) — AngioTC / AngioRM</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR PE-RADS v2026</span>
+                  <button class="btn-clear" onclick="resetPeRads()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="alert-banner">
+                <div><strong>Escopo &amp; Exclusão:</strong> aplicar apenas para <strong>TEP agudo</strong> (classificar pelo êmbolo mais proximal, não pela carga total). <strong>Não graduar</strong> êmbolos sépticos; não há categoria ordinal para achado equívoco/indeterminado.</div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="peProx">Achado Principal / Local Mais Proximal</label>
+                  <select id="peProx" class="select" onchange="calcPeRads()">
+                    <option value="0">PE-RADS 0 — Sem TEP agudo (qualidade ótima até subsegmentar)</option>
+                    <option value="0L">PE-RADS 0L — Sem TEP central/lobar (segmentar/subsegmentar limitado)</option>
+                    <option value="N">PE-RADS N — Não diagnóstico (artérias centrais/lobares inavaliáveis)</option>
+                    <option value="1">PE-RADS 1 — Subsegmentar (mais proximal)</option>
+                    <option value="2" selected>PE-RADS 2 — Segmentar (mais proximal)</option>
+                    <option value="3">PE-RADS 3 — Lobar ou interlobar (inclui tronco basal)</option>
+                    <option value="4">PE-RADS 4 — Central (tronco da AP, AP direita ou esquerda)</option>
+                    <option value="E_only">PE-RADS E — Apenas falha não aguda / não TEP (sem TEP agudo)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="peRvDiam">Diâmetro VD (axial/4C) <span class="unit-hint">mm (opc.)</span></label>
+                  <input id="peRvDiam" class="input" type="number" step="any" min="0" placeholder="ex: 46" oninput="calcPeRads()" />
+                </div>
+
+                <div class="field">
+                  <label for="peLvDiam">Diâmetro VE (axial/4C) <span class="unit-hint">mm (opc.)</span></label>
+                  <input id="peLvDiam" class="input" type="number" step="any" min="0" placeholder="ex: 40" oninput="calcPeRads()" />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <label class="check-item">
+                  <input type="checkbox" id="peRvPlus" onchange="calcPeRads()" />
+                  <span><strong>RV+</strong> — Aumento do VD (VD/VE ≥ 1,0)</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="peTPlus" onchange="calcPeRads()" />
+                  <span><strong>T+</strong> — Trombo definitivo em AD e/ou VD</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="peEMod" onchange="calcPeRads()" />
+                  <span><strong>E</strong> — Falha não aguda / não TEP associada</span>
+                </label>
+              </div>
+
+              <div id="peETypeWrap" class="field hidden">
+                <label for="peEType">Etiologia Presumida do Modificador E</label>
+                <select id="peEType" class="select" onchange="calcPeRads()">
+                  <option value="tromboembolismo crônico (TEPC)">Tromboembolismo crônico (TEPC / bandas / êmbolo excêntrico)</option>
+                  <option value="trombo in situ">Trombo in situ</option>
+                  <option value="êmbolo tumoral">Êmbolo tumoral</option>
+                  <option value="sarcoma da artéria pulmonar">Sarcoma da artéria pulmonar</option>
+                  <option value="êmbolo de cimento ou corpo estranho">Êmbolo de cimento / material exógeno</option>
+                  <option value="embolia gasosa">Embolia gasosa</option>
+                </select>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="peRadsPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Esquema PACS — Árvore Arterial Pulmonar &amp; Câmaras Direitas</div>
+                  <div class="usg-chips" id="peRadsPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="peRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="peVal">PE-RADS 2</span>
+                  <span class="metric-pill" id="peTag">TEP Segmentar</span>
+                </div>
+                <div class="result-desc" id="peDesc"></div>
+                <div class="result-note" id="peNote"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('peReport')">Copiar para Laudo</button>
+                </div>
+                <div id="peReport" class="report-text"></div>
+              </div>
+            </article>
+
             <article class="card span-2 searchable-card" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr">
               <div class="card-head">
                 <div class="card-title-group">
@@ -12023,6 +12119,174 @@
       calcVirads();
       if (typeof initGlossaryUI === 'function') initGlossaryUI();
       setTimeout(setupProtocolAndGlossaryAccordions, 30);
+    });
+
+    /* ==========================================================================
+       ACR PE-RADS v2026 (TEP AGUDO) + ESQUEMA PACS DINÂMICO
+       ========================================================================== */
+    function calcPeRads() {
+      const proxEl = document.getElementById('peProx');
+      if (!proxEl) return;
+
+      const prox = proxEl.value;
+      const rvD = num('peRvDiam');
+      const lvD = num('peLvDiam');
+      const rvChk = document.getElementById('peRvPlus');
+      const tChk = document.getElementById('peTPlus');
+      const eChk = document.getElementById('peEMod');
+
+      let ratio = NaN;
+      if (Number.isFinite(rvD) && Number.isFinite(lvD) && rvD > 0 && lvD > 0) {
+        ratio = rvD / lvD;
+        rvChk.checked = ratio >= 1.0;
+      }
+
+      const isRv = rvChk.checked;
+      const isT = tChk.checked;
+      const isE = prox === 'E_only' || eChk.checked;
+      document.getElementById('peETypeWrap').classList.toggle('hidden', !isE);
+      const eType = document.getElementById('peEType').value;
+
+      const isAcutePe = ['1', '2', '3', '4'].includes(prox);
+      let baseCode = prox === 'E_only' ? 'E' : prox;
+      let mods = [];
+      if (isE && prox !== 'E_only') mods.push('E');
+      if (isRv) mods.push('RV+');
+      if (isT) mods.push('T+');
+
+      const fullCode = `PE-RADS ${baseCode}${mods.length ? '/' + mods.join('/') : ''}`;
+
+      let tag = '', st = 'ok', desc = '', note = '', report = '';
+
+      if (prox === '0') {
+        tag = 'Negativo para TEP agudo'; st = isRv || isT ? 'warn' : 'ok';
+        desc = 'Ausência de tromboembolismo pulmonar agudo em exame com qualidade diagnóstica ótima até o nível subsegmentar.';
+        note = isRv ? 'Aumento do VD sem TEP agudo: investigar causas alternativas (hipertensão pulmonar, DPOC, cardiopatia).' : 'Qualidade técnica adequada para exclusão de TEP agudo.';
+        report = `Ausência de falhas de enchimento compatíveis com tromboembolismo pulmonar agudo em exame de qualidade técnica adequada.${Number.isFinite(ratio) ? ` Relação VD/VE de ${fmt(ratio, 2)}.` : ''} Classificação: ${fullCode}.`;
+      } else if (prox === '0L') {
+        tag = 'Negativo central/lobar (distal limitado)'; st = 'warn';
+        desc = 'Sem TEP agudo nas artérias pulmonares centrais ou lobares; avaliação segmentar e/ou subsegmentar limitada por artefato/opacificação.';
+        note = 'O modificador L é utilizado exclusivamente com a categoria 0.';
+        report = `Ausência de tromboembolismo pulmonar agudo nas artérias pulmonares centrais e lobares, com avaliação dos ramos segmentares/subsegmentares limitada por fatores técnicos. Classificação: ${fullCode}.`;
+      } else if (prox === 'N') {
+        tag = 'Exame não diagnóstico'; st = 'warn';
+        desc = 'Qualidade de imagem insuficiente para avaliar com segurança as artérias pulmonares centrais e/ou lobares.';
+        note = 'Considerar repetição do estudo com ajuste de protocolo ou método diagnóstico alternativo.';
+        report = `Exame tecnicamente não diagnóstico para exclusão de tromboembolismo pulmonar agudo nas artérias pulmonares centrais e/ou lobares. Classificação: ${fullCode}.`;
+      } else if (prox === 'E_only') {
+        tag = 'Falha não aguda / não TEP'; st = 'warn';
+        desc = `Falha de enchimento intravascular arterial pulmonar não compatível com TEP agudo (etiologia presumida: ${eType}).`;
+        note = 'Descrever sempre a localização e a etiologia presumida no laudo.';
+        report = `Falha de enchimento arterial pulmonar não compatível com TEP agudo, favorecendo ${eType}. Classificação: ${fullCode}.`;
+      } else if (prox === '1') {
+        tag = 'TEP Subsegmentar'; st = isRv || isT ? 'danger' : 'warn';
+        desc = 'Êmbolo agudo mais proximal em ramo subsegmentar. Conduta: avaliar anticoagulação vs. vigilância clínica e risco de sangramento; considerar USG Doppler venoso de MMII.';
+        note = isRv ? 'Atenção: TEP subsegmentar isolado dificilmente é a única causa de aumento do VD (RV+) — investigar outras etiologias (eco/ECG).' : 'Classificação baseada no êmbolo mais proximal (não mede carga trombótica total).';
+        report = `Tromboembolismo pulmonar agudo com acometimento mais proximal em ramo(s) subsegmentar(es)${isRv ? `, associado a aumento do ventrículo direito${Number.isFinite(ratio) ? ` (VD/VE = ${fmt(ratio, 2)})` : ''}` : ''}${isT ? ' e trombo intracavitário em câmaras direitas' : ''}. Classificação: ${fullCode}.`;
+      } else if (prox === '2') {
+        tag = 'TEP Segmentar'; st = isRv || isT ? 'danger' : 'warn';
+        desc = 'Êmbolo agudo mais proximal em artéria pulmonar segmentar. Conduta: anticoagulação e avaliação clínica de sintomas/fatores de risco para TEV.';
+        note = isRv ? 'Com RV+: TEP extenso pode contribuir para aumento do VD — considerar avaliação cardiovascular (eco/ECG) e sinais de instabilidade.' : 'Preferir o termo "aumento do VD" em vez de "strain do VD" na imagem.';
+        report = `Tromboembolismo pulmonar agudo com acometimento mais proximal em artéria(s) segmentar(es)${isRv ? `, associado a aumento do ventrículo direito${Number.isFinite(ratio) ? ` (VD/VE = ${fmt(ratio, 2)})` : ''}` : ''}${isT ? ' e trombo intracavitário em câmaras direitas' : ''}. Classificação: ${fullCode}.`;
+      } else if (prox === '3') {
+        tag = 'TEP Lobar / Interlobar'; st = 'danger';
+        desc = 'Êmbolo agudo mais proximal em artéria lobar ou interlobar (incluindo tronco basal). Conduta: estratificação de risco de TEP e avaliação clínica de gravidade.';
+        note = isRv ? 'Com RV+: TEP é provável causa principal do aumento do VD — avaliar terapia de reperfusão e consulta a especialista / PERT.' : 'Considerar estratificação clínica (PESI/biomarcadores).';
+        report = `Tromboembolismo pulmonar agudo comprometendo até artéria(s) lobar(es)/interlobar(es)${isRv ? `, com aumento do ventrículo direito${Number.isFinite(ratio) ? ` (VD/VE = ${fmt(ratio, 2)})` : ''}` : ''}${isT ? ' e trombo definitivo em câmaras direitas' : ''}. Classificação: ${fullCode}.`;
+      } else {
+        tag = 'TEP Central (Tronco / AP D ou E)'; st = 'danger';
+        desc = 'Êmbolo agudo envolvendo artéria pulmonar principal (tronco), direita ou esquerda. Conduta: estratificação de risco imediata, avaliação de instabilidade/reperfusão e acionamento de especialista / PERT.';
+        note = isT ? 'ALERTA T+: trombo em trânsito no AD/VD exige avaliação urgente (PERT / cirurgia cardíaca / intervenção vascular).' : 'Acometimento central com maior potencial para intervenção dirigida por cateter/reperfusão.';
+        report = `Tromboembolismo pulmonar agudo central comprometendo artéria(s) pulmonar(es) principal(is)${isRv ? `, associado a aumento do ventrículo direito${Number.isFinite(ratio) ? ` (VD/VE = ${fmt(ratio, 2)})` : ''}` : ''}${isT ? ' e trombo em trânsito no átrio/ventrículo direito' : ''}. Classificação: ${fullCode}.`;
+      }
+
+      if (isT && prox !== '4') {
+        note = 'ALERTA T+: trombo definitivo em AD/VD requer avaliação urgente com especialista/PERT (avaliar risco de embolia paradoxal se FOP). ' + note;
+      }
+      if (isE && prox !== 'E_only') {
+        report = report.replace(`Classificação: ${fullCode}.`, `Achado associado não agudo favorecendo ${eType}. Classificação: ${fullCode}.`);
+      }
+
+      document.getElementById('peVal').textContent = fullCode;
+      document.getElementById('peTag').textContent = Number.isFinite(ratio) ? `${tag} · VD/VE ${fmt(ratio, 2)}` : tag;
+      document.getElementById('peDesc').textContent = desc;
+      document.getElementById('peNote').textContent = note;
+      setBoxStatus('peRes', st);
+      document.getElementById('peReport').textContent = report;
+
+      renderPeRadsPreview(prox, isRv, isT, isE, ratio);
+    }
+
+    function renderPeRadsPreview(prox, isRv, isT, isE, ratio) {
+      if (!document.getElementById('peRadsPreviewSvg')) return;
+
+      const cCentral = prox === '4' ? '#ef4444' : (prox === 'N' ? '#64748b' : '#38bdf8');
+      const cLobar   = prox === '3' ? '#ef4444' : (prox === '4' ? '#f97316' : (prox === 'N' ? '#64748b' : '#38bdf8'));
+      const cSeg     = prox === '2' ? '#ef4444' : ((prox === '0L' || prox === 'N') ? '#475569' : '#38bdf8');
+      const cSub     = prox === '1' ? '#ef4444' : ((prox === '0L' || prox === 'N') ? '#475569' : '#38bdf8');
+      const dashDist = (prox === '0L' || prox === 'N') ? 'stroke-dasharray="2 2"' : '';
+
+      // Clot marker on pulmonary tree
+      let clotSvg = '';
+      if (prox === '4') clotSvg = `<circle cx="52" cy="54" r="6.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/>`;
+      else if (prox === '3') clotSvg = `<circle cx="31" cy="64" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.1"/>`;
+      else if (prox === '2') clotSvg = `<circle cx="20" cy="78" r="4" fill="#ef4444" stroke="#fca5a5" stroke-width="1"/>`;
+      else if (prox === '1') clotSvg = `<circle cx="14" cy="96" r="3" fill="#ef4444" stroke="#fca5a5" stroke-width="0.9"/>`;
+      else if (isE) clotSvg = `<path d="M62,48 Q68,54 74,58" stroke="#f59e0b" stroke-width="3.5" fill="none"/>`;
+
+      // Right panel: Axial 4-chamber heart (RV vs LV)
+      const rvRx = isRv ? 21 : 13;
+      const lvRx = isRv ? 14 : 18;
+      const septumCurve = isRv ? 'Q146,72 152,96' : 'Q140,72 145,96';
+      const rvStroke = isRv ? '#ef4444' : '#38bdf8';
+
+      const body = `
+        <!-- Painel Esquerdo: Árvore Arterial Pulmonar -->
+        <rect x="6" y="18" width="90" height="106" rx="6" fill="#090f1a" stroke="#1e293b" stroke-width="1"/>
+        <path d="M52,96 L52,52" stroke="${cCentral}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M52,54 L31,64 M52,54 L73,64" stroke="${cCentral}" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M31,64 L20,78 M31,64 L36,84 M73,64 L84,78 M73,64 L68,84" stroke="${cLobar}" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M20,78 L14,96 M20,78 L27,98 M84,78 L90,96 M84,78 L77,98" stroke="${cSeg}" stroke-width="2.2" stroke-linecap="round" ${dashDist}/>
+        <path d="M14,96 L11,108 M14,96 L19,108 M90,96 L93,108" stroke="${cSub}" stroke-width="1.3" stroke-linecap="round" ${dashDist}/>
+        ${clotSvg}
+        <text x="51" y="135" text-anchor="middle" fill="#7dd3fc" font-size="6.8" font-family="monospace">ÁRVORE AP</text>
+
+        <!-- Painel Direito: Câmaras Cardíacas (VD / VE) -->
+        <rect x="102" y="18" width="84" height="106" rx="6" fill="#090f1a" stroke="#1e293b" stroke-width="1"/>
+        <ellipse cx="131" cy="72" rx="${rvRx}" ry="25" fill="#1e293b" stroke="${rvStroke}" stroke-width="1.8"/>
+        <ellipse cx="163" cy="72" rx="${lvRx}" ry="25" fill="#162033" stroke="#94a3b8" stroke-width="1.6"/>
+        <path d="M146,48 ${septumCurve}" fill="none" stroke="${isRv ? '#f59e0b' : '#cbd5e1'}" stroke-width="2.2"/>
+        ${isT ? `<circle cx="129" cy="72" r="5.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/><text x="129" y="55" text-anchor="middle" fill="#fca5a5" font-size="7" font-family="monospace" font-weight="bold">T+</text>` : ''}
+        <text x="128" y="88" text-anchor="middle" fill="${isRv ? '#fca5a5' : '#94a3b8'}" font-size="7" font-family="monospace">VD</text>
+        <text x="164" y="88" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">VE</text>
+        <text x="144" y="135" text-anchor="middle" fill="${isRv ? '#fca5a5' : '#6ee7b7'}" font-size="6.8" font-family="monospace">${isRv ? 'RV+ (VD/VE≥1)' : 'VD NORMAL'}</text>
+      `;
+
+      const chips = [
+        `Nível: <b>${prox === 'E_only' ? 'Não agudo (E)' : 'PE-RADS ' + prox}</b>`,
+        `VD/VE: <b>${Number.isFinite(ratio) ? fmt(ratio, 2) : (isRv ? '≥ 1,0 (RV+)' : '< 1,0')}</b>`,
+        `AD/VD: <b>${isT ? 'Trombo (T+)' : 'Livre'}</b>`
+      ];
+
+      if (typeof setPacsSvg === 'function') {
+        setPacsSvg('peRadsPreview', 'ANGIOTC · PE-RADS', body, chips);
+      } else if (typeof setPreview === 'function') {
+        setPreview('peRadsPreview', body, chips);
+      }
+    }
+
+    function resetPeRads() {
+      document.getElementById('peProx').value = '2';
+      document.getElementById('peRvDiam').value = '';
+      document.getElementById('peLvDiam').value = '';
+      document.getElementById('peRvPlus').checked = false;
+      document.getElementById('peTPlus').checked = false;
+      document.getElementById('peEMod').checked = false;
+      calcPeRads();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calcPeRads();
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
