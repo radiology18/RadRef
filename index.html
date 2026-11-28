@@ -972,6 +972,35 @@
     .lp-panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .lp-panel-head h3 { margin: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
     .lp-panel-hint { font-size: 11px; color: var(--text-dim); }
+    /* === CARD ACCORDION & TABLES TOP === */
+    .cards-grid { align-items: start; }
+    .card .card-head { cursor: pointer; user-select: none; }
+    .card.card-collapsed {
+      padding: 13px 16px;
+      gap: 0;
+      cursor: pointer;
+    }
+    .card.card-collapsed > :not(.card-head) { display: none !important; }
+    .card.card-collapsed .card-head { padding-bottom: 0; border-bottom: none; }
+    .card-chevron {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 11px; flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .card:not(.card-collapsed) .card-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .btn-toggle-all {
+      margin-left: auto;
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      color: var(--text-muted); cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-toggle-all:hover { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -11299,6 +11328,125 @@
       if (typeof renderRealisticPacsPreviews === 'function') renderRealisticPacsPreviews();
       if (typeof initCollapsibleSchemes === 'function') initCollapsibleSchemes();
       if (typeof enhanceMenuAndJumpPills === 'function') enhanceMenuAndJumpPills();
+    });
+
+    /* === CARD ACCORDION & TABLES TOP JS === */
+    function initTablesTopAndCollapsibleCards() {
+      // 1. Ordenacao por secao (Contraste & Reacoes com ordem personalizada; demais com tabelas no topo)
+      document.querySelectorAll('.section-block .cards-grid').forEach(grid => {
+        const sec = grid.closest('.section-block');
+        const cards = Array.from(grid.children).filter(el => el.classList.contains('card'));
+
+        if (sec && sec.id === 'sec-contraste') {
+          const rankContrast = (c) => {
+            if (c.querySelector('#rxReport')) return 1;
+            const title = (c.querySelector('h3')?.textContent || '').toLowerCase();
+            if (title.includes('medicações') || title.includes('medicacoes')) return 2;
+            if (!c.querySelector('table.ref-table')) return 3;
+            return 4;
+          };
+          cards.sort((a, b) => rankContrast(a) - rankContrast(b));
+          cards.forEach(c => grid.appendChild(c));
+        } else {
+          const tableCards = cards.filter(c => c.querySelector('table.ref-table'));
+          tableCards.reverse().forEach(tc => grid.insertBefore(tc, grid.firstChild));
+        }
+      });
+
+      // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
+      document.querySelectorAll('.section-block .card').forEach(card => {
+        if (card.dataset.accordionReady) return;
+        card.dataset.accordionReady = '1';
+        card.classList.add('card-collapsed');
+
+        const head = card.querySelector('.card-head');
+        const headRight = card.querySelector('.head-right');
+        if (headRight && !headRight.querySelector('.card-chevron')) {
+          const chev = document.createElement('span');
+          chev.className = 'card-chevron';
+          chev.setAttribute('aria-hidden', 'true');
+          chev.style.cursor = 'pointer';
+          chev.textContent = '▾';
+          headRight.appendChild(chev);
+        }
+
+        if (head) {
+          head.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            e.stopPropagation();
+            card.classList.toggle('card-collapsed');
+          });
+        }
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.card-head')) return;
+          if (!card.classList.contains('card-collapsed')) return;
+          if (e.target.closest('button')) return;
+          card.classList.remove('card-collapsed');
+        });
+      });
+
+      // 3. Reconstroi as jump-bars na nova ordem + auto-abrir ao clicar + botao Expandir/Recolher todos
+      document.querySelectorAll('.section-block').forEach(sec => {
+        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos') return;
+        const header = sec.querySelector('.section-header');
+        const cards = Array.from(sec.querySelectorAll('.searchable-card'));
+        if (!header || cards.length === 0) return;
+
+        sec.querySelectorAll('.jump-bar').forEach(b => b.remove());
+
+        const bar = document.createElement('div');
+        bar.className = 'jump-bar';
+        cards.forEach((card, i) => {
+          const h3 = card.querySelector('h3');
+          if (!h3) return;
+          card.id = `${sec.id}-card-${i}`;
+          const shortTitle = h3.textContent.split('—')[0].split('(')[0].trim();
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'jump-pill';
+          pill.textContent = shortTitle;
+          pill.onclick = () => {
+            card.classList.remove('card-collapsed');
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          bar.appendChild(pill);
+        });
+
+        const toggleAllBtn = document.createElement('button');
+        toggleAllBtn.type = 'button';
+        toggleAllBtn.className = 'btn-toggle-all';
+        toggleAllBtn.textContent = 'Expandir todos';
+        toggleAllBtn.onclick = () => {
+          const anyCollapsed = cards.some(c => !c.classList.contains('hidden') && c.classList.contains('card-collapsed'));
+          cards.forEach(c => {
+            if (!c.classList.contains('hidden')) c.classList.toggle('card-collapsed', !anyCollapsed);
+          });
+          toggleAllBtn.textContent = anyCollapsed ? 'Recolher todos' : 'Expandir todos';
+        };
+        bar.appendChild(toggleAllBtn);
+
+        header.insertAdjacentElement('afterend', bar);
+      });
+    }
+
+    const _prevSearchAcc = typeof handleGlobalSearch === 'function' ? handleGlobalSearch : null;
+    if (_prevSearchAcc) {
+      handleGlobalSearch = function() {
+        _prevSearchAcc();
+        const q = (document.getElementById('globalSearch')?.value || '').trim();
+        document.querySelectorAll('.section-block .searchable-card').forEach(c => {
+          if (q) {
+            if (!c.classList.contains('hidden')) c.classList.remove('card-collapsed');
+          } else {
+            c.classList.add('card-collapsed');
+          }
+        });
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initTablesTopAndCollapsibleCards, 0);
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
