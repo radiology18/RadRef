@@ -1001,6 +1001,31 @@
       color: var(--text-muted); cursor: pointer; transition: all 0.15s ease;
     }
     .btn-toggle-all:hover { border-color: var(--accent); color: var(--accent); }
+    /* === RECOLHIMENTO EM PROTOCOLOS & GLOSSÁRIO === */
+    .protocol-grid, .gloss-grid { align-items: start; }
+    .protocol-card, .gloss-card { position: relative; }
+    .protocol-card.card-collapsed, .gloss-card.card-collapsed {
+      padding: 13px 16px;
+      cursor: pointer;
+    }
+    .protocol-card.card-collapsed > .protocol-block,
+    .protocol-card.card-collapsed > .protocol-note,
+    .gloss-card.card-collapsed > .mod-list,
+    .gloss-card.card-collapsed > .gloss-ddx,
+    .gloss-card.card-collapsed > .gloss-report-box {
+      display: none !important;
+    }
+    .protocol-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; cursor: pointer; user-select: none;
+    }
+    .gloss-card .gloss-top { cursor: pointer; user-select: none; }
+    .protocol-card:not(.card-collapsed) .card-chevron,
+    .gloss-card:not(.card-collapsed) .card-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
   </style>
 </head>
 <body>
@@ -1959,6 +1984,82 @@
           </div>
 
           <div class="cards-grid">
+            <!-- ACR VI-RADS (RM de Bexiga) -->
+            <article class="card searchable-card" data-keywords="vi-rads virads bexiga cancer vesical urotelial invasao muscular detrusor rm t2 dwi dce panebianco">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>VI-RADS — Câncer de Bexiga (RM Multiparamétrica)</h3>
+                  <div class="card-sub">Estratificação do risco de invasão da muscular própria (detrusor) — Panebianco et al., Eur Urol 2018</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">VI-RADS (RM)</span>
+                  <button class="btn-clear" onclick="resetVirads()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="viSc">T2W (Categoria Estrutural — SC)</label>
+                  <select id="viSc" class="select" onchange="calcVirads()">
+                    <option value="1">SC 1 — Lesão &lt; 1 cm, muscular hipointensa íntegra</option>
+                    <option value="2" selected>SC 2 — Lesão &gt; 1 cm, haste/camada interna preservada, muscular íntegra</option>
+                    <option value="3">SC 3 — Sem haste benigna, mas sem clara interrupção da muscular</option>
+                    <option value="4">SC 4 — Interrupção clara da linha hipointensa da muscular própria</option>
+                    <option value="5">SC 5 — Extensão à gordura perivesical / órgãos adjacentes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="viDwi">DWI / ADC (Dominante)</label>
+                  <select id="viDwi" class="select" onchange="calcVirads()">
+                    <option value="1">DWI 1 — Muscular contínua (&lt; 1 cm)</option>
+                    <option value="2" selected>DWI 2 — Muscular contínua (&gt; 1 cm, haste hipointensa)</option>
+                    <option value="3">DWI 3 — Sem padrão benigno, sem extensão clara à muscular</option>
+                    <option value="4">DWI 4 — Hipersinal DWI / hipossinal ADC invadindo a muscular</option>
+                    <option value="5">DWI 5 — Extensão extravesical à gordura perivesical</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="viDce">DCE (Realce Dinâmico — Dominante)</label>
+                  <select id="viDce" class="select" onchange="calcVirads()">
+                    <option value="1">DCE 1 — Sem realce precoce da muscular própria</option>
+                    <option value="2" selected>DCE 2 — Realce precoce da camada interna, muscular preservada</option>
+                    <option value="3">DCE 3 — Sem padrão benigno, sem interrupção clara da muscular</option>
+                    <option value="4">DCE 4 — Realce precoce focal estendendo-se à muscular própria</option>
+                    <option value="5">DCE 5 — Extensão do realce à gordura perivesical / adjacências</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="viLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
+                <input id="viLoc" class="input" type="text" placeholder="ex: parede posterolateral direita, 2,4 cm" oninput="calcVirads()" />
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="viPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">RM Bexiga — Parede Muscular (VI-RADS)</div>
+                  <div class="usg-chips" id="viPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="viRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="viVal">VI-RADS 2</span>
+                  <span class="metric-pill" id="viTag">Invasão muscular improvável</span>
+                </div>
+                <div class="result-desc" id="viDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('viReport')">Copiar para Laudo</button>
+                </div>
+                <div id="viReport" class="report-text"></div>
+              </div>
+            </article>
+
             <!-- ACR O-RADS MRI (RM Pélvica) -->
             <article class="card searchable-card" data-keywords="o-rads mri rm ovario anexial pelve cisto solido curva realce miometrio dwi endometrioma teratoma fibroma">
               <div class="card-head">
@@ -11447,6 +11548,481 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(initTablesTopAndCollapsibleCards, 0);
+    });
+
+    /* ==========================================================================
+       VI-RADS + RECOLHIMENTO PROTOCOLOS/GLOSSÁRIO + EXPANSÃO GLOSSÁRIO V3
+       ========================================================================== */
+    function calcVirads() {
+      const scEl = document.getElementById('viSc');
+      if (!scEl) return;
+      const sc = parseInt(scEl.value, 10);
+      const dwi = parseInt(document.getElementById('viDwi').value, 10);
+      const dce = parseInt(document.getElementById('viDce').value, 10);
+      const loc = (document.getElementById('viLoc')?.value || '').trim();
+
+      let finalScore = 2;
+      if (dwi === 5 || dce === 5) finalScore = 5;
+      else if (dwi === 4 || dce === 4) finalScore = 4;
+      else if (sc === 1 && dwi === 1 && dce === 1) finalScore = 1;
+      else if (sc <= 3 && dwi <= 2 && dce <= 2) finalScore = 2;
+      else finalScore = 3;
+
+      const info = {
+        1: ['Invasão muscular altamente improvável', 'ok', 'Lesão superficial (< 1 cm) com integridade preservada da camada muscular própria.'],
+        2: ['Invasão muscular improvável', 'ok', 'Lesão > 1 cm com camada interna/haste preservada e sem sinais de invasão do detrusor (favorece tumor não músculo-invasivo).'],
+        3: ['Equívoco para invasão muscular', 'warn', 'Ausência de sinais claros de invasão do detrusor, porém sem características típicas de lesão superficial (considerar RTU com amostragem muscular).'],
+        4: ['Invasão muscular provável', 'danger', 'Interrupção da linha muscular / extensão focal em DWI e/ou DCE indicando provável invasão da muscular própria (≥ T2).'],
+        5: ['Invasão muscular e extravesical altamente provável', 'danger', 'Extensão tumoral além da parede vesical para a gordura perivesical e/ou órgãos adjacentes (≥ T3b/T4).']
+      };
+
+      const [tag, st, desc] = info[finalScore];
+      document.getElementById('viVal').textContent = `VI-RADS ${finalScore}`;
+      document.getElementById('viTag').textContent = tag;
+      document.getElementById('viDesc').textContent = `T2W (SC): ${sc} · DWI: ${dwi} · DCE: ${dce}. ${desc}`;
+      setBoxStatus('viRes', st);
+
+      const locTxt = loc ? ` na ${loc}` : '';
+      document.getElementById('viReport').textContent =
+        `Lesão vesical${locTxt} avaliada por RM multiparamétrica (T2W/SC: ${sc}; DWI: ${dwi}; DCE: ${dce}) — escore VI-RADS ${finalScore} (${tag.toLowerCase()}).`;
+
+      if (typeof setPacsSvg === 'function' && document.getElementById('viPreviewSvg')) {
+        const inv = finalScore >= 4;
+        const ext = finalScore === 5;
+        const wallCol = inv ? '#ef4444' : '#38bdf8';
+        const tumorSvg = ext
+          ? `<path d="M72,96 C70,66 126,66 124,96 L120,122 L76,122 Z" fill="#cbd5e1" opacity="0.82" stroke="#ef4444" stroke-width="1.8"/>`
+          : (inv
+            ? `<path d="M74,98 C72,68 124,68 122,98 L116,112 L80,112 Z" fill="#cbd5e1" opacity="0.82" stroke="#ef4444" stroke-width="1.8"/>`
+            : `<ellipse cx="98" cy="76" rx="22" ry="15" fill="#cbd5e1" opacity="0.8" stroke="#10b981" stroke-width="1.4"/><line x1="98" y1="91" x2="98" y2="99" stroke="#10b981" stroke-width="3"/>`);
+        setPacsSvg('viPreview', `RM · VI-RADS ${finalScore}`, `
+          <ellipse cx="98" cy="64" rx="64" ry="40" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M36,96 Q98,112 160,96" fill="none" stroke="${wallCol}" stroke-width="4" stroke-dasharray="${inv ? '10 6' : 'none'}"/>
+          ${tumorSvg}
+          <text x="98" y="132" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">${ext ? 'EXTENSÃO PERIVESICAL' : (inv ? 'INTERRUPÇÃO MUSCULAR' : 'MUSCULAR ÍNTEGRA')}</text>
+        `, [`SC: <b>${sc}</b>`, `DWI: <b>${dwi}</b>`, `DCE: <b>${dce}</b>`]);
+      }
+    }
+
+    function resetVirads() {
+      document.getElementById('viSc').value = '2';
+      document.getElementById('viDwi').value = '2';
+      document.getElementById('viDce').value = '2';
+      document.getElementById('viLoc').value = '';
+      calcVirads();
+    }
+
+    // Recolhimento automatico para Protocolos (.protocol-card) e Glossario (.gloss-card)
+    function applyDynamicGridCollapse(gridId, cardSel, isProtocol) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      const cards = Array.from(grid.querySelectorAll(cardSel));
+      cards.forEach(card => {
+        if (card.dataset.dynCollapseReady) return;
+        card.dataset.dynCollapseReady = '1';
+        card.classList.add('card-collapsed');
+
+        if (isProtocol) {
+          const h3 = card.querySelector('h3');
+          if (h3 && !card.querySelector('.protocol-card-head')) {
+            const head = document.createElement('div');
+            head.className = 'protocol-card-head';
+            h3.parentNode.insertBefore(head, h3);
+            head.appendChild(h3);
+            const chev = document.createElement('span');
+            chev.className = 'card-chevron';
+            chev.textContent = '▾';
+            head.appendChild(chev);
+            head.addEventListener('click', (e) => {
+              if (e.target.closest('button')) return;
+              e.stopPropagation();
+              card.classList.toggle('card-collapsed');
+            });
+          }
+        } else {
+          const top = card.querySelector('.gloss-top');
+          // Marca a linha de DDx para esconder quando recolhido
+          Array.from(card.children).forEach(ch => {
+            if (ch.tagName === 'DIV' && ch.textContent.includes('DDx principais')) ch.classList.add('gloss-ddx');
+          });
+          if (top && !top.querySelector('.card-chevron')) {
+            const rightCol = top.children[1] || top;
+            const chev = document.createElement('span');
+            chev.className = 'card-chevron';
+            chev.textContent = '▾';
+            rightCol.appendChild(chev);
+            top.addEventListener('click', (e) => {
+              if (e.target.closest('button')) return;
+              e.stopPropagation();
+              card.classList.toggle('card-collapsed');
+            });
+          }
+        }
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          if (e.target.closest('.protocol-card-head') || e.target.closest('.gloss-top')) return;
+          if (card.classList.contains('card-collapsed')) {
+            card.classList.remove('card-collapsed');
+          }
+        });
+      });
+    }
+
+    function addToggleAllToStatus(statusId, gridId, cardSel) {
+      const box = document.getElementById(statusId);
+      if (!box || box.querySelector('.btn-toggle-all')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-toggle-all';
+      btn.textContent = 'Expandir todos';
+      btn.onclick = () => {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        const cards = Array.from(grid.querySelectorAll(cardSel));
+        const anyCol = cards.some(c => c.classList.contains('card-collapsed'));
+        cards.forEach(c => c.classList.toggle('card-collapsed', !anyCol));
+        btn.textContent = anyCol ? 'Recolher todos' : 'Expandir todos';
+      };
+      const metrics = box.querySelector('.result-metrics') || box;
+      metrics.appendChild(btn);
+    }
+
+    function setupProtocolAndGlossaryAccordions() {
+      const pGrid = document.getElementById('protocolGrid');
+      const gGrid = document.getElementById('glossGrid');
+
+      if (pGrid && !pGrid.dataset.obsAttached) {
+        pGrid.dataset.obsAttached = '1';
+        const moP = new MutationObserver(() => applyDynamicGridCollapse('protocolGrid', '.protocol-card', true));
+        moP.observe(pGrid, { childList: true });
+        applyDynamicGridCollapse('protocolGrid', '.protocol-card', true);
+        addToggleAllToStatus('protocolStatus', 'protocolGrid', '.protocol-card');
+      }
+
+      if (gGrid && !gGrid.dataset.obsAttached) {
+        gGrid.dataset.obsAttached = '1';
+        const moG = new MutationObserver(() => applyDynamicGridCollapse('glossGrid', '.gloss-card', false));
+        moG.observe(gGrid, { childList: true });
+        applyDynamicGridCollapse('glossGrid', '.gloss-card', false);
+        addToggleAllToStatus('glossStatus', 'glossGrid', '.gloss-card');
+      }
+    }
+
+    // Expansao do Glossario V3 (+24 patologias e +10 achados)
+    (function setupGlossaryExpansionV3() {
+      if (typeof glossaryData === 'undefined' || typeof commonFindingsList === 'undefined') return;
+      if (window.__glossV3Applied) return;
+      window.__glossV3Applied = true;
+
+      const moreFindings = [
+        'Realce leptomeníngeo / paquimeníngeo',
+        'Lesão lítica / destruição cortical',
+        'Massa cística multiloculada',
+        'Sinal da garra (claw sign)',
+        'Atenuação em mosaico / aprisionamento aéreo',
+        'Hipersinal T2/FLAIR em núcleos da base',
+        'Calcificações periventriculares / parenquimatosas',
+        'Derrame pleural / pericárdico',
+        'Invasão vascular / trombo tumoral',
+        'Espessamento pleural / sinal da pleura dividida'
+      ];
+      moreFindings.forEach(f => {
+        if (!commonFindingsList.includes(f)) commonFindingsList.push(f);
+      });
+
+      const morePathologies = [
+        // ABDOME & PELVE (+5)
+        {
+          name: 'Carcinoma Urotelial de Bexiga',
+          sys: 'Abdome & Pelve',
+          findings: ['Restrição à difusão (DWI)', 'Invasão vascular / trombo tumoral'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Lesão vegetante/polipoide ecogênica fixa à parede vesical (não móvel à mudança de decúbito) com fluxo interno ao Doppler.',
+          tc: 'Uro-TC: espessamento parietal focal ou massa polipoide com realce precoce; falha de enchimento na fase excretora; avalia linfonodos e trato urinário superior.',
+          rm: 'Padrão-ouro para estadiamento local (VI-RADS): avalia integridade da linha hipointensa da muscular própria em T2, DWI e DCE.',
+          ddx: 'Coágulo intravesical (móvel e sem realce), cistite focal, hiperplasia prostática protrusa.',
+          report: 'Achado: Lesão vegetante/infiltrativa na parede [ ] da bexiga medindo [ ] cm, apresentando restrição à difusão e realce precoce, [sem/com] sinais de interrupção da camada muscular própria.\nImpressão: Lesão vesical suspeita para neoplasia urotelial (VI-RADS [ ]).'
+        },
+        {
+          name: 'Doença de Crohn (Ileíte Terminal)',
+          sys: 'Abdome & Pelve',
+          findings: ['Espessamento parietal intestinal', 'Sinal do alvo / halo'],
+          rx: 'Sem papel rotineiro (exceto obstrução).',
+          usg: 'Espessamento parietal do íleo terminal (> 3 mm), hiperemia parietal ao Doppler, proliferação fibrogordurosa mesentérica e linfonodos regionais.',
+          tc: 'Entero-TC: espessamento parietal assimétrico (borda mesentérica) com estratificação/hiperrealce mucoso, ingurgitamento de vasos retos ("sinal do pente"), proliferação gordurosa ("creeping fat"), estenoses, fístulas e abscessos.',
+          rm: 'Entero-RM (preferida em jovens): edema parietal T2/Fat-Sat, restrição à difusão e hiperrealce precoce indicam atividade inflamatória aguda; avalia fístulas perianais.',
+          ddx: 'Ileíte infecciosa (Yersinia/TB), linfoma intestinal, apendicite.',
+          report: 'Achado: Espessamento parietal segmentar e estratificado comprometendo o íleo terminal (extensão de [ ] cm), com hiperrealce mucoso, ingurgitamento dos vasos retos ("sinal do pente") e proliferação fibrogordurosa, [sem/com] estenose obstrutiva, fístulas ou coleções.\nImpressão: Achados compatíveis com doença inflamatória intestinal em atividade (doença de Crohn).'
+        },
+        {
+          name: 'Infarto Esplênico',
+          sys: 'Abdome & Pelve',
+          findings: ['Invasão vascular / trombo tumoral'],
+          rx: 'Normal.',
+          usg: 'Área periférica hipoecoica em cunha, com base capsular e ausência de fluxo ao Doppler.',
+          tc: 'Área hipoatenuante periférica bem delimitada em forma de cunha ("wedge-shaped") com base voltada para a cápsula e ápice para o hilo, sem realce em todas as fases.',
+          rm: 'Área cuneiforme sem realce pós-contraste; sinal variável em T1/T2 conforme evolução.',
+          ddx: 'Abscesso esplênico (realce parietal/gás), linfoma esplênico, laceração traumática.',
+          report: 'Achado: Área hipoatenuante periférica em forma de cunha no parênquima esplênico, com base capsular e ausência de realce pelo meio de contraste.\nImpressão: Aspecto compatível com infarto esplênico.'
+        },
+        {
+          name: 'Trombose de Veia Porta (Benigna vs. Tumoral)',
+          sys: 'Abdome & Pelve',
+          findings: ['Invasão vascular / trombo tumoral', 'Sinal do vaso hiperdenso / falha enchimento'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Material ecogênico intraluminal na veia porta com ausência de fluxo ao Doppler; no trombo tumoral há fluxo arterial pulsátil intratrombo e expansão do calibre venoso.',
+          tc: 'Falha de enchimento intraluminal na fase portal. Trombo tumoral (LR-TIV): expande a veia e apresenta realce precoce na fase arterial (neovascularização) em continuidade com massa hepática. Crônica: transformação cavernomatosa.',
+          rm: 'Trombo tumoral exibe hiperrealce arterial e restrição à difusão (DWI↑).',
+          ddx: 'Fluxo lento / pseudo-falha de enchimento na fase arterial.',
+          report: 'Achado: Falha de enchimento intraluminal comprometendo o [tronco / ramo direito / ramo esquerdo] da veia porta, [sem/com] expansão luminal ou realce arterial intratrombo.\nImpressão: Trombose portal [blanda / com características de trombo tumoral — LR-TIV].'
+        },
+        {
+          name: 'Hérnia de Parede Abdominal (Encarcerada / Estrangulada)',
+          sys: 'Abdome & Pelve',
+          findings: ['Espessamento parietal intestinal', 'Pneumoperitônio / Gás livre'],
+          rx: 'Níveis hidroaéreos em alças projetadas fora dos limites abdominais.',
+          usg: 'Saco herniário contendo gordura ou alça intestinal através de defeito aponeurótico; avaliar redutibilidade, peristaltismo e fluxo parietal ao Doppler.',
+          tc: 'Define exatamente o colo herniário (inguinal indireta/direta, femoral, umbilical, incisional) e conteúdo; sinais de estrangulamento: espessamento/hiporrealce parietal da alça, líquido no saco herniário e densificação mesentérica.',
+          rm: 'Raramente necessária na urgência.',
+          ddx: 'Lipoma de cordão, hematoma de parede abdominal, linfonodomegalia inguinal.',
+          report: 'Achado: Herniação [inguinal/umbilical/incisional] à [ ] com colo medindo [ ] cm, contendo [gordura omental / segmento de alça de delgado], [sem/com] sinais de obstrução ou sofrimento vascular.\nImpressão: Hérnia [ ] à [ ] [não complicada / encarcerada com sinais de obstrução].'
+        },
+
+        // TÓRAX (+4)
+        {
+          name: 'Derrame Pleural / Empiema (Pleura Dividida)',
+          sys: 'Tórax',
+          findings: ['Derrame pleural / pericárdico', 'Espessamento pleural / sinal da pleura dividida'],
+          rx: 'Obliteração do seio costofrênico com parábola de Damoiseau; coleção loculada de borda obtusa na parede torácica.',
+          usg: 'Diferencia líquido anecoico livre (transudato) de coleção com septações/ecos internos (exsudato/empiema) e guia toracocentese.',
+          tc: 'Empiema: coleção pleural lenticular loculada formando ângulos obtusos com a parede, espessamento e hiperrealce das pleuras visceral e parietal ("sinal da pleura dividida" — split pleura sign) e espessamento da gordura extrapleural.',
+          rm: 'Alta sensibilidade para septações e restrição à difusão no empiema.',
+          ddx: 'Abscesso pulmonar periférico (ângulos agudos e paredes espessas irregulares), hemotórax, derrame neoplásico.',
+          report: 'Achado: Coleção pleural loculada à [ ] apresentando espessamento e hiperrealce das lâminas pleurais ("sinal da pleura dividida") e atelectasia compressiva do parênquima adjacente.\nImpressão: Derrame pleural complicado / empiema à [ ].'
+        },
+        {
+          name: 'Mesotelioma Pleural Maligno',
+          sys: 'Tórax',
+          findings: ['Espessamento pleural / sinal da pleura dividida', 'Derrame pleural / pericárdico'],
+          rx: 'Espessamento pleural nodular circunferencial com redução volumétrica do hemitórax ipsilateral e derrame pleural.',
+          usg: 'Avalia derrame pleural e espessamento nodular diafragmático.',
+          tc: 'Espessamento pleural nodular circunferencial (> 1 cm) envolvendo a pleura mediastinal e fissuras interlobares, com contração do hemitórax afetado; pesquisar placas pleurais calcificadas (exposição prévia ao asbesto).',
+          rm: 'Superior para avaliar invasão da parede torácica, diafragma e pericárdio.',
+          ddx: 'Metástase pleural (adenocarcinoma), fibrotórax benigno, empiema crônico.',
+          report: 'Achado: Espessamento pleural difuso, nodular e circunferencial no hemitórax [ ], envolvendo a superfície mediastinal e fissuras, associado a derrame pleural e redução volumétrica ipsilateral.\nImpressão: Achados altamente suspeitos para neoplasia pleural (mesotelioma maligno vs. implantes pleurais secundários).'
+        },
+        {
+          name: 'Pneumonite de Hipersensibilidade (PH)',
+          sys: 'Tórax',
+          findings: ['Vidro fosco', 'Atenuação em mosaico / aprisionamento aéreo', 'Faveolamento / Bronquiectasia'],
+          rx: 'Frequentemente normal ou opacidades nodulares/reticulares mal definidas.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Não fibrótica: micronódulos centrolobulares em vidro fosco difusos, atenuação em mosaico e aprisionamento aéreo na expiração ("sinal dos três padrões / queijo de cabeça" — headcheese sign). Fibrótica: fibrose peribroncovascular/campos médios e superiores + aprisionamento aéreo.',
+          rm: 'Sem papel rotineiro.',
+          ddx: 'PIU/FPI, bronquiolite respiratória, sarcoidose.',
+          report: 'Achado: Micronódulos centrolobulares em vidro fosco e áreas de atenuação em mosaico (padrão de três densidades) com aprisionamento aéreo à expiração, [sem/com] sinais de fibrose peribroncovascular.\nImpressão: Padrão tomográfico compatível com pneumonite de hipersensibilidade [não fibrótica / fibrótica].'
+        },
+        {
+          name: 'Síndrome do Desconforto Respiratório Agudo (SDRA)',
+          sys: 'Tórax',
+          findings: ['Vidro fosco', 'Consolidação com broncograma aéreo'],
+          rx: 'Opacidades alveolares difusas bilaterais simétricas ("pulmão branco") com área cardíaca normal e sem derrame pleural volumoso.',
+          usg: 'Linhas B confluentes heterogêneas com áreas poupadas, consolidações posteriores e linha pleural espessada/irregular.',
+          tc: 'Gradiente anteroposterior típico: áreas anteriores relativamente poupadas ou em vidro fosco evoluindo para consolidações densas com broncogramas aéreos nas porções dependentes/posteriores.',
+          rm: 'Não indicada.',
+          ddx: 'Edema agudo de pulmão cardiogênico (cardiomegalia/linhas B de Kerley/derrame), hemorragia alveolar, pneumonia extensa.',
+          report: 'Achado: Extensas opacidades em vidro fosco e consolidações com broncogramas aéreos bilaterais de predomínio nas regiões dependentes (gradiente anteroposterior), sem cardiomegalia significativa.\nImpressão: Em contexto clínico compatível, achados sugestivos de lesão alveolar difusa / SDRA.'
+        },
+
+        // NEURO & C/P (+5)
+        {
+          name: 'Meningite Bacteriana / Empiema Subdural',
+          sys: 'Neuro & C/P',
+          findings: ['Realce leptomeníngeo / paquimeníngeo', 'Restrição à difusão (DWI)'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Apenas transfontanelar em neonatos.',
+          tc: 'Pode ser normal; serve para excluir hipertensão intracraniana antes da punção lombar e detectar empiema subdural (coleção extra-axial hipoatenuante com realce periférico) ou sinusite associada.',
+          rm: 'FLAIR pós-contraste e T1+C: realce leptomeníngeo (sulcal) difuso e hipersinal sulcal no FLAIR. No empiema subdural, marcada restrição à difusão (DWI↑/ADC↓) no interior da coleção.',
+          ddx: 'Hemorragia subaracnoidea, carcinomatose meníngea, higroma subdural (sem restrição na DWI).',
+          report: 'Achado: Hipersinal sulcal no FLAIR associado a realce leptomeníngeo difuso após o gadolínio, [sem/com] coleção extra-axial com restrição à difusão (empiema subdural).\nImpressão: Achados compatíveis com processo inflamatório/infeccioso meníngeo (meningite [complicada com empiema]).'
+        },
+        {
+          name: 'Hidrocefalia de Pressão Normal (HPN)',
+          sys: 'Neuro & C/P',
+          findings: ['Desvio da linha média / Efeito de massa'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Ventriculomegalia desproporcional à atrofia cortical (Índice de Evans > 0,30), alargamento das fissuras sylvianas e apagamento dos sulcos da alta convexidade (DESH).',
+          rm: 'Confirma Evans > 0,30, ângulo caloso agudo (< 90° no coronal perpendicular à linha AC-PC), padrão DESH, hiperfluxo liquórico no aqueduto (flow-void proeminente) e discreto halo periventricular (transudação).',
+          ddx: 'Atrofia cerebral senil (sulcos da alta convexidade alargados, ângulo caloso > 100°), hidrocefalia obstrutiva.',
+          report: 'Achado: Ventriculomegalia supratentorial (Índice de Evans = [ ]) desproporcional aos sulcos corticais, associada a apagamento dos sulcos na alta convexidade, alargamento das fissuras sylvianas (padrão DESH) e redução do ângulo caloso ([ ]°).\nImpressão: Achados de imagem sugestivos de hidrocefalia de pressão normal (correlacionar com tríade clínica).'
+        },
+        {
+          name: 'Neurocisticercose',
+          sys: 'Neuro & C/P',
+          findings: ['Realce em anel', 'Calcificações periventriculares / parenquimatosas', 'Cisto com nódulo mural'],
+          rx: 'Calcificações em "grão de arroz" em partes moles (musculatura).',
+          usg: 'Sem papel intracraniano.',
+          tc: 'Múltiplas calcificações nodulares parenquimatosas (estágio nodular calcificado — mais comum) ou lesões císticas com escólex excêntrico e realce anelar (estágio coloidal).',
+          rm: 'Vesicular: cisto com sinal liquórico e ponto excêntrico (escólex — "cisto com ponto") sem edema. Coloidal: conteúdo turvo, realce anelar e edema perilesional. SWI detecta calcificações residuais.',
+          ddx: 'Tuberculoma, toxoplasmose, metástases múltiplas, abscesso.',
+          report: 'Achado: [Lesões císticas parenquimatosas com ponto excêntrico sugestivo de escólex / focos nodulares calcificados esparsos], [sem/com] realce anelar e edema perilesional.\nImpressão: Achados compatíveis com neurocisticercose em fase [vesicular / coloidal / nodular calcificada].'
+        },
+        {
+          name: 'Adenoma Hipofisário (Micro / Macroadenoma)',
+          sys: 'Neuro & C/P',
+          findings: ['Desvio da linha média / Efeito de massa'],
+          rx: 'Alargamento da sela turca (histórico).',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Alargamento selar e massa selar/suprasselar; útil para avaliar remodelamento ósseo e invasão do seio esfenoidal.',
+          rm: 'Padrão-ouro (protocolo sela turca): microadenoma (< 10 mm) apresenta hiporrealce relativo precoce no estudo dinâmico e desvio contralateral da haste. Macroadenoma (≥ 10 mm) exibe aspecto em "boneco de neve", compressão do quiasma óptico e invasão do seio cavernoso (classificação de Knosp).',
+          ddx: 'Cisto da bolsa de Rathke, craniofaringioma, meningioma suprasselar, aneurisma carotídeo.',
+          report: 'Achado: Lesão expansiva selar [com extensão suprasselar] medindo [ ] cm, determinando [compressão/elevação do quiasma óptico / desvio da haste hipofisária] e [sem/com] invasão do seio cavernoso (Knosp [ ]).\nImpressão: Aspecto compatível com [micro/macro]adenoma hipofisário.'
+        },
+        {
+          name: 'Dissecção Arterial Cervical (Carótida / Vertebral)',
+          sys: 'Neuro & C/P',
+          findings: ['Hipersinal T1 (sem contraste)', 'Sinal do vaso hiperdenso / falha enchimento'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Doppler: flap intimal, luz dupla, estenose afilada em "chama de vela" ou fluxo de alta resistência.',
+          tc: 'AngioTC: estreitamento excêntrico progressivo do lúmen ("sinal da chama de vela / corda"), espessamento parietal em crescente (hematoma intramural), aumento do diâmetro externo do vaso e eventual pseudoaneurisma.',
+          rm: 'T1 Fat-Sat axial cervical é padrão-ouro para demonstrar o hematoma intramural em "crescente hiperintenso em T1" (fase subaguda) circundando o flow-void residual reduzido.',
+          ddx: 'Aterosclerose carotídea, displasia fibromuscular, trombo intraluminal.',
+          report: 'Achado: Espessamento parietal excêntrico em crescente com hipersinal em T1 Fat-Sat (hematoma intramural) determinando redução luminal afilada no segmento cervical da artéria [carótida interna / vertebral] [ ].\nImpressão: Sinais compatíveis com dissecção da artéria [ ] à [ ].'
+        },
+
+        // MSK (+4)
+        {
+          name: 'Espondilodiscite Infecciosa',
+          sys: 'MSK',
+          findings: ['Edema da medula óssea', 'Realce em anel', 'Lesão lítica / destruição cortical'],
+          rx: 'Normal inicialmente; após 2–4 semanas: redução do espaço discal e erosão das placas terminais adjacentes.',
+          usg: 'Sem papel vertebral.',
+          tc: 'Demonstra erosão/destruição das placas terminais vertebrais, perda da altura discal e coleções paravertebrais/no psoas.',
+          rm: 'Padrão-ouro: hipossinal T1 e hipersinal T2/STIR envolvendo o disco intervertebral e ambos os corpos vertebrais adjacentes, erosão das placas terminais, intenso realce discal/ósseo e pesquisa de abscesso epidural ou paravertebral (com realce anelar e restrição à difusão).',
+          ddx: 'Alteração degenerativa Modic tipo I (disco hipointenso em T2, sem abscesso), metástase (poupa o disco), espondilite anquilosante.',
+          report: 'Achado: Alteração de sinal (hipossinal T1, hipersinal T2/STIR e intenso realce) comprometendo o disco intervertebral e as placas terminais de [nível], com erosão óssea, flegmão/coleção paravertebral e [sem/com] componente epidural.\nImpressão: Achados altamente sugestivos de espondilodiscite infecciosa em [nível].'
+        },
+        {
+          name: 'Metástase Óssea & Mieloma Múltiplo',
+          sys: 'MSK',
+          findings: ['Lesão lítica / destruição cortical', 'Edema da medula óssea'],
+          rx: 'Metástases: lesões líticas (pulmão, rim, tireoide) ou blásticas (próstata, mama). Mieloma: múltiplas lesões líticas "em saca-bocado" (punched-out), especialmente em crânio/coluna.',
+          usg: 'Apenas massas de partes moles associadas.',
+          tc: 'Avalia destruição cortical, risco de fratura patológica e envolvimento do pedículo vertebral (metástase).',
+          rm: 'Lesões focais com hipossinal em T1 (mais escuro que o disco/músculo), hipersinal STIR, restrição à difusão e realce pós-contraste; avalia compressão medular/epidural.',
+          ddx: 'Hemangioma vertebral atípico, fratura osteoporótica benigna, linfoma ósseo.',
+          report: 'Achado: Múltiplas lesões ósseas [líticas/blásticas/mistas] distribuídas no esqueleto axial (destaque em [ ]), exibindo hipossinal T1, hipersinal STIR e realce, [sem/com] fratura patológica ou compressão do canal vertebral.\nImpressão: Lesões ósseas secundárias / doença linfoproliferativa (correlacionar com quadro oncológico/hematológico).'
+        },
+        {
+          name: 'Tendinite Calcária do Ombro (Hidroxiapatita)',
+          sys: 'MSK',
+          findings: ['Calcificações periventriculares / parenquimatosas', 'Derrame articular / Sinovite'],
+          rx: 'Calcificação amorfa densa projetada na topografia da inserção do supraespinal (ou infraespinal/subescapular), sem trabeculado ósseo.',
+          usg: 'Foco hiperecogênico intratendíneo (em arco com sombra acústica na fase formativa; fragmentado/sem sombra com hiperemia intensa ao Doppler na fase reabsortiva dolorosa).',
+          tc: 'Define localização exata e eventual migração intraóssea ou bursal.',
+          rm: 'Foco de marcado hipossinal em todas as sequências (T1/T2/DP) no tendão, circundado por intenso edema peritendíneo e bursite na fase reabsortiva.',
+          ddx: 'Fratura avulsiva do tubérculo maior, entesófito degenerativo.',
+          report: 'Achado: Depósito cálcico intratendíneo localizado na porção distal do tendão do [supraespinal/infraespinal], medindo [ ] cm, associado a [discreto/acentuado] edema perilesional e bursite subacromial-subdeltoidea.\nImpressão: Tendinopatia calcária do [ ].'
+        },
+        {
+          name: 'Rotura do Tendão do Calcâneo (Aquiles)',
+          sys: 'MSK',
+          findings: ['Derrame articular / Sinovite'],
+          rx: 'Apagamento do coxim gorduroso de Kager (sinal de Toygar) e espessamento de partes moles.',
+          usg: 'Exame dinâmico de excelência: descontinuidade das fibras tendíneas (geralmente a 2–6 cm da inserção calcânea), interposição de hematoma/gordura de Kager e afastamento dos cotos à dorsiflexão (medir o gap em flexão plantar e neutra).',
+          tc: 'Não indicada.',
+          rm: 'Solução de continuidade completa preenchida por líquido/hemorragia em T2/DP Fat-Sat com retração dos cotos e edema no coxim de Kager.',
+          ddx: 'Rotura do tendão plantar delgado (permanece íntegro na rotura de Aquiles), tendinopatia insercional.',
+          report: 'Achado: Rotura [completa/parcial] do tendão do calcâneo (Aquiles) a cerca de [ ] cm proximalmente à sua inserção óssea, com afastamento (gap) entre os cotos medindo [ ] cm em posição neutra e [ ] cm em flexão plantar.\nImpressão: Rotura [completa/parcial] do tendão do calcâneo.'
+        },
+
+        // MAMA & GINECO (+3)
+        {
+          name: 'Carcinoma Lobular Invasivo (CLI) da Mama',
+          sys: 'Mama & Gineco',
+          findings: ['Washout', 'Restrição à difusão (DWI)'],
+          rx: 'Mamografia: frequentemente sutil/oculto; manifesta-se como distorção arquitetural, assimetria focal ou redução volumétrica da mama ("shrinking breast").',
+          usg: 'Área mal definida hipoecoica com sombra acústica posterior discreta ou distorção arquitetural.',
+          tc: 'Estadiamento sistêmico.',
+          rm: 'Mais sensível para extensão real, multifocalidade e bilateralidade: realce não-massa segmentar/regional ou massa irregular com cinética variável.',
+          ddx: 'Cicatriz radial, carcinoma ductal invasivo, mastopatia diabética.',
+          report: 'Achado: Área de [distorção arquitetural / realce não-massa segmentar] localizada no Q[ ] da mama [ ], medindo [ ] cm de extensão.\nImpressão: Achado suspeito para neoplasia mamária (ACR BI-RADS [4C/5]); recomendada avaliação histopatológica.'
+        },
+        {
+          name: 'Câncer de Endométrio (RM Pélvica — FIGO)',
+          sys: 'Mama & Gineco',
+          findings: ['Restrição à difusão (DWI)'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Espessamento endometrial focal ou difuso (> 4–5 mm na pós-menopausa) heterogêneo com aumento da vascularização ao Doppler.',
+          tc: 'Estadiamento a distância (tórax/abdome).',
+          rm: 'Padrão-ouro para estadiamento local (FIGO): massa intracavitária hipointensa/intermediária em T2, com marcada restrição à difusão (DWI↑/ADC↓) e hiporrealce relativo ao miométrio no DCE; define invasão miometrial (< 50% = IA vs ≥ 50% = IB), invasão do estroma cervical (II) e linfonodos.',
+          ddx: 'Pólipo endometrial, hiperplasia endometrial, sarcoma uterino.',
+          report: 'Achado: Lesão expansiva endometrial medindo [ ] cm, com restrição à difusão e hiporrealce em relação ao miométrio, demonstrando invasão miometrial [< 50% / ≥ 50%] da espessura parietal, [sem/com] invasão do estroma cervical ou linfonodomegalias pélvicas.\nImpressão: Achados compatíveis com neoplasia endometrial (estadiamento por imagem FIGO [IA/IB/II]).'
+        },
+        {
+          name: 'Câncer de Colo Uterino (RM Pélvica — FIGO)',
+          sys: 'Mama & Gineco',
+          findings: ['Restrição à difusão (DWI)', 'Dilatação de vias biliares / ureter'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Massa cervical heterogênea hipervascular ao Doppler.',
+          tc: 'Estadiamento a distância e pesquisa de hidronefrose.',
+          rm: 'Padrão-ouro para estadiamento local: massa cervical hiperintensa em T2 em relação ao estroma fibroso hipointenso, com restrição à difusão; avalia integridade do anel estromal cervical (interrupção completa sugere invasão parametrial — estádio IIB), invasão vaginal, vesical/retal e linfonodos.',
+          ddx: 'Pólipo endocervical, mioma parido, cervicite crônica.',
+          report: 'Achado: Massa expansiva no colo uterino medindo [ ] cm no maior eixo, com sinal intermediário/elevado em T2 e restrição à difusão, [preservando/interrompendo] o anel estromal cervical, [sem/com] extensão parametrial, vaginal ou ureterohidronefrose.\nImpressão: Neoplasia do colo uterino (estadiamento local por imagem FIGO [IB/IIA/IIB]).'
+        },
+
+        // PEDIATRIA (+3)
+        {
+          name: 'Estenose de JUP (Hidronefrose Pediátrica)',
+          sys: 'Pediatria',
+          findings: ['Dilatação de vias biliares / ureter'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Dilatação da pelve renal (diâmetro AP ≥ 10 mm pós-natal) e dos cálices renais com afilamento parenquimatoso variável e AUSÊNCIA de dilatação do ureter (diferenciando de megaureter/RVU).',
+          tc: 'Uro-TC (ou AngioTC) para pesquisar vaso polar cruzando a JUP em crianças maiores.',
+          rm: 'Uro-RM funcional avalia anatomia e função renal diferencial sem radiação ionizante.',
+          ddx: 'Refluxo vesicoureteral (ureter dilatado — pesquisar UCM), megaureter primário, rim displásico multicístico (cistos não comunicantes).',
+          report: 'Achado: Dilatação pielocalicial no rim [ ] (diâmetro anteroposterior da pelve renal medindo [ ] mm), com [preservação/afilamento] do parênquima renal e ausência de dilatação ureteral identificável.\nImpressão: Hidronefrose à [ ] sugestiva de estenose da junção ureteropélvica (JUP).'
+        },
+        {
+          name: 'Doença de Legg-Calvé-Perthes',
+          sys: 'Pediatria',
+          findings: ['Edema da medula óssea', 'Derrame articular / Sinovite'],
+          rx: 'Criança de 4–8 anos: alargamento medial do espaço articular, núcleo epifisário menor e esclerótico, fratura subcondral ("sinal do crescente" em Lauenstein), evoluindo para fragmentação e achatamento (coxa plana).',
+          usg: 'Derrame articular e sinovite reacional inespecífica.',
+          tc: 'Raramente necessária.',
+          rm: 'Mais sensível nas fases precoces (RX normal): hipossinal T1 e ausência de realce na epífise femoral proximal (necrose avascular idiopática) com derrame articular.',
+          ddx: 'Sinovite transitória do quadril, osteonecrose secundária (anemia falciforme/corticoide), displasia epifisária múltipla.',
+          report: 'Achado: Esclerose, [achatamento/fragmentação] e redução volumétrica da epífise femoral proximal [ ] com sinal do crescente subcondral / alteração de sinal compatível com osteonecrose.\nImpressão: Achados compatíveis com doença de Legg-Calvé-Perthes no quadril [ ].'
+        },
+        {
+          name: 'Taquipneia Transitória do Recém-Nascido (TTRN)',
+          sys: 'Pediatria',
+          findings: ['Derrame pleural / pericárdico'],
+          rx: 'Recém-nascido a termo (frequentemente cesárea): pulmões normais ou HIPERINSUFLADOS, estrias vasculares peri-hilares proeminentes, espessamento líquido das fissuras interlobares e pequeno derrame pleural; resolução rápida em 24–72h.',
+          usg: 'Sinal do "ponto pulmonar duplo" (double lung point: linhas B confluentes nas bases e linhas A nos campos superiores).',
+          tc: 'Não indicada.',
+          rm: 'Não indicada.',
+          ddx: 'Doença da membrana hialina (prematuro, pulmões hipoinsuflados), pneumonia neonatal, aspiração de mecônio.',
+          report: 'Achado: Pulmões bem expandidos / discretamente hiperinsuflados exibindo proeminência da trama vascular peri-hilar, espessamento líquido da fissura horizontal e mínimo derrame pleural.\nImpressão: Em recém-nascido a termo, achados compatíveis com taquipneia transitória do recém-nascido (retenção de líquido pulmonar fetal).'
+        }
+      ];
+
+      const existingSet = new Set(glossaryData.map(g => normText(g.name)));
+      morePathologies.forEach(mp => {
+        if (!existingSet.has(normText(mp.name))) {
+          glossaryData.push(mp);
+          existingSet.add(normText(mp.name));
+        }
+      });
+    })();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calcVirads();
+      if (typeof initGlossaryUI === 'function') initGlossaryUI();
+      setTimeout(setupProtocolAndGlossaryAccordions, 30);
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
