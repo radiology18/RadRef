@@ -917,6 +917,61 @@
       white-space: pre-wrap;
       user-select: all;
     }
+    /* === REALISTIC PACS VIEWPORT STYLE === */
+    .usg-screen {
+      width: 196px !important;
+      height: 142px !important;
+      background: #03060c !important;
+      border: 1px solid #263449 !important;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85) !important;
+    }
+    .usg-screen svg { min-height: 142px !important; }
+    @media (max-width: 540px) {
+      .usg-screen { width: 100% !important; height: 156px !important; }
+    }
+    /* === HOME REFORMULADA (VISUAL LIMPO & RÁPIDO) === */
+    .lp-hero-v2 {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, var(--bg-card) 58%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .lp-hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .lp-hero-v2 h2 { margin: 4px 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .lp-hero-v2 p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .lp-cmd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lp-cmd-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .lp-cmd-primary:hover { background: var(--accent); color: #0b0f19; }
+    .lp-cmd-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 13px; border-radius: 10px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .lp-cmd-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lp-quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .lp-quick-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-right: 4px; }
+    .lp-panel-v2 {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px; min-height: 180px;
+      box-shadow: var(--shadow);
+    }
+    .lp-panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .lp-panel-head h3 { margin: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .lp-panel-hint { font-size: 11px; color: var(--text-dim); }
   </style>
 </head>
 <body>
@@ -958,13 +1013,13 @@
 
         <button class="nav-btn" data-sec="abdome" onclick="selectSection('abdome')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4.5 0-8 3-8 7.5 0 5.5 4 9.5 8 10.5 4-1 8-5 8-10.5C20 6 16.5 3 12 3z"/><path d="M9 11h6M12 8v6"/></svg>
-          <span>Abdome, Pelve &amp; Mama</span>
+          <span>Abdome &amp; Pelve</span>
           <span class="nav-count">10</span>
         </button>
 
         <button class="nav-btn" data-sec="torax" onclick="selectSection('torax')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M12 9c-2-2-6-2-7 3-1 4 0 8 4 8 2 0 3-2 3-5M12 9c2-2 6-2 7 3 1 4 0 8-4 8-2 0-3-2-3-5"/></svg>
-          <span>Tórax</span>
+          <span>Tórax &amp; Mama</span>
           <span class="nav-count">5</span>
         </button>
 
@@ -984,6 +1039,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
           <span>USG &amp; Doppler</span>
           <span class="nav-count">6</span>
+        </button>
+
+        <button class="nav-btn" data-sec="obstetricia" onclick="selectSection('obstetricia')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M7 20c0-3.5 2.2-6 5-6s5 2.5 5 6"/><path d="M16.5 11.5c1.8 1 3 2.8 3 5.5"/></svg>
+          <span>Obstetrícia</span>
+          <span class="nav-count">4</span>
         </button>
 
         <button class="nav-btn" data-sec="pediatria" onclick="selectSection('pediatria')">
@@ -1045,27 +1106,50 @@
              1. GERAL
              =================================================================== -->
         <section id="lpHome" class="lp-home active" aria-label="Início LIFE PACS">
-          
-        
-          <div class="lp-hero">
-            <div class="lp-eyebrow">LIFE PACS · RADREF</div>
-            <h2>O que você precisa consultar?</h2>
-            <p>Calculadoras, classificações e referências rápidas para a rotina em Radiologia.</p>
-            <div class="lp-actions">
-              <button class="lp-chip" onclick="focusGlobalSearch()">⌕ Buscar no LIFE PACS</button>
-              <button class="lp-chip" onclick="toggleShiftMode()">⚡ Modo Plantão</button>
-              <span class="lp-chip" style="cursor:default"><span class="lp-offline-dot"></span><span id="lpOfflineText">Disponível offline</span></span>
+          <div class="lp-hero-v2">
+            <div class="lp-hero-top">
+              <div>
+                <div class="lp-eyebrow">LIFE PACS · RADREF</div>
+                <h2>Consulta Rápida em Radiologia</h2>
+                <p>Calculadoras, critérios RADS, protocolos e glossário com busca reversa.</p>
+              </div>
+              <div class="lp-cmd-bar">
+                <button type="button" class="lp-cmd-primary" onclick="focusGlobalSearch()">⌕ Buscar <span style="font-family:var(--font-mono);font-size:11px;opacity:0.85;">Ctrl+K</span></button>
+                <button type="button" class="lp-cmd-btn" onclick="toggleShiftMode()">⚡ Modo Plantão</button>
+                <span class="lp-cmd-btn" style="cursor:default;"><span class="lp-offline-dot"></span><span id="lpOfflineText">Offline pronto</span></span>
+              </div>
             </div>
-            <div class="lp-anatomy-strip" aria-label="Atalhos visuais por região"><button class="lp-anatomy-tile" onclick="selectSection('neuro')"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8c-6 1-9 6-8 11-4 4-2 10 3 12 0 6 6 9 11 6V10c-2-2-4-3-6-2Z"/><path d="M30 8c6 1 9 6 8 11 4 4 2 10-3 12 0 6-6 9-11 6V10c2-2 4-3 6-2Z"/></svg>Neuro</button><button class="lp-anatomy-tile" onclick="selectSection('torax')"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8v31M22 16c-5-5-12-2-13 6-1 9 3 16 10 15 4-1 5-6 5-12M26 16c5-5 12-2 13 6 1 9-3 16-10 15-4-1-5-6-5-12"/></svg>Tórax</button><button class="lp-anatomy-tile" onclick="selectSection('abdome')"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8c-5 7-6 16-3 24 3 7 9 9 12 9s9-2 12-9c3-8 2-17-3-24"/><path d="M17 19c4 3 10 3 14 0M18 29c4-2 8-2 12 0"/></svg>Abdome</button><button class="lp-anatomy-tile" onclick="selectSection('msk')"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M34 7c5 0 7 5 4 8l-6 6-5-5 6-6c0-2 0-3 1-3ZM14 41c-5 0-7-5-4-8l6-6 5 5-6 6c0 2 0 3-1 3Z"/><path d="m19 29 10-10"/></svg>MSK</button></div>
-            <div class="lp-chips">
-              <button class="lp-chip" onclick="openCardByQuery('PI-RADS')">PI-RADS</button><button class="lp-chip" onclick="openCardByQuery('LI-RADS')">LI-RADS</button><button class="lp-chip" onclick="openCardByQuery('RECIST')">RECIST</button><button class="lp-chip" onclick="openCardByQuery('CKD-EPI')">CKD-EPI</button><button class="lp-chip" onclick="openCardByQuery('Lung-RADS')">Lung-RADS</button><button class="lp-chip" onclick="openCardByQuery('NASCET')">NASCET</button>
+            <div class="lp-quick-row">
+              <span class="lp-quick-label">Acesso rápido:</span>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('TI-RADS')">TI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('LI-RADS')">LI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('PI-RADS')">PI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('BI-RADS')">BI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('O-RADS MRI')">O-RADS RM</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('TNM')">TNM</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('ASPECTS')">ASPECTS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('Reações Adversas')">Contraste</button>
             </div>
           </div>
+
           <div class="lp-home-grid">
-            <div class="lp-panel"><h3>★ Favoritos</h3><div id="lpFavorites" class="lp-list"></div></div>
-            <div class="lp-panel"><h3>↻ Recentes</h3><div id="lpRecents" class="lp-list"></div></div>
-            <div class="lp-disclaimer-subtle" style="grid-column:1/-1"><strong>Nota clínica:</strong> ferramenta de apoio à rotina e revisão rápida. Confirme sempre a versão vigente da diretriz e o protocolo institucional.</div>
+            <div class="lp-panel-v2">
+              <div class="lp-panel-head">
+                <h3><span style="color:#fbbf24;">★</span> Favoritos</h3>
+                <span class="lp-panel-hint">Fixe cards com a estrela</span>
+              </div>
+              <div id="lpFavorites" class="lp-list"></div>
+            </div>
+            <div class="lp-panel-v2">
+              <div class="lp-panel-head">
+                <h3><span style="color:var(--accent);">↻</span> Recentes</h3>
+                <span class="lp-panel-hint">Últimos módulos acessados</span>
+              </div>
+              <div id="lpRecents" class="lp-list"></div>
+            </div>
           </div>
+
+          <div class="lp-disclaimer-subtle"><strong>Nota clínica:</strong> ferramenta educacional e de apoio ao laudo. Confirme sempre a versão vigente da diretriz, o contexto clínico e o protocolo institucional.</div>
         </section>
         <section id="sec-geral" class="section-block active" data-section-name="Geral">
           <div class="section-header">
@@ -1839,13 +1923,71 @@
         <!-- ===================================================================
              3. ABDOME, PELVE & MAMA
              =================================================================== -->
-        <section id="sec-abdome" class="section-block" data-section-name="Abdome, Pelve e Mama">
+        <section id="sec-abdome" class="section-block" data-section-name="Abdome e Pelve">
           <div class="section-header">
-            <h2>Abdome, Pelve &amp; Mama</h2>
-            <p>LI-RADS v2018, PI-RADS v2.1, O-RADS (USG/RM), Adrenal, Bosniak 2019, CTSI, BI-RADS e referências abdominais</p>
+            <h2>Abdome &amp; Pelve</h2>
+            <p>LI-RADS v2018, PI-RADS v2.1, O-RADS RM, Adrenal, Bosniak 2019, ccLS v2.0, CTSI, AAST e referências abdominais</p>
           </div>
 
           <div class="cards-grid">
+            <!-- ACR O-RADS MRI (RM Pélvica) -->
+            <article class="card searchable-card" data-keywords="o-rads mri rm ovario anexial pelve cisto solido curva realce miometrio dwi endometrioma teratoma fibroma">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ACR O-RADS MRI — Lesões Anexiais (RM Pélvica)</h3>
+                  <div class="card-sub">Estratificação de risco de malignidade por RM (tecido sólido, T2/DWI e curva de realce vs. miométrio)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR O-RADS MRI</span>
+                  <button class="btn-clear" onclick="resetOradsMri()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="ormType">Padrão Morfológico / Conteúdo</label>
+                  <select id="ormType" class="select" onchange="calcOradsMri()">
+                    <option value="fisiologico">O-RADS 1 — Achado fisiológico (folículo / corpo lúteo ≤ 3 cm pré-meno)</option>
+                    <option value="simples" selected>Cisto unilocular simples / endometrioma / teratoma clássico (sem tecido sólido)</option>
+                    <option value="dark_t2_dwi">Lesão sólida homogênea T2 hipointenso + DWI hipointenso ("dark T2/dark DWI")</option>
+                    <option value="multiloc_sem_solido">Cisto multilocular liso ou unilocular proteico/hemorrágico (sem tecido sólido)</option>
+                    <option value="solido">Lesão com tecido sólido com realce (não dark T2/dark DWI)</option>
+                    <option value="peritoneal">Implantes peritoneais / omentais / mesentéricos</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ormCurve">Curva de Realce do Tecido Sólido (vs. Miométrio)</label>
+                  <select id="ormCurve" class="select" onchange="calcOradsMri()">
+                    <option value="na" selected>Não aplicável (sem tecido sólido com realce)</option>
+                    <option value="tipo1">Curva Tipo 1 — Baixo risco (ascensão lenta e progressiva, sem platô)</option>
+                    <option value="tipo2">Curva Tipo 2 — Risco intermediário (platô ou realce ≤ miométrio em 30–40s)</option>
+                    <option value="tipo3">Curva Tipo 3 — Alto risco (ascensão rápida &gt; miométrio em 30–40s)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ormLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
+                <input id="ormLoc" class="input" type="text" placeholder="ex: anexo direito, 5,2 cm" oninput="calcOradsMri()" />
+              </div>
+
+              <div id="ormRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="ormVal">O-RADS MRI 2</span>
+                  <span class="metric-pill" id="ormTag">Quase certamente benigno (&lt; 0,5%)</span>
+                </div>
+                <div class="result-desc" id="ormDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('ormReport')">Copiar para Laudo</button>
+                </div>
+                <div id="ormReport" class="report-text"></div>
+              </div>
+            </article>
+
             <!-- 3.1 LI-RADS v2018 -->
             <article class="card searchable-card" data-keywords="li-rads lirads v2018 figado chc carcinoma hepatocelular cirrose hepatite b aphe washout capsula lr-3 lr-4 lr-5 lr-tiv">
               <div class="card-head">
@@ -2004,70 +2146,7 @@
             </article>
 
             <!-- 3.3 ACR O-RADS USG v2022 -->
-            <article class="card searchable-card" data-keywords="o-rads orads v2022 ovario cisto anexial teratoma endometrioma corpo luteo cisto simples usg gineco">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>ACR O-RADS USG v2022 — Lesões Ovarianas / Anexiais</h3>
-                  <div class="card-sub">Estratificação ultrassonográfica de risco de malignidade e manejo</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">ACR O-RADS v2022</span>
-                  <button class="btn-clear" onclick="resetOrads()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="clinical-review clinical-caveat"><strong>Revisão clínica</strong><span>O-RADS US v2022. Este módulo é um apoio simplificado e não substitui o algoritmo completo, o léxico nem as recomendações oficiais.</span></div>
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="orMeno">Status Menopausal</label>
-                  <select id="orMeno" class="select" onchange="calcOrads()">
-                    <option value="pre">Pré-menopausa</option>
-                    <option value="pos">Pós-menopausa</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="orType">Morfologia da Lesão</label>
-                  <select id="orType" class="select" onchange="calcOrads()">
-                    <option value="fisiologico">Folículo / Corpo lúteo (≤ 3 cm, pré-menopausa)</option>
-                    <option value="simples" selected>Cisto unilocular simples (parede lisa, anecoico)</option>
-                    <option value="tipico">Lesão benigna clássica (teratoma, endometrioma, cisto hemorrágico &lt; 10 cm)</option>
-                    <option value="uniloc_solido_liso">Cisto unilocular não-simples (parede lisa, sem proj. papilar)</option>
-                    <option value="multiloc_liso">Cisto multilocular liso (sem componente sólido, CS 1–3)</option>
-                    <option value="papilar_1_3">Cisto unilocular com 1–3 projeções papilares</option>
-                    <option value="solido_liso">Lesão sólida de contorno liso (CS 2–3)</option>
-                    <option value="alto_risco">Cisto com ≥ 4 proj. papilares / sólido irregular / CS 4 / ascite</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="orDiam">Maior Diâmetro <span class="unit-hint">cm</span></label>
-                  <input id="orDiam" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcOrads()" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="orPreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema USG Anexial (O-RADS)</div>
-                  <div class="usg-chips" id="orPreviewChips"></div>
-                </div>
-              </div>
-
-              <div id="orRes" class="result-box status-ok">
-                <div class="result-metrics">
-                  <span class="metric-main" id="orVal">O-RADS 2</span>
-                  <span class="metric-pill" id="orTag">Quase certamente benigno (&lt; 1%)</span>
-                </div>
-                <div class="result-desc" id="orDesc"></div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('orReport')">Copiar para Laudo</button>
-                </div>
-                <div id="orReport" class="report-text"></div>
-              </div>
-            </article>
+            
 
             <!-- 3.4 Washout Adrenal (TC) -->
             <article class="card searchable-card" data-keywords="adrenal washout absoluto relativo tc adenoma lipidio feocromocitoma uh">
@@ -2383,73 +2462,7 @@
             </article>
 
             <!-- 3.8 ACR BI-RADS -->
-            <article class="card span-2 searchable-card" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>ACR BI-RADS (5ª Edição) — Classificação &amp; Conduta</h3>
-                  <div class="card-sub">Estratificação interativa de achados mamográficos, ultrassonográficos e de RM</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">ACR BI-RADS / CBR</span>
-                  <button class="btn-clear" onclick="resetBirads()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="biMod">Modalidade do Exame</label>
-                  <select id="biMod" class="select" onchange="calcBirads()">
-                    <option value="Mamografia" selected>Mamografia</option>
-                    <option value="Ultrassonografia mamária">Ultrassonografia Mamária</option>
-                    <option value="RM das mamas">RM das Mamas</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="biAchado">Achado / Cenário Clínico</label>
-                  <select id="biAchado" class="select" onchange="calcBirads()">
-                    <option value="0|Avaliação incompleta|N/A|Necessita avaliação adicional por imagem (incidências complementares, USG dirigida) e/ou exames anteriores.">0 — Avaliação incompleta (exame adicional necessário)</option>
-                    <option value="1|Negativo|~0%|Rastreamento de rotina conforme faixa etária.">1 — Exame negativo (sem achados)</option>
-                    <option value="2|Achado benigno|~0%|Rastreamento de rotina (cisto simples, linfonodo intramamário, fibroadenoma calcificado típico).">2 — Achado benigno definitivo (cisto simples / calcificação benigna)</option>
-                    <option value="3|Provavelmente benigno|> 0% a ≤ 2%|Controle precoce unilateral em 6 meses (e seguimento por 24–36 meses para confirmar estabilidade)." selected>3 — Provavelmente benigno (nódulo oval circunscrito / grupo puntiforme estável)</option>
-                    <option value="4A|Suspeito (4A — Baixa suspeita)|> 2% a ≤ 10%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4A — Suspeita baixa (> 2% a ≤ 10%)</option>
-                    <option value="4B|Suspeito (4B — Suspeita moderada)|> 10% a ≤ 50%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4B — Suspeita moderada (> 10% a ≤ 50%)</option>
-                    <option value="4C|Suspeito (4C — Alta suspeita)|> 50% a < 95%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4C — Suspeita alta (> 50% a < 95%)</option>
-                    <option value="5|Altamente sugestivo de malignidade|≥ 95%|Prosseguir investigação histopatológica e planejamento terapêutico oncológico.">5 — Altamente sugestivo de malignidade (margens espiculadas / microcalcificações pleomórficas)</option>
-                    <option value="6|Malignidade comprovada por biópsia|100%|Exame realizado antes da terapia definitiva (estadiamento / avaliação de resposta neoadjuvante).">6 — Malignidade comprovada por biópsia</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="biLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
-                  <input id="biLoc" class="input" type="text" placeholder="ex: QSE mama esquerda, 1,2 cm" oninput="calcBirads()" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="biPreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema Morfológico BI-RADS</div>
-                  <div class="usg-chips" id="biPreviewChips"></div>
-                </div>
-              </div>
-
-              <div id="biRes" class="result-box status-warn">
-                <div class="result-metrics">
-                  <span class="metric-main" id="biVal">BI-RADS 3</span>
-                  <span class="metric-pill" id="biTag">Provavelmente benigno</span>
-                </div>
-                <div class="result-desc" id="biDesc"></div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('biReport')">Copiar para Laudo</button>
-                </div>
-                <div id="biReport" class="report-text"></div>
-              </div>
-            </article>
+            
 
             <!-- 3.9 Tabela de Valores de Referência — Abdome & Pelve -->
             <article class="card span-2 searchable-card" data-keywords="tabela referencia abdome pelve figado baco rins coledoco wirsung veia porta aorta vesicula apendice linfonodos">
@@ -2600,13 +2613,81 @@
         <!-- ===================================================================
              4. TÓRAX
              =================================================================== -->
-        <section id="sec-torax" class="section-block" data-section-name="Tórax">
+        <section id="sec-torax" class="section-block" data-section-name="Tórax e Mama">
           <div class="section-header">
-            <h2>Tórax</h2>
-            <p>Fleischner 2017, ACR Lung-RADS v2022, Escore de Qanadli (TEP), índices cardiovasculares e medidas torácicas</p>
+            <h2>Tórax &amp; Mama</h2>
+            <p>Fleischner 2017, ACR Lung-RADS v2022, ACR BI-RADS (Mama), Qanadli (TEP), Haller, índices cardiovasculares e medidas torácicas</p>
           </div>
 
           <div class="cards-grid">
+            <article class="card span-2 searchable-card" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ACR BI-RADS (5ª Edição) — Classificação &amp; Conduta</h3>
+                  <div class="card-sub">Estratificação interativa de achados mamográficos, ultrassonográficos e de RM</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR BI-RADS / CBR</span>
+                  <button class="btn-clear" onclick="resetBirads()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="biMod">Modalidade do Exame</label>
+                  <select id="biMod" class="select" onchange="calcBirads()">
+                    <option value="Mamografia" selected>Mamografia</option>
+                    <option value="Ultrassonografia mamária">Ultrassonografia Mamária</option>
+                    <option value="RM das mamas">RM das Mamas</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="biAchado">Achado / Cenário Clínico</label>
+                  <select id="biAchado" class="select" onchange="calcBirads()">
+                    <option value="0|Avaliação incompleta|N/A|Necessita avaliação adicional por imagem (incidências complementares, USG dirigida) e/ou exames anteriores.">0 — Avaliação incompleta (exame adicional necessário)</option>
+                    <option value="1|Negativo|~0%|Rastreamento de rotina conforme faixa etária.">1 — Exame negativo (sem achados)</option>
+                    <option value="2|Achado benigno|~0%|Rastreamento de rotina (cisto simples, linfonodo intramamário, fibroadenoma calcificado típico).">2 — Achado benigno definitivo (cisto simples / calcificação benigna)</option>
+                    <option value="3|Provavelmente benigno|> 0% a ≤ 2%|Controle precoce unilateral em 6 meses (e seguimento por 24–36 meses para confirmar estabilidade)." selected>3 — Provavelmente benigno (nódulo oval circunscrito / grupo puntiforme estável)</option>
+                    <option value="4A|Suspeito (4A — Baixa suspeita)|> 2% a ≤ 10%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4A — Suspeita baixa (> 2% a ≤ 10%)</option>
+                    <option value="4B|Suspeito (4B — Suspeita moderada)|> 10% a ≤ 50%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4B — Suspeita moderada (> 10% a ≤ 50%)</option>
+                    <option value="4C|Suspeito (4C — Alta suspeita)|> 50% a < 95%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4C — Suspeita alta (> 50% a < 95%)</option>
+                    <option value="5|Altamente sugestivo de malignidade|≥ 95%|Prosseguir investigação histopatológica e planejamento terapêutico oncológico.">5 — Altamente sugestivo de malignidade (margens espiculadas / microcalcificações pleomórficas)</option>
+                    <option value="6|Malignidade comprovada por biópsia|100%|Exame realizado antes da terapia definitiva (estadiamento / avaliação de resposta neoadjuvante).">6 — Malignidade comprovada por biópsia</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="biLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
+                  <input id="biLoc" class="input" type="text" placeholder="ex: QSE mama esquerda, 1,2 cm" oninput="calcBirads()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="biPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Esquema Morfológico BI-RADS</div>
+                  <div class="usg-chips" id="biPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="biRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="biVal">BI-RADS 3</span>
+                  <span class="metric-pill" id="biTag">Provavelmente benigno</span>
+                </div>
+                <div class="result-desc" id="biDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('biReport')">Copiar para Laudo</button>
+                </div>
+                <div id="biReport" class="report-text"></div>
+              </div>
+            </article>
+
             <!-- 4.1 Fleischner Society 2017 -->
             <article class="card searchable-card" data-keywords="fleischner 2017 nodulo pulmonar incidental solido vidro fosco semissolido risco tc">
               <div class="card-head">
@@ -4105,10 +4186,75 @@
         <section id="sec-usg" class="section-block" data-section-name="USG e Doppler">
           <div class="section-header">
             <h2>USG &amp; Doppler</h2>
-            <p>ACR TI-RADS 2017 (Tireoide), Doppler Renal (IR/RAR), Calculadora Carotídea SRU 2003, Doppler Obstétrico e biometria ginecológica</p>
+            <p>ACR TI-RADS 2017 (Tireoide), ACR O-RADS USG v2022 (Anexial), Doppler Renal (IR/RAR), Doppler Carotídeo SRU 2003 e biometria ginecológica</p>
           </div>
 
           <div class="cards-grid">
+            <article class="card searchable-card" data-keywords="o-rads orads v2022 ovario cisto anexial teratoma endometrioma corpo luteo cisto simples usg gineco">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ACR O-RADS USG v2022 — Lesões Ovarianas / Anexiais</h3>
+                  <div class="card-sub">Estratificação ultrassonográfica de risco de malignidade e manejo</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR O-RADS v2022</span>
+                  <button class="btn-clear" onclick="resetOrads()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="clinical-review clinical-caveat"><strong>Revisão clínica</strong><span>O-RADS US v2022. Este módulo é um apoio simplificado e não substitui o algoritmo completo, o léxico nem as recomendações oficiais.</span></div>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="orMeno">Status Menopausal</label>
+                  <select id="orMeno" class="select" onchange="calcOrads()">
+                    <option value="pre">Pré-menopausa</option>
+                    <option value="pos">Pós-menopausa</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="orType">Morfologia da Lesão</label>
+                  <select id="orType" class="select" onchange="calcOrads()">
+                    <option value="fisiologico">Folículo / Corpo lúteo (≤ 3 cm, pré-menopausa)</option>
+                    <option value="simples" selected>Cisto unilocular simples (parede lisa, anecoico)</option>
+                    <option value="tipico">Lesão benigna clássica (teratoma, endometrioma, cisto hemorrágico &lt; 10 cm)</option>
+                    <option value="uniloc_solido_liso">Cisto unilocular não-simples (parede lisa, sem proj. papilar)</option>
+                    <option value="multiloc_liso">Cisto multilocular liso (sem componente sólido, CS 1–3)</option>
+                    <option value="papilar_1_3">Cisto unilocular com 1–3 projeções papilares</option>
+                    <option value="solido_liso">Lesão sólida de contorno liso (CS 2–3)</option>
+                    <option value="alto_risco">Cisto com ≥ 4 proj. papilares / sólido irregular / CS 4 / ascite</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="orDiam">Maior Diâmetro <span class="unit-hint">cm</span></label>
+                  <input id="orDiam" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcOrads()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="orPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Esquema USG Anexial (O-RADS)</div>
+                  <div class="usg-chips" id="orPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="orRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="orVal">O-RADS 2</span>
+                  <span class="metric-pill" id="orTag">Quase certamente benigno (&lt; 1%)</span>
+                </div>
+                <div class="result-desc" id="orDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('orReport')">Copiar para Laudo</button>
+                </div>
+                <div id="orReport" class="report-text"></div>
+              </div>
+            </article>
+
             <!-- 7.1 ACR TI-RADS 2017 -->
             <article class="card span-2 searchable-card" data-keywords="acr ti-rads tirads 2017 tireoide nodulo paaf composicao ecogenicidade forma margens focos ecogenicos tr1 tr2 tr3 tr4 tr5">
               <div class="card-head">
@@ -4366,79 +4512,7 @@
             </article>
 
             <!-- 7.4 Calculadora Doppler Obstétrico -->
-            <article class="card searchable-card" data-keywords="doppler obstetrico indice pulsatilidade ip relacao cerebro placentaria rcp cpr acm umbilical uterina">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Doppler Obstétrico — IP &amp; Relação Cérebro-Placentária (RCP)</h3>
-                  <div class="card-sub">IP = (VPS − VDF) / Vmédia | RCP = IP ACM / IP Artéria Umbilical</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">ISUOG / FMF</span>
-                  <button class="btn-clear" onclick="resetObsDoppler()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="sub-split">
-                <div class="sub-panel">
-                  <h4>Índice de Pulsatilidade (IP)</h4>
-                  <div class="form-grid-3">
-                    <div class="field">
-                      <label for="obsVps">VPS</label>
-                      <input id="obsVps" class="input" type="number" step="any" min="0" placeholder="52" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsVdf">VDF</label>
-                      <input id="obsVdf" class="input" type="number" step="any" min="0" placeholder="18" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsVm">Vmédia</label>
-                      <input id="obsVm" class="input" type="number" step="any" min="0" placeholder="32" oninput="calcObsDoppler()" />
-                    </div>
-                  </div>
-                  <div id="obsIpRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="obsIpVal" style="font-size:16px;">IP: —</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sub-panel">
-                  <h4>Relação Cérebro-Placentária (RCP)</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="obsIpAcm">IP ACM</label>
-                      <input id="obsIpAcm" class="input" type="number" step="any" min="0" placeholder="1.65" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsIpAu">IP Art. Umbilical</label>
-                      <input id="obsIpAu" class="input" type="number" step="any" min="0" placeholder="1.05" oninput="calcObsDoppler()" />
-                    </div>
-                  </div>
-                  <div id="obsRcpRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="obsRcpVal" style="font-size:16px;">RCP: —</span>
-                      <span class="metric-pill" id="obsRcpTag">Normal &gt; 1,0–1,08</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="obsPreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema Doppler Obstétrico (ACM / Umbilical)</div>
-                  <div class="usg-chips" id="obsPreviewChips"></div>
-                </div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('obsReport')">Copiar para Laudo</button>
-                </div>
-                <div id="obsReport" class="report-text">Informe os valores espectrais ou os IPs da ACM e Artéria Umbilical.</div>
-              </div>
-            </article>
+            
 
             <!-- 7.5 Tabela Consenso SRU 2003 -->
             <article class="card searchable-card" data-keywords="sru 2003 doppler carotideo carotida aci acc estenose vps vdf oclusao placa tabela">
@@ -4577,6 +4651,348 @@
         <!-- ===================================================================
              8. PEDIATRIA
              =================================================================== -->
+                <!-- ===================================================================
+             OBSTETRÍCIA
+             =================================================================== -->
+        <section id="sec-obstetricia" class="section-block" data-section-name="Obstetrícia">
+          <div class="section-header">
+            <h2>Obstetrícia</h2>
+            <p>Idade gestacional e DPP (DUM/CCN), líquido amniótico (ILA/MBV), Doppler obstétrico completo e tabela cronológica</p>
+          </div>
+
+          <div class="cards-grid">
+            <!-- Idade Gestacional & DPP -->
+            <article class="card searchable-card" data-keywords="obstetricia idade gestacional ig dpp dum ccn comprimento cabeca nadega robinson fleming primeiro trimestre">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Idade Gestacional (IG) &amp; DPP — DUM / CCN</h3>
+                  <div class="card-sub">Cálculo pela DUM ou pelo CCN (Robinson &amp; Fleming — 1º trimestre, 2 a 84 mm)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ISUOG / Robinson</span>
+                  <button class="btn-clear" onclick="resetObsIg()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="igDum">DUM (Data Última Menstruação)</label>
+                  <input id="igDum" class="input" type="date" onchange="calcObsIg()" />
+                </div>
+                <div class="field">
+                  <label for="igRefDate">Data do Exame</label>
+                  <input id="igRefDate" class="input" type="date" onchange="calcObsIg()" />
+                </div>
+                <div class="field">
+                  <label for="igCcn">Ou CCN (1º trim.) <span class="unit-hint">mm (2–84)</span></label>
+                  <input id="igCcn" class="input" type="number" step="any" min="2" max="84" placeholder="ex: 45" oninput="calcObsIg()" />
+                </div>
+              </div>
+
+              <div id="igRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="igVal">—</span>
+                  <span class="metric-pill" id="igTag">Aguardando DUM ou CCN</span>
+                </div>
+                <div class="result-desc" id="igDesc">Informe a DUM e/ou o CCN (mm) para estimar a idade gestacional e a data provável do parto (DPP).</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('igReport')">Copiar para Laudo</button>
+                </div>
+                <div id="igReport" class="report-text">Informe a DUM ou o CCN para gerar a frase.</div>
+              </div>
+            </article>
+
+            <!-- Líquido Amniótico (ILA & MBV) -->
+            <article class="card searchable-card" data-keywords="liquido amniotico ila indice liquido amniotico mbv maior bolsao vertical oligoamnio polidramnio obstetricia">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Líquido Amniótico — ILA &amp; Maior Bolsão Vertical (MBV)</h3>
+                  <div class="card-sub">ILA normal: 5,0 – 24,0 cm | MBV normal: 2,0 – 8,0 cm</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACOG / ISUOG</span>
+                  <button class="btn-clear" onclick="resetObsIla()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="ilaQ1">QSD <span class="unit-hint">cm</span></label>
+                  <input id="ilaQ1" class="input" type="number" step="any" min="0" placeholder="3.5" oninput="calcObsIla()" />
+                </div>
+                <div class="field">
+                  <label for="ilaQ2">QSE <span class="unit-hint">cm</span></label>
+                  <input id="ilaQ2" class="input" type="number" step="any" min="0" placeholder="3.2" oninput="calcObsIla()" />
+                </div>
+                <div class="field">
+                  <label for="ilaQ3">QID <span class="unit-hint">cm</span></label>
+                  <input id="ilaQ3" class="input" type="number" step="any" min="0" placeholder="3.8" oninput="calcObsIla()" />
+                </div>
+                <div class="field">
+                  <label for="ilaQ4">QIE <span class="unit-hint">cm</span></label>
+                  <input id="ilaQ4" class="input" type="number" step="any" min="0" placeholder="3.4" oninput="calcObsIla()" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ilaMbv">Ou Maior Bolsão Vertical (MBV) isolado <span class="unit-hint">cm</span></label>
+                <input id="ilaMbv" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcObsIla()" />
+              </div>
+
+              <div id="ilaRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="ilaVal">—</span>
+                  <span class="metric-pill" id="ilaTag">Normal: ILA 5–24 | MBV 2–8 cm</span>
+                </div>
+                <div class="result-desc" id="ilaDesc">Oligoâmnio: ILA &lt; 5,0 cm ou MBV &lt; 2,0 cm | Polidrâmnio: ILA &gt; 24,0 cm ou MBV &gt; 8,0 cm.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('ilaReport')">Copiar para Laudo</button>
+                </div>
+                <div id="ilaReport" class="report-text">Informe os quatro quadrantes (ILA) ou o MBV para gerar o texto.</div>
+              </div>
+            </article>
+
+            <!-- Doppler Obstétrico Completo -->
+            <article class="card span-2 searchable-card" data-keywords="doppler obstetrico indice pulsatilidade ip relacao cerebro placentaria rcp cpr acm pvs mom anemia fetal umbilical diastole zero reversa uterina incisura ducto venoso onda a centralizacao">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Doppler Obstétrico Completo — AU, ACM, RCP, Uterinas &amp; Ducto Venoso</h3>
+                  <div class="card-sub">Avaliação integrada de suficiência placentária, centralização fetal, anemia (PVS ACM MoM) e risco de pré-eclâmpsia</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ISUOG / FMF / Mari</span>
+                  <button class="btn-clear" onclick="resetObsDoppler()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="obsIgWeeks">Idade Gestacional <span class="unit-hint">sem (18–40 p/ MoM)</span></label>
+                  <input id="obsIgWeeks" class="input" type="number" step="0.5" min="11" max="42" placeholder="ex: 32" oninput="calcObsDoppler()" />
+                </div>
+                <div class="field">
+                  <label for="obsAuDiast">Artéria Umbilical — Diástole</label>
+                  <select id="obsAuDiast" class="select" onchange="calcObsDoppler()">
+                    <option value="normal" selected>Positiva normal</option>
+                    <option value="elevado">Positiva com resistência aumentada (IP &gt; p95)</option>
+                    <option value="zero">Diástole zero (ausente)</option>
+                    <option value="reversa">Diástole reversa</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="obsIpAu">IP Artéria Umbilical <span class="unit-hint">opcional</span></label>
+                  <input id="obsIpAu" class="input" type="number" step="any" min="0" placeholder="ex: 1.05" oninput="calcObsDoppler()" />
+                </div>
+              </div>
+
+              <div class="sub-split">
+                <div class="sub-panel">
+                  <h4>Artéria Cerebral Média (ACM) &amp; RCP</h4>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="obsIpAcm">IP da ACM</label>
+                      <input id="obsIpAcm" class="input" type="number" step="any" min="0" placeholder="ex: 1.65" oninput="calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsPvsAcm">PVS da ACM <span class="unit-hint">cm/s</span></label>
+                      <input id="obsPvsAcm" class="input" type="number" step="any" min="0" placeholder="ex: 58" oninput="calcObsDoppler()" />
+                    </div>
+                  </div>
+                  <div id="obsRcpRes" class="result-box" style="padding:8px 10px;">
+                    <div class="result-metrics">
+                      <span class="metric-main" id="obsRcpVal" style="font-size:15.5px;">RCP: — | PVS MoM: —</span>
+                      <span class="metric-pill" id="obsRcpTag">RCP &gt; 1,0 | PVS ≤ 1,5 MoM</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-panel">
+                  <h4>Artérias Uterinas &amp; Ducto Venoso</h4>
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="obsUtD">IP AUt Dir.</label>
+                      <input id="obsUtD" class="input" type="number" step="any" min="0" placeholder="ex: 0.95" oninput="calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsUtE">IP AUt Esq.</label>
+                      <input id="obsUtE" class="input" type="number" step="any" min="0" placeholder="ex: 1.10" oninput="calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsUtNotch">Incisura AUt</label>
+                      <select id="obsUtNotch" class="select" onchange="calcObsDoppler()">
+                        <option value="ausente" selected>Ausente</option>
+                        <option value="unilateral">Unilateral</option>
+                        <option value="bilateral">Bilateral</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="obsDvOnda">Ducto Venoso — Onda A</label>
+                      <select id="obsDvOnda" class="select" onchange="calcObsDoppler()">
+                        <option value="positiva" selected>Positiva (normal)</option>
+                        <option value="ausente">Ausente</option>
+                        <option value="reversa">Reversa</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="obsDvIp">IP Ducto Venoso <span class="unit-hint">opc.</span></label>
+                      <input id="obsDvIp" class="input" type="number" step="any" min="0" placeholder="ex: 0.65" oninput="calcObsDoppler()" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-panel" style="padding:10px 12px;">
+                <h4>Cálculo Auxiliar de Índice de Pulsatilidade — IP = (VPS − VDF) / Vmédia</h4>
+                <div class="form-grid-4">
+                  <div class="field">
+                    <label for="obsVps">VPS <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVps" class="input" type="number" step="any" min="0" placeholder="52" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field">
+                    <label for="obsVdf">VDF <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVdf" class="input" type="number" step="any" min="0" placeholder="18" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field">
+                    <label for="obsVm">Vmédia <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVm" class="input" type="number" step="any" min="0" placeholder="32" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field" style="justify-content:flex-end;">
+                    <div id="obsIpRes" class="result-box" style="padding:7px 10px;">
+                      <span class="metric-main" id="obsIpVal" style="font-size:15px;">IP: —</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="obsConseqRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="obsConseqVal" style="font-size:16.5px;">Doppler sem alterações críticas selecionadas</span>
+                  <span class="metric-pill" id="obsConseqTag">Vigilância de rotina</span>
+                </div>
+                <div class="result-desc" id="obsConseqDesc">Preencha os parâmetros acima para receber automaticamente a interpretação hemodinâmica e a consequência clínica prática.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('obsReport')">Copiar para Laudo</button>
+                </div>
+                <div id="obsReport" class="report-text">Informe os parâmetros do Doppler obstétrico para gerar o laudo.</div>
+              </div>
+            </article>
+
+            <!-- Tabela de Referência Rápida — Obstetrícia (Cronológica por IG) -->
+            <article class="card span-2 searchable-card" data-keywords="obstetricia referencia semanas cronologia sru inviavel abortamento ccn saco gestacional vesicula vitelinica translucencia nucal osso nasal morfologico ventriculo lateral cisterna magna prega nucal colo uterino placenta previa acretismo arterias uterinas rciu pfe hadlock ila mbv doppler pbf">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Tabela de Referência Rápida — Obstetrícia (Critérios &amp; Semanas de Avaliação)</h3>
+                  <div class="card-sub">Marcos cronológicos do 1º ao 3º trimestre, cortes de normalidade e impacto clínico — SRU / ISUOG / FMF / FEBRASGO</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">SRU / ISUOG / FMF</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:15%;">Quando Avaliar (IG)</th>
+                      <th style="width:22%;">Critério / Estrutura</th>
+                      <th style="width:24%;">Valor Normal / Corte</th>
+                      <th>Interpretação &amp; Consequência Clínica</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td class="val-mono">4s3d – 6s3d</td>
+                      <td><strong>Saco Gestacional (SG), VV &amp; Embrião</strong></td>
+                      <td class="val-mono">SG: ~4,5–5s<br>VV: ~5,5s (≤ 6 mm)<br>Embrião/BCF: ~6s</td>
+                      <td>Marcos iniciais por USTV. Vesícula vitelínica &gt; 6–7 mm ou calcificada associa-se a maior risco de perda gestacional.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">&lt; 12 semanas<br>(1º trimestre)</td>
+                      <td><strong>Gestação Inviável (Critérios SRU)</strong></td>
+                      <td class="val-mono">CCN ≥ 7 mm sem BCF<br>SG médio ≥ 25 mm sem embrião</td>
+                      <td>Diagnóstico definitivo de falha gestacional precoce. Também diagnóstico: ausência de embrião com BCF ≥ 14 dias após USG com SG sem VV, ou ≥ 11 dias após SG com VV.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">11s0d – 13s6d<br>(CCN 45–84 mm)</td>
+                      <td><strong>Translucência Nucal (TN), Osso Nasal &amp; DV</strong></td>
+                      <td class="val-mono">TN &lt; p95 (~2,5–3,0 mm)<br>Osso nasal: presente<br>DV: onda A positiva</td>
+                      <td>TN aumentada (≥ p95 ou ≥ 3,5 mm), osso nasal ausente ou onda A reversa no DV elevam risco de cromossomopatias, cardiopatias congênitas e síndromes genéticas.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">11s0d – 13s6d<br>e 20s – 24s</td>
+                      <td><strong>Artérias Uterinas (Rastreamento PE)</strong></td>
+                      <td class="val-mono">2º trim.: IP médio &lt; p95 (~1,45–1,50)<br>Sem incisura bilateral após 24–26s</td>
+                      <td>No 1º trim. integra o algoritmo FMF de pré-eclâmpsia (indicação de AAS antes de 16s). No 2º trim., IP médio elevado ou incisura bilateral sinaliza maior risco de PE e RCIU.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">18s0d – 24s0d</td>
+                      <td><strong>Colo Uterino (USTV)</strong></td>
+                      <td class="val-mono">Normal: &gt; 25 mm<br>Colo curto: ≤ 25 mm</td>
+                      <td>Medido por via transvaginal com bexiga vazia (menor de 3 medidas). Colo ≤ 25 mm antes de 24s aumenta risco de parto prematuro espontâneo.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">20s0d – 24s0d<br>(Morfológico 2º T)</td>
+                      <td><strong>SNC Fetal (Ventrículos, Cisterna &amp; Prega Nucal)</strong></td>
+                      <td class="val-mono">Átrio ventricular: &lt; 10 mm<br>Cisterna magna: 2 – 10 mm<br>Prega nucal (15–21s): &lt; 6 mm</td>
+                      <td>Ventrículo 10–12 mm = ventriculomegalia leve; &gt; 15 mm = grave (pesquisar TORCH, malformações e RM fetal). Prega nucal ≥ 6 mm é marcador de aneuploidia.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">20s – 24s e<br>3º trim. (≥ 28s)</td>
+                      <td><strong>Pelve Renal Fetal (Dilatação UTD)</strong></td>
+                      <td class="val-mono">2º trim. (16–27s): &lt; 4 mm<br>3º trim. (≥ 28s): &lt; 7 mm</td>
+                      <td>Diâmetro anteroposterior intrarrenal no plano axial. Valores acima do corte exigem controle evolutivo no 3º trimestre e USG renal pós-natal.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">20s – 24s<br>(Reavaliar ~32s)</td>
+                      <td><strong>Placenta Prévia, Inserção Baixa &amp; Acretismo</strong></td>
+                      <td class="val-mono">Normal: ≥ 20 mm do OI<br>Baixa: &lt; 20 mm<br>Prévia: recobre o OI</td>
+                      <td>Grande parte das placentas baixas no 2º trim. migra até 32s. Se prévia com cesárea anterior, pesquisar espectro da placenta acreta (lacunas, perda da zona hipoecoica retroplacentária).</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 24s – 28s<br>(Seg. 28–36s)</td>
+                      <td><strong>Crescimento Fetal &amp; RCIU (Delphi / ISUOG)</strong></td>
+                      <td class="val-mono">Normal: p10 – p90<br>PIG/RCIU: PFE ou CA &lt; p10<br>RCIU grave: &lt; p3</td>
+                      <td>PFE/CA &lt; p3 define RCIU isoladamente. Entre p3 e p10, associar Doppler (AU/ACM/RCP/AUt) para diferenciar PIG constitucional de restrição verdadeira.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 20s – 24s<br>(2º e 3º trim.)</td>
+                      <td><strong>Líquido Amniótico (ILA &amp; MBV)</strong></td>
+                      <td class="val-mono">ILA: 5,0 – 24,0 cm<br>MBV: 2,0 – 8,0 cm</td>
+                      <td>Oligoâmnio (&lt; 5 cm ou MBV &lt; 2 cm): pesquisar RPMO, insuficiência placentária ou anomalia renal. Polidrâmnio (&gt; 24 cm ou MBV &gt; 8 cm): pesquisar DMG, atresias GI/SNC ou hidropsia.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 24s – 28s<br>(Alto risco / 3º T)</td>
+                      <td><strong>Doppler Fetal (AU, ACM, RCP &amp; DV)</strong></td>
+                      <td class="val-mono">RCP &gt; 1,0 (ou &gt; p5)<br>PVS ACM ≤ 1,5 MoM<br>DV: onda A positiva</td>
+                      <td>Progressão na insuficiência placentária: IP AU↑ → queda IP ACM/RCP (centralização) → diástole zero/reversa AU → onda A ausente/reversa DV (risco iminente de acidemia).</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 28s – 32s<br>(3º trimestre)</td>
+                      <td><strong>Perfil Biofísico Fetal (PBF)</strong></td>
+                      <td class="val-mono">8–10/10: Normal<br>6/10: Equívoco<br>≤ 4/10: Alterado</td>
+                      <td>Avalia tônus, movimentos corporais, movimentos respiratórios, líquido amniótico (MBV ≥ 2 cm) e CTG. Escore ≤ 4/10 indica alto risco de hipoxemia/acidemia aguda.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="sec-pediatria" class="section-block" data-section-name="Pediatria">
           <div class="section-header">
             <h2>Radiologia Pediátrica</h2>
@@ -4932,27 +5348,77 @@
             </article>
 
             <!-- 8.6 Urgências Pediátricas -->
-                        <article class="card span-2 searchable-card" data-keywords="invaginacao intussuscepcao alvo pseudo-rim torcao testicular ovario epifisiolise perthes salter harris">
+                        <article class="card searchable-card" data-keywords="salter harris fratura fisaria fise metafise epifise pediatria ortopedia saltr">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Urgências Pediátricas &amp; Salter-Harris</h3>
-                  <div class="card-sub">Seletor interativo de fraturas fisárias (I–V), invaginação, escroto agudo e quadril</div>
+                  <h3>Fraturas Fisárias — Classificação de Salter-Harris (I–V)</h3>
+                  <div class="card-sub">Mnemônico S-A-L-T-R (envolvimento de fise, metáfise e epífise em osso imaturo)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Salter-Harris</span>
+                  <button class="btn-clear" onclick="resetSalter()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="shType">Tipo Salter-Harris</label>
+                  <select id="shType" class="select" onchange="calcSalter()">
+                    <option value="I">Tipo I (S — Straight across): apenas fise</option>
+                    <option value="II" selected>Tipo II (A — Above): fise + metáfise (~75%, mais comum)</option>
+                    <option value="III">Tipo III (L — Lower): fise + epífise (intra-articular)</option>
+                    <option value="IV">Tipo IV (T — Through): metáfise + fise + epífise (intra-articular)</option>
+                    <option value="V">Tipo V (R — Rammed): esmagamento / compressão da fise</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="shLoc">Osso / Localização <span class="unit-hint">opcional</span></label>
+                  <input id="shLoc" class="input" type="text" placeholder="ex: rádio distal esquerdo / tíbia distal" oninput="calcSalter()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="salterPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Radiografia Esquemática — Fise (S-A-L-T-R)</div>
+                  <div class="usg-chips" id="salterPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="shCardRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="shCardVal" style="font-size:17px;">Salter-Harris Tipo II</span>
+                  <span class="metric-pill" id="shCardTag">Mais comum (~75%)</span>
+                </div>
+                <div class="result-desc" id="shCardDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('shCardReport')">Copiar para Laudo</button>
+                </div>
+                <div id="shCardReport" class="report-text"></div>
+              </div>
+            </article>
+
+            <article class="card searchable-card" data-keywords="invaginacao intussuscepcao alvo pseudo-rim torcao testicular escroto agudo derrame quadril epifisiolise scfe klein">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Urgências Pediátricas — Abdome, Escroto &amp; Quadril</h3>
+                  <div class="card-sub">Invaginação intestinal, torção testicular, derrame articular do quadril e epifisiólise (SCFE)</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">CBR / Radiopaedia</span>
                   <button class="btn-clear" onclick="resetPedUrg()">Limpar</button>
                 </div>
               </div>
+
               <div class="form-grid-2">
                 <div class="field">
-                  <label for="pedUrgType">Condição / Classificação</label>
+                  <label for="pedUrgType">Condição de Urgência</label>
                   <select id="pedUrgType" class="select" onchange="calcPedUrg()">
-                    <option value="sh1">Salter-Harris Tipo I — Apenas fise (Straight across)</option>
-                    <option value="sh2" selected>Salter-Harris Tipo II — Fise + metáfise (Above, mais comum)</option>
-                    <option value="sh3">Salter-Harris Tipo III — Fise + epífise (Lower, intra-articular)</option>
-                    <option value="sh4">Salter-Harris Tipo IV — Metáfise + fise + epífise (Through)</option>
-                    <option value="sh5">Salter-Harris Tipo V — Esmagamento da fise (Rammed)</option>
-                    <option value="invag_col">Invaginação Intestinal Ileocólica (sinal do alvo &gt; 2,5 cm)</option>
+                    <option value="invag_col" selected>Invaginação Intestinal Ileocólica (sinal do alvo &gt; 2,5 cm)</option>
                     <option value="invag_ile">Invaginação Ileoileal Transitória (&lt; 2,0–2,5 cm)</option>
                     <option value="torcao">Escroto Agudo — Torção Testicular (Doppler ausente)</option>
                     <option value="derrame">Quadril Pediátrico — Derrame Articular (&gt; 5 mm / assim. &gt; 2 mm)</option>
@@ -4961,23 +5427,18 @@
                 </div>
                 <div class="field">
                   <label for="pedUrgLoc">Localização / Lado <span class="unit-hint">opcional</span></label>
-                  <input id="pedUrgLoc" class="input" type="text" placeholder="ex: rádio distal E / QSD / testículo D" oninput="calcPedUrg()" />
+                  <input id="pedUrgLoc" class="input" type="text" placeholder="ex: QSD / testículo D / quadril E" oninput="calcPedUrg()" />
                 </div>
               </div>
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="pedUrgTablePreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema: Alvo, Doppler Escrotal &amp; Fise</div>
-                  <div class="usg-chips" id="pedUrgTablePreviewChips"></div>
-                </div>
-              </div>
-              <div id="pedUrgRes" class="result-box status-warn">
+
+              <div id="pedUrgRes" class="result-box status-danger">
                 <div class="result-metrics">
-                  <span class="metric-main" id="pedUrgVal" style="font-size:17px;">Salter-Harris Tipo II</span>
-                  <span class="metric-pill" id="pedUrgTag">Mais comum (~75%)</span>
+                  <span class="metric-main" id="pedUrgVal" style="font-size:17px;">Invaginação Ileocólica</span>
+                  <span class="metric-pill" id="pedUrgTag">Urgência pediátrica</span>
                 </div>
                 <div class="result-desc" id="pedUrgDesc"></div>
               </div>
+
               <div class="report-box">
                 <div class="report-head">
                   <span class="report-label">Texto para Laudo</span>
@@ -10185,6 +10646,659 @@
       calcMskSpine();
       calcMskKneeExtra();
       initMskJointFilter();
+    });
+
+    /* ==========================================================================
+       SALTER-HARRIS INDEPENDENTE + LIMPEZA DOM-SAFE + ESQUEMAS PACS REALISTAS
+       ========================================================================== */
+    function calcSalter() {
+      const el = document.getElementById('shType');
+      if (!el) return;
+      const t = el.value;
+      const loc = (document.getElementById('shLoc')?.value || '').trim();
+      const map = {
+        I:   ['Salter-Harris Tipo I (S)', 'Bom prognóstico (~5–7%)', 'ok', 'Traço de fratura atravessando exclusivamente a placa fisária (Straight across), sem acometimento ósseo metafisário ou epifisário.'],
+        II:  ['Salter-Harris Tipo II (A)', 'Mais comum (~75%)', 'warn', 'Traço através da fise estendendo-se para a metáfise (Above), formando o fragmento triangular de Thurston-Holland.'],
+        III: ['Salter-Harris Tipo III (L)', 'Intra-articular (~10%)', 'danger', 'Traço através da fise estendendo-se para a epífise até a superfície articular (Lower) — requer redução anatômica.'],
+        IV:  ['Salter-Harris Tipo IV (T)', 'Intra-articular (~10%)', 'danger', 'Traço atravessando metáfise, fise e epífise até a articulação (Through everything) — maior risco de barra fisária.'],
+        V:   ['Salter-Harris Tipo V (R)', 'Raro / Alto risco (~1%)', 'danger', 'Lesão por esmagamento/compressão axial da placa fisária (Rammed) — alto risco de fechamento fisário precoce.']
+      };
+      const [val, tag, st, desc] = map[t];
+      document.getElementById('shCardVal').textContent = val;
+      document.getElementById('shCardTag').textContent = tag;
+      document.getElementById('shCardDesc').textContent = desc;
+      setBoxStatus('shCardRes', st);
+      const locTxt = loc ? ` em ${loc}` : '';
+      document.getElementById('shCardReport').textContent = `Fratura fisária${locTxt} classificada como ${val}: ${desc}`;
+      if (typeof renderRealisticPacsPreviews === 'function') renderRealisticPacsPreviews();
+    }
+
+    function resetSalter() {
+      const el = document.getElementById('shType');
+      if (!el) return;
+      el.value = 'II';
+      document.getElementById('shLoc').value = '';
+      calcSalter();
+    }
+
+    function cleanupAndInjectPacsContainers() {
+      // Remove esquemas de baixa utilidade via DOM (nunca quebra HTML)
+      const lowUtility = [
+        'rxPreview', 'rxMedPreview', 'extPreview', 'ckdPreview', 'premedPreview',
+        'psadPreview', 'vdtPreview', 'recPreview', 'qanPreview',
+        'abdRefPreview', 'toraxRefPreview', 'neuroCritPreview', 'niradsPreview',
+        'neuroScalesPreview', 'huntSeiosPreview', 'mskRefPreview', 'mskClassPreview',
+        'sruTablePreview', 'ginecoRefPreview', 'pedBioPreview', 'pedAgeTablePreview',
+        'pedGenTablePreview', 'pedUrgTablePreview'
+      ];
+      lowUtility.forEach(id => {
+        const svgEl = document.getElementById(id + 'Svg');
+        if (!svgEl) return;
+        const wrap = svgEl.closest('.usg-preview-wrap');
+        if (wrap) {
+          const prev = wrap.previousElementSibling;
+          if (prev && prev.classList.contains('scheme-toggle-wrap')) prev.remove();
+          wrap.remove();
+        }
+      });
+
+      // Injeta novos esquemas uteis via DOM
+      const addList = [
+        ['cclsRes', 'cclsPreview', 'RM Renal Axial (T2 / Corticomedular / OP)'],
+        ['ormRes', 'ormPreview', 'RM Pélvica — Lesão Anexial & Curva DCE'],
+        ['ftRes', 'ftPreview', 'RX Pé com Carga (HVA · IMA · Meary)'],
+        ['shRes', 'shPreview', 'Glenoide En Face — Glenoid Track'],
+        ['spRes', 'spPreview', 'RM Lombar Axial T2 — Saco Dural (Schizas)']
+      ];
+      addList.forEach(([anchorId, id, title]) => {
+        if (document.getElementById(id + 'Svg')) return;
+        const anchor = document.getElementById(anchorId);
+        if (!anchor) return;
+        const target = anchorId === 'ftRes' ? anchor.closest('.form-grid-2') : anchor;
+        if (!target) return;
+        const html = `<div class="usg-preview-wrap"><div class="usg-screen" id="${id}Svg"></div><div class="usg-legend"><div class="usg-legend-title">${title}</div><div class="usg-chips" id="${id}Chips"></div></div></div>`;
+        target.insertAdjacentHTML('beforebegin', html);
+      });
+    }
+
+    function setPacsSvg(prefix, modTag, bodySvg, chipsArr) {
+      const s = document.getElementById(prefix + 'Svg');
+      const c = document.getElementById(prefix + 'Chips');
+      if (!s || !c) return;
+      const fid = 'n_' + prefix;
+      const ruler = `<g stroke="#475569" stroke-width="0.7" opacity="0.65">
+        <line x1="188" y1="22" x2="192" y2="22"/><line x1="189" y1="42" x2="192" y2="42"/>
+        <line x1="188" y1="62" x2="192" y2="62"/><line x1="189" y1="82" x2="192" y2="82"/>
+        <line x1="188" y1="102" x2="192" y2="102"/><line x1="188" y1="122" x2="192" y2="122"/>
+      </g>`;
+      s.innerHTML = `<svg viewBox="0 0 196 142" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="${fid}" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" result="noise"/>
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+            <feBlend in="SourceGraphic" mode="screen"/>
+          </filter>
+          <radialGradient id="ctSoft_${prefix}" cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="#3a4556"/><stop offset="100%" stop-color="#171e29"/>
+          </radialGradient>
+          <linearGradient id="boneGrad_${prefix}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#cbd5e1"/><stop offset="22%" stop-color="#64748b"/>
+            <stop offset="78%" stop-color="#64748b"/><stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+          <radialGradient id="usgCone_${prefix}" cx="50%" cy="0%" r="95%">
+            <stop offset="0%" stop-color="#283548"/><stop offset="65%" stop-color="#111827"/><stop offset="100%" stop-color="#04070d"/>
+          </radialGradient>
+        </defs>
+        <rect width="196" height="142" fill="#03060c"/>
+        <g filter="url(#${fid})">${bodySvg}</g>
+        ${ruler}
+        <text x="8" y="13" fill="#64748b" font-size="7.5" font-family="monospace" font-weight="600">${modTag}</text>
+      </svg>`;
+      c.innerHTML = chipsArr.map(x => `<span class="usg-chip">${x}</span>`).join('');
+    }
+
+    function renderRealisticPacsPreviews() {
+      if (document.getElementById('salterPreviewSvg')) {
+        const t = document.getElementById('shType')?.value || 'II';
+        let fx = '';
+        if (t === 'I')   fx = `<path d="M62,92 L134,92" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>`;
+        if (t === 'II')  fx = `<path d="M62,92 L106,92 L132,56" stroke="#ef4444" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+        if (t === 'III') fx = `<path d="M62,92 L100,92 L100,124" stroke="#ef4444" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+        if (t === 'IV')  fx = `<path d="M126,52 L98,92 L98,124" stroke="#ef4444" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+        if (t === 'V')   fx = `<rect x="64" y="88" width="68" height="8" fill="#ef4444" opacity="0.65"/><path d="M98,28 L98,74 M92,66 L98,75 L104,66" stroke="#f59e0b" stroke-width="2" fill="none"/>`;
+        setPacsSvg('salterPreview', 'RX · FISE', `
+          <path d="M74,16 L122,16 L126,74 C128,82 134,85 134,88 L62,88 C62,85 68,82 70,74 Z" fill="url(#boneGrad_salterPreview)" stroke="#e2e8f0" stroke-width="1.6"/>
+          <rect x="64" y="89" width="68" height="6" rx="2" fill="#090d16" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2 2"/>
+          <path d="M64,97 L132,97 C134,112 120,124 98,124 C76,124 62,112 64,97 Z" fill="url(#boneGrad_salterPreview)" stroke="#e2e8f0" stroke-width="1.6"/>
+          ${fx}
+          <text x="140" y="64" fill="#94a3b8" font-size="7" font-family="monospace">Metáfise</text>
+          <text x="140" y="94" fill="#38bdf8" font-size="7" font-family="monospace">Fise</text>
+          <text x="140" y="114" fill="#94a3b8" font-size="7" font-family="monospace">Epífise</text>
+        `, [`Tipo: <b>Salter-Harris ${t}</b>`]);
+      }
+
+      if (document.getElementById('lrPreviewSvg')) {
+        const tiv = document.getElementById('lrTiv').value === 'yes';
+        const aphe = document.getElementById('lrAphe').value === 'yes';
+        const wash = document.getElementById('lrWash').checked;
+        const cap = document.getElementById('lrCap').checked;
+        const sz = document.getElementById('lrSize').value;
+        const r = sz === 'lt10' ? 11 : (sz === '10_19' ? 18 : 26);
+        const nodFill = aphe ? '#e2e8f0' : (wash ? '#1a2230' : '#4b5563');
+        setPacsSvg('lrPreview', 'TC/RM · AXIAL', `
+          <ellipse cx="98" cy="74" rx="82" ry="56" fill="#0f1520" stroke="#2d3748" stroke-width="1.5"/>
+          <path d="M24,84 C26,34 86,22 128,36 C140,44 134,70 112,86 C86,104 34,114 24,84 Z" fill="url(#ctSoft_lrPreview)" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="96" cy="108" r="9" fill="#94a3b8" opacity="0.65"/>
+          <circle cx="96" cy="88" r="6" fill="#cbd5e1" opacity="0.75"/>
+          <path d="M92,76 Q108,68 122,62" stroke="${tiv ? '#ef4444' : '#94a3b8'}" stroke-width="${tiv ? 6 : 4}" stroke-linecap="round" fill="none"/>
+          <circle cx="68" cy="64" r="${r}" fill="${nodFill}" stroke="${cap ? '#38bdf8' : '#94a3b8'}" stroke-width="${cap ? 2.4 : 0.9}"/>
+          ${(aphe && wash) ? `<circle cx="68" cy="64" r="${Math.max(4, r - 5)}" fill="#1e293b" opacity="0.72"/>` : ''}
+          ${tiv ? `<text x="114" y="54" fill="#fca5a5" font-size="7.5" font-family="monospace" font-weight="bold">TIV</text>` : ''}
+        `, [`APHE: <b>${aphe ? 'Sim' : 'Não'}</b>`, `Washout: <b>${wash ? 'Sim' : 'Não'}</b>`, `Cápsula: <b>${cap ? 'Sim' : 'Não'}</b>`]);
+      }
+
+      if (document.getElementById('piPreviewSvg')) {
+        const pz = document.getElementById('piZone').value === 'pz';
+        const dwi = parseInt(document.getElementById('piDwi').value, 10);
+        const t2 = parseInt(document.getElementById('piT2').value, 10);
+        const dce = document.getElementById('piDce').value === 'pos';
+        const dom = pz ? dwi : t2;
+        const rad = dom >= 5 ? 12 : (dom === 4 ? 8.5 : 6.5);
+        const lx = pz ? 122 : 84, ly = pz ? 82 : 60;
+        setPacsSvg('piPreview', 'RM · T2/DWI', `
+          <ellipse cx="98" cy="116" rx="22" ry="12" fill="#0b101b" stroke="#475569" stroke-width="1.2"/>
+          <path d="M44,64 C44,28 152,28 152,64 C152,96 124,104 98,100 C72,104 44,96 44,64 Z" fill="#64748b" opacity="0.5" stroke="#cbd5e1" stroke-width="1.4"/>
+          <ellipse cx="98" cy="58" rx="34" ry="23" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="98" cy="58" r="3.5" fill="#090d16"/>
+          <circle cx="${lx}" cy="${ly}" r="${rad}" fill="#0f172a" stroke="${dom >= 4 ? '#ef4444' : '#f59e0b'}" stroke-width="1.8"/>
+          ${dce ? `<circle cx="${lx}" cy="${ly}" r="${rad + 3}" fill="none" stroke="#10b981" stroke-width="1.4" stroke-dasharray="2 2"/>` : ''}
+          <text x="98" y="120" text-anchor="middle" fill="#64748b" font-size="6.5" font-family="monospace">RETO</text>
+        `, [`Zona: <b>${pz ? 'Periférica' : 'Transição'}</b>`, `T2:${t2} · DWI:${dwi}`]);
+      }
+
+      if (document.getElementById('cclsPreviewSvg')) {
+        const t2 = document.getElementById('cclsT2').value;
+        const enh = document.getElementById('cclsEnh').value;
+        const micro = document.getElementById('cclsMicro').value === 'sim';
+        const fill = t2 === 'hiper' ? '#cbd5e1' : (t2 === 'iso' ? '#64748b' : '#1e293b');
+        const ring = enh === 'intenso' ? '#ef4444' : (enh === 'moderado' ? '#f59e0b' : '#38bdf8');
+        setPacsSvg('cclsPreview', 'RM · RENAL', `
+          <path d="M58,42 C36,44 34,100 62,104 C84,106 86,86 78,74 C86,62 82,40 58,42 Z" fill="url(#ctSoft_cclsPreview)" stroke="#94a3b8" stroke-width="1.4"/>
+          <circle cx="106" cy="74" r="22" fill="${fill}" stroke="${ring}" stroke-width="2.4"/>
+          ${micro ? `<circle cx="106" cy="74" r="14" fill="none" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 2"/>` : ''}
+          <text x="106" y="114" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">T2 ${t2.toUpperCase()} · REALCE ${enh.toUpperCase()}</text>
+        `, [`T2: <b>${t2}</b>`, `Realce: <b>${enh}</b>`, `Gordura micro: <b>${micro ? 'Sim' : 'Não'}</b>`]);
+      }
+
+      if (document.getElementById('bosPreviewSvg')) {
+        const prot = document.getElementById('bosProtrusao').value, par = document.getElementById('bosParede').value, sep = document.getElementById('bosSeptos').value, aten = document.getElementById('bosAten').value;
+        const sw = par === 'espessa' ? 3.8 : (par === 'minimamente' ? 2.4 : 1.3);
+        const sc = par === 'espessa' ? '#ef4444' : (par === 'minimamente' ? '#f59e0b' : '#94a3b8');
+        const fill = aten === 'agua' ? '#090d16' : (aten === 'hiper_70' ? '#cbd5e1' : '#334155');
+        const sepSvg = sep === '1_3' ? `<path d="M84,64 Q108,76 132,64" fill="none" stroke="${sc}" stroke-width="${sw * 0.75}"/>` : (sep === '4_plus' ? `<path d="M84,58 Q108,70 132,58 M82,74 L134,74 M100,46 L96,98 M118,47 L120,97" fill="none" stroke="${sc}" stroke-width="${sw * 0.75}"/>` : '');
+        const protSvg = prot === 'obtuso_3' ? `<path d="M96,98 Q108,88 120,98 Z" fill="#f59e0b"/>` : (prot === 'agudo_4' ? `<path d="M97,98 C97,78 119,78 119,98 Z" fill="#ef4444"/>` : '');
+        setPacsSvg('bosPreview', 'TC/RM · BOSNIAK', `
+          <path d="M62,40 C38,44 38,104 66,106 C84,106 86,86 78,74 C86,62 84,38 62,40 Z" fill="url(#ctSoft_bosPreview)" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="108" cy="72" r="28" fill="${fill}" stroke="${sc}" stroke-width="${sw}"/>
+          ${sepSvg}${protSvg}
+        `, [`Parede: <b>${par}</b>`, `Septos: <b>${sep === '0' ? '0' : (sep === '1_3' ? '1–3' : '≥4')}</b>`]);
+      }
+
+      if (document.getElementById('ormPreviewSvg')) {
+        const tp = document.getElementById('ormType').value;
+        const curve = document.getElementById('ormCurve').value;
+        let shape = `<circle cx="96" cy="72" r="30" fill="#0b101d" stroke="#38bdf8" stroke-width="1.8"/>`;
+        if (tp === 'dark_t2_dwi') shape = `<ellipse cx="96" cy="72" rx="30" ry="22" fill="#111827" stroke="#10b981" stroke-width="2"/>`;
+        else if (tp === 'multiloc_sem_solido') shape = `<circle cx="96" cy="72" r="30" fill="#162033" stroke="#f59e0b" stroke-width="1.8"/><path d="M68,72 L124,72 M96,44 L96,100" stroke="#f59e0b" stroke-width="1.4"/>`;
+        else if (tp === 'solido' || tp === 'peritoneal') shape = `<circle cx="96" cy="72" r="30" fill="#162033" stroke="#ef4444" stroke-width="2"/><path d="M80,96 C82,76 112,76 114,96 Z" fill="#cbd5e1" stroke="#ef4444" stroke-width="1.5"/>`;
+        setPacsSvg('ormPreview', 'RM · O-RADS', shape, [`Padrão: <b>${tp}</b>`, `Curva: <b>${curve.toUpperCase()}</b>`]);
+      }
+
+      if (document.getElementById('orPreviewSvg')) {
+        const tp = document.getElementById('orType').value;
+        let inner = `<circle cx="98" cy="72" r="30" fill="#04070d" stroke="#cbd5e1" stroke-width="1.6"/>`;
+        if (tp === 'tipico') inner = `<circle cx="98" cy="72" r="30" fill="#1f2937" stroke="#cbd5e1" stroke-width="1.6"/><circle cx="88" cy="64" r="10" fill="#f1f5f9"/>`;
+        else if (tp === 'multiloc_liso') inner = `<circle cx="98" cy="72" r="30" fill="#060a12" stroke="#cbd5e1" stroke-width="1.6"/><path d="M70,72 L126,72 M98,44 L98,100" stroke="#94a3b8" stroke-width="1.4"/>`;
+        else if (tp === 'papilar_1_3') inner = `<circle cx="98" cy="72" r="30" fill="#060a12" stroke="#f59e0b" stroke-width="1.8"/><path d="M88,100 L94,84 L100,100 M108,96 L111,83 L117,93" fill="#cbd5e1"/>`;
+        else if (tp === 'solido_liso' || tp === 'alto_risco') inner = `<path d="M66,52 Q98,32 130,54 Q142,84 116,102 Q80,106 60,84 Z" fill="#475569" stroke="#ef4444" stroke-width="2"/>`;
+        setPacsSvg('orPreview', 'USG-B · ANEXO', `<path d="M24,14 L172,14 L190,136 L6,136 Z" fill="url(#usgCone_orPreview)"/>${inner}`, [`Padrão: <b>${document.getElementById('orType').selectedOptions[0].text.split(' (')[0]}</b>`]);
+      }
+
+      if (document.getElementById('biPreviewSvg')) {
+        const cat = document.getElementById('biAchado').value.split('|')[0];
+        let shape = `<ellipse cx="98" cy="72" rx="28" ry="20" fill="#94a3b8" opacity="0.7" stroke="#e2e8f0" stroke-width="1.5"/>`;
+        if (cat === '5' || cat === '6') shape = `<path d="M98,38 L104,54 L124,49 L112,66 L130,77 L110,83 L118,102 L99,90 L88,105 L84,86 L65,88 L78,72 L62,59 L82,56 Z" fill="#cbd5e1" opacity="0.85" stroke="#ef4444" stroke-width="1.5"/><circle cx="94" cy="68" r="1.4" fill="#fff"/><circle cx="103" cy="74" r="1.4" fill="#fff"/>`;
+        else if (cat.startsWith('4')) shape = `<path d="M72,54 Q98,42 122,56 Q130,82 112,96 Q84,102 68,82 Z" fill="#94a3b8" opacity="0.75" stroke="#f59e0b" stroke-width="1.8"/>`;
+        setPacsSvg('biPreview', `MAMA · BI-RADS ${cat}`, shape, [`Categoria: <b>${cat}</b>`, `Modalidade: <b>${document.getElementById('biMod').value}</b>`]);
+      }
+
+      if (document.getElementById('flPreviewSvg')) {
+        const tp = document.getElementById('flTipo').value, dm = document.getElementById('flDiam').value;
+        const r = dm === 'lt6' ? 8 : (dm === '6_8' ? 14 : 20);
+        let nod = `<circle cx="98" cy="72" r="${r}" fill="#f1f5f9"/>`;
+        if (tp === 'solido_mult') nod = `<circle cx="88" cy="68" r="${r}" fill="#f1f5f9"/><circle cx="122" cy="54" r="6" fill="#cbd5e1"/><circle cx="68" cy="92" r="5" fill="#cbd5e1"/>`;
+        else if (tp === 'ggn') nod = `<circle cx="98" cy="72" r="${r + 4}" fill="#94a3b8" opacity="0.45" stroke="#cbd5e1" stroke-dasharray="2 2"/>`;
+        else if (tp === 'part_solid') nod = `<circle cx="98" cy="72" r="${r + 5}" fill="#94a3b8" opacity="0.45"/><circle cx="98" cy="72" r="${Math.max(4, r * 0.52)}" fill="#f8fafc"/>`;
+        setPacsSvg('flPreview', 'TC · PULMÃO', `<ellipse cx="98" cy="72" rx="74" ry="54" fill="#080c14" stroke="#334155" stroke-width="1.4"/>${nod}`, [`Tipo: <b>${tp}</b>`, `Diâm: <b>${dm}</b>`]);
+      }
+
+      if (document.getElementById('lrPulmPreviewSvg')) {
+        const tp = document.getElementById('lrPulmType').value, sz = num('lrPulmSize');
+        const r = Number.isFinite(sz) && sz > 0 ? Math.min(26, Math.max(7, sz * 1.3)) : 12;
+        let nod = `<text x="98" y="75" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">NEGATIVO</text>`;
+        if (tp === 'solid') nod = `<circle cx="98" cy="72" r="${r}" fill="#f8fafc"/>`;
+        else if (tp === 'ggn') nod = `<circle cx="98" cy="72" r="${r}" fill="#94a3b8" opacity="0.45" stroke="#cbd5e1" stroke-dasharray="2 2"/>`;
+        else if (tp === 'part_solid') nod = `<circle cx="98" cy="72" r="${r}" fill="#94a3b8" opacity="0.45"/><circle cx="98" cy="72" r="${r * 0.55}" fill="#f8fafc"/>`;
+        setPacsSvg('lrPulmPreview', 'LDCT · PULMÃO', `<ellipse cx="98" cy="72" rx="74" ry="54" fill="#080c14" stroke="#334155" stroke-width="1.4"/>${nod}`, [`Tipo: <b>${tp}</b>`]);
+      }
+
+      if (document.getElementById('aspPreviewSvg')) {
+        const isLeft = document.getElementById('aspSide').value === 'esquerdo';
+        const checked = Array.from(document.querySelectorAll('.asp-chk:checked')).map(el => el.value.split(' ')[0]);
+        const cOn = k => checked.includes(k) ? '#ef4444' : '#334155';
+        const gSlice = `
+          <ellipse cx="48" cy="72" rx="38" ry="48" fill="#1f2937" stroke="#e2e8f0" stroke-width="2.2"/>
+          <line x1="48" y1="25" x2="48" y2="119" stroke="#64748b" stroke-width="1"/>
+          <path d="M18,46 Q29,34 43,36 L40,51 L22,55 Z" fill="${cOn('M1')}" opacity="0.9"/>
+          <path d="M13,60 L24,60 L24,82 L13,82 Z" fill="${cOn('M2')}" opacity="0.9"/>
+          <path d="M16,88 L28,85 L43,108 Q26,110 16,88 Z" fill="${cOn('M3')}" opacity="0.9"/>
+          <rect x="26" y="62" width="5" height="19" rx="2" fill="${cOn('I')}"/>
+          <ellipse cx="36" cy="69" rx="5" ry="9" fill="${cOn('L')}"/>
+          <circle cx="42" cy="55" r="4" fill="${cOn('C')}"/>
+          <path d="M41,62 L45,71 L41,80" fill="none" stroke="${cOn('IC')}" stroke-width="2.6"/>
+        `;
+        const sSlice = `
+          <ellipse cx="144" cy="72" rx="36" ry="46" fill="#1f2937" stroke="#e2e8f0" stroke-width="2.2"/>
+          <line x1="144" y1="27" x2="144" y2="117" stroke="#64748b" stroke-width="1"/>
+          <path d="M114,47 Q125,35 139,37 L137,53 L118,56 Z" fill="${cOn('M4')}" opacity="0.9"/>
+          <path d="M110,61 L125,61 L125,83 L110,83 Z" fill="${cOn('M5')}" opacity="0.9"/>
+          <path d="M113,89 L126,86 L139,107 Q124,109 113,89 Z" fill="${cOn('M6')}" opacity="0.9"/>
+        `;
+        setPacsSvg('aspPreview', 'TC · ASPECTS', `
+          <g ${isLeft ? 'transform="translate(96,0) scale(-1,1)"' : ''}>${gSlice}</g>
+          <g ${isLeft ? 'transform="translate(288,0) scale(-1,1)"' : ''}>${sSlice}</g>
+          <text x="48" y="134" text-anchor="middle" fill="#7dd3fc" font-size="6.8" font-family="monospace">GANGLIONAR</text>
+          <text x="144" y="134" text-anchor="middle" fill="#6ee7b7" font-size="6.8" font-family="monospace">M4 · M5 · M6</text>
+        `, [`Escore: <b>${10 - checked.length}/10</b>`, `Marcadas: <b>${checked.length ? checked.join(', ') : 'Nenhuma'}</b>`]);
+      }
+
+      if (document.getElementById('grafPreviewSvg')) {
+        const a = num('grafAlfa'), b = num('grafBeta');
+        const alfa = Number.isFinite(a) && a > 0 ? a : 62, beta = Number.isFinite(b) && b > 0 ? b : 52;
+        const col = alfa >= 60 ? '#10b981' : (alfa >= 50 ? '#f59e0b' : '#ef4444');
+        const radA = ((90 - Math.min(85, Math.max(25, alfa))) * Math.PI) / 180;
+        const ax = 104 - Math.cos(radA) * 50, ay = 72 + Math.sin(radA) * 50;
+        const radB = ((Math.min(100, Math.max(30, beta))) * Math.PI) / 180;
+        const bx = 104 + Math.sin(radB) * 42, by = 72 - Math.cos(radB) * 42;
+        const shift = alfa < 43 ? -14 : (alfa < 50 ? -7 : 0);
+        setPacsSvg('grafPreview', 'USG · GRAF', `
+          <rect width="196" height="142" fill="url(#usgCone_grafPreview)"/>
+          <circle cx="${78 + shift}" cy="86" r="22" fill="#111827" stroke="#94a3b8" stroke-dasharray="3 2"/>
+          <line x1="104" y1="18" x2="104" y2="128" stroke="#f8fafc" stroke-width="2.4"/>
+          <line x1="104" y1="72" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${col}" stroke-width="2.4"/>
+          <line x1="104" y1="72" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="14" y="30" fill="${col}" font-size="8.5" font-family="monospace" font-weight="bold">α = ${Number.isFinite(a) ? a + '°' : 'ref 62°'}</text>
+          <text x="14" y="42" fill="#fbbf24" font-size="8.5" font-family="monospace">β = ${Number.isFinite(b) ? b + '°' : 'ref 52°'}</text>
+        `, [`α: <b>${Number.isFinite(a) ? a + '°' : '—'}</b>`, `β: <b>${Number.isFinite(b) ? b + '°' : '—'}</b>`]);
+      }
+
+      if (document.getElementById('pilPreviewSvg')) {
+        const m = num('pilMusc'), c = num('pilComp');
+        setPacsSvg('pilPreview', 'USG · PILORO', `
+          <rect width="196" height="142" fill="url(#usgCone_pilPreview)"/>
+          <rect x="44" y="46" width="108" height="50" rx="14" fill="#0b101d" stroke="#cbd5e1" stroke-width="1.4"/>
+          <rect x="46" y="48" width="104" height="13" rx="5" fill="#1e293b"/>
+          <rect x="46" y="81" width="104" height="13" rx="5" fill="#1e293b"/>
+          <line x1="50" y1="71" x2="146" y2="71" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 2"/>
+          <line x1="98" y1="46" x2="98" y2="61" stroke="#38bdf8" stroke-width="1.8"/>
+          <line x1="44" y1="106" x2="152" y2="106" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="98" y="122" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-family="monospace">Canal ≥15mm · Músculo ≥3mm</text>
+        `, [`Músculo: <b>${Number.isFinite(m) ? fmt(m,1)+'mm' : '—'}</b>`, `Canal: <b>${Number.isFinite(c) ? fmt(c,1)+'mm' : '—'}</b>`]);
+      }
+
+      if (document.getElementById('ftPreviewSvg')) {
+        setPacsSvg('ftPreview', 'RX · PÉ CARGA', `
+          <line x1="68" y1="120" x2="68" y2="48" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+          <line x1="68" y1="48" x2="90" y2="18" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+          <line x1="96" y1="120" x2="96" y2="46" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+          <line x1="68" y1="122" x2="68" y2="20" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <line x1="68" y1="48" x2="92" y2="16" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="118" y="42" fill="#fbbf24" font-size="7.5" font-family="monospace">HVA &lt;15°</text>
+          <text x="118" y="62" fill="#7dd3fc" font-size="7.5" font-family="monospace">IMA &lt;9°</text>
+          <text x="118" y="82" fill="#6ee7b7" font-size="7.5" font-family="monospace">Meary 0±4°</text>
+        `, [`HVA: <b>&lt;15°</b>`, `IMA: <b>&lt;9°</b>`, `Pitch: <b>20–30°</b>`]);
+      }
+
+      if (document.getElementById('shPreviewSvg')) {
+        const D = num('shD'), d = num('shLoss') || 0;
+        setPacsSvg('shPreview', 'TC/RM · GLENOIDE', `
+          <circle cx="94" cy="76" r="36" fill="url(#ctSoft_shPreview)" stroke="#e2e8f0" stroke-width="1.8"/>
+          <path d="M118,48 L118,104 L132,104 L132,48 Z" fill="#03060c"/>
+          <line x1="118" y1="48" x2="118" y2="104" stroke="#ef4444" stroke-width="2.2"/>
+          <line x1="58" y1="76" x2="118" y2="76" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="88" y="70" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-family="monospace">GT = 0,83D − d</text>
+        `, [`D: <b>${Number.isFinite(D) ? fmt(D,1)+'mm' : '—'}</b>`, `Perda d: <b>${fmt(d,1)}mm</b>`]);
+      }
+
+      if (document.getElementById('spPreviewSvg')) {
+        const g = document.getElementById('spSchizas').value.split('|')[0];
+        const csf = (g === 'A' || g === 'B') ? '#cbd5e1' : '#334155';
+        const rad = g === 'A' ? 24 : (g === 'B' ? 19 : (g === 'C' ? 13 : 9));
+        setPacsSvg('spPreview', 'RM · T2 AXIAL', `
+          <ellipse cx="98" cy="72" rx="46" ry="34" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="98" cy="72" r="${rad}" fill="${csf}" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="94" cy="74" r="2.2" fill="#0f172a"/><circle cx="102" cy="74" r="2.2" fill="#0f172a"/><circle cx="98" cy="68" r="2.2" fill="#0f172a"/>
+          <text x="98" y="122" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-family="monospace">SACO DURAL · SCHIZAS ${g}</text>
+        `, [`Schizas: <b>Grau ${g}</b>`]);
+      }
+    }
+
+    const _prevRenderAllV2 = typeof renderAllScorePreviews === 'function' ? renderAllScorePreviews : null;
+    window.renderAllScorePreviews = function() {
+      if (_prevRenderAllV2) _prevRenderAllV2();
+      renderRealisticPacsPreviews();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      cleanupAndInjectPacsContainers();
+      calcSalter();
+      if (typeof calcPedUrg === 'function') calcPedUrg();
+      renderRealisticPacsPreviews();
+      if (typeof initCollapsibleSchemes === 'function') initCollapsibleSchemes();
+      if (typeof enhanceMenuAndJumpPills === 'function') enhanceMenuAndJumpPills();
+    });
+
+    /* ==========================================================================
+       RESTAURAÇÃO: O-RADS MRI & OBSTETRÍCIA COMPLETA (IG/DPP, ILA, DOPPLER)
+       ========================================================================== */
+    function calcOradsMri() {
+      const typeEl = document.getElementById('ormType');
+      if (!typeEl) return;
+      const tp = typeEl.value;
+      const curve = document.getElementById('ormCurve').value;
+      const loc = (document.getElementById('ormLoc')?.value || '').trim();
+
+      let cat = 'O-RADS MRI 2', tag = 'Quase certamente benigno (< 0,5%)', st = 'ok', desc = '';
+      if (tp === 'fisiologico') {
+        cat = 'O-RADS MRI 1'; tag = 'Ovário normal / Fisiológico (0%)'; st = 'ok';
+        desc = 'Achado fisiológico (folículo, corpo lúteo ou cisto hemorrágico ≤ 3 cm na pré-menopausa). Não requer seguimento.';
+      } else if (tp === 'simples') {
+        cat = 'O-RADS MRI 2'; tag = 'Quase certamente benigno (< 0,5%)'; st = 'ok';
+        desc = 'Cisto unilocular simples, endometrioma clássico, teratoma maduro ou hidrossalpinge sem tecido sólido com realce.';
+      } else if (tp === 'dark_t2_dwi') {
+        cat = 'O-RADS MRI 2'; tag = 'Quase certamente benigno (< 0,5%)'; st = 'ok';
+        desc = 'Lesão sólida homogênea com baixo sinal em T2 e baixo sinal em DWI ("dark T2 / dark DWI"), típica de fibroma/tecoma.';
+      } else if (tp === 'multiloc_sem_solido') {
+        cat = 'O-RADS MRI 3'; tag = 'Baixo risco (~5%)'; st = 'warn';
+        desc = 'Cisto multilocular liso ou cisto unilocular com conteúdo proteico/hemorrágico sem tecido sólido com realce.';
+      } else if (tp === 'peritoneal') {
+        cat = 'O-RADS MRI 5'; tag = 'Alto risco (~90%)'; st = 'danger';
+        desc = 'Presença de espessamento/implantes peritoneais, omentais ou mesentéricos (encaminhamento oncológico).';
+      } else {
+        if (curve === 'tipo1') {
+          cat = 'O-RADS MRI 3'; tag = 'Baixo risco (~5%)'; st = 'warn';
+          desc = 'Lesão com tecido sólido apresentando curva de realce de baixo risco (Tipo 1 — ascensão lenta e progressiva).';
+        } else if (curve === 'tipo3') {
+          cat = 'O-RADS MRI 5'; tag = 'Alto risco (~90%)'; st = 'danger';
+          desc = 'Lesão com tecido sólido apresentando curva de realce de alto risco (Tipo 3 — ascensão rápida > miométrio em 30–40s).';
+        } else {
+          cat = 'O-RADS MRI 4'; tag = 'Risco intermediário (~50%)'; st = 'danger';
+          desc = 'Lesão com tecido sólido apresentando curva de risco intermediário (Tipo 2 / realce ≤ miométrio em 30–40s).';
+        }
+      }
+      document.getElementById('ormVal').textContent = cat;
+      document.getElementById('ormTag').textContent = tag;
+      document.getElementById('ormDesc').textContent = desc;
+      setBoxStatus('ormRes', st);
+      const locTxt = loc ? ` (${loc})` : '';
+      document.getElementById('ormReport').textContent =
+        `Lesão anexial avaliada por RM pélvica${locTxt}: ${desc} Classificação ACR O-RADS MRI: ${cat} (${tag.toLowerCase()}).`;
+      if (typeof renderAllScorePreviews === 'function') renderAllScorePreviews();
+    }
+
+    function resetOradsMri() {
+      document.getElementById('ormType').value = 'simples';
+      document.getElementById('ormCurve').value = 'na';
+      document.getElementById('ormLoc').value = '';
+      calcOradsMri();
+    }
+
+    function calcObsIg() {
+      const dumStr = document.getElementById('igDum')?.value;
+      const refStr = document.getElementById('igRefDate')?.value;
+      const ccn = num('igCcn');
+      const refDate = refStr ? new Date(refStr + 'T12:00:00') : new Date();
+      const fmtDateBr = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      const phrases = [];
+      let mainTxt = '—', pill = 'Aguardando DUM ou CCN', st = null;
+
+      if (dumStr) {
+        const dumDate = new Date(dumStr + 'T12:00:00');
+        const diffDays = Math.round((refDate - dumDate) / 86400000);
+        if (diffDays >= 0 && diffDays <= 315) {
+          const w = Math.floor(diffDays / 7), d = diffDays % 7;
+          const dpp = new Date(dumDate.getTime() + 280 * 86400000);
+          mainTxt = `${w}s ${d}d (DUM)`;
+          pill = `DPP: ${fmtDateBr(dpp)}`;
+          st = 'ok';
+          phrases.push(`Idade gestacional estimada pela DUM (${fmtDateBr(dumDate)}) em ${w} semanas e ${d} dias (DPP: ${fmtDateBr(dpp)}).`);
+        }
+      }
+      if (Number.isFinite(ccn) && ccn >= 2 && ccn <= 84) {
+        const gaDays = Math.round(8.052 * Math.sqrt(ccn * 1.037) + 23.73);
+        const w = Math.floor(gaDays / 7), d = gaDays % 7;
+        const dpp = new Date(refDate.getTime() + (280 - gaDays) * 86400000);
+        mainTxt = mainTxt === '—' ? `${w}s ${d}d (CCN)` : `${mainTxt} | ${w}s ${d}d (CCN)`;
+        pill = `DPP (CCN): ${fmtDateBr(dpp)}`;
+        st = 'ok';
+        phrases.push(`Comprimento cabeça-nádega (CCN) medindo ${fmt(ccn, 1)} mm, compatível com idade gestacional de ${w} semanas e ${d} dias (DPP estimada: ${fmtDateBr(dpp)}).`);
+      }
+      document.getElementById('igVal').textContent = mainTxt;
+      document.getElementById('igTag').textContent = pill;
+      document.getElementById('igDesc').textContent = phrases.length ? phrases.join(' ') : 'Informe a DUM e/ou o CCN (2 a 84 mm) para estimar a idade gestacional e a DPP.';
+      setBoxStatus('igRes', st);
+      document.getElementById('igReport').textContent = phrases.length ? phrases.join(' ') : 'Informe a DUM ou o CCN para gerar a frase.';
+    }
+
+    function resetObsIg() {
+      ['igDum', 'igRefDate', 'igCcn'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      calcObsIg();
+    }
+
+    function calcObsIla() {
+      const q1 = num('ilaQ1'), q2 = num('ilaQ2'), q3 = num('ilaQ3'), q4 = num('ilaQ4');
+      const mbv = num('ilaMbv');
+      const hasIla = [q1, q2, q3, q4].every(v => Number.isFinite(v) && v >= 0);
+      const hasMbv = Number.isFinite(mbv) && mbv >= 0;
+      if (!hasIla && !hasMbv) {
+        document.getElementById('ilaVal').textContent = '—';
+        document.getElementById('ilaTag').textContent = 'Normal: ILA 5–24 | MBV 2–8 cm';
+        document.getElementById('ilaReport').textContent = 'Informe os quatro quadrantes (ILA) ou o MBV para gerar o texto.';
+        setBoxStatus('ilaRes', null);
+        return;
+      }
+      const parts = [];
+      let st = 'ok', valParts = [], tag = 'Volume normal';
+      if (hasIla) {
+        const ila = q1 + q2 + q3 + q4;
+        const cls = ila < 5 ? 'oligoâmnio (< 5,0 cm)' : (ila > 24 ? 'polidrâmnio (> 24,0 cm)' : 'volume normal (5,0–24,0 cm)');
+        if (ila < 5 || ila > 24) { st = 'danger'; tag = ila < 5 ? 'Oligoâmnio' : 'Polidrâmnio'; }
+        valParts.push(`ILA: ${fmt(ila, 1)} cm`);
+        parts.push(`Índice de líquido amniótico (ILA) estimado em ${fmt(ila, 1)} cm (${cls}).`);
+      }
+      if (hasMbv) {
+        const cls = mbv < 2 ? 'oligoâmnio (< 2,0 cm)' : (mbv > 8 ? 'polidrâmnio (> 8,0 cm)' : 'volume normal (2,0–8,0 cm)');
+        if (mbv < 2 || mbv > 8) { st = 'danger'; tag = mbv < 2 ? 'Oligoâmnio' : 'Polidrâmnio'; }
+        valParts.push(`MBV: ${fmt(mbv, 1)} cm`);
+        parts.push(`Maior bolsão vertical (MBV) medindo ${fmt(mbv, 1)} cm (${cls}).`);
+      }
+      document.getElementById('ilaVal').textContent = valParts.join(' | ');
+      document.getElementById('ilaTag').textContent = tag;
+      document.getElementById('ilaDesc').textContent = parts.join(' ');
+      setBoxStatus('ilaRes', st);
+      document.getElementById('ilaReport').textContent = parts.join(' ');
+    }
+
+    function resetObsIla() {
+      ['ilaQ1', 'ilaQ2', 'ilaQ3', 'ilaQ4', 'ilaMbv'].forEach(id => document.getElementById(id).value = '');
+      calcObsIla();
+    }
+
+    window.calcObsDoppler = function() {
+      const ig = num('obsIgWeeks');
+      const auDiast = document.getElementById('obsAuDiast')?.value || 'normal';
+      const ipAu = num('obsIpAu'), ipAcm = num('obsIpAcm'), pvsAcm = num('obsPvsAcm');
+      const utD = num('obsUtD'), utE = num('obsUtE');
+      const utNotch = document.getElementById('obsUtNotch')?.value || 'ausente';
+      const dvOnda = document.getElementById('obsDvOnda')?.value || 'positiva';
+      const dvIp = num('obsDvIp');
+
+      const phrases = [], consequences = [];
+      let severity = 0;
+
+      const vps = num('obsVps'), vdf = num('obsVdf'), vm = num('obsVm');
+      if (Number.isFinite(vps) && Number.isFinite(vdf) && Number.isFinite(vm) && vm > 0) {
+        const ip = (vps - vdf) / vm;
+        document.getElementById('obsIpVal').textContent = `IP: ${fmt(ip, 2)}`;
+        phrases.push(`Índice de pulsatilidade (IP) calculado em ${fmt(ip, 2)}.`);
+      } else if (document.getElementById('obsIpVal')) {
+        document.getElementById('obsIpVal').textContent = 'IP: —';
+      }
+
+      if ((Number.isFinite(ipAu) && ipAu > 0) || auDiast !== 'normal') {
+        const ipTxt = (Number.isFinite(ipAu) && ipAu > 0) ? ` (IP = ${fmt(ipAu, 2)})` : '';
+        if (auDiast === 'reversa') {
+          severity = 2;
+          phrases.push(`Artéria umbilical com fluxo diastólico reverso${ipTxt}.`);
+          consequences.push('Diástole reversa na AU: insuficiência placentária muito grave com alto risco de acidemia fetal — requer internação, avaliação imediata do Ducto Venoso e discussão de resolução conforme IG.');
+        } else if (auDiast === 'zero') {
+          severity = 2;
+          phrases.push(`Artéria umbilical com diástole zero${ipTxt}.`);
+          consequences.push('Diástole zero na AU: insuficiência placentária grave (perda > 50–70% do leito viloso) — indica vigilância intensiva seriada (DV/PBF) e planejamento de parto conforme IG.');
+        } else if (auDiast === 'elevado') {
+          severity = Math.max(severity, 1);
+          phrases.push(`Artéria umbilical com fluxo diastólico positivo e resistência aumentada${ipTxt}.`);
+          consequences.push('Aumento de resistência na AU: sugere insuficiência placentária inicial — intensificar seguimento de crescimento fetal e Doppler.');
+        } else {
+          phrases.push(`Artéria umbilical com fluxo diastólico positivo preservado${ipTxt}.`);
+        }
+      }
+
+      let rcpTxt = 'RCP: —', momTxt = 'PVS MoM: —', rcpStatus = null;
+      const rcpTags = [];
+      if (Number.isFinite(ipAcm) && ipAcm > 0 && Number.isFinite(ipAu) && ipAu > 0) {
+        const rcp = ipAcm / ipAu;
+        const low = rcp < 1.0;
+        rcpTxt = `RCP: ${fmt(rcp, 2)}`;
+        if (low) {
+          severity = 2; rcpStatus = 'danger'; rcpTags.push('Centralização (< 1,0)');
+          consequences.push('RCP < 1,0 (centralização hemodinâmica fetal): vasodilatação cerebral compensatória à hipoxemia crônica — maior risco de desfecho perinatal adverso.');
+        } else { rcpStatus = 'ok'; rcpTags.push('RCP preservada'); }
+        phrases.push(`Artéria cerebral média com IP de ${fmt(ipAcm, 2)} e relação cérebro-placentária (RCP) de ${fmt(rcp, 2)} (${low ? 'reduzida, indicando centralização hemodinâmica fetal' : 'preservada'}).`);
+      } else if (Number.isFinite(ipAcm) && ipAcm > 0) {
+        phrases.push(`Artéria cerebral média com IP de ${fmt(ipAcm, 2)}.`);
+      }
+
+      if (Number.isFinite(pvsAcm) && pvsAcm > 0) {
+        if (Number.isFinite(ig) && ig >= 18 && ig <= 40) {
+          const med = Math.exp(2.31 + 0.0464 * ig);
+          const mom = pvsAcm / med;
+          momTxt = `PVS: ${fmt(mom, 2)} MoM`;
+          const highMom = mom > 1.5;
+          if (highMom) {
+            severity = 2; rcpStatus = 'danger'; rcpTags.push('Suspeita anemia (> 1,5 MoM)');
+            consequences.push(`PVS da ACM elevada (${fmt(mom, 2)} MoM > 1,5 para ${fmt(ig, 0)} sem): sugere anemia fetal moderada a grave — avaliar medicina fetal.`);
+          } else { if (!rcpStatus) rcpStatus = 'ok'; rcpTags.push('PVS normal'); }
+          phrases.push(`PVS na ACM de ${fmt(pvsAcm, 1)} cm/s (${fmt(mom, 2)} MoM para ${fmt(ig, 0)} semanas — ${highMom ? 'elevada, suspeita de anemia fetal' : 'dentro da normalidade'}).`);
+        } else {
+          momTxt = `PVS: ${fmt(pvsAcm, 0)} cm/s (inf. IG)`;
+          phrases.push(`PVS na ACM medindo ${fmt(pvsAcm, 1)} cm/s.`);
+        }
+      }
+
+      if (document.getElementById('obsRcpVal')) {
+        document.getElementById('obsRcpVal').textContent = `${rcpTxt} | ${momTxt}`;
+        document.getElementById('obsRcpTag').textContent = rcpTags.length ? rcpTags.join(' · ') : 'RCP > 1,0 | PVS ≤ 1,5 MoM';
+        setBoxStatus('obsRcpRes', rcpStatus);
+      }
+
+      const hasUtD = Number.isFinite(utD) && utD > 0, hasUtE = Number.isFinite(utE) && utE > 0;
+      if (hasUtD || hasUtE || utNotch !== 'ausente') {
+        const utMean = (hasUtD && hasUtE) ? (utD + utE) / 2 : NaN;
+        if ((Number.isFinite(utMean) && utMean > 1.45 && (!Number.isFinite(ig) || ig >= 20)) || utNotch === 'bilateral') {
+          severity = Math.max(severity, 1);
+          consequences.push('Artérias uterinas alteradas (IP médio elevado e/ou incisura bilateral): maior risco de pré-eclâmpsia e RCIU.');
+        }
+        const utParts = [];
+        if (hasUtD) utParts.push(`direita ${fmt(utD, 2)}`);
+        if (hasUtE) utParts.push(`esquerda ${fmt(utE, 2)}`);
+        if (Number.isFinite(utMean)) utParts.push(`médio ${fmt(utMean, 2)}`);
+        const notchTxt = utNotch === 'ausente' ? 'sem incisuras protodiastólicas' : `com incisura protodiastólica ${utNotch}`;
+        phrases.push(`Artérias uterinas${utParts.length ? ' com IP ' + utParts.join(', ') : ''}, ${notchTxt}.`);
+      }
+
+      const hasDvIp = Number.isFinite(dvIp) && dvIp > 0;
+      if (dvOnda !== 'positiva' || hasDvIp) {
+        const dvIpTxt = hasDvIp ? ` (IP = ${fmt(dvIp, 2)})` : '';
+        if (dvOnda === 'reversa' || dvOnda === 'ausente') {
+          severity = 2;
+          phrases.push(`Ducto venoso exibindo onda A ${dvOnda}${dvIpTxt}.`);
+          consequences.push(`Onda A ${dvOnda} no Ducto Venoso: sinal de sobrecarga cardíaca direita e risco iminente de acidemia/descompensação fetal — conduta obstétrica de urgência.`);
+        } else {
+          phrases.push(`Ducto venoso com onda A positiva preservada${dvIpTxt}.`);
+        }
+      }
+
+      const cVal = document.getElementById('obsConseqVal');
+      const cTag = document.getElementById('obsConseqTag');
+      const cDesc = document.getElementById('obsConseqDesc');
+      if (cVal && cTag && cDesc) {
+        if (consequences.length === 0) {
+          cVal.textContent = phrases.length ? 'Perfil Doppler preservado' : 'Doppler sem alterações críticas selecionadas';
+          cTag.textContent = phrases.length ? 'Sem sinais de centralização/descompensação' : 'Vigilância de rotina';
+          cDesc.textContent = phrases.length
+            ? 'Os parâmetros informados não evidenciam insuficiência placentária grave, centralização hemodinâmica ou anemia fetal no momento.'
+            : 'Preencha os parâmetros acima para receber automaticamente a interpretação hemodinâmica e a consequência clínica prática.';
+          setBoxStatus('obsConseqRes', 'ok');
+        } else if (severity === 2) {
+          cVal.textContent = 'Alerta Hemodinâmico Fetal (Alto Risco)';
+          cTag.textContent = 'Avaliação obstétrica prioritária';
+          cDesc.textContent = consequences.join(' ');
+          setBoxStatus('obsConseqRes', 'danger');
+        } else {
+          cVal.textContent = 'Resistência Aumentada / Risco Placentário';
+          cTag.textContent = 'Intensificar seguimento';
+          cDesc.textContent = consequences.join(' ');
+          setBoxStatus('obsConseqRes', 'warn');
+        }
+      }
+      document.getElementById('obsReport').textContent = phrases.length
+        ? phrases.join(' ')
+        : 'Informe os parâmetros do Doppler obstétrico para gerar o laudo.';
+    };
+
+    window.resetObsDoppler = function() {
+      ['obsIgWeeks','obsIpAu','obsIpAcm','obsPvsAcm','obsUtD','obsUtE','obsDvIp','obsVps','obsVdf','obsVm'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      ['obsAuDiast','obsUtNotch','obsDvOnda'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.selectedIndex = 0;
+      });
+      calcObsDoppler();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const refEl = document.getElementById('igRefDate');
+      if (refEl && !refEl.value) refEl.value = new Date().toISOString().slice(0, 10);
+      calcOradsMri();
+      calcObsIg();
+      calcObsIla();
+      calcObsDoppler();
+      if (typeof cleanupAndInjectPacsContainers === 'function') cleanupAndInjectPacsContainers();
+      if (typeof renderRealisticPacsPreviews === 'function') renderRealisticPacsPreviews();
+      if (typeof initCollapsibleSchemes === 'function') initCollapsibleSchemes();
+      if (typeof enhanceMenuAndJumpPills === 'function') enhanceMenuAndJumpPills();
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
