@@ -1326,6 +1326,62 @@
                 <div id="recReport" class="report-text">Informe as somas das lesões-alvo (em mm) para classificar segundo RECIST 1.1.</div>
               </div>
             </article>
+            <!-- 1.5 Estadiamento TNM (AJCC) -->
+            <article class="card span-2 searchable-card" data-keywords="tnm estadiamento oncologia ajcc pulmao colorretal rim prostata mama figado chc pancreas estadio">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Estadiamento TNM Oncológico (AJCC 8ª/9ª Ed.)</h3>
+                  <div class="card-sub">Selecione o órgão primário e os descritores T, N e M para consulta rápida e geração de frase</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">AJCC TNM</span>
+                  <button class="btn-clear" onclick="resetTnm()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="tnmOrgan">Órgão / Sítio Primário</label>
+                  <select id="tnmOrgan" class="select" onchange="initTnmOrgan()">
+                    <option value="pulmao" selected>Pulmão (CPNPC)</option>
+                    <option value="colorretal">Colorretal</option>
+                    <option value="rim">Rim (CCR)</option>
+                    <option value="prostata">Próstata</option>
+                    <option value="mama">Mama</option>
+                    <option value="figado">Fígado (CHC)</option>
+                    <option value="pancreas">Pâncreas</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tnmT">Tumor Primário (T)</label>
+                  <select id="tnmT" class="select" onchange="calcTnm()"></select>
+                </div>
+                <div class="field">
+                  <label for="tnmN">Linfonodos Regionais (N)</label>
+                  <select id="tnmN" class="select" onchange="calcTnm()"></select>
+                </div>
+                <div class="field">
+                  <label for="tnmM">Metástase à Distância (M)</label>
+                  <select id="tnmM" class="select" onchange="calcTnm()"></select>
+                </div>
+              </div>
+
+              <div id="tnmRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="tnmVal">cT1 N0 M0</span>
+                  <span class="metric-pill" id="tnmTag">Estádio I</span>
+                </div>
+                <div class="result-desc" id="tnmDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('tnmReport')">Copiar para Laudo</button>
+                </div>
+                <div id="tnmReport" class="report-text"></div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -1628,8 +1684,8 @@
                         <article class="card span-2 searchable-card" data-keywords="pre-medicacao alergia contraste prednisona difenidramina hidrocortisona metformina esur acr cbr">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Pré-medicação Antialérgica &amp; Metformina</h3>
-                  <div class="card-sub">Protocolo preventivo interativo e conduta renal — ACR / ESUR / CBR</div>
+                  <h3>Pré-medicação Antialérgica</h3>
+                  <div class="card-sub">Protocolo preventivo antialérgico — ACR / ESUR / CBR</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ACR / ESUR / CBR</span>
@@ -1642,8 +1698,6 @@
                   <select id="pmScenario" class="select" onchange="calcPremed()">
                     <option value="eletiva" selected>Pré-medicação Eletiva (13h) — Reação prévia mod./grave</option>
                     <option value="urgencia">Pré-medicação Urgência (5h) — Exame inadiável</option>
-                    <option value="met_ok">Metformina — TFGe ≥ 30 mL/min/1,73m²</option>
-                    <option value="met_low">Metformina — TFGe &lt; 30, IRA ou Intra-arterial</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1674,6 +1728,109 @@
                   <button class="btn-copy" onclick="copyReport('pmReport')">Copiar Nota</button>
                 </div>
                 <div id="pmReport" class="report-text"></div>
+              </div>
+            </article>
+            <!-- 2.6 Contraindicações e Cuidados — Contraste Iodado e Gadolínio (CBR) -->
+            <article class="card span-2 searchable-card" data-keywords="cbr contraindicacao contraste iodado gadolinio fsn fibrose nefrogenica tireotoxicose asma gestacao lactacao medicina nuclear intervalo dialise">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Contraindicações &amp; Cuidados — Contraste Iodado e Gadolínio (CBR)</h3>
+                  <div class="card-sub">Revisado conforme Diretrizes para o Uso de Meios de Contraste Intravenosos — CBR / ESUR v10</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Diretrizes CBR</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:22%;">Agente / Situação</th>
+                      <th style="width:26%;">Classificação / Critério CBR</th>
+                      <th>Conduta &amp; Recomendações Práticas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td><strong>Iodo — Contraindicações / Alto Risco</strong></td>
+                      <td class="val-mono">Hipertireoidismo manifesto<br>Reação grave prévia<br>Asma descompensada</td>
+                      <td><strong>Não administrar</strong> em hipertireoidismo manifesto (risco de crise tireotóxica). Em reação moderada/grave prévia ao mesmo agente ou asma mal controlada: avaliar método alternativo; se imprescindível, trocar o agente, considerar pré-medicação e manter suporte avançado em sala.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Iodo — Função Renal &amp; Diálise</strong></td>
+                      <td class="val-mono">TFGe &lt; 30 ou IRA<br>Intervalo 2 injeções</td>
+                      <td>Risco aumentado de LRA pós-contraste se TFGe &lt; 30 mL/min/1,73m² ou IRA (hidratar e usar menor dose). Diálise não protege contra LRA pós-contraste. <strong>Intervalo entre 2 injeções de iodo:</strong> ≥ 4h (TFGe &gt; 30) ou ≥ 48h (TFGe &lt; 30 / diálise com função residual).</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Iodo — Medicina Nuclear</strong></td>
+                      <td class="val-mono">Iodo-131: 2 meses<br>Cintilografia óssea: 24h</td>
+                      <td>Evitar cintilografia da tireoide ou radioiodoterapia com I-131 por <strong>2 meses</strong> após contraste iodado. Para cintilografia óssea ou com hemácias marcadas, evitar contraste iodado pelo menos 24h antes.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Gadolínio — Contraindicações (FSN)</strong></td>
+                      <td class="val-mono">FSN prévia (absoluta)<br>Agentes lineares se TFGe &lt; 30 / IRA / Diálise</td>
+                      <td><strong>Não injetar</strong> se houver diagnóstico prévio de Fibrose Sistêmica Nefrogênica (FSN). Agentes lineares de alto risco (gadodiamida, gadoversetamida, gadopentetato) são <strong>contraindicados</strong> em DRC estágios 4–5 (TFGe &lt; 30), IRA ou diálise. Preferir sempre <strong>agentes macrocíclicos</strong> (gadobutrol, gadoteridol, ácido gadotérico) na menor dose diagnóstica.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Gadolínio — Intervalo &amp; Diálise</strong></td>
+                      <td class="val-mono">Intervalo 2 injeções:<br>4h (TFGe &gt; 30) | 7d (TFGe &lt; 30)</td>
+                      <td>Respeitar intervalo mínimo de 4h entre duas injeções se TFGe &gt; 30, ou <strong>7 dias</strong> se TFGe &lt; 30 ou diálise. Em pacientes em hemodiálise que necessitem de gadolínio, o CBR orienta realizar hemodiálise o quanto antes (até 3h após) se indicado pelo serviço.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Gestação &amp; Lactação (CBR)</strong></td>
+                      <td class="val-mono">Iodo gestação: só se essencial<br>Gd gestação: não recomendado<br>Lactação: manter (macrocíclico/iodo)</td>
+                      <td><strong>Gestação:</strong> Iodo apenas se essencial (checar função tireoidiana do RN na 1ª semana). Gadolínio <strong>não é recomendado</strong> em nenhuma fase da gravidez. <strong>Lactação:</strong> manter amamentação após Iodo ou Gd macrocíclico de baixo risco (suspender por 24h apenas se usado Gd linear de alto/médio risco).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- 2.7 Contraindicações e Segurança para Ressonância Magnética (RM) -->
+            <article class="card span-2 searchable-card" data-keywords="contraindicacao rm ressonancia magnetica seguranca marcapasso cdi implante coclear clipe aneurisma corpo estranho metalico olho gestacao claustrofobia acr mr safety">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Contraindicações &amp; Segurança para Ressonância Magnética (RM)</h3>
+                  <div class="card-sub">Triagem de dispositivos, implantes metálicos e situações especiais — ACR Manual on MR Safety</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR MR Safety</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:24%;">Categoria</th>
+                      <th style="width:28%;">Dispositivos / Situações</th>
+                      <th>Conduta / Recomendação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td><strong style="color:var(--red);">Contraindicações Absolutas (Não realizar)</strong></td>
+                      <td class="val-mono">Marca-passo / CDI não condicional<br>Corpo estranho metálico intraocular<br>Clipes de aneurisma ferromagnéticos<br>Implante coclear não condicional<br>Neuroestimuladores não condicionais</td>
+                      <td>Risco de deslocamento, aquecimento térmico grave, falha do dispositivo ou lesão ocular irreversível. Se houver história de solda/esmerilhadeira sem proteção ocular, realizar <strong>RX de órbitas</strong> antes da RM.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong style="color:var(--amber);">Condicionais (Checar manual/modelo)</strong></td>
+                      <td class="val-mono">Marca-passo / CDI MR-Conditional<br>Válvulas de DVP programáveis<br>Bombas de infusão / Neuroestimuladores<br>Cateteres c/ termistor (Swan-Ganz)</td>
+                      <td>Exigem validação do modelo exato (1,5T vs 3,0T, limite de SAR), programação pré-exame pela cardiologia/neurocirurgia e reprogramação imediatamente após a RM.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong style="color:var(--emerald);">Geralmente Seguros (Após confirmação)</strong></td>
+                      <td class="val-mono">Stents coronarianos / vasculares modernos<br>Próteses ortopédicas / placas / parafusos<br>Clipes cirúrgicos de titânio<br>DIU (cobre / hormonal)<br>Próteses valvares cardíacas modernas</td>
+                      <td>Em geral seguros em 1,5T e 3,0T (podem gerar artefato de suscetibilidade local). Clipes/molas recentes ou modelos antigos devem ter documentação checada.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td><strong>Gestação, Tatuagens &amp; Adesivos</strong></td>
+                      <td class="val-mono">Gestação (qualquer trimestre)<br>Tatuagens extensas / maquiagem definitiva<br>Adesivos transdérmicos metálicos</td>
+                      <td><strong>Gestação:</strong> RM sem contraste pode ser realizada em qualquer trimestre se clinicamente indicada (preferir 1,5T; evitar gadolínio). <strong>Adesivos</strong> (nicotina/fentanil/nitroglicerina) devem ser removidos antes do exame pelo risco de queimadura.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </article>
           </div>
@@ -2092,6 +2249,72 @@
                   <button class="btn-copy" onclick="copyReport('bosReport')">Copiar para Laudo</button>
                 </div>
                 <div id="bosReport" class="report-text"></div>
+              </div>
+            </article>
+            <!-- 3.6b Clear Cell Likelihood Score (ccLS v2.0) -->
+            <article class="card searchable-card" data-keywords="ccls clear cell likelihood score massa renal solida rm ccr celulas claras t2 realce corticomedular out of phase">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ccLS v2.0 — Clear Cell Likelihood Score (RM Renal)</h3>
+                  <div class="card-sub">Probabilidade de CCR de células claras em massas renais sólidas cT1a (≤ 4 cm, sem gordura macroscópica)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ccLS v2.0 (RM)</span>
+                  <button class="btn-clear" onclick="resetCcls()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="cclsT2">Sinal em T2 (vs. córtex renal)</label>
+                  <select id="cclsT2" class="select" onchange="calcCcls()">
+                    <option value="hiper" selected>Hiperintenso</option>
+                    <option value="iso">Isointenso</option>
+                    <option value="hipo">Hipointenso</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cclsEnh">Realce Corticomedular</label>
+                  <select id="cclsEnh" class="select" onchange="calcCcls()">
+                    <option value="intenso" selected>Intenso (&gt; 75% do córtex)</option>
+                    <option value="moderado">Moderado (40–75% do córtex)</option>
+                    <option value="leve">Leve (&lt; 40% do córtex)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cclsMicro">Gordura Microscópica (Queda OP)</label>
+                  <select id="cclsMicro" class="select" onchange="calcCcls()">
+                    <option value="nao" selected>Ausente</option>
+                    <option value="sim">Presente (queda de sinal em Out-of-Phase)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <label class="check-item">
+                  <input type="checkbox" id="cclsSei" onchange="calcCcls()" />
+                  <span>Inversão segmentar de realce (SEI — favorece oncocitoma)</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="cclsDwi" onchange="calcCcls()" />
+                  <span>Restrição acentuada na DWI (favorece AML pobre em gordura / papilar)</span>
+                </label>
+              </div>
+
+              <div id="cclsRes" class="result-box status-danger">
+                <div class="result-metrics">
+                  <span class="metric-main" id="cclsVal">ccLS 5</span>
+                  <span class="metric-pill" id="cclsTag">Muito provável CCR células claras</span>
+                </div>
+                <div class="result-desc" id="cclsDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('cclsReport')">Copiar para Laudo</button>
+                </div>
+                <div id="cclsReport" class="report-text"></div>
               </div>
             </article>
 
@@ -3614,6 +3837,263 @@
                   <button class="btn-copy" onclick="copyReport('ortReport')">Copiar para Laudo</button>
                 </div>
                 <div id="ortReport" class="report-text"></div>
+              </div>
+            </article>
+            <!-- 6.5 Pé & Tornozelo — Hálux Valgo, Meary, Pitch e Gissane -->
+            <article class="card span-2 searchable-card" data-msk-joint="pe" data-keywords="pe tornozelo halux valgo hva ima meary pe plano cavo calcaneal pitch gissane calcaneo rx carga">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Pé &amp; Tornozelo — Hálux Valgo, Arco Plantar &amp; Calcâneo</h3>
+                  <div class="card-sub">Ângulos em RX com carga (HVA, IMA, Meary, Calcaneal Pitch) e trauma de calcâneo (Gissane)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Pé &amp; Tornozelo</span>
+                  <button class="btn-clear" onclick="resetMskFoot()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="ftHva">Hálux Valgo (HVA) <span class="unit-hint">° (&lt;15°)</span></label>
+                  <input id="ftHva" class="input" type="number" step="any" placeholder="ex: 24" oninput="calcMskFoot()" />
+                </div>
+                <div class="field">
+                  <label for="ftIma">Intermetatarsal (IMA) <span class="unit-hint">° (&lt;9°)</span></label>
+                  <input id="ftIma" class="input" type="number" step="any" placeholder="ex: 13" oninput="calcMskFoot()" />
+                </div>
+                <div class="field">
+                  <label for="ftMeary">Ângulo de Meary <span class="unit-hint">° (0±4°)</span></label>
+                  <input id="ftMeary" class="input" type="number" step="any" placeholder="ex: -12 (plano)" oninput="calcMskFoot()" />
+                </div>
+                <div class="field">
+                  <label for="ftPitch">Calcaneal Pitch <span class="unit-hint">° (20–30°)</span></label>
+                  <input id="ftPitch" class="input" type="number" step="any" placeholder="ex: 16" oninput="calcMskFoot()" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="ftGissane">Ângulo de Gissane (Calcâneo) <span class="unit-hint">° (120–145°)</span></label>
+                  <input id="ftGissane" class="input" type="number" step="any" placeholder="ex: 152" oninput="calcMskFoot()" />
+                </div>
+                <div id="ftRes" class="result-box" style="padding:9px 12px;">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="ftVal" style="font-size:16px;">—</span>
+                    <span class="metric-pill" id="ftTag">Aguardando ângulos</span>
+                  </div>
+                  <div class="result-note">HVA: 15–20° leve | 20–40° mod | &gt;40° grave. Meary negativo (&lt;−4°) = pé plano; positivo (&gt;+4°) = pé cavo.</div>
+                </div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('ftReport')">Copiar para Laudo</button>
+                </div>
+                <div id="ftReport" class="report-text">Preencha um ou mais ângulos do pé/tornozelo para gerar a frase.</div>
+              </div>
+            </article>
+
+            <!-- 6.6 Ombro — Glenoid Track (On/Off-track) & Patte -->
+            <article class="card searchable-card" data-msk-joint="ombro" data-keywords="ombro glenoid track on track off track hill sachs bankart perda ossea patte retracao manguito supraespinal">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Ombro — Glenoid Track (On/Off-Track) &amp; Patte</h3>
+                  <div class="card-sub">Instabilidade anterior (GT = 0,83 × D − d) e retração tendínea de Patte</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Ombro (TC / RM)</span>
+                  <button class="btn-clear" onclick="resetMskShoulder()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="shD">Diâm. Glenoide (D) <span class="unit-hint">mm</span></label>
+                  <input id="shD" class="input" type="number" step="any" placeholder="ex: 26" oninput="calcMskShoulder()" />
+                </div>
+                <div class="field">
+                  <label for="shLoss">Perda Óssea (d) <span class="unit-hint">mm</span></label>
+                  <input id="shLoss" class="input" type="number" step="any" placeholder="ex: 4" oninput="calcMskShoulder()" />
+                </div>
+                <div class="field">
+                  <label for="shHsi">Intervalo Hill-Sachs <span class="unit-hint">mm</span></label>
+                  <input id="shHsi" class="input" type="number" step="any" placeholder="ex: 19" oninput="calcMskShoulder()" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="shPatte">Retração do Supraespinal (Classificação de Patte — opcional)</label>
+                <select id="shPatte" class="select" onchange="calcMskShoulder()">
+                  <option value="">Não informar Patte</option>
+                  <option value="Grau 1 (coto próximo à inserção óssea)">Patte 1 — Coto próximo à inserção óssea</option>
+                  <option value="Grau 2 (coto no nível da cabeça umeral)">Patte 2 — Coto no nível da cabeça umeral</option>
+                  <option value="Grau 3 (coto retraído ao nível da glenoide)">Patte 3 — Coto retraído ao nível da glenoide</option>
+                </select>
+              </div>
+
+              <div id="shRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="shVal" style="font-size:17px;">—</span>
+                  <span class="metric-pill" id="shTag">HSI &gt; GT = Off-track</span>
+                </div>
+                <div class="result-desc" id="shDesc">Informe D, perda óssea (d) e intervalo de Hill-Sachs (HSI) para definir On-track vs. Off-track.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('shReport')">Copiar para Laudo</button>
+                </div>
+                <div id="shReport" class="report-text">Informe os dados do ombro para gerar o texto.</div>
+              </div>
+            </article>
+
+            <!-- 6.7 Coluna Lombar — Estenose Canal (Schizas) & Foraminal (Lee) -->
+            <article class="card searchable-card" data-msk-joint="coluna" data-keywords="coluna lombar estenose canal schizas a b c d foraminal lee 0 1 2 3 rm cauda equina">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Coluna Lombar — Estenose Canal (Schizas) &amp; Foraminal (Lee)</h3>
+                  <div class="card-sub">Padronização de estenose central (T2 axial) e foraminal (T1 sagital) em RM</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Schizas / Lee (RM)</span>
+                  <button class="btn-clear" onclick="resetMskSpine()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="spLevel">Nível Lombar</label>
+                  <input id="spLevel" class="input" type="text" placeholder="ex: L4-L5" oninput="calcMskSpine()" />
+                </div>
+                <div class="field">
+                  <label for="spSchizas">Estenose Central (Schizas)</label>
+                  <select id="spSchizas" class="select" onchange="calcMskSpine()">
+                    <option value="A|Sem ou mínima estenose (líquor claramente visível no saco dural)|ok" selected>Grau A — Sem / mínima estenose</option>
+                    <option value="B|Estenose moderada (raízes ocupam todo o saco, ainda individualizáveis com algum líquor)|warn">Grau B — Moderada (raízes visíveis)</option>
+                    <option value="C|Estenose grave (sem raízes individualizáveis e sem líquor; gordura epidural posterior presente)|danger">Grau C — Grave (sem líquor)</option>
+                    <option value="D|Estenose extrema (sem raízes, sem líquor e sem gordura epidural posterior)|danger">Grau D — Extrema (sem gordura epidural)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="spLee">Estenose Foraminal (Lee)</label>
+                  <select id="spLee" class="select" onchange="calcMskSpine()">
+                    <option value="0|Sem estenose foraminal (gordura perineural preservada)|ok" selected>Grau 0 — Normal</option>
+                    <option value="1|Leve (obliteração da gordura em 2 direções opostas sem alteração morfológica da raiz)|ok">Grau 1 — Leve</option>
+                    <option value="2|Moderada (obliteração em 4 direções sem colapso morfológico da raiz)|warn">Grau 2 — Moderada</option>
+                    <option value="3|Grave (obliteração circunferencial com colapso/deformidade morfológica da raiz)|danger">Grau 3 — Grave (compressão/deformidade)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="spRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="spVal" style="font-size:17px;">Schizas A | Lee 0</span>
+                  <span class="metric-pill" id="spTag">Sem estenose grave</span>
+                </div>
+                <div class="result-desc" id="spDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('spReport')">Copiar para Laudo</button>
+                </div>
+                <div id="spReport" class="report-text"></div>
+              </div>
+            </article>
+
+            <!-- 6.8 Joelho — Kellgren-Lawrence (Artrose) & Sulco Troclear / Patellar Tilt -->
+            <article class="card searchable-card" data-msk-joint="joelho" data-keywords="joelho artrose osteoartrite kellgren lawrence kl sulco troclear displasia patellar tilt inclinacao patelar">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Joelho — Kellgren-Lawrence &amp; Displasia Troclear</h3>
+                  <div class="card-sub">Graduação radiográfica de osteoartrite (KL 0–4) + Sulco Troclear (&lt; 145°) e Patellar Tilt (&lt; 20°)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">Joelho (RX / RM)</span>
+                  <button class="btn-clear" onclick="resetMskKneeExtra()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="knKl">Kellgren-Lawrence (RX)</label>
+                  <select id="knKl" class="select" onchange="calcMskKneeExtra()">
+                    <option value="0|Normal (sem sinais de osteoartrite)|ok">KL 0 — Normal</option>
+                    <option value="1|Duvidosa (estreitamento mínimo e possível osteófito)|ok">KL 1 — Duvidosa</option>
+                    <option value="2|Leve (osteófitos definidos e possível redução do espaço)|warn" selected>KL 2 — Leve</option>
+                    <option value="3|Moderada (múltiplos osteófitos, redução definida do espaço e esclerose)|warn">KL 3 — Moderada</option>
+                    <option value="4|Grave (grandes osteófitos, redução acentuada do espaço, esclerose grave e deformidade)|danger">KL 4 — Grave</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="knSulco">Ângulo Sulco Troclear <span class="unit-hint">° (&lt;145°)</span></label>
+                  <input id="knSulco" class="input" type="number" step="any" placeholder="ex: 152" oninput="calcMskKneeExtra()" />
+                </div>
+                <div class="field">
+                  <label for="knTilt">Patellar Tilt <span class="unit-hint">° (&lt;20°)</span></label>
+                  <input id="knTilt" class="input" type="number" step="any" placeholder="ex: 22" oninput="calcMskKneeExtra()" />
+                </div>
+              </div>
+
+              <div id="knRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="knVal" style="font-size:17px;">KL 2</span>
+                  <span class="metric-pill" id="knTag">Osteoartrite leve</span>
+                </div>
+                <div class="result-desc" id="knDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('knReport')">Copiar para Laudo</button>
+                </div>
+                <div id="knReport" class="report-text"></div>
+              </div>
+            </article>
+
+            <!-- 6.9 Lesões Ósseas Incidentais (ACR Bone-RADS) -->
+            <article class="card searchable-card" data-msk-joint="osseo" data-keywords="bone-rads bonerads lesao ossea incidental tc rm esclerotica litica encondroma ilha ossea conduta acr">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>ACR Bone-RADS — Lesões Ósseas Incidentais (Resumo)</h3>
+                  <div class="card-sub">Estratificação rápida de conduta em TC/RM para lesões ósseas incidentais em adultos</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR Bone-RADS</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:22%;">Categoria</th>
+                      <th>Conduta Recomendada</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td class="val-mono">Bone-RADS 1</td>
+                      <td><strong>Deixar em paz ("Leave alone"):</strong> aspecto claramente benigno (ex.: ilha óssea típica, hemangioma típico, fibroma não ossificante). Sem seguimento.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">Bone-RADS 2</td>
+                      <td><strong>Avaliação adicional por imagem:</strong> indeterminada — realizar modalidade complementar (RM, TC ou cintilografia/PET) para caracterização.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">Bone-RADS 3</td>
+                      <td><strong>Seguimento por imagem:</strong> provavelmente benigna com dúvida residual — repetir exame em 6 meses (e posteriormente 12 meses) para confirmar estabilidade.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">Bone-RADS 4</td>
+                      <td><strong>Biópsia / Referência Oncológica:</strong> achados suspeitos de malignidade ou alto risco de fratura patológica (destruição cortical, massa de partes moles, edema extenso).</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </article>
           </div>
@@ -9240,6 +9720,472 @@
         if (typeof initGlossaryUI === 'function') initGlossaryUI();
       });
     })();
+
+    /* ==========================================================================
+       TNM ONCOLÓGICO (AJCC) & ccLS v2.0 (RM RENAL)
+       ========================================================================== */
+    const tnmCatalog = {
+      pulmao: {
+        label: 'Pulmão (CPNPC — AJCC 8ª/9ª)',
+        T: [
+          ['T1a', 'T1a — ≤ 1 cm'],
+          ['T1b', 'T1b — > 1 a ≤ 2 cm'],
+          ['T1c', 'T1c — > 2 a ≤ 3 cm'],
+          ['T2a', 'T2a — > 3 a ≤ 4 cm ou brônquio principal / pleura visceral'],
+          ['T2b', 'T2b — > 4 a ≤ 5 cm'],
+          ['T3',  'T3 — > 5 a ≤ 7 cm, parede torácica, nervo frênico ou nódulo satélite mesmo lobo'],
+          ['T4',  'T4 — > 7 cm, mediastino, coração, grandes vasos, carina ou nódulo em lobo ipsilateral diferente']
+        ],
+        N: [
+          ['N0', 'N0 — Sem metástase linfonodal regional'],
+          ['N1', 'N1 — Peribrônquico e/ou hilar ipsilateral'],
+          ['N2', 'N2 — Mediastinal ipsilateral e/ou subcarinal (N2a única / N2b múltipla)'],
+          ['N3', 'N3 — Mediastinal/hilar contralateral ou supraclavicular']
+        ],
+        M: [
+          ['M0',  'M0 — Sem metástase à distância'],
+          ['M1a', 'M1a — Nódulo contralateral, derrame pleural/pericárdico maligno'],
+          ['M1b', 'M1b — Metástase extratorácica única em órgão único'],
+          ['M1c', 'M1c — Múltiplas metástases extratorácicas']
+        ],
+        stage: (t, n, m) => {
+          if (m !== 'M0') return ['Estádio IV', 'danger'];
+          if (n === 'N3' || (n === 'N2' && (t === 'T3' || t === 'T4'))) return ['Estádio IIIB / IIIC', 'danger'];
+          if (n === 'N2' || (t === 'T4') || (t === 'T3' && n === 'N1')) return ['Estádio IIIA', 'danger'];
+          if (n === 'N1' || t === 'T2b' || t === 'T3') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      colorretal: {
+        label: 'Colorretal (AJCC 8ª)',
+        T: [
+          ['T1',  'T1 — Invade submucosa'],
+          ['T2',  'T2 — Invade muscular própria'],
+          ['T3',  'T3 — Atravessa muscular própria até gordura pericólica/mesorretal'],
+          ['T4a', 'T4a — Penetra superfície do peritônio visceral'],
+          ['T4b', 'T4b — Invade diretamente outros órgãos/estruturas adjacentes']
+        ],
+        N: [
+          ['N0',  'N0 — Sem metástase linfonodal regional'],
+          ['N1a', 'N1a — 1 linfonodo regional'],
+          ['N1b', 'N1b — 2 a 3 linfonodos regionais'],
+          ['N1c', 'N1c — Depósitos tumorais sem linfonodo positivo'],
+          ['N2a', 'N2a — 4 a 6 linfonodos regionais'],
+          ['N2b', 'N2b — ≥ 7 linfonodos regionais']
+        ],
+        M: [
+          ['M0',  'M0 — Sem metástase à distância'],
+          ['M1a', 'M1a — Metástase confinada a 1 órgão/sítio (sem peritônio)'],
+          ['M1b', 'M1b — Metástase em ≥ 2 órgãos/sítios (sem peritônio)'],
+          ['M1c', 'M1c — Carcinomatose peritoneal (isolada ou associada)']
+        ],
+        stage: (t, n, m) => {
+          if (m !== 'M0') return ['Estádio IV', 'danger'];
+          if (n !== 'N0') return ['Estádio III', 'danger'];
+          if (t === 'T3' || t === 'T4a' || t === 'T4b') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      rim: {
+        label: 'Rim — CCR (AJCC 8ª)',
+        T: [
+          ['T1a', 'T1a — ≤ 4 cm, limitado ao rim'],
+          ['T1b', 'T1b — > 4 a ≤ 7 cm, limitado ao rim'],
+          ['T2a', 'T2a — > 7 a ≤ 10 cm, limitado ao rim'],
+          ['T2b', 'T2b — > 10 cm, limitado ao rim'],
+          ['T3a', 'T3a — Veia renal/ramos, gordura perirrenal ou seio renal (sem ultrapassar Gerota)'],
+          ['T3b', 'T3b — Trombo na VCI abaixo do diafragma'],
+          ['T3c', 'T3c — Trombo na VCI acima do diafragma ou invasão da parede da VCI'],
+          ['T4',  'T4 — Ultrapassa fáscia de Gerota ou invade adrenal ipsilateral por contiguidade']
+        ],
+        N: [
+          ['N0', 'N0 — Sem metástase linfonodal regional'],
+          ['N1', 'N1 — Metástase em linfonodo(s) regional(is)']
+        ],
+        M: [
+          ['M0', 'M0 — Sem metástase à distância'],
+          ['M1', 'M1 — Metástase à distância']
+        ],
+        stage: (t, n, m) => {
+          if (m === 'M1' || t === 'T4') return ['Estádio IV', 'danger'];
+          if (n === 'N1' || t.startsWith('T3')) return ['Estádio III', 'danger'];
+          if (t.startsWith('T2')) return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      prostata: {
+        label: 'Próstata (AJCC 8ª — Estadiamento por Imagem)',
+        T: [
+          ['T2a', 'T2a — Envolve ≤ 50% de um lobo (confinado)'],
+          ['T2b', 'T2b — Envolve > 50% de um lobo (confinado)'],
+          ['T2c', 'T2c — Envolve ambos os lobos (confinado)'],
+          ['T3a', 'T3a — Extensão extraprostática (uni ou bilateral)'],
+          ['T3b', 'T3b — Invasão de vesícula(s) seminal(is)'],
+          ['T4',  'T4 — Invasão de estruturas adjacentes (esfíncter, reto, bexiga, parede pélvica)']
+        ],
+        N: [
+          ['N0', 'N0 — Sem linfonodos pélvicos regionais suspeitos'],
+          ['N1', 'N1 — Metástase em linfonodo(s) pélvico(s) regional(is)']
+        ],
+        M: [
+          ['M0',  'M0 — Sem metástase à distância'],
+          ['M1a', 'M1a — Linfonodo(s) não regional(is) (ex: retroperitoneal)'],
+          ['M1b', 'M1b — Metástase(s) óssea(s)'],
+          ['M1c', 'M1c — Outros sítios viscerais (com ou sem doença óssea)']
+        ],
+        stage: (t, n, m) => {
+          if (m !== 'M0') return ['Estádio IVB (Metastático)', 'danger'];
+          if (n === 'N1') return ['Estádio IVA (Nodal)', 'danger'];
+          if (t === 'T3a' || t === 'T3b' || t === 'T4') return ['Localmente Avançado (T3–T4)', 'warn'];
+          return ['Doença Localizada (T2)', 'ok'];
+        }
+      },
+      mama: {
+        label: 'Mama (AJCC 8ª — Anatômico)',
+        T: [
+          ['T1',  'T1 — ≤ 2 cm (T1a ≤ 0,5 | T1b > 0,5–1 | T1c > 1–2 cm)'],
+          ['T2',  'T2 — > 2 a ≤ 5 cm'],
+          ['T3',  'T3 — > 5 cm'],
+          ['T4a', 'T4a — Extensão à parede torácica'],
+          ['T4b', 'T4b — Ulceração, nódulos satélites cutâneos ou edema (peau d\'orange)'],
+          ['T4d', 'T4d — Carcinoma inflamatório']
+        ],
+        N: [
+          ['N0', 'N0 — Sem metástase linfonodal regional'],
+          ['N1', 'N1 — Axilar ipsilateral nível I–II móvel'],
+          ['N2', 'N2 — Axilar I–II fixo/coalescente OU mamária interna isolada'],
+          ['N3', 'N3 — Infraclavicular (nível III), supraclavicular ou axilar + mamária interna']
+        ],
+        M: [
+          ['M0', 'M0 — Sem metástase à distância'],
+          ['M1', 'M1 — Metástase à distância']
+        ],
+        stage: (t, n, m) => {
+          if (m === 'M1') return ['Estádio IV', 'danger'];
+          if (n === 'N2' || n === 'N3' || t.startsWith('T4') || (t === 'T3' && n === 'N1')) return ['Estádio III', 'danger'];
+          if (n === 'N1' || t === 'T2' || t === 'T3') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      figado: {
+        label: 'Fígado — CHC (AJCC 8ª)',
+        T: [
+          ['T1a', 'T1a — Tumor solitário ≤ 2 cm'],
+          ['T1b', 'T1b — Tumor solitário > 2 cm sem invasão vascular'],
+          ['T2',  'T2 — Solitário > 2 cm COM invasão vascular OU múltiplos tumores (nenhum > 5 cm)'],
+          ['T3',  'T3 — Múltiplos tumores com pelo menos um > 5 cm'],
+          ['T4',  'T4 — Invasão de ramo principal da veia porta/hepática ou invasão direta de órgãos adjacentes']
+        ],
+        N: [
+          ['N0', 'N0 — Sem metástase linfonodal regional'],
+          ['N1', 'N1 — Metástase em linfonodo(s) regional(is)']
+        ],
+        M: [
+          ['M0', 'M0 — Sem metástase à distância'],
+          ['M1', 'M1 — Metástase à distância']
+        ],
+        stage: (t, n, m) => {
+          if (m === 'M1') return ['Estádio IVB', 'danger'];
+          if (n === 'N1') return ['Estádio IVA', 'danger'];
+          if (t === 'T3' || t === 'T4') return ['Estádio III', 'danger'];
+          if (t === 'T2') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      pancreas: {
+        label: 'Pâncreas Exócrino (AJCC 8ª)',
+        T: [
+          ['T1', 'T1 — ≤ 2 cm'],
+          ['T2', 'T2 — > 2 a ≤ 4 cm'],
+          ['T3', 'T3 — > 4 cm'],
+          ['T4', 'T4 — Envolvimento do tronco celíaco, AMS ou artéria hepática comum (independente do tamanho)']
+        ],
+        N: [
+          ['N0', 'N0 — Sem metástase linfonodal regional'],
+          ['N1', 'N1 — 1 a 3 linfonodos regionais'],
+          ['N2', 'N2 — ≥ 4 linfonodos regionais']
+        ],
+        M: [
+          ['M0', 'M0 — Sem metástase à distância'],
+          ['M1', 'M1 — Metástase à distância']
+        ],
+        stage: (t, n, m) => {
+          if (m === 'M1') return ['Estádio IV', 'danger'];
+          if (t === 'T4' || n === 'N2') return ['Estádio III', 'danger'];
+          if (n === 'N1' || t === 'T3') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      }
+    };
+
+    function initTnmOrgan() {
+      const orgEl = document.getElementById('tnmOrgan');
+      if (!orgEl) return;
+      const cfg = tnmCatalog[orgEl.value];
+      const fillSel = (id, arr) => {
+        const s = document.getElementById(id);
+        s.innerHTML = arr.map(([v, txt]) => `<option value="${v}">${txt}</option>`).join('');
+      };
+      fillSel('tnmT', cfg.T);
+      fillSel('tnmN', cfg.N);
+      fillSel('tnmM', cfg.M);
+      calcTnm();
+    }
+
+    function calcTnm() {
+      const orgEl = document.getElementById('tnmOrgan');
+      if (!orgEl) return;
+      const cfg = tnmCatalog[orgEl.value];
+      const t = document.getElementById('tnmT').value;
+      const n = document.getElementById('tnmN').value;
+      const m = document.getElementById('tnmM').value;
+      const [est, st] = cfg.stage(t, n, m);
+
+      const tTxt = document.getElementById('tnmT').selectedOptions[0].text;
+      const nTxt = document.getElementById('tnmN').selectedOptions[0].text;
+      const mTxt = document.getElementById('tnmM').selectedOptions[0].text;
+
+      document.getElementById('tnmVal').textContent = `c${t} ${n} ${m}`;
+      document.getElementById('tnmTag').textContent = est;
+      document.getElementById('tnmDesc').textContent = `${cfg.label}: ${tTxt} | ${nTxt} | ${mTxt}.`;
+      setBoxStatus('tnmRes', st);
+      document.getElementById('tnmReport').textContent =
+        `Estadiamento por imagem (${cfg.label}): c${t} ${n} ${m} — compatível com ${est} (${tTxt.split(' — ')[1]}; ${nTxt.split(' — ')[1].toLowerCase()}; ${mTxt.split(' — ')[1].toLowerCase()}).`;
+    }
+
+    function resetTnm() {
+      const orgEl = document.getElementById('tnmOrgan');
+      if (!orgEl) return;
+      orgEl.value = 'pulmao';
+      initTnmOrgan();
+    }
+
+    function calcCcls() {
+      const t2El = document.getElementById('cclsT2');
+      if (!t2El) return;
+      const t2 = t2El.value;
+      const enh = document.getElementById('cclsEnh').value;
+      const micro = document.getElementById('cclsMicro').value === 'sim';
+      const sei = document.getElementById('cclsSei').checked;
+      const dwi = document.getElementById('cclsDwi').checked;
+
+      let score = 3, tag = 'Intermediário (~35–40%)', st = 'warn', desc = '';
+
+      if (t2 === 'hipo' && enh === 'leve') {
+        score = 1; tag = 'Muito improvável (< 10% — favorece papilar)'; st = 'ok';
+        desc = 'Massa T2 hipointensa com realce corticomedular leve favorece fortemente carcinoma papilar de células renais.';
+      } else if (t2 === 'hipo' && enh === 'moderado') {
+        score = 2; tag = 'Improvável (~10–20%)'; st = 'ok';
+        desc = 'Sinal T2 baixo com realce moderado: baixa probabilidade de células claras (considerar papilar, cromófobo ou AML pobre em gordura).';
+      } else if (t2 === 'hipo' && enh === 'intenso') {
+        score = dwi ? 2 : 3;
+        tag = score === 2 ? 'Improvável (favorece AML pobre em gordura)' : 'Intermediário';
+        st = score === 2 ? 'ok' : 'warn';
+        desc = dwi ? 'T2 hipointenso + realce intenso + restrição DWI favorece angiomiolipoma pobre em gordura.' : 'T2 hipointenso com realce intenso: categoria intermediária (ccLS 3).';
+      } else if (t2 === 'hiper' && enh === 'intenso') {
+        if (micro) {
+          score = 5; tag = 'Muito provável (~85–90% CCR células claras)'; st = 'danger';
+          desc = 'T2 hiperintenso + realce corticomedular intenso + gordura microscópica: altíssima probabilidade de CCR de células claras.';
+        } else if (sei) {
+          score = 3; tag = 'Intermediário (SEI favorece oncocitoma)'; st = 'warn';
+          desc = 'A inversão segmentar de realce (SEI) reduz a probabilidade de células claras para ccLS 3 (considerar oncocitoma).';
+        } else {
+          score = 4; tag = 'Provável (~75–80% CCR células claras)'; st = 'danger';
+          desc = 'T2 hiperintenso com realce corticomedular intenso sem SEI: alta probabilidade de CCR de células claras.';
+        }
+      } else if ((t2 === 'hiper' && enh === 'moderado') || (t2 === 'iso' && enh === 'intenso')) {
+        if (micro) {
+          score = 4; tag = 'Provável (~75–80% CCR células claras)'; st = 'danger';
+          desc = 'Presença de gordura microscópica eleva a probabilidade para ccLS 4.';
+        } else {
+          score = 3; tag = 'Intermediário (~35–40%)'; st = 'warn';
+          desc = 'Achados intermediários (considerar células claras, cromófobo ou oncocitoma).';
+        }
+      } else {
+        score = 2; tag = 'Improvável (~10–20%)'; st = 'ok';
+        desc = 'Realce leve/moderado sem padrão típico de células claras (favorece subtipos não-células claras).';
+      }
+
+      document.getElementById('cclsVal').textContent = `ccLS ${score} / 5`;
+      document.getElementById('cclsTag').textContent = tag;
+      document.getElementById('cclsDesc').textContent = desc;
+      setBoxStatus('cclsRes', st);
+
+      const t2Txt = t2 === 'hiper' ? 'hiperintensa' : (t2 === 'iso' ? 'isointensa' : 'hipointensa');
+      document.getElementById('cclsReport').textContent =
+        `Massa renal sólida (≤ 4 cm, sem gordura macroscópica) ${t2Txt} em T2, com realce corticomedular ${enh}${micro ? ' e queda de sinal fora de fase (gordura microscópica)' : ''} — escore ccLS v2.0 = ${score} (${tag.toLowerCase()}).`;
+    }
+
+    function resetCcls() {
+      document.getElementById('cclsT2').value = 'hiper';
+      document.getElementById('cclsEnh').value = 'intenso';
+      document.getElementById('cclsMicro').value = 'nao';
+      document.getElementById('cclsSei').checked = false;
+      document.getElementById('cclsDwi').checked = false;
+      calcCcls();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTnmOrgan();
+      calcCcls();
+      if (typeof enhanceMenuAndJumpPills === 'function') enhanceMenuAndJumpPills();
+    });
+
+    /* ==========================================================================
+       MSK EXPANDIDO + ORGANIZAÇÃO POR ARTICULAÇÃO
+       ========================================================================== */
+    function calcMskFoot() {
+      const hva = num('ftHva'), ima = num('ftIma'), meary = num('ftMeary'), pitch = num('ftPitch'), giss = num('ftGissane');
+      const parts = [];
+      let st = 'ok';
+      if (Number.isFinite(hva)) {
+        const cls = hva < 15 ? 'normal' : (hva <= 20 ? 'hálux valgo leve' : (hva <= 40 ? 'hálux valgo moderado' : 'hálux valgo grave'));
+        if (hva >= 15) st = hva > 40 ? 'danger' : 'warn';
+        parts.push(`Ângulo de hálux valgo (HVA) de ${fmt(hva, 0)}° (${cls}).`);
+      }
+      if (Number.isFinite(ima)) {
+        const cls = ima < 9 ? 'normal' : (ima <= 13 ? 'aumentado leve' : (ima <= 16 ? 'moderado' : 'acentuado'));
+        if (ima >= 9 && st === 'ok') st = 'warn';
+        parts.push(`Ângulo intermetatarsal (IMA) de ${fmt(ima, 0)}° (${cls}).`);
+      }
+      if (Number.isFinite(meary)) {
+        const cls = Math.abs(meary) <= 4 ? 'normal' : (meary < -4 ? 'sugestivo de pé plano' : 'sugestivo de pé cavo');
+        if (Math.abs(meary) > 4 && st === 'ok') st = 'warn';
+        parts.push(`Ângulo de Meary de ${fmt(meary, 0)}° (${cls}).`);
+      }
+      if (Number.isFinite(pitch)) {
+        const cls = pitch < 20 ? 'reduzido / pé plano' : (pitch <= 30 ? 'normal' : 'aumentado / pé cavo');
+        if ((pitch < 20 || pitch > 30) && st === 'ok') st = 'warn';
+        parts.push(`Ângulo de inclinação do calcâneo (pitch) de ${fmt(pitch, 0)}° (${cls}).`);
+      }
+      if (Number.isFinite(giss)) {
+        const cls = (giss >= 120 && giss <= 145) ? 'normal' : 'alterado (avaliar fratura de calcâneo)';
+        if (giss < 120 || giss > 145) st = 'danger';
+        parts.push(`Ângulo crucial de Gissane de ${fmt(giss, 0)}° (${cls}).`);
+      }
+      document.getElementById('ftVal').textContent = parts.length ? `${parts.length} medida(s) calculada(s)` : '—';
+      document.getElementById('ftTag').textContent = parts.length ? (st === 'ok' ? 'Dentro da referência' : 'Alteração identificada') : 'Aguardando ângulos';
+      setBoxStatus('ftRes', parts.length ? st : null);
+      document.getElementById('ftReport').textContent = parts.length ? parts.join(' ') : 'Preencha um ou mais ângulos do pé/tornozelo para gerar a frase.';
+    }
+    function resetMskFoot() { ['ftHva','ftIma','ftMeary','ftPitch','ftGissane'].forEach(id => document.getElementById(id).value = ''); calcMskFoot(); }
+
+    function calcMskShoulder() {
+      const D = num('shD'), d = num('shLoss') || 0, hsi = num('shHsi');
+      const patte = document.getElementById('shPatte').value;
+      const parts = [];
+      let st = null, val = '—', tag = 'HSI > GT = Off-track', desc = 'Informe D, perda óssea (d) e intervalo de Hill-Sachs (HSI).';
+      if (Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0) {
+        const gt = 0.83 * D - d;
+        const off = hsi > gt;
+        val = `GT: ${fmt(gt, 1)} mm | HSI: ${fmt(hsi, 1)} mm`;
+        tag = off ? 'OFF-TRACK (Engaging)' : 'ON-TRACK (Non-engaging)';
+        st = off ? 'danger' : 'ok';
+        desc = off ? 'Intervalo de Hill-Sachs maior que o Glenoid Track: lesão Off-track (maior risco de instabilidade/recidiva).' : 'Intervalo de Hill-Sachs menor ou igual ao Glenoid Track: lesão On-track.';
+        parts.push(`Cálculo do Glenoid Track: GT estimado em ${fmt(gt, 1)} mm (D = ${fmt(D, 1)} mm; perda óssea = ${fmt(d, 1)} mm) e intervalo de Hill-Sachs de ${fmt(hsi, 1)} mm — lesão ${off ? 'OFF-TRACK' : 'ON-TRACK'}.`);
+      }
+      if (patte) {
+        parts.push(`Retração do tendão do supraespinal classificada como Patte ${patte.toLowerCase()}.`);
+        if (!st) { val = patte.split(' (')[0]; tag = 'Classificação de Patte'; st = 'warn'; }
+      }
+      document.getElementById('shVal').textContent = val;
+      document.getElementById('shTag').textContent = tag;
+      document.getElementById('shDesc').textContent = desc;
+      setBoxStatus('shRes', st);
+      document.getElementById('shReport').textContent = parts.length ? parts.join(' ') : 'Informe os dados do ombro para gerar o texto.';
+    }
+    function resetMskShoulder() { ['shD','shLoss','shHsi'].forEach(id => document.getElementById(id).value = ''); document.getElementById('shPatte').value = ''; calcMskShoulder(); }
+
+    function calcMskSpine() {
+      const lvl = (document.getElementById('spLevel')?.value || '').trim();
+      const [scG, scD, scSt] = document.getElementById('spSchizas').value.split('|');
+      const [leG, leD, leSt] = document.getElementById('spLee').value.split('|');
+      const st = (scSt === 'danger' || leSt === 'danger') ? 'danger' : ((scSt === 'warn' || leSt === 'warn') ? 'warn' : 'ok');
+      document.getElementById('spVal').textContent = `Schizas ${scG} | Lee ${leG}`;
+      document.getElementById('spTag').textContent = st === 'danger' ? 'Estenose grave' : (st === 'warn' ? 'Estenose moderada' : 'Sem estenose grave');
+      document.getElementById('spDesc').textContent = `Canal: ${scD}. Forame: ${leD}.`;
+      setBoxStatus('spRes', st);
+      const lvlTxt = lvl ? `No nível ${lvl}: ` : '';
+      document.getElementById('spReport').textContent = `${lvlTxt}estenose do canal vertebral classificada como Schizas grau ${scG} (${scD.toLowerCase()}) e estenose foraminal Lee grau ${leG} (${leD.toLowerCase()}).`;
+    }
+    function resetMskSpine() { document.getElementById('spLevel').value = ''; document.getElementById('spSchizas').selectedIndex = 0; document.getElementById('spLee').selectedIndex = 0; calcMskSpine(); }
+
+    function calcMskKneeExtra() {
+      const [klG, klD, klSt] = document.getElementById('knKl').value.split('|');
+      const sulco = num('knSulco'), tilt = num('knTilt');
+      const parts = [`Osteoartrite radiográfica classificada como Kellgren-Lawrence grau ${klG} (${klD.toLowerCase()}).`];
+      let st = klSt;
+      if (Number.isFinite(sulco)) {
+        const abn = sulco >= 145;
+        if (abn && st === 'ok') st = 'warn';
+        parts.push(`Ângulo do sulco troclear de ${fmt(sulco, 0)}° (${abn ? 'aumentado / sugestivo de displasia troclear' : 'normal, < 145°'}).`);
+      }
+      if (Number.isFinite(tilt)) {
+        const abn = tilt >= 20;
+        if (abn && st === 'ok') st = 'warn';
+        parts.push(`Inclinação patelar (patellar tilt) de ${fmt(tilt, 0)}° (${abn ? 'aumentada, ≥ 20°' : 'normal, < 20°'}).`);
+      }
+      document.getElementById('knVal').textContent = `KL ${klG}`;
+      document.getElementById('knTag').textContent = klD.split(' (')[0];
+      document.getElementById('knDesc').textContent = parts.join(' ');
+      setBoxStatus('knRes', st);
+      document.getElementById('knReport').textContent = parts.join(' ');
+    }
+    function resetMskKneeExtra() { document.getElementById('knKl').selectedIndex = 2; document.getElementById('knSulco').value = ''; document.getElementById('knTilt').value = ''; calcMskKneeExtra(); }
+
+    function initMskJointFilter() {
+      const sec = document.getElementById('sec-msk');
+      if (!sec || sec.querySelector('.msk-joint-bar')) return;
+      const cards = Array.from(sec.querySelectorAll('.searchable-card'));
+
+      // Atribui articulacao aos cards antigos de MSK automaticamente
+      cards.forEach(c => {
+        if (c.dataset.mskJoint) return;
+        const t = normText(c.querySelector('h3')?.textContent || '');
+        if (t.includes('joelho') && t.includes('calcaneo')) c.dataset.mskJoint = 'joelho pe';
+        else if (t.includes('quadril')) c.dataset.mskJoint = 'quadril coluna';
+        else if (t.includes('meyerding')) c.dataset.mskJoint = 'coluna';
+        else c.dataset.mskJoint = 'joelho pe quadril ombro coluna osseo';
+      });
+
+      const bar = document.createElement('div');
+      bar.className = 'sec-filter-bar msk-joint-bar';
+      const joints = [
+        ['all', 'Todas as Articulações'],
+        ['joelho', 'Joelho'],
+        ['pe', 'Pé & Tornozelo'],
+        ['quadril', 'Quadril'],
+        ['ombro', 'Ombro'],
+        ['coluna', 'Coluna'],
+        ['osseo', 'Punho & Ósseo']
+      ];
+      joints.forEach(([key, label], idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sec-filter-btn' + (idx === 0 ? ' active' : '');
+        b.textContent = label;
+        b.onclick = () => {
+          bar.querySelectorAll('.sec-filter-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          cards.forEach(c => {
+            const show = key === 'all' || (c.dataset.mskJoint || '').split(' ').includes(key);
+            c.classList.toggle('hidden', !show);
+          });
+        };
+        bar.appendChild(b);
+      });
+
+      const anchor = sec.querySelector('.sec-filter-bar') || sec.querySelector('.jump-bar') || sec.querySelector('.section-header');
+      if (anchor) anchor.insertAdjacentElement('afterend', bar);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calcMskFoot();
+      calcMskShoulder();
+      calcMskSpine();
+      calcMskKneeExtra();
+      initMskJointFilter();
+    });
 
     // Registro do Service Worker para funcionamento offline (PWA)
     if ('serviceWorker' in navigator) {
