@@ -15057,6 +15057,113 @@
       setTimeout(renderPedNeuroGuides, 180);
     });
 
+    /* ==========================================================================
+       ESQUEMA MTA v2 — CORONAL T1 BILATERAL NO NÍVEL DA PONTE (INTUITIVO)
+       ========================================================================== */
+    function renderIntuitiveMtaGuide() {
+      if (typeof paintSectionGuide !== 'function' || !document.getElementById('mtaPreviewSvg')) return;
+
+      const g = parseInt(document.getElementById('mtaGrade')?.value || '1', 10);
+      const side = document.getElementById('mtaSide')?.value || 'bilateral simétrica';
+
+      const gRight = side.includes('esquerda') ? Math.max(0, g - 1) : g;
+      const gLeft  = side.includes('direita')  ? Math.max(0, g - 1) : g;
+
+      const colFor = (lvl) => lvl <= 1 ? '#10b981' : (lvl === 2 ? '#f59e0b' : '#ef4444');
+
+      // Desenha cada lobo temporal medial (sideSign: -1 = Direito do pct / esquerda da tela; +1 = Esquerdo do pct)
+      function drawTemporalSide(lvl, isRightPatient) {
+        const cx = isRightPatient ? 66 : 178;
+        const dir = isRightPatient ? -1 : 1; // direcao lateral a partir da ponte
+
+        // Parametros morfologicos por grau MTA (0 a 4)
+        const hipRx = [13.5, 13.0, 11.2, 8.8, 6.4][lvl];
+        const hipRy = [10.0, 9.5, 7.6, 5.6, 3.8][lvl];
+        const chorRy = [2.2, 5.2, 7.2, 9.4, 11.5][lvl];
+        const hornRx = [2.4, 3.0, 6.6, 10.2, 13.4][lvl];
+        const hornRy = [6.0, 7.0, 10.5, 13.8, 16.8][lvl];
+        const hipCol = colFor(lvl);
+
+        // Coordenadas relativas ao centro do hipocampo
+        const hx = isRightPatient ? 82 : 162;
+        const hy = 96;
+        const hornX = hx + dir * (hipRx + hornRx * 0.55 + 1.5);
+        const hornY = hy - 3;
+        const chorY = hy - hipRy - chorRy * 0.55 - 1;
+
+        // Contorno do lobo temporal (substancia branca + cortex T1)
+        const lobePath = isRightPatient
+          ? 'M94,54 C74,46 42,46 24,62 C12,76 14,116 32,132 C50,144 82,144 96,130 C98,118 94,108 86,108 L64,108 C56,108 54,84 68,76 C80,70 92,70 96,64 Z'
+          : 'M150,54 C170,46 202,46 220,62 C232,76 230,116 212,132 C194,144 162,144 148,130 C146,118 150,108 158,108 L180,108 C188,108 190,84 176,76 C164,70 152,70 148,64 Z';
+
+        // Giro para-hipocampal (abaixo do hipocampo)
+        const phg = `<ellipse cx="${hx - dir * 3}" cy="122" rx="18" ry="11" fill="#475569" stroke="#64748b" stroke-width="0.9"/>`;
+
+        // Fissura coroideia (liquor escuro T1 acima do hipocampo)
+        const chor = `<ellipse cx="${hx}" cy="${chorY.toFixed(1)}" rx="${(hipRx + 4).toFixed(1)}" ry="${chorRy.toFixed(1)}" fill="#04070e" stroke="#38bdf8" stroke-width="${lvl >= 1 ? 1.4 : 0.9}"/>`;
+
+        // Corno temporal (liquor escuro T1 lateral ao hipocampo)
+        const horn = `<ellipse cx="${hornX.toFixed(1)}" cy="${hornY.toFixed(1)}" rx="${hornRx.toFixed(1)}" ry="${hornRy.toFixed(1)}" fill="#04070e" stroke="#f59e0b" stroke-width="${lvl >= 2 ? 1.5 : 0.9}"/>`;
+
+        // Hipocampo + caliper vertical de altura
+        const hip = `<ellipse cx="${hx}" cy="${hy}" rx="${hipRx.toFixed(1)}" ry="${hipRy.toFixed(1)}" fill="#64748b" stroke="${hipCol}" stroke-width="2"/>`;
+        const caliper = `<line x1="${hx}" y1="${(hy - hipRy + 1).toFixed(1)}" x2="${hx}" y2="${(hy + hipRy - 1).toFixed(1)}" stroke="${hipCol}" stroke-width="1.4" stroke-dasharray="2 1"/>`;
+
+        return `
+          <path d="${lobePath}" fill="#334155" stroke="#64748b" stroke-width="1.3"/>
+          ${phg}
+          ${chor}
+          ${horn}
+          ${hip}
+          ${caliper}
+        `;
+      }
+
+      const body = `
+        <!-- Hemisferios superiores (contexto coronal T1) -->
+        <path d="M22,52 C30,22 76,16 122,18 C168,16 214,22 222,52 L198,54 C172,44 150,46 144,54 L100,54 C94,46 72,44 46,54 Z" fill="#2b374b" stroke="#475569" stroke-width="1.1"/>
+        <!-- Cisternas perimesencefalicas (liquor escuro T1) -->
+        <rect x="86" y="48" width="72" height="96" fill="#04070e"/>
+        <!-- Tronco Cerebral / Ponte no centro (ancora anatomica) -->
+        <path d="M104,46 L140,46 L146,72 C148,104 146,126 138,144 L106,144 C98,126 96,104 98,72 Z" fill="#526075" stroke="#94a3b8" stroke-width="1.3"/>
+        <text x="122" y="102" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-family="monospace" font-weight="bold">PONTE</text>
+        <!-- Lobos Temporais Mediais (D e E) -->
+        ${drawTemporalSide(gRight, true)}
+        ${drawTemporalSide(gLeft, false)}
+        <!-- Convencao Radiologica D / E -->
+        <text x="14" y="34" fill="#94a3b8" font-size="8.5" font-family="monospace" font-weight="bold">D</text>
+        <text x="224" y="34" fill="#94a3b8" font-size="8.5" font-family="monospace" font-weight="bold">E</text>
+        <!-- Legenda de cores no rodape do viewport -->
+        <text x="122" y="159" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">
+          <tspan fill="#38bdf8">■ Fiss. Coroideia</tspan>  <tspan fill="#fbbf24">■ Corno Temp.</tspan>  <tspan fill="${colFor(g)}">■ Hipocampo</tspan>
+        </text>
+      `;
+
+      const ch = [
+        `MTA: <b>Grau ${g}/4</b>`,
+        `Fissura: <b>${g === 0 ? 'Normal' : (g === 1 ? 'Alarg. leve' : 'Alargada')}</b>`,
+        `Corno Temp.: <b>${g <= 1 ? 'Normal' : (g === 2 ? 'Leve' : 'Alargado')}</b>`,
+        `Hipocampo: <b>${g <= 1 ? 'Preservado' : (g === 2 ? '↓ Discreta' : (g === 3 ? '↓ Moderada' : '↓ Acentuada'))}</b>`
+      ];
+
+      const steps = [
+        '<strong>Plano:</strong> RM Coronal T1 perpendicular ao eixo do tronco cerebral, passando pela <strong>ponte anterior</strong>.',
+        '<strong>Progressão:</strong> <b>1</b> = só fissura coroideia (azul); <b>2</b> = abre corno temporal (âmbar) + leve ↓ hipocampo; <b>3–4</b> = atrofia hipocampal moderada a acentuada.'
+      ];
+
+      paintSectionGuide('mtaPreview', `RM CORONAL T1 · MTA ${g}/4`, body, ch, steps);
+    }
+
+    const _origPedNeuroGuides = typeof renderPedNeuroGuides === 'function' ? renderPedNeuroGuides : null;
+    window.renderPedNeuroGuides = function() {
+      if (_origPedNeuroGuides) _origPedNeuroGuides();
+      renderIntuitiveMtaGuide();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(renderIntuitiveMtaGuide, 220);
+    });
+
     // Registro do Service Worker para funcionamento offline (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
