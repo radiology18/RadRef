@@ -1186,6 +1186,18 @@
       #sec-msk .usg-preview-wrap { flex-direction: column; }
       #sec-msk .usg-screen { width: 100% !important; height: 176px !important; }
     }
+    /* === ESQUEMAS "ONDE E COMO MEDIR" EM TODAS AS SEÇÕES === */
+    .usg-preview-wrap.has-guide { align-items: stretch; gap: 14px; }
+    .usg-preview-wrap.has-guide .usg-screen {
+      width: 244px !important;
+      height: 168px !important;
+      flex-shrink: 0;
+    }
+    .usg-preview-wrap.has-guide .usg-screen svg { min-height: 168px !important; }
+    @media (max-width: 640px) {
+      .usg-preview-wrap.has-guide { flex-direction: column; }
+      .usg-preview-wrap.has-guide .usg-screen { width: 100% !important; height: 176px !important; }
+    }
   </style>
 </head>
 <body>
@@ -14498,6 +14510,551 @@
       if (typeof calcMskSpine === 'function') calcMskSpine();
       if (typeof initOrtClass === 'function') initOrtClass();
       renderAllMskGuides();
+    });
+
+    /* ==========================================================================
+       REVISÃO DE ESQUEMAS "ONDE E COMO MEDIR" (OMBRO + NEURO + TÓRAX + GERAL/ABD)
+       ========================================================================== */
+    let toraxGuideTab = 'apao';
+
+    function setToraxGuideTab(tab, evt) {
+      if (evt) evt.stopPropagation();
+      toraxGuideTab = tab;
+      document.querySelectorAll('.msk-stab[data-group="toraxIdx"]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      renderCrossSectionGuides();
+    }
+
+    function paintSectionGuide(prefix, modLabel, bodySvg, chips, steps, tabsHtml) {
+      const svgBox = document.getElementById(prefix + 'Svg');
+      const chipsBox = document.getElementById(prefix + 'Chips');
+      if (!svgBox) return;
+
+      const wrap = svgBox.closest('.usg-preview-wrap');
+      if (wrap) wrap.classList.add('has-guide');
+
+      const legend = svgBox.parentElement?.querySelector('.usg-legend');
+      if (legend) {
+        if (tabsHtml && !legend.querySelector('.msk-scheme-tabs')) {
+          const title = legend.querySelector('.usg-legend-title');
+          if (title) title.insertAdjacentHTML('afterend', tabsHtml);
+        }
+        let ul = legend.querySelector('.msk-howto');
+        if (!ul) {
+          ul = document.createElement('ul');
+          ul.className = 'msk-howto';
+          legend.appendChild(ul);
+        }
+        ul.innerHTML = (steps || []).map(s => `<li>${s}</li>`).join('');
+      }
+
+      svgBox.innerHTML = `<svg viewBox="0 0 244 168" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gbg_${prefix}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1322"/><stop offset="100%" stop-color="#03060c"/>
+          </linearGradient>
+          <linearGradient id="gbn_${prefix}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#cbd5e1"/><stop offset="25%" stop-color="#475569"/>
+            <stop offset="75%" stop-color="#475569"/><stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+        </defs>
+        <rect width="244" height="168" fill="url(#gbg_${prefix})"/>
+        ${bodySvg}
+        <g stroke="#475569" stroke-width="0.7" opacity="0.55">
+          <line x1="236" y1="24" x2="240" y2="24"/><line x1="237" y1="52" x2="240" y2="52"/>
+          <line x1="236" y1="80" x2="240" y2="80"/><line x1="237" y1="108" x2="240" y2="108"/>
+          <line x1="236" y1="136" x2="240" y2="136"/>
+        </g>
+        <text x="8" y="14" fill="#64748b" font-size="8" font-family="monospace" font-weight="700">${modLabel}</text>
+      </svg>`;
+
+      if (chipsBox) chipsBox.innerHTML = (chips || []).map(c => `<span class="usg-chip">${c}</span>`).join('');
+    }
+
+    function renderImprovedShoulderGuide() {
+      if (!document.getElementById('mskShoulderSvg')) return;
+      const tab = (typeof mskSchemeState !== 'undefined' && mskSchemeState.shoulder) ? mskSchemeState.shoulder : 'gt';
+
+      if (tab === 'gt') {
+        const D = num('shD'), d = num('shLoss') || 0;
+        const gt = (Number.isFinite(D) && D > 0) ? (0.83 * D - d) : NaN;
+        paintMskViewport('mskShoulder', 'TC/RM · GLENOIDE EN FACE', `
+          <!-- Orientacao -->
+          <text x="22" y="94" fill="#64748b" font-size="7.5" font-family="monospace">POST</text>
+          <text x="196" y="94" fill="#64748b" font-size="7.5" font-family="monospace">ANT</text>
+          <!-- Glenoide em forma de pera (com perda ossea anterior) -->
+          <path d="M114,28 C128,28 136,42 140,58 L140,126 C130,136 116,140 102,136 C80,130 72,110 74,90 C76,72 86,58 94,48 C100,36 106,28 114,28 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.6"/>
+          <!-- Area de perda ossea anterior (d) em vermelho -->
+          <path d="M140,62 A42,42 0 0,1 140,126 Z" fill="#ef4444" fill-opacity="0.32" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <!-- Circulo perfeito nos 2/3 inferiores -->
+          <circle cx="116" cy="94" r="42" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <!-- Linha D (diametro total) -->
+          <line x1="74" y1="94" x2="158" y2="94" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="74" cy="94" r="2.6" fill="#38bdf8"/><circle cx="158" cy="94" r="2.6" fill="#38bdf8"/>
+          <text x="108" y="88" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="bold">D</text>
+          <!-- Linha d (perda anterior) -->
+          <line x1="140" y1="108" x2="158" y2="108" stroke="#ef4444" stroke-width="2.4"/>
+          <text x="149" y="120" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-family="monospace" font-weight="bold">d</text>
+          <!-- Barra GT resultante -->
+          <line x1="88" y1="148" x2="140" y2="148" stroke="#10b981" stroke-width="2.6"/>
+          <text x="114" y="160" text-anchor="middle" fill="#34d399" font-size="8" font-family="monospace" font-weight="bold">GT = 0,83D − d</text>
+        `, [
+          `D: <b>${Number.isFinite(D) ? fmt(D,1)+' mm' : 'círculo'}</b>`,
+          `Perda d: <b>${fmt(d,1)} mm</b>`,
+          `GT: <b>${Number.isFinite(gt) ? fmt(gt,1)+' mm' : '0,83D − d'}</b>`
+        ], [
+          '<strong>D (azul):</strong> diâmetro do círculo perfeito ajustado aos 2/3 inferiores da glenoide (corte sagital oblíquo <em>en face</em>).',
+          '<strong>d (vermelho):</strong> largura da perda óssea na borda anterior. Se o intervalo de Hill-Sachs (HSI) for <strong>&gt; GT</strong> → lesão <strong>Off-track</strong>.'
+        ]);
+      } else {
+        paintMskViewport('mskShoulder', 'RM CORONAL · PATTE (1–3)', `
+          <!-- Acromio -->
+          <path d="M98,26 L166,22 L170,34 L104,38 Z" fill="url(#bn_mskShoulder)" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="136" y="19" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">ACRÔMIO</text>
+          <!-- Glenoide / Escapula -->
+          <path d="M40,68 L94,76 L94,122 L40,136 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.4"/>
+          <text x="64" y="108" text-anchor="middle" fill="#cbd5e1" font-size="7" font-family="monospace">GLEN.</text>
+          <!-- Cabeca Umeral + Tuberculo Maior -->
+          <path d="M114,96 C114,68 158,64 176,78 L186,92 L182,150 L124,150 Z" fill="url(#bn_mskShoulder)" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="150" y="114" text-anchor="middle" fill="#e2e8f0" font-size="7" font-family="monospace">ÚMERO</text>
+          <!-- Ventre e Tendao do Supraespinal -->
+          <path d="M36,56 Q72,44 102,52 L174,74" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+          <!-- Linhas verticais das 3 zonas de Patte -->
+          <line x1="174" y1="42" x2="174" y2="88" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <line x1="142" y1="42" x2="142" y2="88" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <line x1="98" y1="42" x2="98" y2="88" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="174" y="50" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="monospace" font-weight="bold">P1</text>
+          <text x="142" y="50" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace" font-weight="bold">P2</text>
+          <text x="98" y="50" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-family="monospace" font-weight="bold">P3</text>
+        `, ['P1: <b>Tubérculo</b>', 'P2: <b>Cabeça</b>', 'P3: <b>Glenoide</b>'], [
+          'Avaliar no plano <strong>coronal oblíquo</strong> (RM) a posição do coto proximal do tendão do supraespinal.',
+          '<strong>P1 (verde):</strong> próximo ao tubérculo maior; <strong>P2 (âmbar):</strong> sobre a cabeça umeral; <strong>P3 (vermelho):</strong> retraído ao nível da glenoide.'
+        ]);
+      }
+    }
+
+    function renderCrossSectionGuides() {
+      // 1. NASCET (Neuro)
+      if (document.getElementById('nasPreviewSvg')) {
+        const est = num('nasEst'), dist = num('nasDist');
+        paintSectionGuide('nasPreview', 'ANGIOTC/RM · NASCET', `
+          <!-- ACC -->
+          <path d="M98,154 L98,108 L128,108 L128,154" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+          <!-- ACE (esquerda) -->
+          <path d="M98,108 L70,22 L90,22 L110,98" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+          <!-- ACI (direita) com bulbo e paredes paralelas distais -->
+          <path d="M116,98 C122,90 144,86 144,74 C144,62 138,54 138,22 L158,22 C158,54 166,64 166,76 C166,92 142,102 128,108" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+          <!-- Placa aterosclerotica causando estenose -->
+          <path d="M142,84 C156,82 162,72 156,64 C148,66 142,74 142,84 Z" fill="#475569" stroke="#f59e0b" stroke-width="1.2"/>
+          <!-- Caliper D_est (vermelho) -->
+          <line x1="138" y1="74" x2="146" y2="74" stroke="#ef4444" stroke-width="2.6"/>
+          <text x="174" y="77" fill="#fca5a5" font-size="8.5" font-family="monospace" font-weight="bold">D_est</text>
+          <!-- Caliper D_dist (azul) -->
+          <line x1="138" y1="34" x2="158" y2="34" stroke="#38bdf8" stroke-width="2.4"/>
+          <text x="174" y="37" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="bold">D_dist</text>
+          <text x="66" y="42" fill="#64748b" font-size="7.5" font-family="monospace">ACE</text>
+          <text x="113" y="142" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="monospace">ACC</text>
+        `, [
+          `D_est: <b>${Number.isFinite(est) ? fmt(est,1)+' mm' : 'menor luz'}</b>`,
+          `D_dist: <b>${Number.isFinite(dist) ? fmt(dist,1)+' mm' : 'ACI distal'}</b>`
+        ], [
+          '<strong>D_est (vermelho):</strong> menor diâmetro luminal residual no ponto de maior estenose.',
+          '<strong>D_dist (azul):</strong> diâmetro normal da ACI distal acima do bulbo, onde as paredes voltam a ficar paralelas.'
+        ]);
+      }
+
+      // 2. Índice de Evans (Neuro)
+      if (document.getElementById('evPreviewSvg')) {
+        const f = num('evFront'), b = num('evBip');
+        paintSectionGuide('evPreview', 'TC/RM AXIAL · EVANS', `
+          <!-- Crânio (tábua interna) -->
+          <ellipse cx="122" cy="86" rx="72" ry="62" fill="#1e293b" stroke="#e2e8f0" stroke-width="3"/>
+          <!-- Linha media -->
+          <line x1="122" y1="26" x2="122" y2="146" stroke="#475569" stroke-width="1"/>
+          <!-- Cornos frontais dos ventriculos laterais -->
+          <path d="M120,76 C112,72 102,56 96,48 C92,54 96,74 114,82 Z" fill="#03060c" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M124,76 C132,72 142,56 148,48 C152,54 148,74 130,82 Z" fill="#03060c" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Caliper A (cornos frontais) -->
+          <line x1="95" y1="52" x2="149" y2="52" stroke="#f59e0b" stroke-width="2.4"/>
+          <circle cx="95" cy="52" r="2.6" fill="#f59e0b"/><circle cx="149" cy="52" r="2.6" fill="#f59e0b"/>
+          <text x="122" y="44" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace" font-weight="bold">A (Cornos)</text>
+          <!-- Caliper B (biparietal interno) -->
+          <line x1="52" y1="94" x2="192" y2="94" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <circle cx="52" cy="94" r="2.6" fill="#38bdf8"/><circle cx="192" cy="94" r="2.6" fill="#38bdf8"/>
+          <text x="122" y="108" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="bold">B (Biparietal Interno)</text>
+        `, [
+          `A: <b>${Number.isFinite(f) ? fmt(f,1)+' mm' : 'Cornos'}</b>`,
+          `B: <b>${Number.isFinite(b) ? fmt(b,1)+' mm' : 'Biparietal'}</b>`,
+          'Normal: <b>≤ 0,30</b>'
+        ], [
+          '<strong>A (âmbar):</strong> maior largura entre as bordas externas dos cornos frontais (corte axial no nível do forame de Monro).',
+          '<strong>B (azul):</strong> maior diâmetro biparietal medido entre as tábuas ósseas <strong>internas</strong> no mesmo corte.'
+        ]);
+      }
+
+      // 3. Hematoma ABC/2 (Neuro)
+      if (document.getElementById('abcPreviewSvg')) {
+        paintSectionGuide('abcPreview', 'TC CRÂNIO · ABC/2', `
+          <ellipse cx="122" cy="86" rx="70" ry="60" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.6"/>
+          <line x1="122" y1="28" x2="122" y2="144" stroke="#475569" stroke-width="1"/>
+          <!-- Hematoma hiperdenso -->
+          <ellipse cx="150" cy="84" rx="22" ry="30" transform="rotate(-18 150 84)" fill="#f8fafc" stroke="#ef4444" stroke-width="1.5"/>
+          <!-- Eixo A -->
+          <line x1="141" y1="55" x2="159" y2="113" stroke="#ef4444" stroke-width="2.2"/>
+          <text x="172" y="60" fill="#fca5a5" font-size="8.5" font-family="monospace" font-weight="bold">A</text>
+          <!-- Eixo B (90 graus) -->
+          <line x1="129" y1="90" x2="171" y2="78" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="176" y="88" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="bold">B (90°)</text>
+          <text x="86" y="88" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace">C = cortes × esp.</text>
+        `, ['Fórmula: <b>(A × B × C) ÷ 2</b>', 'Alto risco: <b>≥ 30 mL</b>'], [
+          '<strong>A (vermelho) e B (azul):</strong> maior diâmetro do hematoma e maior perpendicular (90°) no corte de maior área.',
+          '<strong>C (altura):</strong> soma dos cortes (área &gt; 75% = 1; 25–75% = 0,5; &lt; 25% = 0) × espessura do corte em cm.'
+        ]);
+      }
+
+      // 4. Tórax: AP/Ao & ICT (com abas internas)
+      if (document.getElementById('toraxIdxPreviewSvg')) {
+        const tabsHtml = `<div class="msk-scheme-tabs">
+          <button type="button" class="msk-stab ${toraxGuideTab === 'apao' ? 'active' : ''}" data-group="toraxIdx" data-tab="apao" onclick="setToraxGuideTab('apao',event)">AP / Aorta (TC)</button>
+          <button type="button" class="msk-stab ${toraxGuideTab === 'ict' ? 'active' : ''}" data-group="toraxIdx" data-tab="ict" onclick="setToraxGuideTab('ict',event)">ICT (RX PA)</button>
+        </div>`;
+
+        if (toraxGuideTab === 'apao') {
+          paintSectionGuide('toraxIdxPreview', 'TC AXIAL · TRONCO AP / AO', `
+            <ellipse cx="122" cy="86" rx="82" ry="56" fill="#0a0f1a" stroke="#334155" stroke-width="1.4"/>
+            <!-- Aorta Ascendente -->
+            <circle cx="114" cy="78" r="20" fill="#475569" stroke="#38bdf8" stroke-width="1.8"/>
+            <line x1="94" y1="78" x2="134" y2="78" stroke="#38bdf8" stroke-width="2"/>
+            <text x="114" y="68" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">Ao</text>
+            <!-- Tronco da Arteria Pulmonar + Bifurcacao -->
+            <path d="M138,76 L176,58 M138,76 L168,100" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="144" cy="82" r="18" fill="#64748b" stroke="#f59e0b" stroke-width="1.8"/>
+            <line x1="130" y1="92" x2="158" y2="72" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="148" y="114" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">Tronco AP</text>
+          `, ['Normal: <b>AP/Ao ≤ 1,0</b>', 'AP: <b>≤ 29 mm (H) / ≤ 27 mm (M)</b>'], [
+            'Medir no corte axial no nível da <strong>bifurcação da artéria pulmonar</strong>.',
+            '<strong>AP (âmbar):</strong> perpendicular ao eixo do tronco da AP; <strong>Ao (azul):</strong> maior diâmetro da aorta ascendente no mesmo corte.'
+          ], tabsHtml);
+        } else {
+          paintSectionGuide('toraxIdxPreview', 'RX PA · ICT', `
+            <path d="M46,34 C76,20 168,20 198,34 L208,136 C172,126 144,126 122,134 C100,126 72,126 36,136 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+            <line x1="122" y1="22" x2="122" y2="148" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <!-- Silhueta cardiaca -->
+            <path d="M104,70 C90,78 90,114 106,124 C126,130 154,128 162,114 C166,96 150,74 134,68 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1.4"/>
+            <!-- A e B -->
+            <line x1="94" y1="94" x2="122" y2="94" stroke="#f59e0b" stroke-width="2.2"/>
+            <line x1="122" y1="106" x2="162" y2="106" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="108" y="88" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">A</text>
+            <text x="142" y="100" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">B</text>
+            <!-- C (diametro toracico interno) -->
+            <line x1="40" y1="126" x2="204" y2="126" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 2"/>
+            <text x="122" y="144" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">C (Diâm. Torácico Interno)</text>
+          `, ['Fórmula: <b>(A + B) ÷ C</b>', 'Normal: <b>≤ 0,50 (PA)</b>'], [
+            '<strong>A + B (âmbar):</strong> maior distância da linha média até as bordas cardíacas direita e esquerda.',
+            '<strong>C (azul):</strong> maior diâmetro transverso interno da caixa torácica (apenas em incidência PA ortostática).'
+          ], tabsHtml);
+        }
+      }
+
+      // 5. Tórax: Índice de Haller
+      if (document.getElementById('hallerPreviewSvg')) {
+        paintSectionGuide('hallerPreview', 'TC AXIAL · HALLER', `
+          <!-- Caixa toracica com depressao esternal -->
+          <path d="M40,86 C40,42 86,36 122,66 C158,36 204,42 204,86 C204,132 162,142 122,134 C82,142 40,132 40,86 Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Corpo vertebral -->
+          <rect x="110" y="110" width="24" height="22" rx="4" fill="#64748b" stroke="#e2e8f0" stroke-width="1.3"/>
+          <!-- Transverso T -->
+          <line x1="44" y1="88" x2="200" y2="88" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <text x="74" y="82" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="bold">Transverso (T)</text>
+          <!-- Menor AP -->
+          <line x1="122" y1="66" x2="122" y2="110" stroke="#ef4444" stroke-width="2.6"/>
+          <text x="132" y="92" fill="#fca5a5" font-size="8.5" font-family="monospace" font-weight="bold">AP</text>
+        `, ['Fórmula: <b>T ÷ AP</b>', 'Cirúrgico: <b>&gt; 3,25</b>'], [
+          'Escolher o corte axial no nível de <strong>maior depressão do esterno</strong>.',
+          '<strong>T (azul):</strong> maior diâmetro transverso interno das costelas; <strong>AP (vermelho):</strong> menor distância da face posterior do esterno à anterior da vértebra.'
+        ]);
+      }
+
+      // 6. Geral: Volume Elipsoide (2 planos ortogonais)
+      if (document.getElementById('elipPreviewSvg')) {
+        paintSectionGuide('elipPreview', 'SAGITAL (L×A) · AXIAL (P)', `
+          <!-- Plano Sagital -->
+          <rect x="8" y="22" width="108" height="122" rx="6" fill="#090f1a" stroke="#1e293b"/>
+          <ellipse cx="62" cy="82" rx="38" ry="24" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="24" y1="82" x2="100" y2="82" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="62" y1="58" x2="62" y2="106" stroke="#f59e0b" stroke-width="2"/>
+          <text x="62" y="48" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">L (Long.)</text>
+          <text x="76" y="74" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">A</text>
+          <text x="62" y="136" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">PLANO SAGITAL</text>
+
+          <!-- Plano Axial -->
+          <rect x="124" y="22" width="108" height="122" rx="6" fill="#090f1a" stroke="#1e293b"/>
+          <ellipse cx="178" cy="82" rx="34" ry="26" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="144" y1="82" x2="212" y2="82" stroke="#10b981" stroke-width="2.2"/>
+          <text x="178" y="48" text-anchor="middle" fill="#34d399" font-size="8" font-family="monospace" font-weight="bold">P (Transv.)</text>
+          <text x="178" y="136" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">PLANO AXIAL</text>
+        `, ['Eixos ortogonais: <b>L × A × P</b>'], [
+          '<strong>Sagital:</strong> medir o maior eixo longitudinal (<strong>L</strong>) e o anteroposterior perpendicular (<strong>A</strong>).',
+          '<strong>Axial/Transverso:</strong> medir a maior largura látero-lateral (<strong>P</strong>).'
+        ]);
+      }
+
+      // 7. Abdome: Washout Adrenal (ROI correto)
+      if (document.getElementById('washPreviewSvg')) {
+        paintSectionGuide('washPreview', 'TC · ROI ADRENAL (3 FASES)', `
+          <!-- Rim / Adrenal -->
+          <path d="M56,110 C42,84 52,48 76,46 C94,46 96,74 88,92 C82,108 66,120 56,110 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="118" cy="76" r="28" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
+          <!-- ROI circular central (1/2 a 2/3) -->
+          <circle cx="118" cy="76" r="18" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="118" y="79" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">ROI 2/3</text>
+          <!-- Fases -->
+          <text x="174" y="56" fill="#94a3b8" font-size="7.5" font-family="monospace">1. Pré (≤10 UH)</text>
+          <text x="174" y="78" fill="#fbbf24" font-size="7.5" font-family="monospace">2. Portal 60–70s</text>
+          <text x="174" y="100" fill="#34d399" font-size="7.5" font-family="monospace">3. Tardia 15 min</text>
+        `, ['ROI: <b>1/2 a 2/3 da lesão</b>', 'Evitar: <b>bordas / necrose</b>'], [
+          'Posicionar ROI circular cobrindo <strong>1/2 a 2/3 da área</strong> do nódulo no mesmo nível nas 3 fases (evitando volume parcial nas bordas).',
+          'Se atenuação <strong>Pré ≤ 10 UH</strong>, o diagnóstico de adenoma rico em lipídios já está fechado.'
+        ]);
+      }
+    }
+
+    // Conecta os novos guias aos motores de renderizacao existentes
+    const _origMskGuides = typeof renderAllMskGuides === 'function' ? renderAllMskGuides : null;
+    window.renderAllMskGuides = function() {
+      if (_origMskGuides) _origMskGuides();
+      renderImprovedShoulderGuide();
+    };
+
+    const _origAllPreviewsV3 = typeof renderAllScorePreviews === 'function' ? renderAllScorePreviews : null;
+    window.renderAllScorePreviews = function() {
+      if (_origAllPreviewsV3) _origAllPreviewsV3();
+      renderImprovedShoulderGuide();
+      renderCrossSectionGuides();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        renderImprovedShoulderGuide();
+        renderCrossSectionGuides();
+      }, 150);
+    });
+
+    /* ==========================================================================
+       ESQUEMAS PACS DETALHADOS: GRAF (DDQ), PILORO (EHP), MTA & FAZEKAS
+       ========================================================================== */
+    let pilGuideTab = 'long';
+
+    function setPilGuideTab(tab, evt) {
+      if (evt) evt.stopPropagation();
+      pilGuideTab = tab;
+      document.querySelectorAll('.msk-stab[data-group="pilGuide"]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      renderPedNeuroGuides();
+    }
+
+    function renderPedNeuroGuides() {
+      if (typeof paintSectionGuide !== 'function') return;
+
+      // 1. DDQ — MÉTODO DE GRAF (USG CORONAL PADRÃO)
+      if (document.getElementById('grafPreviewSvg')) {
+        const a = num('grafAlfa'), b = num('grafBeta');
+        const alfa = Number.isFinite(a) && a > 0 ? a : 62;
+        const beta = Number.isFinite(b) && b > 0 ? b : 52;
+        const colA = alfa >= 60 ? '#10b981' : (alfa >= 50 ? '#f59e0b' : '#ef4444');
+        const radA = ((90 - Math.min(85, Math.max(25, alfa))) * Math.PI) / 180;
+        const ax = 132 - Math.cos(radA) * 58, ay = 82 + Math.sin(radA) * 58;
+        const radB = ((Math.min(100, Math.max(30, beta))) * Math.PI) / 180;
+        const bx = 132 + Math.sin(radB) * 48, by = 82 - Math.cos(radB) * 48;
+        const shift = alfa < 43 ? -18 : (alfa < 50 ? -9 : 0);
+
+        paintSectionGuide('grafPreview', 'USG CORONAL · GRAF', `
+          <!-- Cone USG -->
+          <path d="M18,16 L226,16 L236,158 L8,158 Z" fill="#0d1626" opacity="0.7"/>
+          <!-- Cabeca femoral cartilaginosa + nucleo ossificacao -->
+          <circle cx="${96 + shift}" cy="100" r="28" fill="#172033" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="${96 + shift}" cy="100" r="6" fill="#cbd5e1" opacity="0.65"/>
+          <text x="${96 + shift}" y="140" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="monospace">CABEÇA FEMORAL</text>
+          <!-- Asa do ilio (reta vertical hiperecogenica) -->
+          <line x1="132" y1="22" x2="132" y2="82" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          <!-- Linha de Base (azul tracejada) -->
+          <line x1="132" y1="20" x2="132" y2="150" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <!-- Linha do Teto Osseo (Alfa) -->
+          <line x1="132" y1="82" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${colA}" stroke-width="2.6"/>
+          <circle cx="132" cy="82" r="3" fill="#f8fafc"/>
+          <!-- Labrum + Linha do Teto Cartilaginoso (Beta) -->
+          <polygon points="${(bx-4).toFixed(1)},${(by-3).toFixed(1)} ${(bx+5).toFixed(1)},${(by+2).toFixed(1)} ${(bx-2).toFixed(1)},${(by+6).toFixed(1)}" fill="#fbbf24"/>
+          <line x1="132" y1="82" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+          <!-- Rotulos -->
+          <text x="142" y="34" fill="#7dd3fc" font-size="7.5" font-family="monospace" font-weight="bold">Ílio (Base)</text>
+          <text x="16" y="36" fill="${colA}" font-size="9" font-family="monospace" font-weight="bold">α = ${Number.isFinite(a) ? a + '°' : 'ref 62°'}</text>
+          <text x="16" y="49" fill="#fbbf24" font-size="9" font-family="monospace">β = ${Number.isFinite(b) ? b + '°' : 'ref 52°'}</text>
+          <text x="${(bx+7).toFixed(1)}" y="${(by+4).toFixed(1)}" fill="#fbbf24" font-size="7" font-family="monospace">Labrum</text>
+        `, [
+          `α: <b>${Number.isFinite(a) ? a + '°' : '≥ 60° (normal)'}</b>`,
+          `β: <b>${Number.isFinite(b) ? b + '°' : '≤ 55° (Ia)'}</b>`
+        ], [
+          '<strong>Plano padrão:</strong> asa do ílio reta/paralela ao transdutor + borda inferior do ílio + labrum acetabular visíveis.',
+          '<strong>α (teto ósseo):</strong> entre a linha de base (azul) e a tangente do teto ósseo (verde/vermelha). <strong>β (cartilagem):</strong> entre a base e a linha até o centro do labrum (âmbar).'
+        ]);
+      }
+
+      // 2. ESTENOSE HIPERTRÓFICA DO PILORO — EHP (LONGITUDINAL & TRANSVERSO)
+      if (document.getElementById('pilPreviewSvg')) {
+        const m = num('pilMusc'), c = num('pilComp'), d = num('pilDiam');
+        const tabsHtml = `<div class="msk-scheme-tabs">
+          <button type="button" class="msk-stab ${pilGuideTab === 'long' ? 'active' : ''}" data-group="pilGuide" data-tab="long" onclick="setPilGuideTab('long',event)">Longitudinal (Canal/Músculo)</button>
+          <button type="button" class="msk-stab ${pilGuideTab === 'trans' ? 'active' : ''}" data-group="pilGuide" data-tab="trans" onclick="setPilGuideTab('trans',event)">Transverso (Sinal do Alvo)</button>
+        </div>`;
+
+        if (pilGuideTab === 'long') {
+          paintSectionGuide('pilPreview', 'USG · PILORO LONGITUDINAL', `
+            <!-- Antro gastrico (esquerda) e Duodeno (direita) -->
+            <ellipse cx="38" cy="84" rx="26" ry="34" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
+            <text x="38" y="87" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">ANTRO</text>
+            <ellipse cx="206" cy="84" rx="20" ry="24" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
+            <text x="206" y="87" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">DUOD.</text>
+            <!-- Canal pilorico alongado: camadas musculares hipoecoicas + mucosa ecogenica -->
+            <rect x="58" y="54" width="128" height="60" rx="16" fill="#0b101d" stroke="#cbd5e1" stroke-width="1.4"/>
+            <rect x="62" y="57" width="120" height="16" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.9"/>
+            <rect x="62" y="95" width="120" height="16" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.9"/>
+            <rect x="62" y="75" width="120" height="18" rx="4" fill="#64748b" opacity="0.55"/>
+            <line x1="64" y1="84" x2="180" y2="84" stroke="#f8fafc" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <!-- Caliper Espessura Muscular Unica (azul) -->
+            <line x1="122" y1="56" x2="122" y2="73" stroke="#38bdf8" stroke-width="2.4"/>
+            <circle cx="122" cy="56" r="2.4" fill="#38bdf8"/><circle cx="122" cy="73" r="2.4" fill="#38bdf8"/>
+            <text x="122" y="44" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">Músculo ≥ 3 mm</text>
+            <!-- Caliper Comprimento do Canal (ambar) -->
+            <line x1="60" y1="128" x2="184" y2="128" stroke="#f59e0b" stroke-width="2.4"/>
+            <circle cx="60" cy="128" r="2.4" fill="#f59e0b"/><circle cx="184" cy="128" r="2.4" fill="#f59e0b"/>
+            <text x="122" y="144" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">Canal ≥ 15–17 mm</text>
+          `, [
+            `Músculo: <b>${Number.isFinite(m) ? fmt(m,1)+' mm' : '≥ 3,0 mm'}</b>`,
+            `Canal: <b>${Number.isFinite(c) ? fmt(c,1)+' mm' : '≥ 15 mm'}</b>`
+          ], [
+            '<strong>Espessura muscular (azul):</strong> medir apenas <strong>uma única parede</strong> hipoecoica (serosa à submucosa) no corte longitudinal.',
+            '<strong>Comprimento (âmbar):</strong> da base do bulbo duodenal até o antro gástrico; confirmar ausência de abertura à passagem gástrica.'
+          ], tabsHtml);
+        } else {
+          paintSectionGuide('pilPreview', 'USG · PILORO TRANSVERSO (ALVO)', `
+            <!-- Sinal do Alvo / Donut -->
+            <circle cx="122" cy="84" r="44" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+            <circle cx="122" cy="84" r="22" fill="#94a3b8" opacity="0.65" stroke="#e2e8f0" stroke-width="1.2"/>
+            <circle cx="122" cy="84" r="6" fill="#03060c"/>
+            <!-- Caliper musculo unico -->
+            <line x1="122" y1="40" x2="122" y2="62" stroke="#38bdf8" stroke-width="2.4"/>
+            <text x="166" y="48" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="bold">Músculo</text>
+            <!-- Caliper diametro transverso -->
+            <line x1="78" y1="142" x2="166" y2="142" stroke="#f59e0b" stroke-width="2.2"/>
+            <circle cx="78" cy="142" r="2.4" fill="#f59e0b"/><circle cx="166" cy="142" r="2.4" fill="#f59e0b"/>
+            <text x="122" y="156" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="bold">Diâm. Transv. ≥ 14–15 mm</text>
+          `, [
+            `Transverso: <b>${Number.isFinite(d) ? fmt(d,1)+' mm' : '≥ 14 mm'}</b>`,
+            `Músculo: <b>${Number.isFinite(m) ? fmt(m,1)+' mm' : '≥ 3,0 mm'}</b>`
+          ], [
+            '<strong>Sinal do alvo (donut):</strong> anel muscular hipoecoico espessado circundando mucosa central ecogênica.',
+            'O diâmetro transverso total (serosa a serosa) geralmente excede <strong>14–15 mm</strong> na EHP.'
+          ], tabsHtml);
+        }
+      }
+
+      // 3. ESCALA MTA (SCHELTENS — CORONAL T1 HIPOCAMPO)
+      if (document.getElementById('mtaPreviewSvg')) {
+        const g = parseInt(document.getElementById('mtaGrade')?.value || '1', 10);
+        const chorH = [3, 8, 12, 16, 21][g];
+        const hornW = [4, 5, 11, 17, 24][g];
+        const hipRx = [26, 25, 22, 17, 12][g];
+        const hipRy = [17, 16, 13, 10, 7][g];
+        const colSt = g <= 1 ? '#10b981' : (g === 2 ? '#f59e0b' : '#ef4444');
+
+        paintSectionGuide('mtaPreview', `RM CORONAL T1 · MTA ${g}/4`, `
+          <!-- Lobo temporal medial (parenquima T1) -->
+          <path d="M26,34 C72,22 178,24 214,44 L214,142 C164,154 78,154 26,138 Z" fill="#334155" stroke="#64748b" stroke-width="1.3"/>
+          <!-- Cisterna ambiente (medial, esquerda) -->
+          <path d="M26,36 L68,48 L68,124 L26,136 Z" fill="#090d16"/>
+          <!-- Fissura Coroideia (escura em T1, acima do hipocampo) -->
+          <ellipse cx="114" cy="${68 - chorH/2}" rx="28" ry="${chorH}" fill="#050811" stroke="#38bdf8" stroke-width="1.3"/>
+          <!-- Corno Temporal do Ventriculo Lateral (lateral ao hipocampo) -->
+          <ellipse cx="${152 + hornW/3}" cy="92" rx="${hornW}" ry="${12 + g*3}" fill="#050811" stroke="#f59e0b" stroke-width="1.4"/>
+          <!-- Hipocampo (massa cinzenta diminuindo com o grau) -->
+          <ellipse cx="112" cy="96" rx="${hipRx}" ry="${hipRy}" fill="#64748b" stroke="${colSt}" stroke-width="2.2"/>
+          <!-- Rotulos anatomicos -->
+          <text x="114" y="38" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-family="monospace" font-weight="bold">Fissura Coroideia</text>
+          <text x="184" y="132" text-anchor="middle" fill="#fbbf24" font-size="7.5" font-family="monospace" font-weight="bold">Corno Temp.</text>
+          <text x="112" y="138" text-anchor="middle" fill="${colSt}" font-size="8" font-family="monospace" font-weight="bold">Hipocampo (MTA ${g})</text>
+        `, [
+          `MTA: <b>Grau ${g}/4</b>`,
+          `Fissura: <b>${g === 0 ? 'Normal' : 'Alargada'}</b>`,
+          `Corno Temp.: <b>${g <= 1 ? 'Normal' : 'Alargado'}</b>`
+        ], [
+          'Avaliar no plano <strong>coronal T1</strong> perpendicular ao tronco cerebral, no nível da ponte anterior.',
+          '<strong>MTA 1:</strong> só fissura coroideia (azul); <strong>MTA 2:</strong> + corno temporal (âmbar); <strong>MTA 3–4:</strong> perda moderada a acentuada da altura do hipocampo.'
+        ]);
+      }
+
+      // 4. ESCALA DE FAZEKAS (RM AXIAL FLAIR)
+      if (document.getElementById('fazPreviewSvg')) {
+        const pv = parseInt(document.getElementById('fazPeri')?.value || '1', 10);
+        const dwm = parseInt(document.getElementById('fazDeep')?.value || '1', 10);
+
+        // PV hiperintensidades (FLAIR brilhante ao redor dos ventriculos escuros)
+        let pvSvg = '';
+        if (pv === 1) {
+          pvSvg = `<path d="M104,48 Q110,41 116,48 M128,48 Q134,41 140,48 M100,122 Q108,129 116,122 M128,122 Q136,129 144,122" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>`;
+        } else if (pv === 2) {
+          pvSvg = `<ellipse cx="109" cy="84" rx="14" ry="42" fill="none" stroke="#f8fafc" stroke-width="5.5" opacity="0.88"/>
+                   <ellipse cx="135" cy="84" rx="14" ry="42" fill="none" stroke="#f8fafc" stroke-width="5.5" opacity="0.88"/>`;
+        } else if (pv === 3) {
+          pvSvg = `<path d="M84,48 C96,34 118,38 118,84 C118,128 96,136 82,120 C76,102 78,66 84,48 Z" fill="#f8fafc" opacity="0.72"/>
+                   <path d="M160,48 C148,34 126,38 126,84 C126,128 148,136 162,120 C168,102 166,66 160,48 Z" fill="#f8fafc" opacity="0.72"/>`;
+        }
+
+        // DWM hiperintensidades (substancia branca profunda lateral)
+        let dwmSvg = '';
+        if (dwm === 1) {
+          dwmSvg = `<circle cx="72" cy="64" r="3" fill="#f8fafc"/><circle cx="64" cy="96" r="2.6" fill="#f8fafc"/>
+                    <circle cx="172" cy="70" r="3" fill="#f8fafc"/><circle cx="178" cy="102" r="2.6" fill="#f8fafc"/>`;
+        } else if (dwm === 2) {
+          dwmSvg = `<ellipse cx="70" cy="68" rx="9" ry="6" fill="#f8fafc" opacity="0.9"/><ellipse cx="66" cy="100" rx="8" ry="6" fill="#f8fafc" opacity="0.9"/>
+                    <ellipse cx="174" cy="72" rx="9" ry="6" fill="#f8fafc" opacity="0.9"/><ellipse cx="176" cy="102" rx="8" ry="6" fill="#f8fafc" opacity="0.9"/>`;
+        } else if (dwm === 3) {
+          dwmSvg = `<path d="M58,54 C76,46 84,78 80,112 C74,126 56,118 54,94 C52,74 52,62 58,54 Z" fill="#f8fafc" opacity="0.88"/>
+                    <path d="M186,54 C168,46 160,78 164,112 C170,126 188,118 190,94 C192,74 192,62 186,54 Z" fill="#f8fafc" opacity="0.88"/>`;
+        }
+
+        paintSectionGuide('fazPreview', `RM AXIAL FLAIR · FAZEKAS`, `
+          <!-- Encefalo axial FLAIR -->
+          <ellipse cx="122" cy="84" rx="82" ry="64" fill="#334155" stroke="#64748b" stroke-width="1.6"/>
+          <ellipse cx="122" cy="84" rx="74" ry="56" fill="#1e293b"/>
+          <line x1="122" y1="22" x2="122" y2="146" stroke="#475569" stroke-width="1"/>
+          <!-- Alteracoes de sinal em FLAIR -->
+          ${pvSvg}
+          ${dwmSvg}
+          <!-- Ventriculos laterais (liquor ESCURO em FLAIR) -->
+          <path d="M118,52 C108,52 102,68 102,84 C102,102 106,116 116,118 C119,106 119,64 118,52 Z" fill="#050811" stroke="#475569" stroke-width="1"/>
+          <path d="M126,52 C136,52 142,68 142,84 C142,102 138,116 128,118 C125,106 125,64 126,52 Z" fill="#050811" stroke="#475569" stroke-width="1"/>
+          <text x="122" y="159" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-family="monospace">PV: ${pv} · DWM (Profunda): ${dwm}</text>
+        `, [
+          `Periventricular (PV): <b>Grau ${pv}</b>`,
+          `Profunda (DWM): <b>Grau ${dwm}</b>`
+        ], [
+          'Avaliar na sequência <strong>FLAIR axial</strong> (líquor ventricular escuro destaca os halos hiperintensos).',
+          '<strong>DWM (clínica):</strong> 1 = focos puntiformes isolados; 2 = início de confluência; 3 = extensas áreas confluentes.'
+        ]);
+      }
+    }
+
+    // Conecta ao renderAllScorePreviews existente
+    const _origAllPreviewsV4 = typeof renderAllScorePreviews === 'function' ? renderAllScorePreviews : null;
+    window.renderAllScorePreviews = function() {
+      if (_origAllPreviewsV4) _origAllPreviewsV4();
+      renderPedNeuroGuides();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(renderPedNeuroGuides, 180);
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
