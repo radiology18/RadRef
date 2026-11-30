@@ -1031,6 +1031,99 @@
     .protocol-badge.usg { background: rgba(16, 185, 129, 0.14); color: #34d399; }
     .protocol-badge.mmg { background: rgba(236, 72, 153, 0.14); color: #f472b6; }
     .protocol-badge.dxa { background: rgba(6, 182, 212, 0.14);  color: #22d3ee; }
+    /* === RADREF MICRO-ANIMATIONS === */
+    @keyframes radFadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes radCardReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes radResultPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+      100% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+    }
+    @keyframes radDangerPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.40); }
+      100% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @keyframes radDotBreath {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.55; transform: scale(0.86); }
+    }
+    @keyframes radScanSweep {
+      0%   { transform: translateY(-100%); opacity: 0; }
+      30%  { opacity: 0.45; }
+      100% { transform: translateY(140%); opacity: 0; }
+    }
+
+    /* 1. Transicao suave ao trocar de aba */
+    .section-block.active,
+    #lpHome.active {
+      animation: radFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 2. Abertura suave do conteudo interno dos cards */
+    .card:not(.card-collapsed) > :not(.card-head),
+    .protocol-card:not(.card-collapsed) > .protocol-block,
+    .gloss-card:not(.card-collapsed) > .mod-list,
+    .gloss-card:not(.card-collapsed) > .gloss-report-box {
+      animation: radCardReveal 0.19s ease-out;
+    }
+
+    /* 3. Feedback tatil em botoes, chips e menu */
+    .nav-btn, .jump-pill, .finding-chip, .sec-filter-btn,
+    .protocol-tab, .btn-copy, .btn-mini, .btn-clear,
+    .lp-cmd-primary, .lp-cmd-btn, .scheme-toggle-btn {
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-btn:active, .jump-pill:active, .finding-chip:active,
+    .sec-filter-btn:active, .protocol-tab:active, .btn-copy:active,
+    .btn-mini:active, .lp-cmd-primary:active, .lp-cmd-btn:active {
+      transform: scale(0.96);
+    }
+    .nav-btn:hover { transform: translateX(2px); }
+    .nav-btn.active:hover { transform: none; }
+
+    /* Feedback visual no botao Copiar */
+    .btn-copy.is-copied {
+      background: var(--emerald) !important;
+      border-color: var(--emerald) !important;
+      color: #042f2e !important;
+    }
+
+    /* 4. Transicao e pulso na caixa de resultado */
+    .result-box {
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .result-box.rad-flash { animation: radResultPulse 0.42s ease-out; }
+    .result-box.status-danger.rad-flash { animation: radDangerPulse 0.48s ease-out; }
+
+    /* 5. Respiracao sutil no status dot e varredura PACS nos esquemas */
+    .status-dot, .lp-offline-dot {
+      animation: radDotBreath 2.8s ease-in-out infinite;
+    }
+    .usg-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.14) 50%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .usg-preview-wrap:not(.is-collapsed) .usg-screen::after {
+      animation: radScanSweep 0.75s ease-out 1;
+    }
+
+    /* 6. Respeita preferencia do sistema por menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -13346,6 +13439,42 @@
         setTimeout(() => window.renderProtocols(), 90);
       });
     })();
+
+    /* === RADREF MICRO-ANIMATIONS JS === */
+    function initRadRefAnimations() {
+      if (window.__radAnimReady) return;
+      window.__radAnimReady = true;
+
+      // Feedback instantaneo nos botoes de copiar
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-copy');
+        if (!btn) return;
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.classList.add('is-copied');
+        btn.textContent = '✓ Copiado';
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+          btn.textContent = orig;
+        }, 1200);
+      });
+
+      // Pulso discreto quando o resultado de uma calculadora muda
+      document.querySelectorAll('.result-box').forEach(box => {
+        const obs = new MutationObserver(() => {
+          box.classList.remove('rad-flash');
+          void box.offsetWidth;
+          box.classList.add('rad-flash');
+        });
+        const mainVal = box.querySelector('.metric-main');
+        if (mainVal) obs.observe(mainVal, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initRadRefAnimations, 120);
+    });
 
     // Registro do Service Worker para funcionamento offline (PWA)
     if ('serviceWorker' in navigator) {
