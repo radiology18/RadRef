@@ -1989,6 +1989,78 @@
                 <div id="ckdReport" class="report-text">Informe creatinina, idade e sexo para calcular a TFGe (CKD-EPI 2021).</div>
               </div>
             </article>
+            <!-- 2.4b Dosagem de Contraste por Peso & Dose Máxima Diária -->
+            <article class="card span-2 searchable-card" data-keywords="dosagem contraste peso dose maxima diaria ml kg iodo gadolinio gadobutrol dotarem primovist gadoxetico pediatria adulto tfge volume maximo">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Dosagem de Contraste por Peso &amp; Dose Máxima Diária</h3>
+                  <div class="card-sub">Cálculo de volume (mL), carga de iodo (gI) / mmol e limites máximos em 24h — Adulto e Pediatria (ACR / ESUR / CBR)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR / ESUR / CBR</span>
+                  <button class="btn-clear" onclick="resetContrastDose()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="cdAgent">Agente / Concentração</label>
+                  <select id="cdAgent" class="select" onchange="calcContrastDose()">
+                    <option value="iodo_300" selected>Iodado — 300 mgI/mL (TC)</option>
+                    <option value="iodo_320">Iodado — 320 mgI/mL (Iso-osmolar)</option>
+                    <option value="iodo_350">Iodado — 350 mgI/mL (TC)</option>
+                    <option value="iodo_370">Iodado — 370 mgI/mL (TC)</option>
+                    <option value="gd_05">Gadolínio 0,5 mmol/mL (Dotarem / ProHance)</option>
+                    <option value="gd_10">Gadolínio 1,0 mmol/mL (Gadobutrol)</option>
+                    <option value="gd_eob">Ác. Gadoxético 0,25 mmol/mL (Primovist)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="cdGroup">Faixa Etária</label>
+                  <select id="cdGroup" class="select" onchange="calcContrastDose()">
+                    <option value="adulto" selected>Adulto</option>
+                    <option value="ped">Pediátrico</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="cdWeight">Peso do Paciente <span class="unit-hint">kg</span></label>
+                  <input id="cdWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18)" oninput="calcContrastDose()" />
+                </div>
+
+                <div class="field">
+                  <label for="cdEgfr">TFGe <span class="unit-hint">mL/min (opc.)</span></label>
+                  <input id="cdEgfr" class="input" type="number" step="any" min="1" max="150" placeholder="ex: 65" oninput="calcContrastDose()" />
+                </div>
+              </div>
+
+              <div id="cdIodoScenarioWrap" class="field">
+                <label for="cdIodoScenario">Protocolo / Objetivo (Contraste Iodado)</label>
+                <select id="cdIodoScenario" class="select" onchange="calcContrastDose()">
+                  <option value="rotina" selected>Rotina / Portal (1,5 mL/kg — ~450–525 mgI/kg)</option>
+                  <option value="angio">AngioTC / Fígado Multifásico (1,8 mL/kg — ~550–600 mgI/kg)</option>
+                  <option value="cranio">Crânio / Pescoço / Dose Reduzida (1,0 mL/kg)</option>
+                </select>
+              </div>
+
+              <div id="cdRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="cdVal">— mL</span>
+                  <span class="metric-pill" id="cdTag">Informe o peso</span>
+                </div>
+                <div class="result-desc" id="cdDesc">Informe o peso para calcular a dose recomendada por exame e o limite máximo diário (24h).</div>
+                <div class="result-note" id="cdNote">Referências gerais: Iodo adulto 1–2 mL/kg (teto usual 120–150 mL/exame; máx. 24h ~200–250 mL se função renal normal) | Pediatria 1,5–2 mL/kg (máx. 3 mL/kg/dia) | Gadolínio 0,1 mmol/kg (máx. 0,3 mmol/kg/dia; evitar &gt; 0,1 mmol/kg se TFGe &lt; 30).</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Nota de Dosagem / Prescrição de Sala</span>
+                  <button class="btn-copy" onclick="copyReport('cdReport')">Copiar Nota</button>
+                </div>
+                <div id="cdReport" class="report-text">Informe o peso do paciente para gerar a prescrição de contraste.</div>
+              </div>
+            </article>
 
             <!-- 2.5 Pré-Medicação & Metformina -->
                         <article class="card span-2 searchable-card" data-keywords="pre-medicacao alergia contraste prednisona difenidramina hidrocortisona metformina esur acr cbr">
@@ -15162,6 +15234,120 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(renderIntuitiveMtaGuide, 220);
+    });
+
+    /* ==========================================================================
+       DOSAGEM DE CONTRASTE POR PESO & DOSE MÁXIMA DIÁRIA (ACR / ESUR / CBR)
+       ========================================================================== */
+    function calcContrastDose() {
+      const agentEl = document.getElementById('cdAgent');
+      if (!agentEl) return;
+
+      const agent = agentEl.value;
+      const group = document.getElementById('cdGroup').value;
+      const w = num('cdWeight');
+      const egfr = num('cdEgfr');
+      const isIodo = agent.startsWith('iodo_');
+      const isPed = group === 'ped';
+
+      document.getElementById('cdIodoScenarioWrap').classList.toggle('hidden', !isIodo);
+
+      if (!Number.isFinite(w) || w <= 0) {
+        document.getElementById('cdVal').textContent = '— mL';
+        document.getElementById('cdTag').textContent = 'Informe o peso';
+        document.getElementById('cdDesc').textContent = 'Informe o peso para calcular a dose recomendada por exame e o limite máximo diário (24h).';
+        document.getElementById('cdReport').textContent = 'Informe o peso do paciente para gerar a prescrição de contraste.';
+        setBoxStatus('cdRes', null);
+        return;
+      }
+
+      let recVol = 0, maxExam = 0, maxDay = 0, unitDetail = '', desc = '', note = '', st = 'ok', tag = '';
+
+      if (isIodo) {
+        const conc = parseInt(agent.split('_')[1], 10); // mgI/mL
+        const scen = document.getElementById('cdIodoScenario').value;
+        const mlKg = isPed
+          ? (scen === 'cranio' ? 1.5 : 2.0)
+          : (scen === 'cranio' ? 1.0 : (scen === 'angio' ? 1.8 : 1.5));
+
+        const rawVol = w * mlKg;
+        const examCap = isPed ? Math.min(120, w * 2.0) : (scen === 'cranio' ? 100 : 150);
+        recVol = Math.min(rawVol, examCap);
+        maxDay = isPed ? Math.min(150, w * 3.0) : Math.min(250, Math.max(150, w * 3.0));
+
+        const gI = (recVol * conc) / 1000;
+        const maxDayGI = (maxDay * conc) / 1000;
+        unitDetail = `${fmt(gI, 1)} g de iodo (${conc} mgI/mL)`;
+
+        tag = `Máx. 24h: ${fmt(maxDay, 0)} mL (${fmt(maxDayGI, 0)} gI)`;
+        desc = `Dose sugerida (${fmt(mlKg, 1)} mL/kg): ${fmt(recVol, 0)} mL (${unitDetail}). Limite prático diário (24h): até ${fmt(maxDay, 0)} mL${w >= 100 && !isPed ? ' — em pacientes ≥ 100 kg, considerar teto prático de 150 mL/exame ou cálculo por peso magro/corrigido' : ''}.`;
+
+        const alerts = [];
+        if (Number.isFinite(egfr) && egfr > 0) {
+          const giRatio = gI / egfr;
+          if (egfr < 30) {
+            st = 'danger';
+            alerts.push(`ALERTA RENAL (TFGe ${fmt(egfr, 0)}): usar a menor dose diagnóstica possível, hidratar e respeitar intervalo ≥ 48h entre injeções.`);
+          } else if (giRatio > 1.0) {
+            st = 'warn';
+            alerts.push(`Atenção: relação gI/TFGe = ${fmt(giRatio, 2)} (> 1,0). Considerar reduzir o volume ou otimizar kVp para diminuir carga de iodo.`);
+          } else {
+            alerts.push(`Relação gI/TFGe = ${fmt(giRatio, 2)} (≤ 1,0 — faixa de menor risco renal). Intervalo mínimo entre 2 injeções: ≥ 4h.`);
+          }
+        } else {
+          alerts.push('Intervalo CBR/ESUR entre 2 injeções de iodo: ≥ 4h (se TFGe > 30) ou ≥ 48h (se TFGe < 30).');
+        }
+        note = alerts.join(' ');
+      } else {
+        // Gadolinio
+        if (agent === 'gd_eob') {
+          recVol = w * 0.1; // 0,025 mmol/kg a 0,25 mmol/mL = 0,1 mL/kg
+          const mmol = w * 0.025;
+          maxDay = recVol; // dose unica diaria
+          unitDetail = `${fmt(mmol, 2)} mmol (0,025 mmol/kg)`;
+          tag = `Dose única/24h: ${fmt(maxDay, 1)} mL`;
+          desc = `Ácido Gadoxético (0,25 mmol/mL): ${fmt(recVol, 1)} mL (${unitDetail}). Não repetir no mesmo dia (dose máxima diária = 0,1 mL/kg).`;
+        } else {
+          const is1M = agent === 'gd_10';
+          const mlKg = is1M ? 0.1 : 0.2; // 0,1 mmol/kg
+          recVol = w * mlKg;
+          const mmol = w * 0.1;
+          maxDay = recVol * 3; // 0,3 mmol/kg maximo de bula
+          unitDetail = `${fmt(mmol, 1)} mmol (0,1 mmol/kg)`;
+          tag = `Máx. 24h (0,3 mmol/kg): ${fmt(maxDay, 1)} mL`;
+          desc = `Dose padrão (0,1 mmol/kg = ${fmt(mlKg, 1)} mL/kg): ${fmt(recVol, 1)} mL (${unitDetail}). Dose máxima diária de bula: até ${fmt(maxDay, 1)} mL (0,3 mmol/kg — usar apenas em indicações específicas e evitar > 0,1 mmol/kg em DRC).`;
+        }
+
+        if (Number.isFinite(egfr) && egfr > 0 && egfr < 30) {
+          st = 'warn';
+          note = `TFGe ${fmt(egfr, 0)} (< 30): utilizar exclusivamente agente macrocíclico (Grupo II) na menor dose diagnóstica (${fmt(recVol, 1)} mL), sem exceder 0,1 mmol/kg; intervalo mínimo de 7 dias se nova injeção.`;
+        } else {
+          note = 'Preferir agentes macrocíclicos. Intervalo CBR/ESUR entre 2 injeções de gadolínio: ≥ 4h (se TFGe > 30) ou ≥ 7 dias (se TFGe < 30).';
+        }
+      }
+
+      document.getElementById('cdVal').textContent = `${fmt(recVol, isIodo ? 0 : 1)} mL`;
+      document.getElementById('cdTag').textContent = tag;
+      document.getElementById('cdDesc').textContent = desc;
+      document.getElementById('cdNote').textContent = note;
+      setBoxStatus('cdRes', st);
+
+      const agentLabel = agentEl.selectedOptions[0].text;
+      document.getElementById('cdReport').textContent =
+        `Prescrição de contraste (${isPed ? 'pediátrico' : 'adulto'}, ${fmt(w, 1)} kg): ${agentLabel} — volume calculado de ${fmt(recVol, isIodo ? 0 : 1)} mL (${unitDetail}). ${tag}.`;
+    }
+
+    function resetContrastDose() {
+      document.getElementById('cdAgent').value = 'iodo_300';
+      document.getElementById('cdGroup').value = 'adulto';
+      document.getElementById('cdWeight').value = '';
+      document.getElementById('cdEgfr').value = '';
+      document.getElementById('cdIodoScenario').value = 'rotina';
+      calcContrastDose();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calcContrastDose();
     });
 
     // Registro do Service Worker para funcionamento offline (PWA)
