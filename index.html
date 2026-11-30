@@ -1124,6 +1124,32 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Botao de link direto para o Radiopaedia nos cards do Glossario */
+    .gloss-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn-radiopaedia {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn-radiopaedia:hover {
+      background: var(--accent);
+      color: #0b0f19;
+    }
   </style>
 </head>
 <body>
@@ -13475,6 +13501,215 @@
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(initRadRefAnimations, 120);
     });
+
+    /* ==========================================================================
+       LINKS DE REFERÊNCIA DO RADIOPAEDIA NO GLOSSÁRIO
+       ========================================================================== */
+    (function setupGlossaryRadiopaediaLinks() {
+      if (window.__radLinksReady) return;
+      window.__radLinksReady = true;
+
+      const radSlugMap = {
+        // Abdome & Pelve
+        'hemangioma hepatico': 'hepatic-haemangioma',
+        'hiperplasia nodular focal (hnf)': 'focal-nodular-hyperplasia',
+        'adenoma hepatocelular': 'hepatic-adenoma',
+        'carcinoma hepatocelular (chc)': 'hepatocellular-carcinoma',
+        'colangiocarcinoma intra-hepatico': 'cholangiocarcinoma',
+        'metastase hepatica': 'hepatic-metastases',
+        'angiomiolipoma renal (aml)': 'renal-angiomyolipoma',
+        'carcinoma de celulas renais (ccr — celulas claras)': 'clear-cell-renal-cell-carcinoma',
+        'adenoma adrenal rico em lipidios': 'adrenal-adenoma',
+        'feocromocitoma adrenal': 'phaeochromocytoma',
+        'apendicite aguda': 'appendicitis',
+        'diverticulite aguda colonica': 'diverticulitis',
+        'colecistite aguda calculosa': 'acute-cholecystitis',
+        'pancreatite aguda': 'acute-pancreatitis',
+        'cistoadenoma seroso pancreatico': 'serous-cystadenoma-of-the-pancreas',
+        'ipmn (neoplasia mucinosa papilar intraductal)': 'intraductal-papillary-mucinous-neoplasm-of-the-pancreas',
+        'apendagite epiploica': 'epiploic-appendagitis',
+        'colite isquemica': 'ischaemic-colitis',
+        'obstrucao intestinal / volvo de sigmoide': 'sigmoid-volvulus',
+        'pielonefrite aguda': 'acute-pyelonephritis',
+        'litiase ureteral (ureterolitiase)': 'urolithiasis',
+        'abscesso hepatico piogenico': 'pyogenic-hepatic-abscess',
+        'cisto hepatico simples': 'simple-hepatic-cyst',
+        'esteatose hepatica (difusa / focal)': 'hepatic-steatosis',
+        'adenomiomatose da vesicula biliar': 'adenomyomatosis-of-the-gallbladder',
+        'aneurisma de aorta abdominal (aaa)': 'abdominal-aortic-aneurysm',
+        'carcinoma urotelial de bexiga': 'bladder-cancer',
+        'doenca de crohn (ileite terminal)': 'crohn-disease',
+        'infarto esplenico': 'splenic-infarction',
+        'trombose de veia porta (benigna vs. tumoral)': 'portal-vein-thrombosis',
+        'hernia de parede abdominal (encarcerada / estrangulada)': 'abdominal-wall-hernias',
+        'colesterolose / polipo de colesterol': 'cholesterolosis-of-the-gallbladder',
+        'cisto de coledoco (classificacao de todani)': 'choledochal-cyst',
+        'cirrose hepatica & hipertensao portal': 'cirrhosis',
+        'hematoma da bainha do reto abdominal': 'rectus-sheath-haematoma',
+        'mucocele do apendice': 'appendiceal-mucocele',
+
+        // Tórax
+        'hamartoma pulmonar': 'pulmonary-hamartoma',
+        'pneumonia em organizacao (cop)': 'cryptogenic-organising-pneumonia',
+        'aspergilose pulmonar angioinvasiva': 'angioinvasive-aspergillosis',
+        'aspergiloma (micetoma)': 'aspergilloma',
+        'fibrose pulmonar idiopatica (padrao piu / uip)': 'usual-interstitial-pneumonia',
+        'sarcoidose pulmonar': 'sarcoidosis',
+        'tuberculose pulmonar pos-primaria': 'post-primary-tuberculosis',
+        'abpa (aspergilose broncopulmonar alergica)': 'allergic-bronchopulmonary-aspergillosis',
+        'tromboembolismo pulmonar (tep) agudo': 'pulmonary-embolism',
+        'disseccao aortica aguda': 'aortic-dissection',
+        'pneumonia bacteriana (lobar / broncopneumonia)': 'pneumonia',
+        'edema agudo de pulmao (congestao cardiogenica)': 'pulmonary-oedema',
+        'pneumotorax': 'pneumothorax',
+        'enfisema pulmonar (dpoc)': 'pulmonary-emphysema',
+        'linfangite carcinomatosa': 'lymphangitis-carcinomatosa',
+        'timoma / massa mediastinal anterior': 'thymoma',
+        'bronquiolite infecciosa': 'infectious-bronchiolitis',
+        'derrame pleural / empiema (pleura dividida)': 'thoracic-empyema',
+        'mesotelioma pleural maligno': 'malignant-pleural-mesothelioma',
+        'pneumonite de hipersensibilidade (ph)': 'hypersensitivity-pneumonitis',
+        'sindrome do desconforto respiratorio agudo (sdra)': 'acute-respiratory-distress-syndrome',
+        'atelectasia pulmonar (lobar / redonda)': 'pulmonary-atelectasis',
+        'bronquiectasias (cilindricas / varicosas / cisticas)': 'bronchiectasis',
+        'derrame pericardico & tamponamento cardiaco': 'pericardial-effusion',
+        'tumor de pancoast (sulco pulmonar superior)': 'pancoast-tumour',
+
+        // Neuro & C/P
+        'glioblastoma (gbm — idh-wildtype)': 'glioblastoma',
+        'abscesso cerebral piogenico': 'cerebral-abscess',
+        'avc isquemico agudo': 'ischaemic-stroke',
+        'trombose venosa cerebral (tvc)': 'cerebral-venous-thrombosis',
+        'meningioma': 'meningioma',
+        'schwannoma vestibular (viii par)': 'vestibular-schwannoma',
+        'cisto epidermoide intracraniano': 'intracranial-epidermoid-cyst',
+        'hemangioblastoma (cerebelo / medula)': 'haemangioblastoma',
+        'metastase cerebral': 'cerebral-metastases',
+        'esclerose multipla (em)': 'multiple-sclerosis',
+        'malformacao cavernosa (cavernoma)': 'cerebral-cavernous-venous-malformation',
+        'hematoma subdural (agudo / cronico)': 'subdural-haemorrhage',
+        'hematoma epidural agudo': 'extradural-haemorrhage',
+        'hemorragia subaracnoidea (hsa)': 'subarachnoid-haemorrhage',
+        'encefalite herpetica (hsv-1)': 'herpes-simplex-encephalitis',
+        'linfoma primario do snc (lpsnc)': 'primary-cns-lymphoma',
+        'rinossinusite aguda': 'acute-rhinosinusitis',
+        'sialolitiase / sialoadenite aguda': 'sialolithiasis',
+        'meningite bacteriana / empiema subdural': 'meningitis',
+        'hidrocefalia de pressao normal (hpn)': 'normal-pressure-hydrocephalus',
+        'neurocisticercose': 'neurocysticercosis',
+        'adenoma hipofisario (micro / macroadenoma)': 'pituitary-adenoma',
+        'disseccao arterial cervical (carotida / vertebral)': 'cervical-arterial-dissection',
+        'malformacao arteriovenosa (mav) cerebral': 'cerebral-arteriovenous-malformation',
+        'aneurisma cerebral sacular': 'cerebral-aneurysm',
+        'colesteatoma da orelha media': 'cholesteatoma',
+        'abscesso peritonsilar / retrofaringeo': 'peritonsillar-abscess',
+
+        // MSK
+        'osteoma osteoide': 'osteoid-osteoma',
+        'necrose avascular da cabeca femoral (nav)': 'avascular-necrosis-of-the-femoral-head',
+        'encondroma': 'enchondroma',
+        'osteossarcoma convencional': 'osteosarcoma',
+        'cisto osseo aneurismatico (coa)': 'aneurysmal-bone-cyst',
+        'tumor de celulas gigantes (tcg)': 'giant-cell-tumour-of-bone',
+        'osteomielite subaguda / abscesso de brodie': 'brodie-abscess',
+        'rotura do manguito rotador (supraespinal)': 'rotator-cuff-tear',
+        'lesao do ligamento cruzado anterior (lca)': 'anterior-cruciate-ligament-tear',
+        'lesao meniscal': 'meniscal-tear',
+        'hernia discal lombar (protrusao / extrusao)': 'intervertebral-disc-disease',
+        'fratura por estresse / insuficiencia': 'stress-fracture',
+        'cisto de baker (cisto popliteo)': 'baker-cyst',
+        'espondilodiscite infecciosa': 'spondylodiscitis',
+        'metastase ossea & mieloma multiplo': 'multiple-myeloma',
+        'tendinite calcaria do ombro (hidroxiapatita)': 'calcific-tendinitis',
+        'rotura do tendao do calcaneo (aquiles)': 'achilles-tendon-tear',
+        'sindrome do tunel do carpo (stc)': 'carpal-tunnel-syndrome',
+        'fascite plantar': 'plantar-fasciitis',
+        'bursite (subacromial-subdeltoidea / trocanterica)': 'subacromial-subdeltoid-bursitis',
+        'miosite ossificante': 'myositis-ossificans',
+
+        // Mama & Gineco
+        'teratoma maduro ovariano (cisto dermoide)': 'mature-cystic-ovarian-teratoma',
+        'endometrioma ovariano': 'endometrioma',
+        'torcao ovariana / anexial': 'ovarian-torsion',
+        'fibroadenoma mamario': 'fibroadenoma',
+        'carcinoma ductal invasivo (cdi) da mama': 'invasive-ductal-carcinoma-of-the-breast',
+        'adenomiose uterina': 'adenomyosis',
+        'leiomioma uterino (mioma)': 'uterine-leiomyoma',
+        'cisto mamario simples / complicado': 'breast-cyst',
+        'doenca inflamatoria pelvica (dip) / abscesso tubo-ovariano': 'pelvic-inflammatory-disease',
+        'gravidez ectopica': 'ectopic-pregnancy',
+        'carcinoma lobular invasivo (cli) da mama': 'invasive-lobular-carcinoma',
+        'cancer de endometrio (rm pelvica — figo)': 'endometrial-carcinoma',
+        'cancer de colo uterino (rm pelvica — figo)': 'cervical-cancer',
+        'esteatonecrose mamaria (cisto oleoso)': 'fat-necrosis-of-the-breast',
+
+        // Pediatria
+        'estenose hipertrofica do piloro (ehp)': 'hypertrophic-pyloric-stenosis',
+        'atresia duodenal': 'duodenal-atresia',
+        'invaginacao intestinal (intussuscepcao)': 'intussusception',
+        'enterocolite necrosante (ecn)': 'necrotising-enterocolitis',
+        'neuroblastoma (adrenal / retroperitoneal)': 'neuroblastoma',
+        'tumor de wilms (nefroblastoma)': 'wilms-tumour',
+        'adenite mesenterica': 'mesenteric-adenitis',
+        'doenca da membrana hialina (sdr neonatal)': 'respiratory-distress-syndrome',
+        'bronquiolite viral aguda (pediatria)': 'bronchiolitis',
+        'sinovite transitoria do quadril': 'transient-synovitis-of-the-hip',
+        'estenose de jup (hidronefrose pediatrica)': 'pelviureteric-junction-obstruction',
+        'doenca de legg-calve-perthes': 'legg-calve-perthes-disease',
+        'taquipneia transitoria do recem-nascido (ttrn)': 'transient-tachypnoea-of-the-newborn'
+      };
+
+      function getRadiopaediaUrl(name) {
+        const key = typeof normText === 'function' ? normText(name) : (name || '').toLowerCase();
+        if (radSlugMap[key]) {
+          return `https://radiopaedia.org/articles/${radSlugMap[key]}`;
+        }
+        const cleanQuery = (name || '').replace(/\(.*?\)/g, '').trim();
+        return `https://radiopaedia.org/search?q=${encodeURIComponent(cleanQuery)}&scope=articles`;
+      }
+
+      function injectRadiopaediaLinks() {
+        const grid = document.getElementById('glossGrid');
+        if (!grid) return;
+        grid.querySelectorAll('.gloss-card').forEach(card => {
+          if (card.querySelector('.btn-radiopaedia')) return;
+          const h4 = card.querySelector('.gloss-top h4');
+          const top = card.querySelector('.gloss-top');
+          if (!h4 || !top) return;
+
+          const url = getRadiopaediaUrl(h4.textContent.trim());
+          const rightCol = top.children[1] || top;
+
+          const link = document.createElement('a');
+          link.className = 'btn-radiopaedia';
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.title = 'Abrir artigo de referência no Radiopaedia';
+          link.textContent = 'Radiopaedia ↗';
+          link.addEventListener('click', (e) => e.stopPropagation());
+
+          const resumoBtn = rightCol.querySelector('.btn-mini');
+          if (resumoBtn && resumoBtn.parentNode === rightCol) {
+            const row = document.createElement('div');
+            row.className = 'gloss-actions-row';
+            rightCol.insertBefore(row, resumoBtn);
+            row.appendChild(link);
+            row.appendChild(resumoBtn);
+          } else {
+            rightCol.appendChild(link);
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('glossGrid');
+        if (!grid) return;
+        const mo = new MutationObserver(() => injectRadiopaediaLinks());
+        mo.observe(grid, { childList: true });
+        setTimeout(injectRadiopaediaLinks, 80);
+      });
+    })();
 
     // Registro do Service Worker para funcionamento offline (PWA)
     if ('serviceWorker' in navigator) {
