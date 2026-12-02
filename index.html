@@ -1374,7 +1374,6 @@
               </div>
               <div class="lp-cmd-bar">
                 <button type="button" class="lp-cmd-primary" onclick="focusGlobalSearch()">⌕ Buscar <span style="font-family:var(--font-mono);font-size:11px;opacity:0.85;">Ctrl+K</span></button>
-                <button type="button" class="lp-cmd-btn" onclick="toggleShiftMode()">⚡ Modo Plantão</button>
                 <span class="lp-cmd-btn" style="cursor:default;"><span class="lp-offline-dot"></span><span id="lpOfflineText">Offline pronto</span></span>
               </div>
             </div>
@@ -6238,6 +6237,8 @@
                   <option value="MSK">Musculoesquelético (MSK)</option>
                   <option value="Mama & Gineco">Mama &amp; Gineco</option>
                   <option value="Pediatria">Pediatria</option>
+                  <option value="Variações Anatômicas">Variações Anatômicas</option>
+                  <option value="Gamuts & DDx">Gamuts &amp; Diagnósticos Diferenciais</option>
                 </select>
               </div>
               <div class="field">
@@ -15580,6 +15581,426 @@
           renderHomeFavsAndRecents();
           attachOpenObserver();
         }, 260);
+      });
+    })();
+
+    /* ==========================================================================
+       REMOÇÃO MODO PLANTÃO + EXPANSÃO GLOSSÁRIO V5 (VARIANTES, PATOLOGIAS & DDx)
+       ========================================================================== */
+    (function setupGlossaryExpansionV5() {
+      // Garante que o modo plantao nunca fique ativo
+      document.body?.classList.remove('lp-shift-mode');
+      try { localStorage.removeItem('lp_shift_mode'); } catch (e) {}
+
+      if (typeof glossaryData === 'undefined' || typeof commonFindingsList === 'undefined') return;
+      if (window.__glossV5Applied) return;
+      window.__glossV5Applied = true;
+
+      const v5Findings = [
+        'Variação anatômica / pseudolesão',
+        'Compressão vascular (Nutcracker / May-Thurner)',
+        'Cistos pulmonares de paredes finas',
+        'Sinal do bico / saca-rolhas',
+        'Herniação tonsilar / fossa posterior'
+      ];
+      v5Findings.forEach(f => {
+        if (!commonFindingsList.includes(f)) commonFindingsList.push(f);
+      });
+
+      const v5Entries = [
+        // ==================== VARIAÇÕES ANATÔMICAS (+14) ====================
+        {
+          name: 'Lobo da Veia Ázigos (Variante Anatômica)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Fina linha curvilínea convexa lateralmente no ápice pulmonar direito terminando em densidade em "lágrima invertida" (arco da veia ázigos) junto ao mediastino.',
+          usg: 'Não aplicável.',
+          tc: 'Fissura acessória composta por 4 folhetos pleurais delimitando o lobo da ázigos no segmento apical do lobo superior direito, com o arco da ázigos em sua base.',
+          rm: 'Fissura acessória visível nos planos coronal e axial.',
+          ddx: 'Bolha apical, pneumotórax loculado, nódulo paratraqueal (arco da ázigos no RX).',
+          report: 'Achado: Presença de fissura e lobo acessório da veia ázigos no ápice pulmonar direito (variação da normalidade).\nImpressão: Lobo da veia ázigos (variante anatômica sem significado patológico).'
+        },
+        {
+          name: 'Artéria Subclávia Direita Aberrante (Lusória)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão', 'Compressão vascular (Nutcracker / May-Thurner)'],
+          rx: 'Impressão oblíqua posterior no esôfago (esofagograma) ou discreta proeminência mediastinal superior.',
+          usg: 'Não aplicável em adultos.',
+          tc: 'AngioTC: artéria subclávia direita emerge como último ramo do arco aórtico esquerdo e cruza a linha média posteriormente ao esôfago (80%) rumo ao membro superior direito; avaliar dilatação na origem (divertículo de Kommerell).',
+          rm: 'AngioRM demonstra o trajeto retroesofágico sem radiação.',
+          ddx: 'Anel vascular completo (duplo arco aórtico), massa mediastinal posterior.',
+          report: 'Achado: Artéria subclávia direita emergindo distalmente do arco aórtico com trajeto retroesofágico habitual, [sem/com] ectasia aneurismática em sua origem (divertículo de Kommerell).\nImpressão: Artéria subclávia direita aberrante (variante anatômica).'
+        },
+        {
+          name: 'Arco Aórtico Bovino (Tronco Comum)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Normal.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'AngioTC: origem comum da artéria carótida comum esquerda junto ao tronco braquiocefálico (ou emergindo diretamente dele) — variante mais comum dos ramos supra-aórticos (~15–25%).',
+          rm: 'AngioRM demonstra a mesma configuração de 2 ramos principais no arco.',
+          ddx: 'Importante relatar antes de procedimentos endovasculares / cateterismo cerebral.',
+          report: 'Achado: Origem comum da artéria carótida comum esquerda e do tronco braquiocefálico no arco aórtico (configuração tipo "arco bovino").\nImpressão: Variante anatômica dos ramos supra-aórticos.'
+        },
+        {
+          name: 'Lobo de Riedel (Fígado)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Pode simular hepatomegalia no RX simples.',
+          usg: 'Prolongamento inferior em forma de língua dos segmentos V/VI do lobo hepático direito estendendo-se abaixo do polo renal direito, com ecotextura normal.',
+          tc: 'Prolongamento caudal do lobo direito hepático além do polo inferior do rim direito, com atenuação e realce idênticos ao restante do parênquima.',
+          rm: 'Sinal e realce idênticos ao parênquima hepático normal.',
+          ddx: 'Hepatomegalia verdadeira, massa abdominal palpável no flanco direito.',
+          report: 'Achado: Prolongamento caudal do lobo hepático direito estendendo-se inferiormente ao polo renal direito (lobo de Riedel), com parênquima homogêneo.\nImpressão: Lobo de Riedel (variante anatômica da morfologia hepática).'
+        },
+        {
+          name: 'Hipertrofia da Coluna de Bertin & Bossa Dromedária',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Coluna de Bertin: indentação do seio renal no terço médio com ecogenicidade e vascularização idênticas ao córtex. Bossa dromedária: abaulamento focal na borda lateral do rim esquerdo (impressão esplênica) acompanhando o contorno calicial.',
+          tc: 'Atenuação e padrão de realce RIGOROSAMENTE idênticos ao córtex renal normal em todas as fases (corticomedular, nefrográfica e excretora), sem efeito de massa.',
+          rm: 'Isointensa ao córtex renal em T1, T2, DWI e pós-contraste.',
+          ddx: 'Carcinoma de células renais (pseudotumor renal — sempre confirmar realce idêntico ao córtex em todas as fases).',
+          report: 'Achado: [Proeminência cortical invaginando o seio renal no terço médio (hipertrofia da coluna de Bertin) / abaulamento focal na borda lateral do rim esquerdo (bossa dromedária)], com comportamento de sinal/realce idêntico ao córtex renal normal em todas as fases.\nImpressão: Variante anatômica renal (sem evidência de lesão expansiva).'
+        },
+        {
+          name: 'Rim em Ferradura & Duplicidade Pielocalicial',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão', 'Dilatação de vias biliares / ureter'],
+          rx: 'Eixos renais verticalizados/convergentes inferiormente.',
+          usg: 'Polos inferiores fundidos anterior à aorta (istmo) ou dois seios renais separados por banda parenquimatosa na duplicidade.',
+          tc: 'Rim em ferradura: fusão dos polos inferiores (istmo parenquimatoso ou fibroso) anterior à aorta/VCI e abaixo da AMI; pelves rodadas anteriormente. Duplicidade completa segue a regra de Weigert-Meyer (polo superior drena inferior/medial → ureterocele/obstrução; polo inferior drena superior/lateral → RVU).',
+          rm: 'Uro-RM define anatomia coletora e vascularização anômala sem radiação.',
+          ddx: 'Massa retroperitoneal (istmo do rim em ferradura pode simular linfonodomegalia na USG se não rastreado!).',
+          report: 'Achado: [Fusão dos polos renais inferiores por istmo parenquimatoso anterior à aorta (rim em ferradura), com má rotação das pelves / Duplicidade pielocalicial [completa/incompleta] à [ ], sem hidronefrose].\nImpressão: [Rim em ferradura / Duplicidade pielocalicial à [ ]] (variante anatômica).'
+        },
+        {
+          name: 'Pâncreas Divisum & Pâncreas Anular',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Pâncreas anular em neonatos pode cursar com sinal da dupla bolha.',
+          usg: 'Limitada para anatomia ductal fina.',
+          tc: 'Pâncreas anular: tecido pancreático circundando parcial ou completamente a 2ª porção duodenal. Divisum: difícil na TC de rotina.',
+          rm: 'Colangio-RM é padrão-ouro: no pâncreas divisum, o ducto dorsal (Santorini) drena quase todo o pâncreas diretamente na papila MENOR, cruzando anteriormente o colédoco sem se fundir ao ducto ventral (Wirsung).',
+          ddx: 'Estenose ductal tumoral, pancreatite crônica, tumor periampular.',
+          report: 'Achado: [Ducto pancreático dorsal dominante drenando diretamente na papila menor, independente do ducto ventral (pâncreas divisum) / Tecido pancreático circundando a segunda porção duodenal (pâncreas anular), sem dilatação gástrica ou duodenal a montante].\nImpressão: [Pâncreas divisum / Pâncreas anular].'
+        },
+        {
+          name: 'Baço Acessório (Esplenúnculo)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Sem alterações.',
+          usg: 'Nódulo arredondado bem definido (1–3 cm) próximo ao hilo esplênico ou cauda pancreática com ecogenicidade idêntica ao baço.',
+          tc: 'Nódulo homogêneo bem circunscrito com atenuação e padrão de realce idênticos ao parênquima esplênico em todas as fases (inclusive aspecto tigrado na fase arterial).',
+          rm: 'Sinal idêntico ao baço em T1, T2, DWI (lembrar que o baço tem restrição fisiológica na DWI!) e pós-contraste.',
+          ddx: 'Tumor neuroendócrino pancreático (quando intrapancreático na cauda — confirmar com cintilografia/RM), linfonodomegalia, metástase.',
+          report: 'Achado: Nódulo arredondado junto ao [hilo esplênico / cauda pancreática], medindo [ ] cm, exibindo atenuação/sinal e padrão de realce idênticos ao parênquima esplênico em todas as fases.\nImpressão: Baço acessório (esplenúnculo).'
+        },
+        {
+          name: 'Anomalia Venosa do Desenvolvimento (DVA — "Cabeça de Medusa")',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão', 'Flow-voids vasculares / nidus'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Veia coletora linear com realce pós-contraste drenando para o sistema superficial ou ependimário.',
+          rm: 'T1+C e SWI: múltiplas pequenas veias medulares convergindo radialmente ("cabeça de medusa") para uma única veia coletora calibrosa, com parênquima cerebral normal interposto; frequentemente associada a cavernoma adjacente.',
+          ddx: 'MAV cerebral (tem nidus e artérias nutridoras), telangiectasia capilar. Variante "do not touch" (nunca ressecar sob risco de infarto venoso).',
+          report: 'Achado: Múltiplas veias medulares convergindo para veia coletora única no [lobo frontal / hemisfério cerebelar] [ ] ("cabeça de medusa"), sem efeito de massa ou alteração parenquimatosa adjacente.\nImpressão: Anomalia venosa do desenvolvimento (DVA — variante anatômica benigna).'
+        },
+        {
+          name: 'Cavum do Septo Pelúcido & Cavum Vergae',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Visível na USTF neonatal (normal em prematuros/RN).',
+          tc: 'Espaço liquórico mediano entre os cornos frontais dos ventrículos laterais (Cavum do Septo Pelúcido); quando se estende posteriormente aos pilares do fórnix, denomina-se Cavum Vergae.',
+          rm: 'Segue exatamente o sinal do líquor em todas as sequências (T1, T2, FLAIR e DWI), sem realce ou efeito de massa.',
+          ddx: 'Cisto do septo pelúcido (paredes abauladas lateralmente > 10 mm com obstrução do forame de Monro), agenesia do corpo caloso.',
+          report: 'Achado: Persistência do cavum do septo pelúcido [e cavum vergae] com conteúdo liquórico habitual e paredes paralelas, sem efeito expansivo.\nImpressão: Variante da normalidade (cavum do septo pelúcido).'
+        },
+        {
+          name: 'Patela Bipartida',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Fragmento acessório de bordas corticais lisas e bem definidas localizado tipicamente no quadrante SUPEROLATERAL da patela (Tipo III de Saupe — 75%), frequentemente bilateral.',
+          usg: 'Descontinuidade cortical lisa superolateral sem hematoma.',
+          tc: 'Corticalização completa das margens da sincondrose.',
+          rm: 'Sinal medular normal; se houver dor focal, pesquisar edema medular na sincondrose (patela bipartida sintomática por estresse).',
+          ddx: 'Fratura aguda da patela (bordas agudas não corticalizadas, sem localização superolateral típica, acompanhada de hemartrose).',
+          report: 'Achado: Fragmento ósseo acessório bem corticalizado no quadrante superolateral da patela [ ], compatível com patela bipartida, [sem/com] edema medular na sincondrose.\nImpressão: Patela bipartida (variante anatômica).'
+        },
+        {
+          name: 'Os Trigonum & Os Acromiale',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Os trigonum: ossículo bem corticalizado posterior ao tálus no perfil do tornozelo. Os acromiale: falha de fusão da apófise do acrômio (melhor vista no RX axilar do ombro).',
+          usg: 'Pode identificar sinovite ou tendinopatia do FLH adjacente ao os trigonum.',
+          tc: 'Confirma margens lisas e corticalizadas diferenciando de fratura aguda.',
+          rm: 'Na síndrome do impacto posterior do tornozelo (os trigonum) ou impacto subacromial (os acromiale instável), observa-se edema medular na sincondrose e sinovite adjacente.',
+          ddx: 'Fratura do processo posterior do tálus (Shepherd) e fratura do acrômio.',
+          report: 'Achado: [Ossículo acessório bem corticalizado posterior ao tálus (os trigonum) / Falha de fusão da apófise acromial (os acromiale)], [sem/com] edema ósseo na sincondrose ou sinais inflamatórios adjacentes.\nImpressão: [Os trigonum / Os acromiale] (variante anatômica).'
+        },
+        {
+          name: 'Vértebra de Transição Lombossacra (Castellvi)',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão'],
+          rx: 'Sacralização de L5 ou lombarização de S1 com processo transverso displásico (> 19 mm), pseudoarticulação (Tipo II) ou fusão óssea com o sacro (Tipo III/IV).',
+          usg: 'Não aplicável.',
+          tc: 'Define perfeitamente a pseudoarticulação (Castellvi II) ou fusão completa (III) e artrose na neoarticulação (síndrome de Bertolotti).',
+          rm: 'Obrigatório correlacionar com localizador de coluna inteira para contagem correta; pesquisar edema medular na pseudoarticulação (Bertolotti) e degeneração discal no nível imediatamente acima.',
+          ddx: 'Erro de numeração cirúrgica (sempre descrever explicitamente o critério de contagem adotado no laudo!).',
+          report: 'Achado: Vértebra de transição lombossacra (classificação de Castellvi tipo [IIa/IIb/IIIa/IIIb]), com [pseudoarticulação / fusão] do processo transverso [ ] com a asa sacral, [sem/com] esclerose/edema reacional.\nImpressão: Vértebra de transição lombossacra (Castellvi tipo [ ]).'
+        },
+        {
+          name: 'Costela Cervical',
+          sys: 'Variações Anatômicas',
+          findings: ['Variação anatômica / pseudolesão', 'Compressão vascular (Nutcracker / May-Thurner)'],
+          rx: 'Costela supranumerária articulando-se com o processo transverso de C7 (processo transverso de C7 aponta para baixo, enquanto T1 aponta para cima).',
+          usg: 'Doppler arterial subclávio com manobras de abdução avalia síndrome do desfiladeiro torácico.',
+          tc: 'AngioTC com braços neutros e elevados avalia compressão da artéria subclávia ou fusão com a 1ª costela.',
+          rm: 'Avalia compressão do plexo braquial e bandas fibrosas.',
+          ddx: 'Mega-apófise transversa de C7 (não possui articulação costotransversária separada).',
+          report: 'Achado: Presença de costela cervical [unilateral à / bilateral] articulada em C7, [livre / fundida à primeira costela].\nImpressão: Costela cervical (variante anatômica; correlacionar com clínica de desfiladeiro torácico se sintomático).'
+        },
+
+        // ==================== NOVAS PATOLOGIAS (+12) ====================
+        {
+          name: 'Hemorragia / Infarto Adrenal',
+          sys: 'Abdome & Pelve',
+          findings: ['Hemorragia / Hiperatenuação aguda', 'Hipersinal T1 (sem contraste)'],
+          rx: 'Calcificação adrenal crônica tardia.',
+          usg: 'Massa suprarrenal ecogênica aguda que evolui para hipoecoica/cística sem fluxo ao Doppler (comum em neonatos).',
+          tc: 'Massa adrenal arredondada hiperatenuante (50–90 UH) na fase pré-contraste, SEM realce após contraste, com borramento adiposo periadrenal; evolui com redução dimensional no seguimento.',
+          rm: 'Hipersinal em T1 (meta-hemoglobina na fase subaguda), halo hipointenso de hemossiderina em T2 e ausência total de realce na subtração.',
+          ddx: 'Adenoma, feocromocitoma hemorrágico, metástase hemorrágica (sempre reavaliar resolução no seguimento!).',
+          report: 'Achado: Espessamento nodular hiperatenuante na adrenal [ ] medindo [ ] cm (atenuação pré-contraste de [ ] UH), sem realce significativo após o contraste, associado a densificação adiposa adjacente.\nImpressão: Achados sugestivos de hematoma/hemorragia adrenal (recomendado controle evolutivo para confirmar regressão).'
+        },
+        {
+          name: 'Síndrome de Nutcracker (Quebra-Nozes)',
+          sys: 'Abdome & Pelve',
+          findings: ['Compressão vascular (Nutcracker / May-Thurner)'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Doppler: redução do calibre da veia renal esquerda (VRE) na pinça aortomesentérica com relação de diâmetro (hilo/pinça) > 5 e relação de velocidades (VPS pinça/hilo) > 5.',
+          tc: 'AngioTC: compressão acentuada da VRE entre a aorta e a artéria mesentérica superior ("sinal do bico" — beak sign), ângulo aortomesentérico reduzido (< 35–40°), relação de calibre > 4,9 e dilatação da veia gonadal esquerda / varizes pélvicas.',
+          rm: 'AngioRM demonstra a mesma compressão e colaterais sem radiação.',
+          ddx: 'Fenômeno de Nutcracker (achado anatômico assintomático — só é SÍNDROME com hematúria/dor em flanco/varicocele).',
+          report: 'Achado: Compressão da veia renal esquerda no espaço aortomesentérico (ângulo aortomesentérico de [ ]°, sinal do bico), com dilatação a montante (relação de calibre de [ ]) e ectasia da veia gonadal esquerda.\nImpressão: Achados compatíveis com fenômeno de quebra-nozes (correlacionar com hematúria/sintomas para síndrome de Nutcracker).'
+        },
+        {
+          name: 'Síndrome de May-Thurner (Cockett)',
+          sys: 'Abdome & Pelve',
+          findings: ['Compressão vascular (Nutcracker / May-Thurner)', 'Sinal do vaso hiperdenso / falha enchimento'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Doppler venoso de MMII detecta TVP iliofemoral esquerda e perda da fasicidade respiratória.',
+          tc: 'AngioTC venosa pélvica: compressão significativa (> 50–70%) da veia ilíaca comum esquerda entre a artéria ilíaca comum direita (anteriormente) e o corpo vertebral de L5 (posteriormente), com ou sem TVP iliofemoral esquerda e colaterais pélvicas.',
+          rm: 'AngioRM venosa confirma compressão e trombose sem radiação.',
+          ddx: 'Compressão extrínseca por massa pélvica/linfonodomegalia, TVP primária.',
+          report: 'Achado: Compressão da veia ilíaca comum esquerda entre a artéria ilíaca comum direita e o corpo vertebral de L5, [sem/com] falha de enchimento intraluminal compatível com trombose venosa profunda iliofemoral esquerda.\nImpressão: Aspecto compatível com compressão tipo May-Thurner [complicada com TVP à esquerda].'
+        },
+        {
+          name: 'Sequestro Pulmonar (Intralobar / Extralobar)',
+          sys: 'Tórax',
+          findings: ['Consolidação com broncograma aéreo'],
+          rx: 'Opacidade persistente ou massa basal posterior (mais comum no lobo inferior esquerdo) em paciente com pneumonias de repetição no mesmo local.',
+          usg: 'Pré-natal/neonatal: massa pulmonar hiperecogênica basal com vaso arterial nutridor originado da aorta ao Doppler.',
+          tc: 'AngioTC é diagnóstica: massa ou consolidação/cistos no lobo inferior (geralmente segmento basal posterior esquerdo) nutrida por ARTÉRIA SISTÊMICA anômala emergindo da aorta torácica descendente ou abdominal; drenagem venosa pulmonar (intralobar) ou sistêmica/ázigos (extralobar).',
+          rm: 'AngioRM demonstra o vaso nutridor sistêmico em crianças/gestantes.',
+          ddx: 'Pneumonia crônica, abscesso pulmonar, malformação adenomatoide cística (CPAM).',
+          report: 'Achado: Consolidação/massa basal posterior no lobo inferior [esquerdo/direito] nutrida por ramo arterial sistêmico anômalo originado da aorta [torácica descendente / abdominal], com drenagem venosa [pulmonar/sistêmica].\nImpressão: Achados diagnósticos de sequestro pulmonar [intralobar/extralobar].'
+        },
+        {
+          name: 'Linfangioleiomiomatose (LAM) / Doença Cística Pulmonar',
+          sys: 'Tórax',
+          findings: ['Cistos pulmonares de paredes finas', 'Derrame pleural / pericárdico'],
+          rx: 'Normal inicialmente; hiperinsuflação, pneumotórax de repetição ou quilotórax.',
+          usg: 'Avalia angiomiolipomas renais associados (esclerose tuberosa).',
+          tc: 'TCAR (mulher em idade fértil): múltiplos cistos pulmonares redondos, de paredes finas e uniformes, distribuídos DIFUSAMENTE por todos os campos pulmonares (incluindo seios costofrênicos — diferente da histiocitose que poupa bases), com parênquima interposto normal; pesquisar pneumotórax/quilotórax e AML renal.',
+          rm: 'Não indicada para parênquima pulmonar.',
+          ddx: 'Histiocitose de células de Langerhans (tabagista, cistos bizarros + nódulos, poupa bases), síndrome de Birt-Hogg-Dubé (cistos lentiformes basais/subpleurais), LIP, enfisema.',
+          report: 'Achado: Múltiplos cistos pulmonares arredondados de paredes finas e regulares distribuídos difusamente em ambos os pulmões, incluindo as bases, com parênquima adjacente preservado.\nImpressão: Doença pulmonar cística difusa; em paciente do sexo feminino, considerar linfangioleiomiomatose (LAM) entre os principais diferenciais.'
+        },
+        {
+          name: 'Malformação de Chiari Tipo I',
+          sys: 'Neuro & C/P',
+          findings: ['Herniação tonsilar / fossa posterior'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Não indicada.',
+          tc: 'Pode sugerir ocupação do forame magno, porém subestima partes moles.',
+          rm: 'Padrão-ouro (sagital T1/T2): herniação inferior e afilamento ("peg-like") das tonsilas cerebelares ≥ 5 mm abaixo da linha de McRae (básio–opístio) no forame magno; pesquisar obrigatoriamente siringo-hidromielia cervical/torácica e hidrocefalia.',
+          ddx: 'Ectopia tonsilar benigna (< 5 mm, arredondada), hipotensão liquórica intracraniana (tonsila baixa + realce paquimeníngeo difuso!).',
+          report: 'Achado: Herniação inferior e aspecto afilado das tonsilas cerebelares estendendo-se cerca de [ ] mm abaixo do plano do forame magno (linha de McRae), com apagamento do espaço liquórico local e [ausência/presença] de siringomielia cervical.\nImpressão: Achados compatíveis com malformação de Chiari tipo I.'
+        },
+        {
+          name: 'Hipotensão Liquórica Espontânea (SIH)',
+          sys: 'Neuro & C/P',
+          findings: ['Realce leptomeníngeo / paquimeníngeo', 'Herniação tonsilar / fossa posterior'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Pode mostrar coleções subdurais bilaterais e apagamento das cisternas da base.',
+          rm: 'Mnemônico SEEPS: coleções Subdurais bilaterais, Realce (Enhancement) paquimeníngeo difuso e liso, Engorgement (ingurgitamento) dos seios venosos, Pituitary (aumento/hiperemia hipofisária) e Sagging (desabamento do tronco cerebral com apagamento da cisterna pré-pontina e descenso tonsilar).',
+          ddx: 'Malformação de Chiari I, meningite paquimeníngea, hematoma subdural traumático.',
+          report: 'Achado: Espessamento e realce paquimeníngeo difuso e liso, ingurgitamento venoso/hipofisário, desabamento do tronco encefálico com redução da distância mamilopontina e [ausência/presença] de coleções subdurais bilaterais.\nImpressão: Achados característicos de hipotensão liquórica intracraniana (pesquisar fístula liquórica espinhal).'
+        },
+        {
+          name: 'PRES (Encefalopatia Posterior Reversível)',
+          sys: 'Neuro & C/P',
+          findings: ['Desvio da linha média / Efeito de massa'],
+          rx: 'Sem papel diagnóstico.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Áreas hipoatenuantes cortico-subcorticais bilaterais e relativamente simétricas nos lobos parieto-occipitais.',
+          rm: 'Padrão-ouro: edema vasogênico (hipersinal T2/FLAIR SEM restrição à difusão — ADC elevado!) bilateral e relativamente simétrico na substância branca subcortical e córtex dos lobos parieto-occipitais (e frontais superiores/cerebelo); pesquisar micro-hemorragias no SWI.',
+          ddx: 'Infarto de circulação posterior (restringe na DWI!), trombose venosa cerebral, encefalite, gliomatose.',
+          report: 'Achado: Áreas bilaterais e relativamente simétricas de hipersinal em T2/FLAIR comprometendo a substância branca subcortical e córtex parieto-occipital, sem restrição significativa à difusão (edema vasogênico).\nImpressão: Em contexto clínico compatível (hipertensão/pré-eclâmpsia/imunossupressores), achados característicos de PRES.'
+        },
+        {
+          name: 'Doença de Kienböck (Osteonecrose do Semilunar)',
+          sys: 'MSK',
+          findings: ['Edema da medula óssea'],
+          rx: 'Estágios de Lichtman: I normal; II esclerose do semilunar; IIIA colapso sem rotação escafoide; IIIB colapso + rotação escafoide; IV artrose radiocárpica. Frequentemente associada a variância ulnar negativa.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Define fratura subcondral, fragmentação e colapso articular.',
+          rm: 'Mais sensível (Estágio I): hipossinal difuso em T1 envolvendo todo o semilunar com alteração de sinal variável em T2/STIR e ausência de realce pós-contraste (necrose).',
+          ddx: 'Síndrome do impacto ulnocarpal (alteração focal apenas na margem ulnar proximal do semilunar com variância ulnar positiva!), cisto intraósseo.',
+          report: 'Achado: Hipossinal difuso em T1 e esclerose/alteração de sinal acometendo o osso semilunar, [sem/com] colapso ou fragmentação (Lichtman estágio [ ]), associado a variância ulnar [negativa/neutra].\nImpressão: Achados compatíveis com osteonecrose do semilunar (doença de Kienböck).'
+        },
+        {
+          name: 'Lesão de Bankart & Hill-Sachs (Instabilidade do Ombro)',
+          sys: 'MSK',
+          findings: ['Edema da medula óssea', 'Derrame articular / Sinovite'],
+          rx: 'Incidência AP com rotação interna / Stryker Notch mostra impacção posterolateral da cabeça umeral (Hill-Sachs); perfil axilar/West Point avalia Bankart ósseo.',
+          usg: 'Pode identificar o entalhe cortical de Hill-Sachs posteriormente.',
+          tc: 'Padrão-ouro para quantificar perda óssea da glenoide anterior (Bankart ósseo) e calcular o Glenoid Track (On-track vs. Off-track).',
+          rm: 'Artro-RM / RM: destacamento do lábio glenoidal anteroinferior (3h–6h) com lesão do periósteo (Bankart) ou fratura da borda anterior (Bankart ósseo) + impacção óssea com edema medular na face posterossuperior da cabeça umeral (Hill-Sachs).',
+          ddx: 'Lesão ALPSA, Perthes, lesão SLAP (lábio superior 11h–1h), forame sublabral (variante anatômica anterossuperior 1h–3h).',
+          report: 'Achado: Rotura/destacamento do complexo labroligamentar anteroinferior da glenoide (lesão de Bankart [fibrocartilaginosa/óssea]) associada a fratura impacção na porção posterossuperior da cabeça umeral (lesão de Hill-Sachs).\nImpressão: Achados compatíveis com instabilidade glenoumeral anterior (lesões de Bankart e Hill-Sachs).'
+        },
+        {
+          name: 'Mastite Aguda & Abscesso Mamário',
+          sys: 'Mama & Gineco',
+          findings: ['Realce em anel', 'Restrição à difusão (DWI)'],
+          rx: 'Mamografia (quando tolerada): espessamento cutâneo difuso e aumento da densidade trabecular (diferencial obrigatório com carcinoma inflamatório se não melhorar após antibiótico!).',
+          usg: 'Exame de escolha: espessamento cutâneo (> 2 mm), aumento difuso da ecogenicidade do parênquima/gordura com hiperemia ao Doppler; no abscesso, coleção hipoecoica/anecoica irregular com debris móveis, paredes espessas hipervasculares e reforço posterior (guia punção).',
+          tc: 'Espessamento cutâneo e coleção com realce periférico em anel.',
+          rm: 'Abscesso mostra realce anelar espesso e restrição à difusão central (DWI↑/ADC↓).',
+          ddx: 'Carcinoma inflamatório da mama (obrigatório reavaliar resposta clínica/radiológica pós-antibioticoterapia!).',
+          report: 'Achado: Espessamento cutâneo difuso e hiperecogenicidade do tecido subcutâneo/parenquimatoso na mama [ ] com hiperemia ao Doppler, [sem coleções organizadas / associado a coleção heterogênea de paredes espessas medindo [ ] cm no Q[ ]].\nImpressão: Achados compatíveis com mastite aguda [complicada com abscesso mamário].'
+        },
+        {
+          name: 'Má Rotação Intestinal com Volvo de Intestino Médio',
+          sys: 'Pediatria',
+          findings: ['Sinal do redemoinho', 'Sinal do bico / saca-rolhas'],
+          rx: 'Pode ser normal ou mostrar distensão gastroduodenal (dupla bolha incompleta) com escassez de gás distal.',
+          usg: 'Inversão da relação vascular mesentérica (VMS à ESQUERDA da AMS) e "sinal do redemoinho" (whirlpool sign) dos vasos mesentéricos enrolados no sentido horário ao Doppler colorido.',
+          tc: 'Sinal do redemoinho mesentérico, inversão VMS/AMS e eventual isquemia de alças.',
+          rm: 'Estudo contrastado EED (padrão-ouro clássico): junção duodenojejunal (ângulo de Treitz) deslocada para a direita/inferiormente e aspecto em "saca-rolhas" (corkscrew sign) do duodeno/jejuno proximal no volvo.',
+          ddx: 'Atresia duodenal, estenose hipertrófica do piloro (vômito não bilioso; no volvo o vômito é BILIOSO — emergência cirúrgica!).',
+          report: 'Achado: Inversão da relação vascular mesentérica (veia mesentérica superior à esquerda da artéria) associada a sinal do redemoinho vascular mesentérico / aspecto em saca-rolhas do duodeno proximal.\nImpressão: Achados altamente sugestivos de má rotação intestinal complicada com volvo de intestino médio (EMERGÊNCIA CIRÚRGICA).'
+        },
+
+        // ==================== GAMUTS & DIAGNÓSTICOS DIFERENCIAIS (+8) ====================
+        {
+          name: 'DDx: Lesão Cerebral com Realce em Anel (MAGIC DR)',
+          sys: 'Gamuts & DDx',
+          findings: ['Realce em anel', 'Restrição à difusão (DWI)'],
+          rx: 'Não aplicável.',
+          usg: 'Não aplicável.',
+          tc: 'Avalia número de lesões, localização (transição córtico-subcortical), espessura da parede, edema e efeito de massa.',
+          rm: 'Mnemônico MAGIC DR: Metástase, Abscesso (DWI brilhante no centro!), Glioblastoma (parede irregular + rCBV alto), Infarto subagudo, Contusão/Hematoma em resolução, Desmielinizante (anel INCOMPLETO aberto para o córtex), Radionecrose (ou Linfoma/Toxoplasmose em imunocomprometidos).',
+          ddx: 'Chave prática na RM: DWI central restrita = Abscesso; Anel incompleto = Desmielinizante; Múltiplas na junção = Metástase; rCBV alto + parede espessa = GBM.',
+          report: 'Impressão: Lesão(ões) encefálica(s) com realce periférico anelar; entre os principais diagnósticos diferenciais destacam-se [abscesso / neoplasia glial de alto grau / implantes secundários / lesão desmielinizante], recomendando-se correlação clínico-laboratorial e com difusão/perfusão.'
+        },
+        {
+          name: 'DDx: Lesões Hiperintensas em T1 (Sem Contraste)',
+          sys: 'Gamuts & DDx',
+          findings: ['Hipersinal T1 (sem contraste)', 'Gordura macroscópica'],
+          rx: 'Não aplicável.',
+          usg: 'Correlacionar com conteúdo sólido/cístico ou gordura.',
+          tc: 'Ajuda a confirmar gordura (UH negativa), cálcio ou sangue agudo hiperdenso.',
+          rm: 'Principais causas de T1 brilhante pré-contraste: 1) GORDURA (cai no Fat-Sat: teratoma, lipoma, AML); 2) SANGUE subagudo (meta-hemoglobina — permanece brilhante no Fat-Sat: endometrioma, hematoma); 3) PROTEÍNA/MUCINA espessa (cisto de Rathke, cisto coloide, cisto renal hemorrágico); 4) MELANINA (metástase de melanoma); 5) MINERAIS (manganês/calcificação fina) e fluxo lento.',
+          ddx: 'Passo 1 obrigatório: checar T1 Fat-Sat (suprimiu = gordura; manteve = sangue/proteína/melanina). Passo 2: usar subtração pós-contraste para confirmar realce verdadeiro.',
+          report: 'Achado: Lesão espontaneamente hiperintensa em T1 pré-contraste, [com/sem] queda de sinal nas sequências com saturação de gordura e [sem/com] realce verdadeiro nas imagens de subtração.'
+        },
+        {
+          name: 'DDx: Massas do Mediastino Anterior / Pré-Vascular (4 Ts)',
+          sys: 'Gamuts & DDx',
+          findings: ['Linfonodomegalia hilar/mediastinal', 'Gordura macroscópica'],
+          rx: 'Alargamento mediastinal anterior apagando o espaço retroesternal no perfil (sinal da silhueta cardíaca anterior; sinal da sobreposição hilar preservado).',
+          usg: 'Avalia continuidade cervical no bócio mergulhante.',
+          tc: 'Mnemônico 4 Ts (ITMIG pré-vascular): 1) TIMO (timoma, carcinoma tímico, hiperplasia, cisto tímico); 2) TERATOMA / tumores de células germinativas (gordura + cálcio + líquido em jovens); 3) TIREOIDE (bócio mergulhante — continuidade com a glândula e alta atenuação pré-contraste); 4) TERRÍVEL LINFOMA (massa lobulada envolvendo vasos sem ocluí-los, linfonodomegalias associadas).',
+          rm: 'Chemical shift diferencia hiperplasia tímica (queda em Out-of-Phase) de timoma/linfoma.',
+          ddx: 'Timoma, Teratoma, Tireoide (bócio) e Linfoma (além de cisto pericárdico/tímico e aneurisma da aorta ascendente).',
+          report: 'Impressão: Lesão expansiva no mediastino anterior (pré-vascular); considerar entre os principais diagnósticos diferenciais [neoplasia tímica / doença linfoproliferativa / tumor de células germinativas / bócio mergulhante].'
+        },
+        {
+          name: 'DDx: Nódulos / Massas Pulmonares Escavados (CAVITY)',
+          sys: 'Gamuts & DDx',
+          findings: ['Sinal do crescente aéreo', 'Árvore em brotamento'],
+          rx: 'Lesões com área central radiolucente e eventual nível hidroaéreo.',
+          usg: 'Sem papel diagnóstico.',
+          tc: 'Mnemônico CAVITY: C = Câncer (carcinoma escamoso — parede espessa > 15 mm e irregular, metástases escavadas); A = Autoimune (granulomatose com poliangiíte / nódulos reumatoides); V = Vascular (êmbolo séptico — múltiplos periféricos com vaso nutridor; infarto escavado); I = Infecção (TB em lobos superiores, abscesso piogênico, fungos/aspergilose); T = Trauma (pneumatocele); Y = Youth/Congênito (CPAM/sequestro).',
+          rm: 'Sem papel rotineiro.',
+          ddx: 'Paredes finas (< 4 mm) favorecem benignidade; paredes espessas (> 15 mm) e nodulares favorecem neoplasia ou infecção necrotizante.',
+          report: 'Impressão: Lesão(ões) pulmonar(es) escavada(s); correlacionar com evolução temporal e clínica para diferenciar processo infeccioso granulomatoso/necrotizante, êmbolos sépticos, vasculite e neoplasia.'
+        },
+        {
+          name: 'DDx: Lesões Hepáticas Hipervasculares na Fase Arterial',
+          sys: 'Gamuts & DDx',
+          findings: ['Washout', 'Realce globular periférico', 'Cicatriz central'],
+          rx: 'Não aplicável.',
+          usg: 'Auxilia na detecção; caracterização definitiva exige TC/RM multifásica.',
+          tc: 'Em FÍGADO CIRRÓTICO: pensar primeiro em CHC (APHE + washout/cápsula = LI-RADS 5) e shunts arterioportais. Em FÍGADO NÃO CIRRÓTICO: 1) Hemangioma (globular periférico centrípeto); 2) HNF (homogêneo + cicatriz central + retém Primovist); 3) Adenoma (mulher/ACO, gordura/sangue, não retém Primovist); 4) Metástases hipervasculares (CCR, TNE, melanoma, tireoide, mama, GIST); 5) Carcinoma fibrolamelar.',
+          rm: 'Combinação de T2, Out-of-Phase, DWI e contraste hepatoespecífico resolve > 90% dos casos.',
+          ddx: 'Hemangioma flash-filling, HNF, Adenoma, CHC, Metástases hipervasculares (TNE/CCR/Melanoma) e SHUNT arterioportal.',
+          report: 'Impressão: Nódulo hepático hipervascular na fase arterial; no contexto clínico [sem/com hepatopatia crônica], considerar [HNF / adenoma / hemangioma de preenchimento rápido / CHC / metástase hipervascular].'
+        },
+        {
+          name: 'DDx: Lesões Ósseas Líticas Bem Definidas (FEGNOMASHIC)',
+          sys: 'Gamuts & DDx',
+          findings: ['Lesão lítica / destruição cortical', 'Nível líquido-líquido'],
+          rx: 'Regra principal: IDADE do paciente + LOCALIZAÇÃO (epífise, metáfise, diáfise; central vs. excêntrica) + zona de transição + matriz. Mnemônico clássico FEGNOMASHIC: Displasia Fibrosa, Encondroma / Granuloma Eosinofílico, Tumor de Células Gigantes (epífise, fise fechada), Fibroma Não Ossificante, Osteoblastoma, Metástase/Mieloma (> 40 anos!), Cisto Ósseo Aneurismático, Cisto Ósseo Simples, Hiperparatireoidismo (tumor marrom), Infecção (Brodie), Condroblastoma (epífise, fise aberta) / Fibroma Condromixoide.',
+          usg: 'Não aplicável.',
+          tc: 'Define matriz (condroide vs. osteoide vs. vidro fosco) e integridade cortical.',
+          rm: 'Define edema medular, níveis líquido-líquido e extensão para partes moles.',
+          ddx: 'Acima de 40 anos, sempre considerar Metástase e Mieloma Múltiplo no topo da lista.',
+          report: 'Achado: Lesão lítica [central/excêntrica] na [epífise/metáfise/diáfise] do [osso], com zona de transição [estreita/larga] e [sem/com] esclerose marginal, reação periosteal ou massa de partes moles.'
+        },
+        {
+          name: 'DDx: Lesões do Ângulo Pontocerebelar (APC)',
+          sys: 'Gamuts & DDx',
+          findings: ['Cauda dural', 'Restrição à difusão (DWI)'],
+          rx: 'Não aplicável.',
+          usg: 'Não aplicável.',
+          tc: 'Alargamento do CAI (schwannoma) vs. hiperostose/calcificação (meningioma) vs. lesão hipoatenuante liquórica (epidermoide/aracnoide).',
+          rm: 'Regra dos 3 grandes (> 90% dos casos): 1) SCHWANNOMA VESTIBULAR (~75%): centrado no CAI ("casquinha de sorvete"), ângulo agudo, intenso realce; 2) MENINGIOMA (~10–15%): base dural larga, ângulo obtuso, cauda dural, geralmente excêntrico ao CAI; 3) CISTO EPIDERMOIDE (~5%): "insinua-se" nas cisternas, FLAIR sujo e BRILHANTE na DWI (cisto aracnoide suprime no FLAIR e NÃO restringe na DWI).',
+          ddx: 'Schwannoma vestibular, Meningioma, Cisto epidermoide, Cisto aracnoide, Metástase, Aneurisma da AICA/basilar.',
+          report: 'Impressão: Lesão expansiva extra-axial na cisterna do ângulo pontocerebelar [ ], cujas características favorecem [schwannoma vestibular / meningioma / cisto epidermoide].'
+        },
+        {
+          name: 'DDx: Doenças Pulmonares Císticas Difusas (TCAR)',
+          sys: 'Gamuts & DDx',
+          findings: ['Cistos pulmonares de paredes finas', 'Faveolamento / Bronquiectasia'],
+          rx: 'Baixa sensibilidade para caracterização fina.',
+          usg: 'Não aplicável.',
+          tc: '1) LAM: mulher jovem, cistos redondos uniformes difusos até as bases; 2) HISTIOCITOSE (PLCH): tabagista, cistos bizarros/irregulares + nódulos centrolobulares, POUPA bases e seios costofrênicos; 3) BIRT-HOGG-DUBÉ (BHD): cistos ovais/lentiformes predominando nas bases e subpleurais/paramediastinais; 4) LIP (Sjögren): poucos cistos esparsos com vidro fosco/nódulos; 5) PNEUMATOCELES / PCP: contexto infeccioso agudo.',
+          rm: 'Não aplicável.',
+          ddx: 'Diferenciar de enfisema (sem paredes visíveis e ponto vascular central), bronquiectasias císticas (continuidade brônquica) e faveolamento (subpleural empilhado com fibrose).',
+          report: 'Impressão: Padrão de doença pulmonar cística difusa com distribuição [difusa / predomínio superior poupando bases / predomínio basal subpleural], recomendando-se correlação clínico-epidemiológica para diferenciar [LAM / histiocitose de células de Langerhans / síndrome de Birt-Hogg-Dubé / LIP].'
+        }
+      ];
+
+      const existingV5 = new Set(glossaryData.map(g => normText(g.name)));
+      v5Entries.forEach(item => {
+        if (!existingV5.has(normText(item.name))) {
+          glossaryData.push(item);
+          existingV5.add(normText(item.name));
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.remove('lp-shift-mode');
+        document.querySelectorAll('[onclick*="toggleShiftMode"]').forEach(el => el.remove());
+        if (typeof initGlossaryUI === 'function') initGlossaryUI();
       });
     })();
 
