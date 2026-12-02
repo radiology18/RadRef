@@ -1250,3 +1250,115 @@
   padding: 4px 6px;
 }
 
+/* === PLACAS PACS REALISTAS, TOGGLE DE MARCAÇÕES & LIGHTBOX === */
+.usg-screen.pacs-zoomable {
+  cursor: zoom-in;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.usg-screen.pacs-zoomable:hover {
+  box-shadow: 0 0 0 1px var(--accent-border), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.usg-preview-wrap.pacs-dual-wrap {
+  flex-direction: column;
+  align-items: stretch;
+}
+.usg-screen.pacs-dual-plate {
+  width: 100% !important;
+  max-width: 560px;
+  min-width: 0;
+  height: auto !important;
+  aspect-ratio: 460 / 186;
+}
+.usg-screen.pacs-dual-plate svg {
+  width: 100%;
+  height: 100%;
+}
+.hide-overlays .pacs-overlay-layer {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease;
+}
+.pacs-overlay-layer {
+  transition: opacity 0.2s ease;
+}
+.pacs-mini-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pacs-mini-btn {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pacs-mini-btn:hover {
+  color: var(--text-main);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.pacs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(2, 6, 14, 0.88);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.pacs-lightbox.open {
+  display: flex;
+}
+.pacs-lightbox-dialog {
+  width: min(860px, 96vw);
+  background: #060a12;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.pacs-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #0b1120;
+}
+.pacs-lightbox-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.pacs-lightbox-actions {
+  display: flex;
+  gap: 8px;
+}
+.pacs-lb-close {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+.pacs-lightbox-stage {
+  background: #000000;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pacs-lightbox-stage svg {
+  width: 100%;
+  max-height: 76vh;
+  height: auto;
+  display: block;
+}
+

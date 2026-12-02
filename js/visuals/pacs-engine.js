@@ -2179,6 +2179,7 @@ window.RadRefVisuals = (function() {
     renderCrossSectionGuides();
     renderPedNeuroGuides();
     renderIntuitiveMtaGuide();
+    if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
     renderVisualFallbacks();
   }
 
@@ -2198,6 +2199,7 @@ window.RadRefVisuals = (function() {
         renderCrossSectionGuides();
         renderPedNeuroGuides();
         renderIntuitiveMtaGuide();
+        if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
         break;
       case 'sec-pediatria':
         _renderBaseScorePreviews();
