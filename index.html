@@ -1198,6 +1198,39 @@
       .usg-preview-wrap.has-guide { flex-direction: column; }
       .usg-preview-wrap.has-guide .usg-screen { width: 100% !important; height: 176px !important; }
     }
+    /* === CARD ABERTO EM EVIDÊNCIA (LARGURA TOTAL) & FAVORITOS === */
+    .cards-grid .card:not(.card-collapsed),
+    .protocol-grid .protocol-card:not(.card-collapsed),
+    .gloss-grid .gloss-card:not(.card-collapsed) {
+      grid-column: 1 / -1 !important;
+      border-color: var(--accent-border) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), 0 0 0 1px var(--accent-soft) !important;
+    }
+    [data-theme="light"] .cards-grid .card:not(.card-collapsed),
+    [data-theme="light"] .protocol-grid .protocol-card:not(.card-collapsed),
+    [data-theme="light"] .gloss-grid .gloss-card:not(.card-collapsed) {
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.14), 0 0 0 1px var(--accent-border) !important;
+    }
+    .favorite-btn {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; line-height: 1;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .favorite-btn:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fbbf24;
+    }
+    .favorite-btn.active {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -15349,6 +15382,206 @@
     window.addEventListener('DOMContentLoaded', () => {
       calcContrastDose();
     });
+
+    /* ==========================================================================
+       FAVORITOS & RECENTES (CORRIGIDO) + FOCO AO EXPANDIR CARD EM LARGURA TOTAL
+       ========================================================================== */
+    (function setupFavoritesAndFullWidthFocus() {
+      if (window.__favFullWidthReady) return;
+      window.__favFullWidthReady = true;
+
+      const FAV_KEY = 'radref_favorites_v2';
+      const REC_KEY = 'radref_recents_v2';
+
+      function loadList(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function saveList(key, arr) {
+        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function getCardTitle(card) {
+        const h3 = card.querySelector('h3');
+        return h3 ? h3.textContent.trim() : '';
+      }
+
+      function getCardKey(card) {
+        const title = getCardTitle(card);
+        return typeof normText === 'function' ? normText(title) : title.toLowerCase();
+      }
+
+      function getCardSectionInfo(card) {
+        const sec = card.closest('.section-block');
+        const secId = sec ? sec.id.replace(/^sec-/, '') : 'geral';
+        const secName = sec ? (sec.dataset.sectionName || secId) : 'Geral';
+        return { secId, secName };
+      }
+
+      function openCardByKey(cardKey) {
+        const cards = Array.from(document.querySelectorAll('.section-block .searchable-card'));
+        const target = cards.find(c => getCardKey(c) === cardKey);
+        if (!target) return;
+
+        const { secId } = getCardSectionInfo(target);
+        document.getElementById('lpHome')?.classList.remove('active');
+        if (typeof selectSection === 'function') selectSection(secId);
+
+        // Garante visibilidade mesmo se algum filtro da aba estiver ativo
+        target.classList.remove('hidden');
+        target.classList.remove('card-collapsed');
+        registerRecent(target);
+
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+
+      function registerRecent(card) {
+        const key = getCardKey(card);
+        const title = getCardTitle(card);
+        if (!key || !title) return;
+        const { secName } = getCardSectionInfo(card);
+        let recents = loadList(REC_KEY).filter(r => r.key !== key);
+        recents.unshift({ key, title, secName });
+        recents = recents.slice(0, 8);
+        saveList(REC_KEY, recents);
+        renderHomeFavsAndRecents();
+      }
+
+      function toggleFavoriteForCard(card) {
+        const key = getCardKey(card);
+        const title = getCardTitle(card);
+        if (!key || !title) return;
+        const { secName } = getCardSectionInfo(card);
+
+        let favs = loadList(FAV_KEY);
+        const exists = favs.some(f => f.key === key);
+        if (exists) {
+          favs = favs.filter(f => f.key !== key);
+          if (typeof showToast === 'function') showToast('Removido dos favoritos');
+        } else {
+          favs.unshift({ key, title, secName });
+          if (typeof showToast === 'function') showToast('Adicionado aos favoritos ★');
+        }
+        saveList(FAV_KEY, favs);
+        syncAllStarButtons();
+        renderHomeFavsAndRecents();
+      }
+
+      function syncAllStarButtons() {
+        const favKeys = new Set(loadList(FAV_KEY).map(f => f.key));
+        document.querySelectorAll('.section-block .searchable-card').forEach(card => {
+          const btn = card.querySelector('.favorite-btn');
+          if (!btn) return;
+          const active = favKeys.has(getCardKey(card));
+          btn.classList.toggle('active', active);
+          btn.textContent = active ? '★' : '☆';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.title = active ? 'Remover dos favoritos' : 'Adicionar aos favoritos';
+        });
+      }
+
+      function renderHomeFavsAndRecents() {
+        const favBox = document.getElementById('lpFavorites');
+        const recBox = document.getElementById('lpRecents');
+
+        if (favBox) {
+          const favs = loadList(FAV_KEY);
+          if (favs.length === 0) {
+            favBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim);padding:8px 2px;">Nenhum favorito ainda. Clique na estrela ☆ em qualquer card para fixá-lo aqui.</div>';
+          } else {
+            favBox.innerHTML = '';
+            favs.forEach(item => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'lp-recent';
+              btn.innerHTML = `<span style="font-weight:600;font-size:13px;">★ ${item.title}</span><span class="nav-count">${item.secName}</span>`;
+              btn.addEventListener('click', () => openCardByKey(item.key));
+              favBox.appendChild(btn);
+            });
+          }
+        }
+
+        if (recBox) {
+          const recents = loadList(REC_KEY);
+          if (recents.length === 0) {
+            recBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim);padding:8px 2px;">Os módulos que você abrir aparecerão aqui para acesso rápido.</div>';
+          } else {
+            recBox.innerHTML = '';
+            recents.forEach(item => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'lp-recent';
+              btn.innerHTML = `<span style="font-weight:500;font-size:13px;">${item.title}</span><span class="nav-count">${item.secName}</span>`;
+              btn.addEventListener('click', () => openCardByKey(item.key));
+              recBox.appendChild(btn);
+            });
+          }
+        }
+      }
+
+      function attachCleanFavoriteButtons() {
+        document.querySelectorAll('.section-block .searchable-card').forEach(card => {
+          // Remove botoes antigos quebrados para evitar conflito/duplicidade
+          card.querySelectorAll('.favorite-btn').forEach(oldBtn => oldBtn.remove());
+
+          const headRight = card.querySelector('.head-right') || card.querySelector('.card-head');
+          if (!headRight) return;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'favorite-btn';
+          btn.textContent = '☆';
+          btn.setAttribute('aria-label', 'Favoritar módulo');
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFavoriteForCard(card);
+          });
+
+          const chev = headRight.querySelector('.card-chevron');
+          if (chev) headRight.insertBefore(btn, chev);
+          else headRight.appendChild(btn);
+        });
+        syncAllStarButtons();
+      }
+
+      // Observa abertura de cards para registrar nos Recentes e manter o card visivel ao expandir para 100%
+      function attachOpenObserver() {
+        document.addEventListener('click', (e) => {
+          const card = e.target.closest('.section-block .card, .protocol-card, .gloss-card');
+          if (!card || e.target.closest('button, a, input, select, label')) return;
+          setTimeout(() => {
+            if (!card.classList.contains('card-collapsed')) {
+              if (card.classList.contains('searchable-card')) registerRecent(card);
+              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }, 30);
+        });
+      }
+
+      // Atualiza painel da Home sempre que voltar para Inicio
+      const _origOpenHome = typeof window.openLpHome === 'function' ? window.openLpHome : null;
+      if (_origOpenHome) {
+        window.openLpHome = function() {
+          _origOpenHome();
+          renderHomeFavsAndRecents();
+        };
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          attachCleanFavoriteButtons();
+          renderHomeFavsAndRecents();
+          attachOpenObserver();
+        }, 260);
+      });
+    })();
 
     // Registro do Service Worker para funcionamento offline (PWA)
     if ('serviceWorker' in navigator) {
