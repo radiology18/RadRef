@@ -1,8 +1,17 @@
-const CACHE_NAME = "radref-pwa-v4";
-const ASSETS = [
+const CACHE_NAME = "radref-pwa-v5";
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./css/styles.css",
+  "./js/core.js",
+  "./js/data/glossary.js",
+  "./js/data/protocols.js",
+  "./js/calculators/geral-contraste.js",
+  "./js/calculators/abdome-torax.js",
+  "./js/calculators/neuro-msk.js",
+  "./js/calculators/usg-obs-ped.js",
+  "./js/visuals/pacs-engine.js",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",
@@ -11,9 +20,14 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
-  self.skipWaiting();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -27,18 +41,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
-  );
+
+  const url = new URL(event.request.url);
+  // Stale-while-revalidate para assets locais (inclusive imagens futuras em /assets/)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const networkFetch = fetch(event.request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const clone = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+  }
 });
