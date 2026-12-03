@@ -666,8 +666,11 @@
     function initGlossaryUI() {
       const wrap = document.getElementById('findingChipsWrap');
       if (!wrap) return;
-      wrap.innerHTML = commonFindingsList.map(f =>
-        `<button type="button" class="finding-chip" data-finding="${f}" onclick="toggleFindingChip(this)">${f}</button>`
+      const sortedFindings = [...commonFindingsList].sort((a, b) =>
+        a.localeCompare(b, 'pt-BR', { sensitivity: 'base', numeric: true })
+      );
+      wrap.innerHTML = sortedFindings.map(f =>
+        `<button type="button" class="finding-chip${selectedFindings.has(f) ? ' selected' : ''}" data-finding="${f}" onclick="toggleFindingChip(this)">${f}</button>`
       ).join('');
       filterGlossary();
     }
@@ -741,7 +744,7 @@
           if (!blob.includes(q)) return false;
         }
         return true;
-      });
+      }).sort((a, b) => (a.item.name || '').localeCompare(b.item.name || '', 'pt-BR', { sensitivity: 'base', numeric: true }));
 
       document.getElementById('glossCountVal').textContent = `${filtered.length} ${filtered.length === 1 ? 'patologia encontrada' : 'patologias encontradas'}`;
       document.getElementById('glossFilterTag').textContent = selArr.length > 0
@@ -1342,7 +1345,7 @@
             if (!blob.includes(q)) return false;
           }
           return true;
-        });
+        }).sort((a, b) => (a.item.name || '').localeCompare(b.item.name || '', 'pt-BR', { sensitivity: 'base', numeric: true }));
 
         document.getElementById('glossCountVal').textContent = `${filtered.length} ${filtered.length === 1 ? 'patologia encontrada' : 'patologias encontradas'}`;
         document.getElementById('glossFilterTag').textContent = selArr.length > 0

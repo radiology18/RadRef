@@ -41,25 +41,25 @@
         <button class="nav-btn active" data-sec="geral" onclick="selectSection('geral')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span>Geral</span>
-          <span class="nav-count">4</span>
+          <span class="nav-count">5</span>
         </button>
 
         <button class="nav-btn" data-sec="contraste" onclick="selectSection('contraste')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 11v5M9.5 13.5h5"/></svg>
           <span>Contraste &amp; Reações</span>
-          <span class="nav-count">5</span>
+          <span class="nav-count">8</span>
         </button>
 
         <button class="nav-btn" data-sec="abdome" onclick="selectSection('abdome')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4.5 0-8 3-8 7.5 0 5.5 4 9.5 8 10.5 4-1 8-5 8-10.5C20 6 16.5 3 12 3z"/><path d="M9 11h6M12 8v6"/></svg>
           <span>Abdome &amp; Pelve</span>
-          <span class="nav-count">10</span>
+          <span class="nav-count">11</span>
         </button>
 
         <button class="nav-btn" data-sec="torax" onclick="selectSection('torax')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M12 9c-2-2-6-2-7 3-1 4 0 8 4 8 2 0 3-2 3-5M12 9c2-2 6-2 7 3 1 4 0 8-4 8-2 0-3-2-3-5"/></svg>
           <span>Tórax &amp; Mama</span>
-          <span class="nav-count">5</span>
+          <span class="nav-count">8</span>
         </button>
 
         <button class="nav-btn" data-sec="neuro" onclick="selectSection('neuro')">
@@ -71,7 +71,7 @@
         <button class="nav-btn" data-sec="msk" onclick="selectSection('msk')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 0 1 4 4l-2 2a2.8 2.8 0 0 1-3 .6L9.6 16a2.8 2.8 0 0 1-.6 3l-2 2a2.8 2.8 0 0 1-4-4l2-2a2.8 2.8 0 0 1 3-.6L14.4 8a2.8 2.8 0 0 1 .6-3l2-2z"/></svg>
           <span>Musculoesquelético</span>
-          <span class="nav-count">4</span>
+          <span class="nav-count">9</span>
         </button>
 
         <button class="nav-btn" data-sec="usg" onclick="selectSection('usg')">
@@ -89,19 +89,19 @@
         <button class="nav-btn" data-sec="pediatria" onclick="selectSection('pediatria')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
           <span>Pediatria</span>
-          <span class="nav-count">6</span>
+          <span class="nav-count">7</span>
         </button>
 
         <button class="nav-btn" data-sec="protocolos" onclick="selectSection('protocolos')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span>Protocolos &amp; Critérios</span>
-          <span class="nav-count" id="protocolNavCount">16</span>
+          <span class="nav-count" id="protocolNavCount">30</span>
         </button>
 
         <button class="nav-btn" data-sec="glossario" onclick="selectSection('glossario')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="10" r="2.5"/><path d="M14 12l2.5 2.5"/></svg>
           <span>Glossário &amp; Busca Reversa</span>
-          <span class="nav-count" id="glossNavCount">60</span>
+          <span class="nav-count" id="glossNavCount">204</span>
         </button>
       </nav>
 
@@ -159,14 +159,14 @@
             </div>
             <div class="lp-quick-row">
               <span class="lp-quick-label">Acesso rápido:</span>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('TI-RADS')">TI-RADS</button>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('LI-RADS')">LI-RADS</button>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('PI-RADS')">PI-RADS</button>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('BI-RADS')">BI-RADS</button>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('O-RADS MRI')">O-RADS RM</button>
-              <button type="button" class="jump-pill" onclick="openCardByQuery('TNM')">TNM</button>
               <button type="button" class="jump-pill" onclick="openCardByQuery('ASPECTS')">ASPECTS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('BI-RADS')">BI-RADS</button>
               <button type="button" class="jump-pill" onclick="openCardByQuery('Reações Adversas')">Contraste</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('LI-RADS')">LI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('O-RADS MRI')">O-RADS RM</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('PI-RADS')">PI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('TI-RADS')">TI-RADS</button>
+              <button type="button" class="jump-pill" onclick="openCardByQuery('TNM')">TNM</button>
             </div>
           </div>
 
@@ -2991,638 +2991,1287 @@
               </div>
             </article>
 
-            <!-- JOELHO 1: Altura Patelar (Insall-Salvati & Caton-Deschamps) -->
-            <article class="card searchable-card" data-msk-joint="joelho" data-keywords="joelho altura patelar insall salvati caton deschamps patela alta baixa sagital rm rx">
+            <!-- ===============================================================
+                 ARTICULAÇÃO 1: COLUNA
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardColuna" data-keywords="coluna cervical lombar torg pavlov meyerding espondilolistese schizas estenose canal lee foraminal pfirrmann disco modic">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Joelho — Altura Patelar (Insall-Salvati &amp; Caton-Deschamps)</h3>
-                  <div class="card-sub">Plano sagital (RM ou RX perfil 30°) — avaliação de patela alta/baixa</div>
+                  <h3>Coluna</h3>
+                  <div class="card-sub">Alinhamento (Torg-Pavlov &amp; Meyerding), Estenose (Schizas &amp; Lee) e Disco (Pfirrmann)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Joelho · Sagital</span>
-                  <button class="btn-clear" onclick="resetMskPatHeight()">Limpar</button>
+                  <span class="ref-badge">3 Escores</span>
                 </div>
               </div>
 
-              <div class="sub-split">
-                <div class="sub-panel">
-                  <h4>Insall-Salvati (LT / LP)</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="isLt">Tendão (LT) <span class="unit-hint">mm</span></label>
-                      <input id="isLt" class="input" type="number" step="any" min="0" placeholder="ex: 48" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','is')" />
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="col-align" onclick="switchJointSubtab('mskCardColuna','col-align',this)">Torg-Pavlov &amp; Meyerding</button>
+                <button type="button" class="joint-subtab" data-panel="col-sten" onclick="switchJointSubtab('mskCardColuna','col-sten',this)">Schizas &amp; Lee (Estenose)</button>
+                <button type="button" class="joint-subtab" data-panel="col-pfirr" onclick="switchJointSubtab('mskCardColuna','col-pfirr',this)">Pfirrmann (Disco T2)</button>
+              </div>
+
+              <!-- Sub-aba 1.1: Torg-Pavlov & Meyerding -->
+              <div class="joint-panel active" data-panel-id="col-align">
+                <div class="joint-panel-head">
+                  <h4>Alinhamento — Torg-Pavlov (Cervical) &amp; Meyerding (Listese)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskSpineAlign()">Limpar</button>
+                </div>
+                <div class="sub-split">
+                  <div class="sub-panel">
+                    <h4>Torg-Pavlov (Canal / Corpo)</h4>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="tpCanal">Canal AP <span class="unit-hint">mm</span></label>
+                        <input id="tpCanal" class="input" type="number" step="any" min="0" placeholder="ex: 13" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','tp')" />
+                      </div>
+                      <div class="field">
+                        <label for="tpCorpo">Corpo AP <span class="unit-hint">mm</span></label>
+                        <input id="tpCorpo" class="input" type="number" step="any" min="0" placeholder="ex: 17" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','tp')" />
+                      </div>
                     </div>
-                    <div class="field">
-                      <label for="isLp">Patela (LP) <span class="unit-hint">mm</span></label>
-                      <input id="isLp" class="input" type="number" step="any" min="0" placeholder="ex: 44" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','is')" />
+                    <div id="tpRes" class="result-box" style="padding:8px 10px;">
+                      <div class="result-metrics">
+                        <span class="metric-main" id="tpVal" style="font-size:16px;">—</span>
+                        <span class="metric-pill" id="tpTag">Normal ≥ 0,80</span>
+                      </div>
                     </div>
                   </div>
-                  <div id="isRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="isVal" style="font-size:16px;">—</span>
-                      <span class="metric-pill" id="isTag">Normal: 0,8 – 1,2</span>
+                  <div class="sub-panel">
+                    <h4>Meyerding (Espondilolistese)</h4>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="meySlip">Deslizamento <span class="unit-hint">mm</span></label>
+                        <input id="meySlip" class="input" type="number" step="any" min="0" placeholder="ex: 8" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','mey')" />
+                      </div>
+                      <div class="field">
+                        <label for="meyPlate">Platô Inferior <span class="unit-hint">mm</span></label>
+                        <input id="meyPlate" class="input" type="number" step="any" min="0" placeholder="ex: 34" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','mey')" />
+                      </div>
+                    </div>
+                    <div id="meyRes" class="result-box" style="padding:8px 10px;">
+                      <div class="result-metrics">
+                        <span class="metric-main" id="meyVal" style="font-size:16px;">—</span>
+                        <span class="metric-pill" id="meyTag">Graus I–V</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                <div class="sub-panel">
-                  <h4>Caton-Deschamps (AT / AP)</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="cdAt">Dist. Tíbia (AT) <span class="unit-hint">mm</span></label>
-                      <input id="cdAt" class="input" type="number" step="any" min="0" placeholder="ex: 32" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','cd')" />
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskSpineAlignSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (Coluna Perfil / Sagital)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="spineAlign" data-tab="tp" onclick="setMskSchemeTab('spineAlign','tp',event)">Torg-Pavlov (A/B)</button>
+                      <button type="button" class="msk-stab" data-group="spineAlign" data-tab="mey" onclick="setMskSchemeTab('spineAlign','mey',event)">Meyerding (Listese)</button>
                     </div>
-                    <div class="field">
-                      <label for="cdAp">Articular (AP) <span class="unit-hint">mm</span></label>
-                      <input id="cdAp" class="input" type="number" step="any" min="0" placeholder="ex: 30" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','cd')" />
-                    </div>
+                    <div class="usg-chips" id="mskSpineAlignChips"></div>
+                    <div class="msk-howto" id="mskSpineAlignHowto"></div>
                   </div>
-                  <div id="cdRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="cdVal" style="font-size:16px;">—</span>
-                      <span class="metric-pill" id="cdTag">Normal: 0,6 – 1,2</span>
-                    </div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('spineAlignReport')">Copiar para Laudo</button>
                   </div>
+                  <div id="spineAlignReport" class="report-text">Informe medidas de Torg-Pavlov e/ou Meyerding.</div>
                 </div>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskPatHeightSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Sagital)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="patHeight" data-tab="is" onclick="setMskSchemeTab('patHeight','is',event)">Insall-Salvati</button>
-                    <button type="button" class="msk-stab" data-group="patHeight" data-tab="cd" onclick="setMskSchemeTab('patHeight','cd',event)">Caton-Deschamps</button>
+              <!-- Sub-aba 1.2: Schizas & Lee -->
+              <div class="joint-panel" data-panel-id="col-sten">
+                <div class="joint-panel-head">
+                  <h4>Estenose Lombar — Canal Central (Schizas) &amp; Foraminal (Lee)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskSpine()">Limpar</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="spLevel">Nível <span class="unit-hint">opcional</span></label>
+                    <input id="spLevel" class="input" type="text" placeholder="ex: L4-L5" oninput="calcMskSpine()" />
                   </div>
-                  <div class="usg-chips" id="mskPatHeightChips"></div>
-                  <ul class="msk-howto" id="mskPatHeightHowto"></ul>
+                  <div class="field">
+                    <label for="spSchizas">Estenose Canal — Schizas (Axial T2)</label>
+                    <select id="spSchizas" class="select" onchange="setMskSchemeTab('spineSten','schizas'); calcMskSpine()">
+                      <option value="A|Sem estenose relevante (raízes livres no líquor)|ok">Grau A — Sem / mínima estenose (líquor amplo)</option>
+                      <option value="B|Estenose moderada (raízes ocupam todo saco, ainda individualizáveis)|warn" selected>Grau B — Moderada (raízes ocupam o saco, separáveis)</option>
+                      <option value="C|Estenose grave (sem raízes individualizáveis; gordura epidural posterior presente)|danger">Grau C — Grave (saco homogêneo cinza; gordura post. +)</option>
+                      <option value="D|Estenose extrema (sem raízes visíveis e sem gordura epidural posterior)|danger">Grau D — Extrema (sem líquor e sem gordura posterior)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="spLee">Estenose Foraminal — Lee (Sagital T1)</label>
+                    <select id="spLee" class="select" onchange="setMskSchemeTab('spineSten','lee'); calcMskSpine()">
+                      <option value="0|Sem estenose foraminal (gordura preservada)">Grau 0 — Normal (gordura perineural preservada)</option>
+                      <option value="1|Estenose leve (obliteração gordura em 2 direções opostas)" selected>Grau 1 — Leve (perda gordura 2 direções, sem deformar raiz)</option>
+                      <option value="2|Estenose moderada (obliteração em 4 direções, sem colapso morfológico)">Grau 2 — Moderada (perda 4 direções, sem colapso raiz)</option>
+                      <option value="3|Estenose grave (colapso ou alteração morfológica da raiz nervosa)">Grau 3 — Grave (compressão / colapso morfológico da raiz)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskSpineStenSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como graduar (RM Lombar T2/T1)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="spineSten" data-tab="schizas" onclick="setMskSchemeTab('spineSten','schizas',event)">Schizas (Axial T2)</button>
+                      <button type="button" class="msk-stab" data-group="spineSten" data-tab="lee" onclick="setMskSchemeTab('spineSten','lee',event)">Lee (Sagital T1)</button>
+                    </div>
+                    <div class="usg-chips" id="mskSpineStenChips"></div>
+                    <div class="msk-howto" id="mskSpineStenHowto"></div>
+                  </div>
+                </div>
+                <div id="spRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="spVal">Schizas B · Lee 1</span>
+                    <span class="metric-pill" id="spTag">Estenose moderada</span>
+                  </div>
+                  <div class="result-desc" id="spDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('spReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="spReport" class="report-text"></div>
                 </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('patHeightReport')">Copiar para Laudo</button>
+              <!-- Sub-aba 1.3: Pfirrmann (Disco Intervertebral) -->
+              <div class="joint-panel" data-panel-id="col-pfirr">
+                <div class="joint-panel-head">
+                  <h4>Degeneração Discal — Classificação de Pfirrmann (Sagital T2)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskPfirrmann()">Limpar</button>
                 </div>
-                <div id="patHeightReport" class="report-text">Preencha Insall-Salvati e/ou Caton-Deschamps para gerar o texto.</div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pfirrGrade">Grau de Pfirrmann (I a V)</label>
+                    <select id="pfirrGrade" class="select" onchange="calcMskPfirrmann()">
+                      <option value="1">Grau I — Homogêneo hiperintenso, altura normal</option>
+                      <option value="2">Grau II — Banda horizontal escura central, altura normal</option>
+                      <option value="3" selected>Grau III — Sinal intermediário (cinza), ↓ discreta da altura</option>
+                      <option value="4">Grau IV — Hipointenso (escuro), ↓ moderada da altura</option>
+                      <option value="5">Grau V — Hipointenso com colapso completo do espaço discal</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="pfirrLoc">Nível / Modic associado <span class="unit-hint">opcional</span></label>
+                    <input id="pfirrLoc" class="input" type="text" placeholder="ex: L5-S1 com Modic tipo II" oninput="calcMskPfirrmann()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskPfirrmannSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como graduar (RM Sagital T2)</div>
+                    <div class="usg-chips" id="mskPfirrmannChips"></div>
+                    <div class="msk-howto" id="mskPfirrmannHowto"></div>
+                  </div>
+                </div>
+                <div id="pfirrRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="pfirrVal">Pfirrmann Grau III</span>
+                    <span class="metric-pill" id="pfirrTag">Desidratação moderada</span>
+                  </div>
+                  <div class="result-desc" id="pfirrDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('pfirrReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="pfirrReport" class="report-text"></div>
+                </div>
               </div>
             </article>
 
-            <!-- JOELHO 2: Instabilidade Patelofemoral (TT-TG, Sulco Troclear & Patellar Tilt) -->
-            <article class="card searchable-card" data-msk-joint="joelho" data-keywords="joelho instabilidade patelofemoral tt-tg tttg sulco troclear displasia patellar tilt inclinacao patelar axial rm tc">
+            <!-- ===============================================================
+                 ARTICULAÇÃO 2: COTOVELO
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardCotovelo" data-keywords="cotovelo mason cabeca radio carrying angle angulo carregamento linha radiocapitelar coxim adiposo epicondilite biceps distal lcl">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Joelho — Instabilidade Patelofemoral (TT-TG, Sulco &amp; Tilt)</h3>
-                  <div class="card-sub">Plano axial (TC ou RM) — lateralização da TAT, displasia troclear e inclinação patelar</div>
+                  <h3>Cotovelo</h3>
+                  <div class="card-sub">Fratura da Cabeça do Rádio (Mason), Alinhamento (Carrying Angle / Radiocapitelar) e Tendões (RM)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Joelho · Axial</span>
-                  <button class="btn-clear" onclick="resetMskPatInstab()">Limpar</button>
+                  <span class="ref-badge">3 Escores</span>
                 </div>
               </div>
 
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="mskTttg">TT-TG <span class="unit-hint">mm (&lt;15)</span></label>
-                  <input id="mskTttg" class="input" type="number" step="any" min="0" placeholder="ex: 16.5" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','tttg')" />
-                </div>
-                <div class="field">
-                  <label for="knSulco">Sulco Troclear <span class="unit-hint">° (&lt;145°)</span></label>
-                  <input id="knSulco" class="input" type="number" step="any" placeholder="ex: 152" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','sulco')" />
-                </div>
-                <div class="field">
-                  <label for="knTilt">Patellar Tilt <span class="unit-hint">° (&lt;20°)</span></label>
-                  <input id="knTilt" class="input" type="number" step="any" placeholder="ex: 22" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','tilt')" />
-                </div>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="elb-mason" onclick="switchJointSubtab('mskCardCotovelo','elb-mason',this)">Mason (Cabeça do Rádio)</button>
+                <button type="button" class="joint-subtab" data-panel="elb-align" onclick="switchJointSubtab('mskCardCotovelo','elb-align',this)">Carrying Angle &amp; Alinhamento</button>
+                <button type="button" class="joint-subtab" data-panel="elb-mri" onclick="switchJointSubtab('mskCardCotovelo','elb-mri',this)">Epicondilite &amp; Bíceps (RM)</button>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskPatInstabSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Axial)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="patInstab" data-tab="tttg" onclick="setMskSchemeTab('patInstab','tttg',event)">TT-TG</button>
-                    <button type="button" class="msk-stab" data-group="patInstab" data-tab="sulco" onclick="setMskSchemeTab('patInstab','sulco',event)">Sulco Troclear</button>
-                    <button type="button" class="msk-stab" data-group="patInstab" data-tab="tilt" onclick="setMskSchemeTab('patInstab','tilt',event)">Patellar Tilt</button>
+              <!-- Sub-aba 2.1: Mason -->
+              <div class="joint-panel active" data-panel-id="elb-mason">
+                <div class="joint-panel-head">
+                  <h4>Fratura da Cabeça do Rádio — Classificação de Mason</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskMason()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="masonType">Tipo de Mason (I a IV)</label>
+                    <select id="masonType" class="select" onchange="calcMskMason()">
+                      <option value="I">Tipo I — Sem desvio ou desvio mínimo (&lt; 2 mm), sem bloqueio</option>
+                      <option value="II" selected>Tipo II — Fratura marginal/parcial com desvio ≥ 2 mm ou angulação</option>
+                      <option value="III">Tipo III — Fratura cominutiva envolvendo toda a cabeça do rádio</option>
+                      <option value="IV">Tipo IV — Fratura da cabeça do rádio associada à luxação do cotovelo</option>
+                    </select>
                   </div>
-                  <div class="usg-chips" id="mskPatInstabChips"></div>
-                  <ul class="msk-howto" id="mskPatInstabHowto"></ul>
-                </div>
-              </div>
-
-              <div id="patInstabRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="patInstabVal" style="font-size:16.5px;">—</span>
-                  <span class="metric-pill" id="patInstabTag">TT-TG &lt;15 | Sulco &lt;145° | Tilt &lt;20°</span>
-                </div>
-                <div class="result-desc" id="patInstabDesc">Preencha um ou mais parâmetros axiais para classificação automática.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('patInstabReport')">Copiar para Laudo</button>
-                </div>
-                <div id="patInstabReport" class="report-text">Preencha TT-TG, sulco troclear ou patellar tilt para gerar o texto.</div>
-              </div>
-            </article>
-
-            <!-- JOELHO 3: Osteoartrite (Kellgren-Lawrence) -->
-            <article class="card searchable-card" data-msk-joint="joelho" data-keywords="joelho artrose osteoartrite kellgren lawrence kl rx carga osteofito espaco articular">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Joelho — Osteoartrite (Kellgren-Lawrence)</h3>
-                  <div class="card-sub">Graduação radiográfica (RX AP com carga / Rosenberg) — KL 0 a 4</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Joelho · RX</span>
-                  <button class="btn-clear" onclick="resetMskKl()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="knKl">Grau Kellgren-Lawrence</label>
-                  <select id="knKl" class="select" onchange="calcMskKl()">
-                    <option value="0|Normal (sem sinais de osteoartrite)|ok">KL 0 — Normal</option>
-                    <option value="1|Duvidosa (estreitamento mínimo e possível osteófito)|ok">KL 1 — Duvidosa</option>
-                    <option value="2|Leve (osteófitos definidos e possível redução do espaço)|warn" selected>KL 2 — Leve</option>
-                    <option value="3|Moderada (múltiplos osteófitos, redução definida do espaço e esclerose)|warn">KL 3 — Moderada</option>
-                    <option value="4|Grave (grandes osteófitos, redução acentuada/obliteração do espaço, esclerose grave e deformidade)|danger">KL 4 — Grave</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="knKlComp">Compartimento <span class="unit-hint">opcional</span></label>
-                  <input id="knKlComp" class="input" type="text" placeholder="ex: femorotibial medial" oninput="calcMskKl()" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskKlSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema RX AP com Carga — KL</div>
-                  <div class="usg-chips" id="mskKlChips"></div>
-                  <ul class="msk-howto" id="mskKlHowto"></ul>
-                </div>
-              </div>
-
-              <div id="knRes" class="result-box status-warn">
-                <div class="result-metrics">
-                  <span class="metric-main" id="knVal" style="font-size:17px;">KL 2</span>
-                  <span class="metric-pill" id="knTag">Leve</span>
-                </div>
-                <div class="result-desc" id="knDesc"></div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('knReport')">Copiar para Laudo</button>
-                </div>
-                <div id="knReport" class="report-text"></div>
-              </div>
-            </article>
-
-            <!-- QUADRIL: Impacto Femoroacetabular & Displasia (Alfa & Wiberg) -->
-            <article class="card searchable-card" data-msk-joint="quadril" data-keywords="quadril angulo alfa wiberg lce cam pincer displasia ifa impacto femoroacetabular">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Quadril — Ângulo Alfa (CAM) &amp; Wiberg (LCE)</h3>
-                  <div class="card-sub">Avaliação de impacto femoroacetabular (IFA) e cobertura acetabular</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Quadril · RX/RM</span>
-                  <button class="btn-clear" onclick="resetMskHipOnly()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="hipAlfa">Ângulo Alfa (CAM) <span class="unit-hint">° (&lt;55°)</span></label>
-                  <input id="hipAlfa" class="input" type="number" step="any" min="0" placeholder="ex: 62" oninput="calcMskHipOnly()" onfocus="setMskSchemeTab('hip','alfa')" />
-                </div>
-                <div class="field">
-                  <label for="hipWib">Ângulo de Wiberg (LCE) <span class="unit-hint">° (25–40°)</span></label>
-                  <input id="hipWib" class="input" type="number" step="any" placeholder="ex: 32" oninput="calcMskHipOnly()" onfocus="setMskSchemeTab('hip','wiberg')" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskHipNewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Quadril)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="hip" data-tab="alfa" onclick="setMskSchemeTab('hip','alfa',event)">Ângulo Alfa (Axial Oblíquo)</button>
-                    <button type="button" class="msk-stab" data-group="hip" data-tab="wiberg" onclick="setMskSchemeTab('hip','wiberg',event)">Wiberg LCE (AP / Coronal)</button>
+                  <div class="field">
+                    <label for="masonSide">Lado / Observação <span class="unit-hint">opcional</span></label>
+                    <input id="masonSide" class="input" type="text" placeholder="ex: cotovelo direito, derrame articular" oninput="calcMskMason()" />
                   </div>
-                  <div class="usg-chips" id="mskHipNewChips"></div>
-                  <ul class="msk-howto" id="mskHipNewHowto"></ul>
                 </div>
-              </div>
-
-              <div id="hipOnlyRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="hipOnlyVal" style="font-size:16.5px;">—</span>
-                  <span class="metric-pill" id="hipOnlyTag">Alfa &lt;55° | Wiberg 25–40°</span>
-                </div>
-                <div class="result-desc" id="hipOnlyDesc">Informe o ângulo alfa e/ou Wiberg (LCE) para classificação.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('mskHipReport')">Copiar para Laudo</button>
-                </div>
-                <div id="mskHipReport" class="report-text">Preencha os ângulos do quadril para gerar o texto.</div>
-              </div>
-            </article>
-
-            <!-- PÉ & TORNOZELO 1: Hálux Valgo & Arco Plantar (RX com Carga) -->
-            <article class="card searchable-card" data-msk-joint="pe" data-keywords="pe tornozelo halux valgo hva ima meary pe plano cavo calcaneal pitch rx carga">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Pé — Hálux Valgo &amp; Arco Plantar (RX com Carga)</h3>
-                  <div class="card-sub">HVA (&lt; 15°), IMA (&lt; 9°), Meary (0 ± 4°) e Calcaneal Pitch (20–30°)</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Pé · RX Carga</span>
-                  <button class="btn-clear" onclick="resetMskFoot()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-4">
-                <div class="field">
-                  <label for="ftHva">HVA <span class="unit-hint">° (&lt;15°)</span></label>
-                  <input id="ftHva" class="input" type="number" step="any" placeholder="24" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','ap')" />
-                </div>
-                <div class="field">
-                  <label for="ftIma">IMA <span class="unit-hint">° (&lt;9°)</span></label>
-                  <input id="ftIma" class="input" type="number" step="any" placeholder="13" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','ap')" />
-                </div>
-                <div class="field">
-                  <label for="ftMeary">Meary <span class="unit-hint">° (0±4°)</span></label>
-                  <input id="ftMeary" class="input" type="number" step="any" placeholder="-12" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','lat')" />
-                </div>
-                <div class="field">
-                  <label for="ftPitch">Pitch <span class="unit-hint">° (20–30°)</span></label>
-                  <input id="ftPitch" class="input" type="number" step="any" placeholder="16" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','lat')" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskFootSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (RX com Carga)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="foot" data-tab="ap" onclick="setMskSchemeTab('foot','ap',event)">AP Carga (HVA / IMA)</button>
-                    <button type="button" class="msk-stab" data-group="foot" data-tab="lat" onclick="setMskSchemeTab('foot','lat',event)">Perfil Carga (Meary / Pitch)</button>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskMasonSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como classificar (RX AP/Perfil / TC Cotovelo)</div>
+                    <div class="usg-chips" id="mskMasonChips"></div>
+                    <div class="msk-howto" id="mskMasonHowto"></div>
                   </div>
-                  <div class="usg-chips" id="mskFootChips"></div>
-                  <ul class="msk-howto" id="mskFootHowto"></ul>
                 </div>
-              </div>
-
-              <div id="ftRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="ftVal" style="font-size:16px;">—</span>
-                  <span class="metric-pill" id="ftTag">Aguardando ângulos</span>
-                </div>
-                <div class="result-note">Meary negativo (&lt; −4°, vértice plantar) = pé plano | positivo (&gt; +4°, vértice dorsal) = pé cavo.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('ftReport')">Copiar para Laudo</button>
-                </div>
-                <div id="ftReport" class="report-text">Preencha os ângulos do pé com carga para gerar o texto.</div>
-              </div>
-            </article>
-
-            <!-- PÉ & TORNOZELO 2: Trauma de Calcâneo (Böhler & Gissane) -->
-            <article class="card searchable-card" data-msk-joint="pe" data-keywords="calcaneo trauma fratura boehler bohler gissane seio tarso perfil rx tornozelo pe">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Calcâneo — Ângulos de Böhler &amp; Gissane (Trauma)</h3>
-                  <div class="card-sub">RX perfil do calcâneo — avaliação de afundamento articular (Böhler 20°–40° | Gissane 120°–145°)</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Calcâneo · Perfil</span>
-                  <button class="btn-clear" onclick="resetMskCalc()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="mskBohler">Ângulo de Böhler <span class="unit-hint">° (20°–40°)</span></label>
-                  <input id="mskBohler" class="input" type="number" step="any" placeholder="ex: 16" oninput="calcMskCalc()" onfocus="setMskSchemeTab('calc','bohler')" />
-                </div>
-                <div class="field">
-                  <label for="ftGissane">Ângulo de Gissane <span class="unit-hint">° (120°–145°)</span></label>
-                  <input id="ftGissane" class="input" type="number" step="any" placeholder="ex: 152" oninput="calcMskCalc()" onfocus="setMskSchemeTab('calc','gissane')" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskCalcSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Calcâneo Perfil)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="calc" data-tab="bohler" onclick="setMskSchemeTab('calc','bohler',event)">Ângulo de Böhler</button>
-                    <button type="button" class="msk-stab" data-group="calc" data-tab="gissane" onclick="setMskSchemeTab('calc','gissane',event)">Ângulo de Gissane</button>
+                <div id="masonRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="masonVal">Mason Tipo II</span>
+                    <span class="metric-pill" id="masonTag">Desvio ≥ 2 mm</span>
                   </div>
-                  <div class="usg-chips" id="mskCalcChips"></div>
-                  <ul class="msk-howto" id="mskCalcHowto"></ul>
+                  <div class="result-desc" id="masonDesc"></div>
                 </div>
-              </div>
-
-              <div id="calcRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="calcVal" style="font-size:16.5px;">—</span>
-                  <span class="metric-pill" id="calcTag">Böhler 20–40° | Gissane 120–145°</span>
-                </div>
-                <div class="result-desc" id="calcDesc">Böhler &lt; 20° ou Gissane &gt; 145° indicam perda de altura / colapso da faceta posterior do calcâneo.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('calcReport')">Copiar para Laudo</button>
-                </div>
-                <div id="calcReport" class="report-text">Informe os ângulos de Böhler e/ou Gissane para gerar o texto.</div>
-              </div>
-            </article>
-
-            <!-- OMBRO: Glenoid Track & Patte -->
-            <article class="card searchable-card" data-msk-joint="ombro" data-keywords="ombro glenoid track on track off track hill sachs bankart perda ossea patte retracao manguito supraespinal">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Ombro — Glenoid Track (On/Off-Track) &amp; Patte</h3>
-                  <div class="card-sub">Instabilidade anterior (GT = 0,83 × D − d) e retração do supraespinal (Patte 1–3)</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Ombro · TC/RM</span>
-                  <button class="btn-clear" onclick="resetMskShoulder()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="shD">Glenoide (D) <span class="unit-hint">mm</span></label>
-                  <input id="shD" class="input" type="number" step="any" placeholder="ex: 26" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
-                </div>
-                <div class="field">
-                  <label for="shLoss">Perda (d) <span class="unit-hint">mm</span></label>
-                  <input id="shLoss" class="input" type="number" step="any" placeholder="ex: 4" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
-                </div>
-                <div class="field">
-                  <label for="shHsi">Hill-Sachs (HSI) <span class="unit-hint">mm</span></label>
-                  <input id="shHsi" class="input" type="number" step="any" placeholder="ex: 19" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="shPatte">Retração do Supraespinal (Classificação de Patte — opcional)</label>
-                <select id="shPatte" class="select" onchange="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','patte')">
-                  <option value="">Não informar Patte</option>
-                  <option value="Grau 1 (coto próximo à inserção óssea)">Patte 1 — Coto próximo à inserção óssea</option>
-                  <option value="Grau 2 (coto no nível da cabeça umeral)">Patte 2 — Coto no nível da cabeça umeral</option>
-                  <option value="Grau 3 (coto retraído ao nível da glenoide)">Patte 3 — Coto retraído ao nível da glenoide</option>
-                </select>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskShoulderSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Ombro)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="shoulder" data-tab="gt" onclick="setMskSchemeTab('shoulder','gt',event)">Glenoid Track (En Face)</button>
-                    <button type="button" class="msk-stab" data-group="shoulder" data-tab="patte" onclick="setMskSchemeTab('shoulder','patte',event)">Patte (Coronal)</button>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('masonReport')">Copiar para Laudo</button>
                   </div>
-                  <div class="usg-chips" id="mskShoulderChips"></div>
-                  <ul class="msk-howto" id="mskShoulderHowto"></ul>
+                  <div id="masonReport" class="report-text"></div>
                 </div>
               </div>
 
-              <div id="shRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="shVal" style="font-size:17px;">—</span>
-                  <span class="metric-pill" id="shTag">HSI &gt; GT = Off-track</span>
+              <!-- Sub-aba 2.2: Carrying Angle & Linha Radiocapitelar -->
+              <div class="joint-panel" data-panel-id="elb-align">
+                <div class="joint-panel-head">
+                  <h4>Ângulo de Carregamento, Linha Radiocapitelar &amp; Coxim Adiposo</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskElbowAlign()">Limpar</button>
                 </div>
-                <div class="result-desc" id="shDesc">Informe D, perda óssea (d) e intervalo de Hill-Sachs (HSI) para definir On-track vs. Off-track.</div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="elbCarry">Carrying Angle <span class="unit-hint">° (H:5–15° / M:10–15°)</span></label>
+                    <input id="elbCarry" class="input" type="number" step="any" placeholder="ex: 12" oninput="calcMskElbowAlign()" />
+                  </div>
+                  <div class="field">
+                    <label for="elbRcl">Linha Radiocapitelar (RCL)</label>
+                    <select id="elbRcl" class="select" onchange="calcMskElbowAlign()">
+                      <option value="normal" selected>Normal (intercepta o capítulo em todas incidências)</option>
+                      <option value="lux">Desalinhada (luxação / subluxação da cabeça do rádio)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="elbFat">Sinal do Coxim Adiposo (Perfil 90°)</label>
+                    <select id="elbFat" class="select" onchange="calcMskElbowAlign()">
+                      <option value="none" selected>Ausente (sem derrame articular)</option>
+                      <option value="ant">Sinal da vela anterior (derrame discreto/moderado)</option>
+                      <option value="post">Coxim posterior visível (alta suspeita de fratura oculta)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskElbowAlignSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX AP &amp; Perfil 90° Cotovelo)</div>
+                    <div class="usg-chips" id="mskElbowAlignChips"></div>
+                    <div class="msk-howto" id="mskElbowAlignHowto"></div>
+                  </div>
+                </div>
+                <div id="elbAlignRes" class="result-box status-ok">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="elbAlignVal">Alinhamento preservado</span>
+                    <span class="metric-pill" id="elbAlignTag">RCL normal</span>
+                  </div>
+                  <div class="result-desc" id="elbAlignDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('elbAlignReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="elbAlignReport" class="report-text"></div>
+                </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('shReport')">Copiar para Laudo</button>
+              <!-- Sub-aba 2.3: Epicondilite & Bíceps Distal (RM) -->
+              <div class="joint-panel" data-panel-id="elb-mri">
+                <div class="joint-panel-head">
+                  <h4>Graduação de Lesão Tendínea — Epicondilite &amp; Bíceps Distal (RM)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskElbowMri()">Limpar</button>
                 </div>
-                <div id="shReport" class="report-text">Informe os dados do ombro para gerar o texto.</div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="elbTendon">Estrutura Avaliada</label>
+                    <select id="elbTendon" class="select" onchange="calcMskElbowMri()">
+                      <option value="ext" selected>Tendão Extensor Comum (Epicôndilo Lateral)</option>
+                      <option value="flex">Tendão Flexor-Pronador Comum (Epicôndilo Medial)</option>
+                      <option value="biceps">Tendão do Bíceps Braquial Distal (Tuberosidade Radial)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="elbGrade">Gravidade na RM (T2/DP FS)</label>
+                    <select id="elbGrade" class="select" onchange="calcMskElbowMri()">
+                      <option value="tend">Tendinopatia (espessamento e hipersinal intrassubstancial)</option>
+                      <option value="part_low" selected>Rotura parcial de baixo grau (&lt; 50% da espessura)</option>
+                      <option value="part_high">Rotura parcial de alto grau (&gt; 50% da espessura)</option>
+                      <option value="full">Rotura completa / transfixante com retração</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskElbowMriSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como avaliar (RM Coronal / Axial FABS)</div>
+                    <div class="usg-chips" id="mskElbowMriChips"></div>
+                    <div class="msk-howto" id="mskElbowMriHowto"></div>
+                  </div>
+                </div>
+                <div id="elbMriRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="elbMriVal">Rotura parcial (&lt; 50%)</span>
+                    <span class="metric-pill" id="elbMriTag">Extensor Comum</span>
+                  </div>
+                  <div class="result-desc" id="elbMriDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('elbMriReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="elbMriReport" class="report-text"></div>
+                </div>
               </div>
             </article>
 
-            <!-- COLUNA 1: Alinhamento & Canal Cervical (Torg-Pavlov & Meyerding) -->
-            <article class="card searchable-card" data-msk-joint="coluna" data-keywords="coluna cervical lombar torg pavlov canal vertebral estenose meyerding espondilolistese deslizamento perfil">
+            <!-- ===============================================================
+                 ARTICULAÇÃO 3: JOELHO
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardJoelho" data-keywords="joelho altura patelar insall salvati caton deschamps patela alta baixa instabilidade patelofemoral tt-tg tttg sulco troclear tilt inclinacao patelar kellgren lawrence osteoartrite outerbridge cartilagem schatzker plato tibial">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Coluna — Torg-Pavlov (Cervical) &amp; Meyerding (Listese)</h3>
-                  <div class="card-sub">Plano sagital/perfil — estenose constitucional cervical (≥ 0,80) e percentual de deslizamento vertebral</div>
+                  <h3>Joelho</h3>
+                  <div class="card-sub">Altura Patelar, Instabilidade (TT-TG/Sulco/Tilt), Osteoartrite (KL), Cartilagem (Outerbridge) e Platô Tibial (Schatzker)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Coluna · Perfil</span>
-                  <button class="btn-clear" onclick="resetMskSpineAlign()">Limpar</button>
+                  <span class="ref-badge">5 Escores</span>
                 </div>
               </div>
 
-              <div class="sub-split">
-                <div class="sub-panel">
-                  <h4>Torg-Pavlov (Canal / Corpo)</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="tpCanal">Canal <span class="unit-hint">mm</span></label>
-                      <input id="tpCanal" class="input" type="number" step="any" min="0" placeholder="ex: 13" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','tp')" />
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="kn-height" onclick="switchJointSubtab('mskCardJoelho','kn-height',this)">Altura Patelar</button>
+                <button type="button" class="joint-subtab" data-panel="kn-instab" onclick="switchJointSubtab('mskCardJoelho','kn-instab',this)">Instabilidade (TT-TG)</button>
+                <button type="button" class="joint-subtab" data-panel="kn-kl" onclick="switchJointSubtab('mskCardJoelho','kn-kl',this)">Kellgren-Lawrence</button>
+                <button type="button" class="joint-subtab" data-panel="kn-outer" onclick="switchJointSubtab('mskCardJoelho','kn-outer',this)">Outerbridge (Cartilagem)</button>
+                <button type="button" class="joint-subtab" data-panel="kn-schatz" onclick="switchJointSubtab('mskCardJoelho','kn-schatz',this)">Schatzker (Platô Tibial)</button>
+              </div>
+
+              <!-- Sub-aba 3.1: Altura Patelar -->
+              <div class="joint-panel active" data-panel-id="kn-height">
+                <div class="joint-panel-head">
+                  <h4>Altura Patelar — Insall-Salvati &amp; Caton-Deschamps</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskPatHeight()">Limpar</button>
+                </div>
+                <div class="sub-split">
+                  <div class="sub-panel">
+                    <h4>Insall-Salvati (LT / LP)</h4>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="isLt">Tendão (LT) <span class="unit-hint">mm</span></label>
+                        <input id="isLt" class="input" type="number" step="any" min="0" placeholder="ex: 48" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','is')" />
+                      </div>
+                      <div class="field">
+                        <label for="isLp">Patela (LP) <span class="unit-hint">mm</span></label>
+                        <input id="isLp" class="input" type="number" step="any" min="0" placeholder="ex: 44" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','is')" />
+                      </div>
                     </div>
-                    <div class="field">
-                      <label for="tpCorpo">Corpo <span class="unit-hint">mm</span></label>
-                      <input id="tpCorpo" class="input" type="number" step="any" min="0" placeholder="ex: 17" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','tp')" />
+                    <div id="isRes" class="result-box" style="padding:8px 10px;">
+                      <div class="result-metrics">
+                        <span class="metric-main" id="isVal" style="font-size:16px;">—</span>
+                        <span class="metric-pill" id="isTag">Normal: 0,8 – 1,2</span>
+                      </div>
                     </div>
                   </div>
-                  <div id="tpRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="tpVal" style="font-size:16px;">—</span>
-                      <span class="metric-pill" id="tpTag">Normal ≥ 0,80</span>
+                  <div class="sub-panel">
+                    <h4>Caton-Deschamps (AT / AP)</h4>
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="cdAt">Patela–Tíbia (AT) <span class="unit-hint">mm</span></label>
+                        <input id="cdAt" class="input" type="number" step="any" min="0" placeholder="ex: 34" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','cd')" />
+                      </div>
+                      <div class="field">
+                        <label for="cdAp">Superf. Articular (AP) <span class="unit-hint">mm</span></label>
+                        <input id="cdAp" class="input" type="number" step="any" min="0" placeholder="ex: 32" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','cd')" />
+                      </div>
+                    </div>
+                    <div id="cdRes" class="result-box" style="padding:8px 10px;">
+                      <div class="result-metrics">
+                        <span class="metric-main" id="cdVal" style="font-size:16px;">—</span>
+                        <span class="metric-pill" id="cdTag">Normal: 0,6 – 1,2</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                <div class="sub-panel">
-                  <h4>Meyerding (Deslizamento)</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="meySlip">Desloc. <span class="unit-hint">mm</span></label>
-                      <input id="meySlip" class="input" type="number" step="any" min="0" placeholder="ex: 8" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','mey')" />
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskPatHeightSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (Sagital Joelho)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="patHeight" data-tab="is" onclick="setMskSchemeTab('patHeight','is',event)">Insall-Salvati</button>
+                      <button type="button" class="msk-stab" data-group="patHeight" data-tab="cd" onclick="setMskSchemeTab('patHeight','cd',event)">Caton-Deschamps</button>
                     </div>
-                    <div class="field">
-                      <label for="meyPlate">Platô inf. <span class="unit-hint">mm</span></label>
-                      <input id="meyPlate" class="input" type="number" step="any" min="0" placeholder="ex: 34" oninput="calcMskSpineAlign()" onfocus="setMskSchemeTab('spineAlign','mey')" />
-                    </div>
+                    <div class="usg-chips" id="mskPatHeightChips"></div>
+                    <div class="msk-howto" id="mskPatHeightHowto"></div>
                   </div>
-                  <div id="meyRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="meyVal" style="font-size:16px;">—%</span>
-                      <span class="metric-pill" id="meyTag">Graus I a V</span>
-                    </div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('patHeightReport')">Copiar para Laudo</button>
                   </div>
+                  <div id="patHeightReport" class="report-text">Informe as medidas de Insall-Salvati e/ou Caton-Deschamps.</div>
                 </div>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskSpineAlignSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Medir (Coluna Perfil)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="spineAlign" data-tab="tp" onclick="setMskSchemeTab('spineAlign','tp',event)">Torg-Pavlov</button>
-                    <button type="button" class="msk-stab" data-group="spineAlign" data-tab="mey" onclick="setMskSchemeTab('spineAlign','mey',event)">Meyerding (Listese)</button>
+              <!-- Sub-aba 3.2: Instabilidade Patelofemoral -->
+              <div class="joint-panel" data-panel-id="kn-instab">
+                <div class="joint-panel-head">
+                  <h4>Instabilidade Patelofemoral — TT-TG, Sulco Troclear &amp; Tilt Patelar</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskPatInstab()">Limpar</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="mskTttg">Distância TT-TG <span class="unit-hint">mm (N &lt; 15)</span></label>
+                    <input id="mskTttg" class="input" type="number" step="any" min="0" placeholder="ex: 18" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','tttg')" />
                   </div>
-                  <div class="usg-chips" id="mskSpineAlignChips"></div>
-                  <ul class="msk-howto" id="mskSpineAlignHowto"></ul>
+                  <div class="field">
+                    <label for="knSulco">Ângulo do Sulco <span class="unit-hint">° (N &lt; 145°)</span></label>
+                    <input id="knSulco" class="input" type="number" step="any" placeholder="ex: 148" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','sulco')" />
+                  </div>
+                  <div class="field">
+                    <label for="knTilt">Tilt Patelar <span class="unit-hint">° (N &lt; 20°)</span></label>
+                    <input id="knTilt" class="input" type="number" step="any" placeholder="ex: 22" oninput="calcMskPatInstab()" onfocus="setMskSchemeTab('patInstab','tilt')" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskPatInstabSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (Axial Joelho RM/TC)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="patInstab" data-tab="tttg" onclick="setMskSchemeTab('patInstab','tttg',event)">TT-TG</button>
+                      <button type="button" class="msk-stab" data-group="patInstab" data-tab="sulco" onclick="setMskSchemeTab('patInstab','sulco',event)">Âng. Sulco</button>
+                      <button type="button" class="msk-stab" data-group="patInstab" data-tab="tilt" onclick="setMskSchemeTab('patInstab','tilt',event)">Tilt Patelar</button>
+                    </div>
+                    <div class="usg-chips" id="mskPatInstabChips"></div>
+                    <div class="msk-howto" id="mskPatInstabHowto"></div>
+                  </div>
+                </div>
+                <div id="patInstabRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="patInstabVal">—</span>
+                    <span class="metric-pill" id="patInstabTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="patInstabDesc">TT-TG: &lt;15 mm normal | 15–20 mm limítrofe | &gt;20 mm patológico. Sulco ≥145° = displasia troclear. Tilt ≥20° = inclinação lateral aumentada.</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('patInstabReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="patInstabReport" class="report-text">Informe TT-TG, ângulo do sulco e/ou tilt patelar.</div>
                 </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('spineAlignReport')">Copiar para Laudo</button>
+              <!-- Sub-aba 3.3: Kellgren-Lawrence -->
+              <div class="joint-panel" data-panel-id="kn-kl">
+                <div class="joint-panel-head">
+                  <h4>Osteoartrite — Classificação de Kellgren-Lawrence (RX com Carga)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskKl()">Limpar</button>
                 </div>
-                <div id="spineAlignReport" class="report-text">Informe as medidas cervicais (Torg-Pavlov) ou de listese (Meyerding).</div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="knKl">Grau de Kellgren-Lawrence</label>
+                    <select id="knKl" class="select" onchange="calcMskKl()">
+                      <option value="0|Sem sinais radiográficos de osteoartrite|ok">Grau 0 — Normal</option>
+                      <option value="1|Estreitamento duvidoso e possível osteófito marginal|ok">Grau 1 — Duvidoso (possível osteófito)</option>
+                      <option value="2|Osteófitos definidos e possível redução do espaço articular|warn" selected>Grau 2 — Leve (osteófitos definidos, possível redução espaço)</option>
+                      <option value="3|Múltiplos osteófitos moderados, redução definida do espaço e esclerose subcondral|danger">Grau 3 — Moderada (redução definida do espaço + esclerose)</option>
+                      <option value="4|Grandes osteófitos, redução acentuada do espaço, esclerose grave e deformidade óssea|danger">Grau 4 — Grave (osso-com-osso + deformidade)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="knKlComp">Compartimento Predominante <span class="unit-hint">opcional</span></label>
+                    <input id="knKlComp" class="input" type="text" placeholder="ex: femorotibial medial" oninput="calcMskKl()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskKlSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">O que avaliar (RX AP Joelho com Carga)</div>
+                    <div class="usg-chips" id="mskKlChips"></div>
+                    <div class="msk-howto" id="mskKlHowto"></div>
+                  </div>
+                </div>
+                <div id="knRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="knVal">KL Grau 2</span>
+                    <span class="metric-pill" id="knTag">Osteoartrite leve</span>
+                  </div>
+                  <div class="result-desc" id="knDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('knReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="knReport" class="report-text"></div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 3.4: Outerbridge (Cartilagem RM) -->
+              <div class="joint-panel" data-panel-id="kn-outer">
+                <div class="joint-panel-head">
+                  <h4>Condropatia — Classificação de Outerbridge Modificada (RM)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskOuterbridge()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="outGrade">Grau de Outerbridge (I a IV)</label>
+                    <select id="outGrade" class="select" onchange="calcMskOuterbridge()">
+                      <option value="1">Grau I — Alteração de sinal / edema condral focal (superfície íntegra)</option>
+                      <option value="2" selected>Grau II — Fissura / fibrilação superficial (&lt; 50% da espessura)</option>
+                      <option value="3">Grau III — Fissuração profunda / erosão (&gt; 50% sem expor osso subcondral)</option>
+                      <option value="4">Grau IV — Defeito condral de espessura total com exposição do osso subcondral</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="outLoc">Superfície / Compartimento <span class="unit-hint">opcional</span></label>
+                    <input id="outLoc" class="input" type="text" placeholder="ex: faceta patelar medial / côndilo femoral medial" oninput="calcMskOuterbridge()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskOuterbridgeSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como graduar (RM DP/T2 FS Cartilagem)</div>
+                    <div class="usg-chips" id="mskOuterbridgeChips"></div>
+                    <div class="msk-howto" id="mskOuterbridgeHowto"></div>
+                  </div>
+                </div>
+                <div id="outRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="outVal">Outerbridge Grau II</span>
+                    <span class="metric-pill" id="outTag">Fissura &lt; 50%</span>
+                  </div>
+                  <div class="result-desc" id="outDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('outReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="outReport" class="report-text"></div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 3.5: Schatzker (Platô Tibial) -->
+              <div class="joint-panel" data-panel-id="kn-schatz">
+                <div class="joint-panel-head">
+                  <h4>Fratura do Platô Tibial — Classificação de Schatzker (I a VI)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskSchatzker()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="schatzType">Tipo de Schatzker</label>
+                    <select id="schatzType" class="select" onchange="calcMskSchatzker()">
+                      <option value="I">Tipo I — Cisalhamento puro do platô lateral (sem depressão)</option>
+                      <option value="II" selected>Tipo II — Cisalhamento + depressão articular lateral (mais comum)</option>
+                      <option value="III">Tipo III — Depressão articular lateral pura (cortical lateral íntegra)</option>
+                      <option value="IV">Tipo IV — Fratura do platô tibial medial (alto risco neurovascular)</option>
+                      <option value="V">Tipo V — Fratura bicondilar (continuidade metáfise-diáfise preservada)</option>
+                      <option value="VI">Tipo VI — Dissociação metafisária-diafisária (fratura complexa)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="schatzDep">Afundamento articular <span class="unit-hint">mm (opcional)</span></label>
+                    <input id="schatzDep" class="input" type="number" step="any" min="0" placeholder="ex: 6" oninput="calcMskSchatzker()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskSchatzkerSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como classificar (RX AP / TC Coronal Joelho)</div>
+                    <div class="usg-chips" id="mskSchatzkerChips"></div>
+                    <div class="msk-howto" id="mskSchatzkerHowto"></div>
+                  </div>
+                </div>
+                <div id="schatzRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="schatzVal">Schatzker Tipo II</span>
+                    <span class="metric-pill" id="schatzTag">Cisalhamento + depressão</span>
+                  </div>
+                  <div class="result-desc" id="schatzDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('schatzReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="schatzReport" class="report-text"></div>
+                </div>
               </div>
             </article>
 
-            <!-- COLUNA 2: Estenose Lombar (Schizas & Lee) -->
-            <article class="card searchable-card" data-msk-joint="coluna" data-keywords="coluna lombar estenose canal schizas a b c d foraminal lee 0 1 2 3 rm cauda equina">
+            <!-- ===============================================================
+                 ARTICULAÇÃO 4: MÃO E PUNHO
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardPunho" data-keywords="mao punho radio distal inclinacao radial tilt volar dorsal variancia ulnar escafolunar capitolunar disi visi terry thomas frykman escafoide colles smith">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Coluna Lombar — Estenose Canal (Schizas) &amp; Foraminal (Lee)</h3>
-                  <div class="card-sub">Padronização em RM lombar — canal central (T2 axial) e forame neural (T1 sagital)</div>
+                  <h3>Mão e Punho</h3>
+                  <div class="card-sub">Rádio Distal (Inclinação Radial, Tilt Volar &amp; Variância Ulnar), Instabilidade Carpal (DISI/VISI) e Fraturas (Frykman / Escafoide)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Coluna · RM</span>
-                  <button class="btn-clear" onclick="resetMskSpine()">Limpar</button>
+                  <span class="ref-badge">3 Escores</span>
                 </div>
               </div>
 
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="spLevel">Nível Lombar</label>
-                  <input id="spLevel" class="input" type="text" placeholder="ex: L4-L5" oninput="calcMskSpine()" />
-                </div>
-                <div class="field">
-                  <label for="spSchizas">Canal Central (Schizas)</label>
-                  <select id="spSchizas" class="select" onchange="calcMskSpine()" onfocus="setMskSchemeTab('spineSten','schizas')">
-                    <option value="A|Sem ou mínima estenose (líquor claramente visível no saco dural)|ok" selected>Grau A — Sem / mínima estenose</option>
-                    <option value="B|Estenose moderada (raízes ocupam todo o saco, ainda individualizáveis com algum líquor)|warn">Grau B — Moderada (raízes visíveis)</option>
-                    <option value="C|Estenose grave (sem raízes individualizáveis e sem líquor; gordura epidural posterior presente)|danger">Grau C — Grave (sem líquor)</option>
-                    <option value="D|Estenose extrema (sem raízes, sem líquor e sem gordura epidural posterior)|danger">Grau D — Extrema (sem gordura epidural)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="spLee">Foraminal (Lee)</label>
-                  <select id="spLee" class="select" onchange="calcMskSpine()" onfocus="setMskSchemeTab('spineSten','lee')">
-                    <option value="0|Sem estenose foraminal (gordura perineural preservada)|ok" selected>Grau 0 — Normal</option>
-                    <option value="1|Leve (obliteração da gordura em 2 direções opostas sem deformidade da raiz)|ok">Grau 1 — Leve</option>
-                    <option value="2|Moderada (obliteração em 4 direções sem colapso morfológico da raiz)|warn">Grau 2 — Moderada</option>
-                    <option value="3|Grave (obliteração circunferencial com colapso/deformidade da raiz)|danger">Grau 3 — Grave</option>
-                  </select>
-                </div>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="wr-rad" onclick="switchJointSubtab('mskCardPunho','wr-rad',this)">Rádio Distal &amp; Variância</button>
+                <button type="button" class="joint-subtab" data-panel="wr-carpal" onclick="switchJointSubtab('mskCardPunho','wr-carpal',this)">Escafolunar &amp; DISI/VISI</button>
+                <button type="button" class="joint-subtab" data-panel="wr-fx" onclick="switchJointSubtab('mskCardPunho','wr-fx',this)">Frykman &amp; Escafoide</button>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskSpineStenSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde e Como Avaliar (RM Lombar)</div>
-                  <div class="msk-scheme-tabs">
-                    <button type="button" class="msk-stab active" data-group="spineSten" data-tab="schizas" onclick="setMskSchemeTab('spineSten','schizas',event)">Schizas (Axial T2)</button>
-                    <button type="button" class="msk-stab" data-group="spineSten" data-tab="lee" onclick="setMskSchemeTab('spineSten','lee',event)">Lee (Sagital T1)</button>
+              <!-- Sub-aba 4.1: Rádio Distal -->
+              <div class="joint-panel active" data-panel-id="wr-rad">
+                <div class="joint-panel-head">
+                  <h4>Morfometria do Rádio Distal (RX PA &amp; Perfil Estrito)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskWristRad()">Limpar</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="wrInc">Inclinação Radial (PA) <span class="unit-hint">° (N: 15–25°)</span></label>
+                    <input id="wrInc" class="input" type="number" step="any" placeholder="ex: 22" oninput="calcMskWristRad()" />
                   </div>
-                  <div class="usg-chips" id="mskSpineStenChips"></div>
-                  <ul class="msk-howto" id="mskSpineStenHowto"></ul>
+                  <div class="field">
+                    <label for="wrTilt">Tilt Volar (Perfil) <span class="unit-hint">° (+volar / −dorsal)</span></label>
+                    <input id="wrTilt" class="input" type="number" step="any" placeholder="ex: 11 (ou -12)" oninput="calcMskWristRad()" />
+                  </div>
+                  <div class="field">
+                    <label for="wrUlnar">Variância Ulnar <span class="unit-hint">mm (N: −2 a +2)</span></label>
+                    <input id="wrUlnar" class="input" type="number" step="any" placeholder="ex: 0" oninput="calcMskWristRad()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskWristRadSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX PA &amp; Perfil Punho)</div>
+                    <div class="usg-chips" id="mskWristRadChips"></div>
+                    <div class="msk-howto" id="mskWristRadHowto"></div>
+                  </div>
+                </div>
+                <div id="wrRadRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="wrRadVal">—</span>
+                    <span class="metric-pill" id="wrRadTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="wrRadDesc">Inclinação radial: 15°–25° | Tilt volar: 10°–25° (negativo = dorsal / Colles) | Variância ulnar: −2 a +2 mm.</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('wrRadReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="wrRadReport" class="report-text">Informe inclinação radial, tilt volar e/ou variância ulnar.</div>
                 </div>
               </div>
 
-              <div id="spRes" class="result-box status-ok">
-                <div class="result-metrics">
-                  <span class="metric-main" id="spVal" style="font-size:17px;">Schizas A | Lee 0</span>
-                  <span class="metric-pill" id="spTag">Sem estenose grave</span>
+              <!-- Sub-aba 4.2: Instabilidade Carpal (Escafolunar & DISI/VISI) -->
+              <div class="joint-panel" data-panel-id="wr-carpal">
+                <div class="joint-panel-head">
+                  <h4>Instabilidade Carpal — Ângulo Escafolunar, Capitolunar &amp; Intervalo SL</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskWristCarpal()">Limpar</button>
                 </div>
-                <div class="result-desc" id="spDesc"></div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="wrSlAng">Âng. Escafolunar (Perfil) <span class="unit-hint">° (N: 30–60°)</span></label>
+                    <input id="wrSlAng" class="input" type="number" step="any" placeholder="ex: 72" oninput="calcMskWristCarpal()" />
+                  </div>
+                  <div class="field">
+                    <label for="wrClAng">Âng. Capitolunar (Perfil) <span class="unit-hint">° (N: &lt; 20°)</span></label>
+                    <input id="wrClAng" class="input" type="number" step="any" placeholder="ex: 24" oninput="calcMskWristCarpal()" />
+                  </div>
+                  <div class="field">
+                    <label for="wrSlGap">Intervalo Escafolunar (PA) <span class="unit-hint">mm (N: &lt; 3)</span></label>
+                    <input id="wrSlGap" class="input" type="number" step="any" min="0" placeholder="ex: 4.2" oninput="calcMskWristCarpal()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskWristCarpalSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX Perfil &amp; PA Carpo)</div>
+                    <div class="usg-chips" id="mskWristCarpalChips"></div>
+                    <div class="msk-howto" id="mskWristCarpalHowto"></div>
+                  </div>
+                </div>
+                <div id="wrCarpalRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="wrCarpalVal">—</span>
+                    <span class="metric-pill" id="wrCarpalTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="wrCarpalDesc">SL &gt; 60° (e semilunar inclinado dorsal) = DISI | SL &lt; 30° = VISI | Intervalo SL ≥ 3 mm = dissociação escafolunar (Terry-Thomas).</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('wrCarpalReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="wrCarpalReport" class="report-text">Informe ângulo escafolunar, capitolunar e/ou intervalo escafolunar.</div>
+                </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('spReport')">Copiar para Laudo</button>
+              <!-- Sub-aba 4.3: Frykman & Escafoide -->
+              <div class="joint-panel" data-panel-id="wr-fx">
+                <div class="joint-panel-head">
+                  <h4>Fraturas do Punho — Frykman (Rádio Distal) &amp; Zona do Escafoide</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskWristFx()">Limpar</button>
                 </div>
-                <div id="spReport" class="report-text"></div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="wrFryk">Classificação de Frykman (Rádio Distal)</label>
+                    <select id="wrFryk" class="select" onchange="calcMskWristFx()">
+                      <option value="none">Não aplicável (avaliar apenas escafoide)</option>
+                      <option value="I">Tipo I — Extra-articular, sem fratura da estiloide ulnar</option>
+                      <option value="II">Tipo II — Extra-articular + fratura da estiloide ulnar</option>
+                      <option value="III" selected>Tipo III — Intra-articular radiocarpal, sem estiloide ulnar</option>
+                      <option value="IV">Tipo IV — Intra-articular radiocarpal + estiloide ulnar</option>
+                      <option value="V">Tipo V — Intra-articular radioulnar distal (ARUD), sem estiloide</option>
+                      <option value="VI">Tipo VI — Intra-articular ARUD + estiloide ulnar</option>
+                      <option value="VII">Tipo VII — Intra-articular radiocarpal + ARUD, sem estiloide</option>
+                      <option value="VIII">Tipo VIII — Intra-articular radiocarpal + ARUD + estiloide ulnar</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="wrScaph">Fratura do Escafoide (Topografia / Risco NAV)</label>
+                    <select id="wrScaph" class="select" onchange="calcMskWristFx()">
+                      <option value="none" selected>Sem fratura do escafoide</option>
+                      <option value="dist">Polo distal / tubérculo (~10% — baixo risco de NAV)</option>
+                      <option value="waist">Cintura / terço médio (~70% — risco moderado ~30% de NAV)</option>
+                      <option value="prox">Polo proximal (~20% — ALTO RISCO &gt; 80–90% de NAV)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskWristFxSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Anatomia Cirúrgica (Rádio Distal &amp; Escafoide)</div>
+                    <div class="usg-chips" id="mskWristFxChips"></div>
+                    <div class="msk-howto" id="mskWristFxHowto"></div>
+                  </div>
+                </div>
+                <div id="wrFxRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="wrFxVal">Frykman Tipo III</span>
+                    <span class="metric-pill" id="wrFxTag">Intra-articular radiocarpal</span>
+                  </div>
+                  <div class="result-desc" id="wrFxDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('wrFxReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="wrFxReport" class="report-text"></div>
+                </div>
               </div>
             </article>
 
-            <!-- CLASSIFICAÇÕES ORTOPÉDICAS -->
-            <article class="card span-2 searchable-card" data-msk-joint="joelho pe ombro coluna" data-keywords="neer umero schatzker plato tibial weber tornozelo outerbridge condromalacia pfirrmann disco intervertebral">
+            <!-- ===============================================================
+                 ARTICULAÇÃO 5: OMBRO
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardOmbro" data-keywords="ombro glenoid track on track off track hill sachs bankart patte retracao manguito supraespinal goutallier lipossubstituicao neer umero proximal">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Classificações Ortopédicas, Cartilagem &amp; Disco</h3>
-                  <div class="card-sub">Neer (Úmero), Schatzker (Platô Tibial), Danis-Weber (Tornozelo), Outerbridge (Cartilagem) e Pfirrmann (Disco)</div>
+                  <h3>Ombro</h3>
+                  <div class="card-sub">Instabilidade (Glenoid Track), Manguito Rotador (Patte &amp; Goutallier) e Úmero Proximal (Neer)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Radiopaedia / Orthobullets</span>
-                  <button class="btn-clear" onclick="resetOrt()">Limpar</button>
+                  <span class="ref-badge">3 Escores</span>
                 </div>
               </div>
 
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="ortSys">Classificação</label>
-                  <select id="ortSys" class="select" onchange="initOrtClass(); renderMskOrtSvg();">
-                    <option value="neer" selected>Neer (Úmero Proximal)</option>
-                    <option value="schatzker">Schatzker (Platô Tibial)</option>
-                    <option value="weber">Danis-Weber (Tornozelo / Fíbula)</option>
-                    <option value="outerbridge">Outerbridge (Cartilagem Articular RM)</option>
-                    <option value="pfirrmann">Pfirrmann (Disco Intervertebral T2)</option>
-                  </select>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="sh-gt" onclick="switchJointSubtab('mskCardOmbro','sh-gt',this)">Glenoid Track &amp; Patte</button>
+                <button type="button" class="joint-subtab" data-panel="sh-gout" onclick="switchJointSubtab('mskCardOmbro','sh-gout',this)">Goutallier (Lipossubstituição)</button>
+                <button type="button" class="joint-subtab" data-panel="sh-neer" onclick="switchJointSubtab('mskCardOmbro','sh-neer',this)">Neer (Úmero Proximal)</button>
+              </div>
+
+              <!-- Sub-aba 5.1: Glenoid Track & Patte -->
+              <div class="joint-panel active" data-panel-id="sh-gt">
+                <div class="joint-panel-head">
+                  <h4>Instabilidade (Glenoid Track On/Off-Track) &amp; Retração de Patte</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskShoulder()">Limpar</button>
                 </div>
-                <div class="field">
-                  <label for="ortGrade">Grau / Tipo</label>
-                  <select id="ortGrade" class="select" onchange="calcOrt(); renderMskOrtSvg();"></select>
+                <div class="form-grid-4">
+                  <div class="field">
+                    <label for="shD">Diâm. Glenoide (D) <span class="unit-hint">mm</span></label>
+                    <input id="shD" class="input" type="number" step="any" min="0" placeholder="ex: 26" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
+                  </div>
+                  <div class="field">
+                    <label for="shLoss">Perda Óssea (d) <span class="unit-hint">mm</span></label>
+                    <input id="shLoss" class="input" type="number" step="any" min="0" placeholder="ex: 3.5" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
+                  </div>
+                  <div class="field">
+                    <label for="shHsi">Hill-Sachs (HSI) <span class="unit-hint">mm</span></label>
+                    <input id="shHsi" class="input" type="number" step="any" min="0" placeholder="ex: 19" oninput="calcMskShoulder()" onfocus="setMskSchemeTab('shoulder','gt')" />
+                  </div>
+                  <div class="field">
+                    <label for="shPatte">Retração Supraespinal (Patte)</label>
+                    <select id="shPatte" class="select" onchange="setMskSchemeTab('shoulder','patte'); calcMskShoulder()">
+                      <option value="">Não aplicável</option>
+                      <option value="Grau 1 (coto próximo à inserção óssea)">Patte 1 — Próximo à inserção</option>
+                      <option value="Grau 2 (coto no nível da cabeça umeral)">Patte 2 — Nível da cabeça umeral</option>
+                      <option value="Grau 3 (coto retraído até o nível da glenoide)">Patte 3 — Nível da glenoide</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="ortLoc">Localização / Nível <span class="unit-hint">opcional</span></label>
-                  <input id="ortLoc" class="input" type="text" placeholder="ex: direito / L4-L5 / tróclea" oninput="calcOrt()" />
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskShoulderSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (TC En Face / RM Coronal)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="shoulder" data-tab="gt" onclick="setMskSchemeTab('shoulder','gt',event)">Glenoid Track (GT)</button>
+                      <button type="button" class="msk-stab" data-group="shoulder" data-tab="patte" onclick="setMskSchemeTab('shoulder','patte',event)">Retração de Patte</button>
+                    </div>
+                    <div class="usg-chips" id="mskShoulderChips"></div>
+                    <div class="msk-howto" id="mskShoulderHowto"></div>
+                  </div>
+                </div>
+                <div id="shRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="shVal">—</span>
+                    <span class="metric-pill" id="shTag">GT = 0,83×D − d</span>
+                  </div>
+                  <div class="result-desc" id="shDesc">On-Track (HSI ≤ GT): sem engajamento. Off-Track (HSI &gt; GT): lesão engajante (alto risco de recidiva).</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('shReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="shReport" class="report-text">Informe D, d e HSI para avaliar Glenoid Track (e/ou Patte).</div>
                 </div>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="mskOrtNewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Referência Anatômica da Classificação</div>
-                  <div class="usg-chips" id="mskOrtNewChips"></div>
-                  <ul class="msk-howto" id="mskOrtNewHowto"></ul>
+              <!-- Sub-aba 5.2: Goutallier -->
+              <div class="joint-panel" data-panel-id="sh-gout">
+                <div class="joint-panel-head">
+                  <h4>Infiltração Gordurosa Muscular — Goutallier / Fuchs (RM Sagital Oblíquo T1)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskGoutallier()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="goutMuscle">Ventre Muscular</label>
+                    <select id="goutMuscle" class="select" onchange="calcMskGoutallier()">
+                      <option value="supraespinal" selected>Supraespinal</option>
+                      <option value="infraespinal">Infraespinal</option>
+                      <option value="subescapular">Subescapular</option>
+                      <option value="redondo menor">Redondo menor</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="goutGrade">Grau de Goutallier (0 a 4)</label>
+                    <select id="goutGrade" class="select" onchange="calcMskGoutallier()">
+                      <option value="0">Grau 0 — Músculo completamente normal (sem gordura)</option>
+                      <option value="1">Grau 1 — Algumas estrias gordurosas discretas</option>
+                      <option value="2" selected>Grau 2 — Infiltração moderada, porém mais músculo que gordura</option>
+                      <option value="3">Grau 3 — Quantidade igual de músculo e gordura (50% / 50%)</option>
+                      <option value="4">Grau 4 — Mais gordura do que músculo (&gt; 50% lipossubstituição)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskGoutallierSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como graduar (Plano Y da Escápula — T1)</div>
+                    <div class="usg-chips" id="mskGoutallierChips"></div>
+                    <div class="msk-howto" id="mskGoutallierHowto"></div>
+                  </div>
+                </div>
+                <div id="goutRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="goutVal">Goutallier Grau 2</span>
+                    <span class="metric-pill" id="goutTag">Músculo &gt; Gordura</span>
+                  </div>
+                  <div class="result-desc" id="goutDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('goutReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="goutReport" class="report-text"></div>
                 </div>
               </div>
 
-              <div id="ortRes" class="result-box status-warn">
-                <div class="result-metrics">
-                  <span class="metric-main" id="ortVal">—</span>
-                  <span class="metric-pill" id="ortTag">—</span>
+              <!-- Sub-aba 5.3: Neer -->
+              <div class="joint-panel" data-panel-id="sh-neer">
+                <div class="joint-panel-head">
+                  <h4>Fratura do Úmero Proximal — Classificação de Neer (1 a 4 Partes)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskNeer()">Limpar</button>
                 </div>
-                <div class="result-desc" id="ortDesc"></div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="neerParts">Classificação de Neer</label>
+                    <select id="neerParts" class="select" onchange="calcMskNeer()">
+                      <option value="1">1 Parte — Sem desvio significativo (nenhum fragmento &gt; 1 cm ou &gt; 45°)</option>
+                      <option value="2" selected>2 Partes — 1 segmento desviado (&gt; 1 cm ou &gt; 45°)</option>
+                      <option value="3">3 Partes — 2 segmentos desviados (ex: colo cirúrgico + tubérculo maior)</option>
+                      <option value="4">4 Partes — 3 ou 4 segmentos desviados (alto risco de NAV da cabeça)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="neerNote">Segmentos / Luxação <span class="unit-hint">opcional</span></label>
+                    <input id="neerNote" class="input" type="text" placeholder="ex: colo cirúrgico + tubérculo maior" oninput="calcMskNeer()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskNeerSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Os 4 Segmentos de Neer (RX / TC 3D Ombro)</div>
+                    <div class="usg-chips" id="mskNeerChips"></div>
+                    <div class="msk-howto" id="mskNeerHowto"></div>
+                  </div>
+                </div>
+                <div id="neerRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="neerVal">Neer 2 Partes</span>
+                    <span class="metric-pill" id="neerTag">1 segmento desviado</span>
+                  </div>
+                  <div class="result-desc" id="neerDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('neerReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="neerReport" class="report-text"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ===============================================================
+                 ARTICULAÇÃO 6: QUADRIL
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardQuadril" data-keywords="quadril ifa impacto femoroacetabular angulo alfa cam wiberg lce pincer displasia acetabular tonnis teto colo diafisario nsa coxa vara valga osteonecrose nav ficat arlet dupla linha">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Quadril</h3>
+                  <div class="card-sub">Impacto Femoroacetabular (Alfa &amp; Wiberg), Displasia/Eixo (Tönnis &amp; Colo-Diafisário) e Osteonecrose (Ficat-Arlet)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">3 Escores</span>
+                </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('ortReport')">Copiar para Laudo</button>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="hip-fai" onclick="switchJointSubtab('mskCardQuadril','hip-fai',this)">Alfa (CAM) &amp; Wiberg (LCE)</button>
+                <button type="button" class="joint-subtab" data-panel="hip-ang" onclick="switchJointSubtab('mskCardQuadril','hip-ang',this)">Tönnis &amp; Colo-Diafisário</button>
+                <button type="button" class="joint-subtab" data-panel="hip-avn" onclick="switchJointSubtab('mskCardQuadril','hip-avn',this)">Osteonecrose (Ficat-Arlet)</button>
+              </div>
+
+              <!-- Sub-aba 6.1: Alfa & Wiberg -->
+              <div class="joint-panel active" data-panel-id="hip-fai">
+                <div class="joint-panel-head">
+                  <h4>Impacto Femoroacetabular — Ângulo Alfa (CAM) &amp; Wiberg (LCE)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskHipOnly()">Limpar</button>
                 </div>
-                <div id="ortReport" class="report-text"></div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="hipAlfa">Ângulo Alfa (CAM) <span class="unit-hint">° (Normal &lt; 55°)</span></label>
+                    <input id="hipAlfa" class="input" type="number" step="any" placeholder="ex: 62" oninput="calcMskHipOnly()" onfocus="setMskSchemeTab('hip','alfa')" />
+                  </div>
+                  <div class="field">
+                    <label for="hipWib">Ângulo de Wiberg (LCE) <span class="unit-hint">° (Normal 25°–40°)</span></label>
+                    <input id="hipWib" class="input" type="number" step="any" placeholder="ex: 32" oninput="calcMskHipOnly()" onfocus="setMskSchemeTab('hip','wiberg')" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskHipNewSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (Quadril RM/RX)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="hip" data-tab="alfa" onclick="setMskSchemeTab('hip','alfa',event)">Âng. Alfa (CAM)</button>
+                      <button type="button" class="msk-stab" data-group="hip" data-tab="wiberg" onclick="setMskSchemeTab('hip','wiberg',event)">Wiberg (LCE)</button>
+                    </div>
+                    <div class="usg-chips" id="mskHipNewChips"></div>
+                    <div class="msk-howto" id="mskHipNewHowto"></div>
+                  </div>
+                </div>
+                <div id="hipOnlyRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="hipOnlyVal">—</span>
+                    <span class="metric-pill" id="hipOnlyTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="hipOnlyDesc">Alfa ≥ 55°–60° = CAM | Wiberg &lt; 20° = displasia, 20°–25° = limítrofe, &gt; 40° = sobrecobertura (Pincer).</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('hipOnlyReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="hipOnlyReport" class="report-text">Informe o ângulo alfa e/ou ângulo de Wiberg.</div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 6.2: Tönnis & Colo-Diafisário -->
+              <div class="joint-panel" data-panel-id="hip-ang">
+                <div class="joint-panel-head">
+                  <h4>Ângulo de Tönnis (Teto Acetabular) &amp; Colo-Diafisário (NSA)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskHipAngles()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="hipTonnis">Ângulo de Tönnis (Teto) <span class="unit-hint">° (N: 0°–10°)</span></label>
+                    <input id="hipTonnis" class="input" type="number" step="any" placeholder="ex: 6" oninput="calcMskHipAngles()" />
+                  </div>
+                  <div class="field">
+                    <label for="hipNsa">Ângulo Colo-Diafisário (NSA) <span class="unit-hint">° (N: 120°–135°)</span></label>
+                    <input id="hipNsa" class="input" type="number" step="any" placeholder="ex: 128" oninput="calcMskHipAngles()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskHipAnglesSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX AP Bacia em Carga)</div>
+                    <div class="usg-chips" id="mskHipAnglesChips"></div>
+                    <div class="msk-howto" id="mskHipAnglesHowto"></div>
+                  </div>
+                </div>
+                <div id="hipAngRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="hipAngVal">—</span>
+                    <span class="metric-pill" id="hipAngTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="hipAngDesc">Tönnis &gt; 10° = displasia acetabular; &lt; 0° = sobrecobertura (Pincer). NSA &lt; 120° = coxa vara; &gt; 135° = coxa valga.</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('hipAngReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="hipAngReport" class="report-text">Informe o ângulo de Tönnis e/ou o ângulo colo-diafisário.</div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 6.3: Osteonecrose (Ficat-Arlet) -->
+              <div class="joint-panel" data-panel-id="hip-avn">
+                <div class="joint-panel-head">
+                  <h4>Osteonecrose da Cabeça Femoral — Estadiamento de Ficat-Arlet</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskHipAvn()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="avnStage">Estágio de Ficat-Arlet</label>
+                    <select id="avnStage" class="select" onchange="calcMskHipAvn()">
+                      <option value="I">Estágio I — RX normal; RM positiva (edema / linha geográfica T1 e sinal da dupla linha T2)</option>
+                      <option value="II" selected>Estágio II — Esclerose e cistos subcondrais no RX/TC; esfericidade preservada</option>
+                      <option value="III">Estágio III — Sinal do crescente (fratura subcondral) / achatamento da cabeça femoral</option>
+                      <option value="IV">Estágio IV — Colapso avançado + osteoartrite secundária (estreitamento articular acetabular)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="avnSide">Lado / Extensão <span class="unit-hint">opcional</span></label>
+                    <input id="avnSide" class="input" type="text" placeholder="ex: quadril direito, zona de carga anterossuperior" oninput="calcMskHipAvn()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskHipAvnSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Progressão RX / RM Coronal (Ficat-Arlet)</div>
+                    <div class="usg-chips" id="mskHipAvnChips"></div>
+                    <div class="msk-howto" id="mskHipAvnHowto"></div>
+                  </div>
+                </div>
+                <div id="avnRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="avnVal">Ficat-Arlet Estágio II</span>
+                    <span class="metric-pill" id="avnTag">Esfericidade preservada</span>
+                  </div>
+                  <div class="result-desc" id="avnDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('avnReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="avnReport" class="report-text"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ===============================================================
+                 ARTICULAÇÃO 7: TORNOZELO E PÉ
+                 =============================================================== -->
+            <article class="card searchable-card" id="mskCardTornozeloPe" data-keywords="tornozelo pe halux valgo hva ima meary pe plano cavo pitch calcaneo trauma bohler gissane danis weber sindesmose fratura maleolo">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Tornozelo e Pé</h3>
+                  <div class="card-sub">Hálux Valgo &amp; Arco Plantar (RX Carga), Calcâneo (Böhler &amp; Gissane) e Fraturas do Tornozelo (Danis-Weber)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">3 Escores</span>
+                </div>
+              </div>
+
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="ank-foot" onclick="switchJointSubtab('mskCardTornozeloPe','ank-foot',this)">Hálux Valgo &amp; Arco Plantar</button>
+                <button type="button" class="joint-subtab" data-panel="ank-calc" onclick="switchJointSubtab('mskCardTornozeloPe','ank-calc',this)">Calcâneo (Böhler &amp; Gissane)</button>
+                <button type="button" class="joint-subtab" data-panel="ank-weber" onclick="switchJointSubtab('mskCardTornozeloPe','ank-weber',this)">Danis-Weber (Tornozelo)</button>
+              </div>
+
+              <!-- Sub-aba 7.1: Hálux Valgo & Arco Plantar -->
+              <div class="joint-panel active" data-panel-id="ank-foot">
+                <div class="joint-panel-head">
+                  <h4>Pé com Carga — Hálux Valgo (HVA/IMA) &amp; Arco Plantar (Meary/Pitch)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskFoot()">Limpar</button>
+                </div>
+                <div class="form-grid-4">
+                  <div class="field">
+                    <label for="ftHva">HVA (Hálux Valgo) <span class="unit-hint">° (N &lt; 15°)</span></label>
+                    <input id="ftHva" class="input" type="number" step="any" placeholder="ex: 24" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','ap')" />
+                  </div>
+                  <div class="field">
+                    <label for="ftIma">IMA (1º–2º MTT) <span class="unit-hint">° (N &lt; 9°)</span></label>
+                    <input id="ftIma" class="input" type="number" step="any" placeholder="ex: 12" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','ap')" />
+                  </div>
+                  <div class="field">
+                    <label for="ftMeary">Meary (Perfil) <span class="unit-hint">° (−plano / +cavo)</span></label>
+                    <input id="ftMeary" class="input" type="number" step="any" placeholder="ex: -10" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','lat')" />
+                  </div>
+                  <div class="field">
+                    <label for="ftPitch">Pitch Calcâneo <span class="unit-hint">° (N 20°–30°)</span></label>
+                    <input id="ftPitch" class="input" type="number" step="any" placeholder="ex: 16" oninput="calcMskFoot()" onfocus="setMskSchemeTab('foot','lat')" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskFootSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX Pé com Carga)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="foot" data-tab="ap" onclick="setMskSchemeTab('foot','ap',event)">AP (HVA &amp; IMA)</button>
+                      <button type="button" class="msk-stab" data-group="foot" data-tab="lat" onclick="setMskSchemeTab('foot','lat',event)">Perfil (Meary &amp; Pitch)</button>
+                    </div>
+                    <div class="usg-chips" id="mskFootChips"></div>
+                    <div class="msk-howto" id="mskFootHowto"></div>
+                  </div>
+                </div>
+                <div id="ftRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="ftVal">—</span>
+                    <span class="metric-pill" id="ftTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="ftDesc">HVA: &lt;15° normal, 15–20° leve, 20–40° mod., &gt;40° grave | Meary: −4° a +4° normal (&lt; −4° plano, &gt; +4° cavo).</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('ftReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="ftReport" class="report-text">Informe os ângulos do pé com carga.</div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 7.2: Calcâneo (Böhler & Gissane) -->
+              <div class="joint-panel" data-panel-id="ank-calc">
+                <div class="joint-panel-head">
+                  <h4>Calcâneo (Trauma) — Ângulos de Böhler &amp; Gissane</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskCalc()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="mskBohler">Ângulo de Böhler <span class="unit-hint">° (Normal 20°–40°)</span></label>
+                    <input id="mskBohler" class="input" type="number" step="any" placeholder="ex: 16" oninput="calcMskCalc()" onfocus="setMskSchemeTab('calc','bohler')" />
+                  </div>
+                  <div class="field">
+                    <label for="ftGissane">Ângulo Crítico de Gissane <span class="unit-hint">° (Normal 120°–145°)</span></label>
+                    <input id="ftGissane" class="input" type="number" step="any" placeholder="ex: 132" oninput="calcMskCalc()" onfocus="setMskSchemeTab('calc','gissane')" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskCalcSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como medir (RX Perfil Calcâneo)</div>
+                    <div class="msk-scheme-tabs">
+                      <button type="button" class="msk-stab active" data-group="calc" data-tab="bohler" onclick="setMskSchemeTab('calc','bohler',event)">Âng. de Böhler</button>
+                      <button type="button" class="msk-stab" data-group="calc" data-tab="gissane" onclick="setMskSchemeTab('calc','gissane',event)">Âng. de Gissane</button>
+                    </div>
+                    <div class="usg-chips" id="mskCalcChips"></div>
+                    <div class="msk-howto" id="mskCalcHowto"></div>
+                  </div>
+                </div>
+                <div id="calcRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="calcVal">—</span>
+                    <span class="metric-pill" id="calcTag">Aguardando medidas</span>
+                  </div>
+                  <div class="result-desc" id="calcDesc">Böhler &lt; 20° indica colapso/afundamento articular da faceta posterior do calcâneo.</div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('calcReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="calcReport" class="report-text">Informe os ângulos de Böhler e/ou Gissane.</div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 7.3: Danis-Weber (Tornozelo) -->
+              <div class="joint-panel" data-panel-id="ank-weber">
+                <div class="joint-panel-head">
+                  <h4>Fraturas do Tornozelo — Classificação de Danis-Weber (A, B e C)</h4>
+                  <button type="button" class="btn-clear" onclick="resetMskWeber()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="weberType">Tipo de Danis-Weber (Relação à Sindesmose)</label>
+                    <select id="weberType" class="select" onchange="calcMskWeber()">
+                      <option value="A">Tipo A — Infrassindesmal (distal à sindesmose — sindesmose íntegra)</option>
+                      <option value="B" selected>Tipo B — Transsindesmal (no nível da sindesmose — ~50% lesão sindesmal)</option>
+                      <option value="C">Tipo C — Suprassindesmal (proximal à sindesmose — lesão sindesmal/membrana interóssea)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="weberTfc">Espaço Claro Tibiofibular <span class="unit-hint">mm (N &lt; 6 mm)</span></label>
+                    <input id="weberTfc" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcMskWeber()" />
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="mskWeberSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Onde e como classificar (RX AP / Mortise Tornozelo)</div>
+                    <div class="usg-chips" id="mskWeberChips"></div>
+                    <div class="msk-howto" id="mskWeberHowto"></div>
+                  </div>
+                </div>
+                <div id="weberRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="weberVal">Danis-Weber Tipo B</span>
+                    <span class="metric-pill" id="weberTag">Transsindesmal</span>
+                  </div>
+                  <div class="result-desc" id="weberDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('weberReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="weberReport" class="report-text"></div>
+                </div>
               </div>
             </article>
           </div>
@@ -4975,17 +5624,17 @@
           <div class="protocol-note" style="margin:0 0 14px"><strong>Base de revisão:</strong> ACR Manual on Contrast Media, ESUR Contrast Media Safety Committee, protocolos do CBR, Radiopaedia e The Radiology Assistant. Parâmetros de fabricante, dose, volume, velocidade e tempos devem ser validados localmente.</div>
           <div class="protocol-tabs" role="tablist" aria-label="Modalidade">
             <button class="protocol-tab active" data-mode="all" onclick="setProtocolMode('all',this)">Todos</button>
-            <button class="protocol-tab" data-mode="TC" onclick="setProtocolMode('TC',this)">Tomografia</button>
-            <button class="protocol-tab" data-mode="RM" onclick="setProtocolMode('RM',this)">Ressonância</button>
-            <button class="protocol-tab" data-mode="RX" onclick="setProtocolMode('RX',this)">Radiografia</button>
-            <button class="protocol-tab" data-mode="USG" onclick="setProtocolMode('USG',this)">USG</button>
-            <button class="protocol-tab" data-mode="MMG" onclick="setProtocolMode('MMG',this)">Mamografia</button>
             <button class="protocol-tab" data-mode="DXA" onclick="setProtocolMode('DXA',this)">Densitometria</button>
+            <button class="protocol-tab" data-mode="MMG" onclick="setProtocolMode('MMG',this)">Mamografia</button>
+            <button class="protocol-tab" data-mode="RX" onclick="setProtocolMode('RX',this)">Radiografia</button>
+            <button class="protocol-tab" data-mode="RM" onclick="setProtocolMode('RM',this)">Ressonância</button>
+            <button class="protocol-tab" data-mode="TC" onclick="setProtocolMode('TC',this)">Tomografia</button>
+            <button class="protocol-tab" data-mode="USG" onclick="setProtocolMode('USG',this)">USG</button>
           </div>
           <div class="protocol-toolbar">
             <div class="field"><label for="protocolQuery">Buscar exame, região ou sequência</label><input id="protocolQuery" class="input" placeholder="Ex.: crânio, abdome, DWI, arterial..." oninput="renderProtocols()"></div>
-            <div class="field"><label for="protocolRegion">Região</label><select id="protocolRegion" class="select" onchange="renderProtocols()"><option value="all">Todas</option><option>Neuro</option><option>Tórax</option><option>Abdome e Pelve</option><option>Musculoesquelético</option><option>Vascular</option><option>Mama</option><option>Gineco / Obstetrícia</option><option>Pescoço / Tireoide</option><option>Densitometria / Ósseo</option></select></div>
-            <div class="field"><label for="protocolContrast">Contraste</label><select id="protocolContrast" class="select" onchange="renderProtocols()"><option value="all">Todos</option><option value="sem">Sem contraste</option><option value="com">Com contraste</option><option value="variavel">Conforme indicação</option></select></div>
+            <div class="field"><label for="protocolRegion">Região</label><select id="protocolRegion" class="select" onchange="renderProtocols()"><option value="all">Todas</option><option>Abdome e Pelve</option><option>Densitometria / Ósseo</option><option>Gineco / Obstetrícia</option><option>Mama</option><option>Musculoesquelético</option><option>Neuro</option><option>Pescoço / Tireoide</option><option>Tórax</option><option>Vascular</option></select></div>
+            <div class="field"><label for="protocolContrast">Contraste</label><select id="protocolContrast" class="select" onchange="renderProtocols()"><option value="all">Todos</option><option value="com">Com contraste</option><option value="variavel">Conforme indicação</option><option value="sem">Sem contraste</option></select></div>
           </div>
           <div id="protocolStatus" class="result-box status-ok" style="padding:9px 12px;margin-bottom:14px"></div>
           <div id="protocolGrid" class="protocol-grid"></div>
@@ -5012,13 +5661,13 @@
                 <select id="glossSysFilter" class="select" onchange="filterGlossary()">
                   <option value="all" selected>Todos os sistemas</option>
                   <option value="Abdome & Pelve">Abdome &amp; Pelve</option>
-                  <option value="Tórax">Tórax</option>
-                  <option value="Neuro & C/P">Neuro &amp; C/P</option>
-                  <option value="MSK">Musculoesquelético (MSK)</option>
-                  <option value="Mama & Gineco">Mama &amp; Gineco</option>
-                  <option value="Pediatria">Pediatria</option>
-                  <option value="Variações Anatômicas">Variações Anatômicas</option>
                   <option value="Gamuts & DDx">Gamuts &amp; Diagnósticos Diferenciais</option>
+                  <option value="Mama & Gineco">Mama &amp; Gineco</option>
+                  <option value="MSK">Musculoesquelético (MSK)</option>
+                  <option value="Neuro & C/P">Neuro &amp; C/P</option>
+                  <option value="Pediatria">Pediatria</option>
+                  <option value="Tórax">Tórax</option>
+                  <option value="Variações Anatômicas">Variações Anatômicas</option>
                 </select>
               </div>
               <div class="field">
@@ -5060,6 +5709,7 @@
   <script src="js/calculators/geral-contraste.js"></script>
   <script src="js/calculators/abdome-torax.js"></script>
   <script src="js/calculators/neuro-msk.js"></script>
+  <script src="js/calculators/msk-joints.js"></script>
   <script src="js/calculators/usg-obs-ped.js"></script>
   <script src="js/visuals/pacs-engine.js"></script>
   <script src="js/visuals/neuro-realistic.js"></script>

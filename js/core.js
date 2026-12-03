@@ -365,25 +365,17 @@
 
     /* === CARD ACCORDION & TABLES TOP JS === */
     function initTablesTopAndCollapsibleCards() {
-      // 1. Ordenacao por secao (Contraste & Reacoes com ordem personalizada; demais com tabelas no topo)
+      // 1. Ordenacao em todas as abas: Tabelas de referencia no topo (A-Z) + demais cards em ordem alfabetica (A-Z)
+      const cmpTitle = (a, b) => {
+        const ta = (a.querySelector('h3')?.textContent || '').trim();
+        const tb = (b.querySelector('h3')?.textContent || '').trim();
+        return ta.localeCompare(tb, 'pt-BR', { sensitivity: 'base', numeric: true });
+      };
       document.querySelectorAll('.section-block .cards-grid').forEach(grid => {
-        const sec = grid.closest('.section-block');
         const cards = Array.from(grid.children).filter(el => el.classList.contains('card'));
-
-        if (sec && sec.id === 'sec-contraste') {
-          const rankContrast = (c) => {
-            if (c.querySelector('#rxReport')) return 1;
-            const title = (c.querySelector('h3')?.textContent || '').toLowerCase();
-            if (title.includes('medicações') || title.includes('medicacoes')) return 2;
-            if (!c.querySelector('table.ref-table')) return 3;
-            return 4;
-          };
-          cards.sort((a, b) => rankContrast(a) - rankContrast(b));
-          cards.forEach(c => grid.appendChild(c));
-        } else {
-          const tableCards = cards.filter(c => c.querySelector('table.ref-table'));
-          tableCards.reverse().forEach(tc => grid.insertBefore(tc, grid.firstChild));
-        }
+        const tableCards = cards.filter(c => c.querySelector('table.ref-table')).sort(cmpTitle);
+        const otherCards = cards.filter(c => !c.querySelector('table.ref-table')).sort(cmpTitle);
+        [...tableCards, ...otherCards].forEach(c => grid.appendChild(c));
       });
 
       // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
@@ -871,7 +863,11 @@ function initRadRefApp() {
     'calcPeRads', 'calcSalter', 'calcObsIg', 'calcObsIla', 'calcObsDoppler',
     'calcMskPatHeight', 'calcMskPatInstab', 'calcMskKl', 'calcMskHipOnly',
     'calcMskCalc', 'calcMskSpineAlign', 'calcMskFoot', 'calcMskShoulder',
-    'calcMskSpine', 'calcMskKneeExtra', 'initMskJointFilter'
+    'calcMskSpine', 'calcMskKneeExtra', 'initMskJointFilter',
+    'calcMskPfirrmann', 'calcMskMason', 'calcMskElbowAlign', 'calcMskElbowMri',
+    'calcMskOuterbridge', 'calcMskSchatzker', 'calcMskWristRad', 'calcMskWristCarpal',
+    'calcMskWristFx', 'calcMskGoutallier', 'calcMskNeer', 'calcMskHipAngles',
+    'calcMskHipAvn', 'calcMskWeber'
   ];
   initialCalcs.forEach((fn) => {
     if (typeof window[fn] === 'function') {

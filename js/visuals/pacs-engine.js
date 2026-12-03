@@ -2170,6 +2170,7 @@ window.RadRefVisuals = (function() {
     if (typeof _renderMskBaseGuides === 'function') _renderMskBaseGuides();
     if (typeof renderMskOrtSvg === 'function') renderMskOrtSvg();
     if (typeof renderImprovedShoulderGuide === 'function') renderImprovedShoulderGuide();
+    if (typeof window.renderExtraMskJointGuides === 'function') window.renderExtraMskJointGuides();
   }
 
   function renderFullPipeline() {

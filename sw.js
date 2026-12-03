@@ -1,4 +1,4 @@
-const CACHE_NAME = "radref-pwa-v9";
+const CACHE_NAME = "radref-pwa-v14";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./js/calculators/geral-contraste.js",
   "./js/calculators/abdome-torax.js",
   "./js/calculators/neuro-msk.js",
+  "./js/calculators/msk-joints.js",
   "./js/calculators/usg-obs-ped.js",
   "./js/visuals/pacs-engine.js",
   "./js/visuals/neuro-realistic.js",

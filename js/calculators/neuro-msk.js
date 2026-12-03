@@ -445,13 +445,17 @@
       }
     };
     function initOrtClass() {
-      const sys = document.getElementById('ortSys').value;
+      const sysEl = document.getElementById('ortSys');
       const sel = document.getElementById('ortGrade');
+      if (!sysEl || !sel) return;
+      const sys = sysEl.value;
       sel.innerHTML = ortData[sys].opts.map((o, i) => `<option value="${i}">${o[0]} — ${o[1]}</option>`).join('');
       calcOrt();
     }
     function calcOrt() {
-      const sys = document.getElementById('ortSys').value;
+      const sysEl = document.getElementById('ortSys');
+      if (!sysEl) return;
+      const sys = sysEl.value;
       const idx = parseInt(document.getElementById('ortGrade').value, 10) || 0;
       const loc = document.getElementById('ortLoc').value.trim();
       const sObj = ortData[sys];
@@ -579,6 +583,10 @@
     function resetMskKneeExtra() { document.getElementById('knKl').selectedIndex = 2; document.getElementById('knSulco').value = ''; document.getElementById('knTilt').value = ''; calcMskKneeExtra(); }
 
     function initMskJointFilter() {
+      // Substituído por 1 card dedicado por articulação (Coluna, Cotovelo, Joelho, Mão e Punho, Ombro, Quadril, Tornozelo e Pé)
+      return;
+    }
+    function _legacyInitMskJointFilterDisabled() {
       const sec = document.getElementById('sec-msk');
       if (!sec || sec.querySelector('.msk-joint-bar')) return;
       const cards = Array.from(sec.querySelectorAll('.searchable-card'));
@@ -597,12 +605,12 @@
       bar.className = 'sec-filter-bar msk-joint-bar';
       const joints = [
         ['all', 'Todas as Articulações'],
-        ['joelho', 'Joelho'],
-        ['pe', 'Pé & Tornozelo'],
-        ['quadril', 'Quadril'],
-        ['ombro', 'Ombro'],
         ['coluna', 'Coluna'],
-        ['osseo', 'Punho & Ósseo']
+        ['joelho', 'Joelho'],
+        ['ombro', 'Ombro'],
+        ['pe', 'Pé & Tornozelo'],
+        ['osseo', 'Punho & Ósseo'],
+        ['quadril', 'Quadril']
       ];
       joints.forEach(([key, label], idx) => {
         const b = document.createElement('button');

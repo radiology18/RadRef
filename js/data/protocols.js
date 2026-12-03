@@ -321,7 +321,7 @@
             if (!blob.includes(q)) return false;
           }
           return true;
-        });
+        }).sort((a, b) => (a.title || '').localeCompare(b.title || '', 'pt-BR', { sensitivity: 'base', numeric: true }));
 
         if (matchedExtras.length > 0) {
           grid.querySelectorAll('.protocol-empty').forEach(e => e.remove());
@@ -692,7 +692,7 @@
             if (!blob.includes(q)) return false;
           }
           return true;
-        });
+        }).sort((a, b) => (a.title || '').localeCompare(b.title || '', 'pt-BR', { sensitivity: 'base', numeric: true }));
 
         if (filtered.length === 0) {
           grid.innerHTML = '<div class="protocol-empty">Nenhum protocolo encontrado com esses filtros.</div>';
