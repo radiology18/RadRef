@@ -2181,6 +2181,7 @@ window.RadRefVisuals = (function() {
     renderPedNeuroGuides();
     renderIntuitiveMtaGuide();
     if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
+    if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
     renderVisualFallbacks();
   }
 
@@ -2207,8 +2208,13 @@ window.RadRefVisuals = (function() {
         renderRealisticPacsPreviews();
         renderPedNeuroGuides();
         break;
-      case 'sec-torax':
       case 'sec-abdome':
+        _renderBaseScorePreviews();
+        renderRealisticPacsPreviews();
+        renderCrossSectionGuides();
+        if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
+        break;
+      case 'sec-torax':
       case 'sec-geral':
         _renderBaseScorePreviews();
         renderRealisticPacsPreviews();
