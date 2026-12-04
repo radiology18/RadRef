@@ -1,4 +1,4 @@
-const CACHE_NAME = "radref-pwa-v17";
+const CACHE_NAME = "radref-pwa-v20";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -169,12 +169,18 @@
 
     /* ================== LIFE PACS PRODUCT LAYER ================== */
     const LP_FAV_KEY='lifepacs_radref_favorites', LP_RECENT_KEY='lifepacs_radref_recents';
-    function lpCardTitle(card){ const h=card?.querySelector('h2,h3,h4'); return h ? h.textContent.trim() : 'Módulo'; }
+    function lpCardTitle(card){
+      const h=card?.querySelector('h2,h3,h4');
+      if(!h) return 'Módulo';
+      const clone=h.cloneNode(true);
+      clone.querySelectorAll('.lp-type-badge').forEach(b=>b.remove());
+      return clone.textContent.trim() || 'Módulo';
+    }
     function lpCardId(card,index){ if(!card.id) card.id='lp-card-'+index; return card.id; }
     function lpLoad(key){ try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []} }
     function lpSave(key,val){ try{localStorage.setItem(key,JSON.stringify(val))}catch(e){} }
-    function lpType(card){ const k=((card.dataset.keywords||'')+' '+lpCardTitle(card)).toLowerCase(); if(/calculadora|volume|densidade|ckd|vdt|nascet|recist/.test(k))return 'CALCULAR'; if(/rads|classifica|fazekas|aast|graf/.test(k))return 'CLASSIFICAR'; return 'CONSULTAR'; }
-    function lpDecorateCards(){ document.querySelectorAll('.searchable-card').forEach((card,i)=>{ const id=lpCardId(card,i); card.dataset.lpTitle=lpCardTitle(card); card.dataset.lpType=lpType(card); const head=card.querySelector('.card-head'); if(head && !head.querySelector('.lp-type-badge')){ const badge=document.createElement('span'); badge.className='lp-type-badge'; badge.textContent=card.dataset.lpType; const title=head.querySelector('h2,h3,h4'); if(title) title.appendChild(badge); const fav=document.createElement('button'); fav.className='favorite-btn'; fav.type='button'; fav.title='Favoritar'; fav.setAttribute('aria-label','Favoritar '+card.dataset.lpTitle); fav.textContent='★'; fav.onclick=(e)=>{e.stopPropagation();toggleFavorite(id)}; head.appendChild(fav); } if(card.querySelector('.result-box')) card.classList.add('lp-result-emphasis'); if(/contraste|reação|extravasamento|trauma|aast|aspect/i.test((card.dataset.keywords||'')+' '+card.dataset.lpTitle)) card.classList.add('lp-shift-visible'); }); lpSyncFavorites(); }
+    function lpType(card){ if(card.querySelector('.joint-subtabs')) return 'CALCULAR'; const k=((card.dataset.keywords||'')+' '+lpCardTitle(card)).toLowerCase(); if(/calculadora|volume|densidade|ckd|vdt|nascet|recist/.test(k))return 'CALCULAR'; if(/rads|classifica|fazekas|aast|graf/.test(k))return 'CLASSIFICAR'; return 'CONSULTAR'; }
+    function lpDecorateCards(){ document.querySelectorAll('.searchable-card').forEach((card,i)=>{ const id=lpCardId(card,i); card.dataset.lpTitle=lpCardTitle(card); card.dataset.lpType=lpType(card); const head=card.querySelector('.card-head'); const isJointCard=!!card.querySelector('.joint-subtabs'); if(head && !head.querySelector('.favorite-btn')){ if(!isJointCard && !head.querySelector('.lp-type-badge')){ const badge=document.createElement('span'); badge.className='lp-type-badge'; badge.textContent=card.dataset.lpType; const title=head.querySelector('h2,h3,h4'); if(title) title.appendChild(badge); } const fav=document.createElement('button'); fav.className='favorite-btn'; fav.type='button'; fav.title='Favoritar'; fav.setAttribute('aria-label','Favoritar '+card.dataset.lpTitle); fav.textContent='★'; fav.onclick=(e)=>{e.stopPropagation();toggleFavorite(id)}; head.appendChild(fav); } if(card.querySelector('.result-box')) card.classList.add('lp-result-emphasis'); if(/contraste|reação|extravasamento|trauma|aast|aspect/i.test((card.dataset.keywords||'')+' '+card.dataset.lpTitle)) card.classList.add('lp-shift-visible'); }); lpSyncFavorites(); }
     function toggleFavorite(id){ let a=lpLoad(LP_FAV_KEY); a=a.includes(id)?a.filter(x=>x!==id):[id,...a].slice(0,16); lpSave(LP_FAV_KEY,a); lpSyncFavorites(); renderLifeHome(); }
     function lpSyncFavorites(){ const fav=lpLoad(LP_FAV_KEY); document.querySelectorAll('.favorite-btn').forEach(b=>b.classList.toggle('active',fav.includes(b.closest('.searchable-card')?.id))); }
     function lpOpenCard(id){ const card=document.getElementById(id); if(!card)return; const sec=card.closest('.section-block'); if(sec) selectSection(sec.id.replace('sec-','')); let r=lpLoad(LP_RECENT_KEY).filter(x=>x!==id); r.unshift(id); lpSave(LP_RECENT_KEY,r.slice(0,8)); setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),80); renderLifeHome(); }
@@ -221,7 +227,7 @@
           const h3 = card.querySelector('h3');
           if (!h3) return;
           if (!card.id) card.id = `${sec.id}-card-${i}`;
-          const shortTitle = h3.textContent.split('—')[0].split('(')[0].trim();
+          const shortTitle = lpCardTitle(card).split('—')[0].split('(')[0].trim();
           const pill = document.createElement('button');
           pill.type = 'button';
           pill.className = 'jump-pill';
@@ -426,7 +432,7 @@
           const h3 = card.querySelector('h3');
           if (!h3) return;
           card.id = `${sec.id}-card-${i}`;
-          const shortTitle = h3.textContent.split('—')[0].split('(')[0].trim();
+          const shortTitle = lpCardTitle(card).split('—')[0].split('(')[0].trim();
           const pill = document.createElement('button');
           pill.type = 'button';
           pill.className = 'jump-pill';
@@ -864,9 +870,9 @@ function initRadRefApp() {
     'calcMskPatHeight', 'calcMskPatInstab', 'calcMskKl', 'calcMskHipOnly',
     'calcMskCalc', 'calcMskSpineAlign', 'calcMskFoot', 'calcMskShoulder',
     'calcMskSpine', 'calcMskKneeExtra', 'initMskJointFilter',
-    'calcMskPfirrmann', 'calcMskMason', 'calcMskElbowAlign', 'calcMskElbowMri',
+    'calcMskPfirrmann', 'calcMskModic', 'calcMskMason', 'calcMskElbowAlign', 'calcMskElbowMri',
     'calcMskOuterbridge', 'calcMskSchatzker', 'calcMskWristRad', 'calcMskWristCarpal',
-    'calcMskWristFx', 'calcMskGoutallier', 'calcMskNeer', 'calcMskHipAngles',
+    'calcMskWristFx', 'calcMskGoutallier', 'calcMskBigliani', 'calcMskNeer', 'calcMskHipAngles',
     'calcMskHipAvn', 'calcMskWeber'
   ];
   initialCalcs.forEach((fn) => {

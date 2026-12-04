@@ -133,68 +133,63 @@
 
   function renderRealisticMskExams() {
     // =========================================================================
-    // 1. COLUNA — Torg-Pavlov (RX Perfil Cervical) & Meyerding (RM Sagital T2)
+    // 1A. COLUNA — Torg-Pavlov (RX Perfil Cervical)
     // =========================================================================
-    if (document.getElementById('mskSpineAlignSvg')) {
-      const tab = stateTab('spineAlign', 'tp');
-      if (tab === 'tp') {
-        const c = getNum('tpCanal'), b = getNum('tpCorpo');
-        const ratio = (c > 0 && b > 0) ? (c / b) : NaN;
-        const low = Number.isFinite(ratio) && ratio < 0.80;
-        const colA = low ? '#ef4444' : '#38bdf8';
-        const canalEnd = Number.isFinite(ratio) ? clamp(122 + ratio * 18, 130, 146) : 139;
-        const ov = `
-          <!-- Corpo vertebral B (C4: x=104..122, y=86) -->
-          <line x1="104" y1="81" x2="104" y2="91" stroke="#10b981" stroke-width="1.2"/>
-          <line x1="122" y1="81" x2="122" y2="91" stroke="#10b981" stroke-width="1.2"/>
-          <line x1="104" y1="86" x2="122" y2="86" stroke="#10b981" stroke-width="1.8"/>
-          <!-- Canal vertebral A (x=122..canalEnd, y=86) -->
-          <line x1="${canalEnd.toFixed(1)}" y1="81" x2="${canalEnd.toFixed(1)}" y2="91" stroke="${colA}" stroke-width="1.2"/>
-          <line x1="122" y1="86" x2="${canalEnd.toFixed(1)}" y2="86" stroke="${colA}" stroke-width="1.8"/>
-          <!-- Linha espinolaminar -->
-          <line x1="${canalEnd.toFixed(1)}" y1="54" x2="${(canalEnd + 3).toFixed(1)}" y2="124" stroke="${colA}" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.8"/>
-          ${tagPill(76, 88, Number.isFinite(b) ? `B: ${fnum(b, 0)}mm` : 'B (Corpo)', '#34d399', 'middle')}
-          ${tagPill(176, 88, Number.isFinite(c) ? `A: ${fnum(c, 0)}mm` : 'A (Canal)', colA, 'middle')}
-          ${Number.isFinite(ratio) ? tagPill(122, 155, `A/B = ${fnum(ratio, 2)} ${low ? 'ESTENOSE' : 'NORMAL'}`, colA, 'middle') : ''}
-        `;
-        paintMskSingle('mskSpineAlign', 'spineCerv', 'RX PERFIL CERVICAL · TORG-PAVLOV', '', ov,
-          [`A/B: <b>${Number.isFinite(ratio) ? fnum(ratio, 2) : 'A ÷ B'}</b>`, `Corte: <b>&lt; 0,80 estenose</b>`],
-          [
-            '<strong>A (canal):</strong> parede posterior do corpo vertebral até a linha espinolaminar (nível C3–C6).',
-            '<strong>B (corpo):</strong> diâmetro anteroposterior médio do mesmo corpo vertebral; independe de magnificação.'
-          ]
-        );
-      } else {
-        const s = getNum('meySlip'), pl = getNum('meyPlate');
-        const pct = (s >= 0 && pl > 0) ? (s / pl) * 100 : NaN;
-        const g = !Number.isFinite(pct) ? 'I–V' : (pct > 100 ? 'V' : (pct >= 75 ? 'IV' : (pct >= 50 ? 'III' : (pct >= 25 ? 'II' : 'I'))));
-        const col = !Number.isFinite(pct) ? '#f59e0b' : (pct >= 50 ? '#ef4444' : (pct >= 25 ? '#f59e0b' : '#10b981'));
-        const slipPx = Number.isFinite(pct) ? clamp((pct / 100) * 24, 2, 26) : 8;
-        const ov = `
-          <!-- Plato superior de S1 (x=120..144, y=135) dividido em 4 quadrantes -->
-          <line x1="120" y1="136" x2="144" y2="142" stroke="#10b981" stroke-width="1.6"/>
-          <line x1="126" y1="135" x2="126" y2="141" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-          <line x1="132" y1="136" x2="132" y2="142" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-          <line x1="138" y1="138" x2="138" y2="144" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-          <!-- Tangente posterior de S1 -->
-          <line x1="143" y1="112" x2="143" y2="152" stroke="#10b981" stroke-width="1.1" stroke-dasharray="3 2"/>
-          <!-- Tangente posterior de L5 deslocada anteriormente -->
-          <line x1="${(143 - slipPx).toFixed(1)}" y1="110" x2="${(143 - slipPx).toFixed(1)}" y2="144" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 2"/>
-          <!-- Caliper deslizamento -->
-          <line x1="${(143 - slipPx).toFixed(1)}" y1="122" x2="143" y2="122" stroke="${col}" stroke-width="2.0"/>
-          <circle cx="${(143 - slipPx).toFixed(1)}" cy="122" r="2.0" fill="${col}"/>
-          <circle cx="143" cy="122" r="2.0" fill="#10b981"/>
-          ${tagPill(72, 124, Number.isFinite(pct) ? `Desliz.: ${fnum(pct, 0)}%` : 'Deslizamento', col, 'middle')}
-          ${tagPill(188, 144, `Meyerding ${g}`, col, 'middle')}
-        `;
-        paintMskSingle('mskSpineAlign', 'spineSag', `RM SAGITAL T2 · MEYERDING ${g}`, '', ov,
-          [`Deslizamento: <b>${Number.isFinite(pct) ? fnum(pct, 0) + '%' : 'A ÷ B'}</b>`, `Grau: <b>${g}</b>`],
-          [
-            '<strong>Linha verde:</strong> platô superior da vértebra inferior (S1) dividido em 4 quartos de 25%.',
-            '<strong>Linha de listese:</strong> distância entre a tangente posterior da vértebra superior (L5) e da inferior (S1).'
-          ]
-        );
-      }
+    if (document.getElementById('mskTorgPavlovSvg')) {
+      const c = getNum('tpCanal'), b = getNum('tpCorpo');
+      const ratio = (c > 0 && b > 0) ? (c / b) : NaN;
+      const low = Number.isFinite(ratio) && ratio < 0.80;
+      const colA = low ? '#ef4444' : '#38bdf8';
+      const canalEnd = Number.isFinite(ratio) ? clamp(122 + ratio * 18, 130, 146) : 139;
+      const ov = `
+        <line x1="104" y1="81" x2="104" y2="91" stroke="#10b981" stroke-width="1.2"/>
+        <line x1="122" y1="81" x2="122" y2="91" stroke="#10b981" stroke-width="1.2"/>
+        <line x1="104" y1="86" x2="122" y2="86" stroke="#10b981" stroke-width="1.8"/>
+        <line x1="${canalEnd.toFixed(1)}" y1="81" x2="${canalEnd.toFixed(1)}" y2="91" stroke="${colA}" stroke-width="1.2"/>
+        <line x1="122" y1="86" x2="${canalEnd.toFixed(1)}" y2="86" stroke="${colA}" stroke-width="1.8"/>
+        <line x1="${canalEnd.toFixed(1)}" y1="54" x2="${(canalEnd + 3).toFixed(1)}" y2="124" stroke="${colA}" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.8"/>
+        ${tagPill(76, 88, Number.isFinite(b) ? `B: ${fnum(b, 0)}mm` : 'B (Corpo)', '#34d399', 'middle')}
+        ${tagPill(176, 88, Number.isFinite(c) ? `A: ${fnum(c, 0)}mm` : 'A (Canal)', colA, 'middle')}
+        ${Number.isFinite(ratio) ? tagPill(122, 155, `A/B = ${fnum(ratio, 2)} ${low ? 'ESTENOSE' : 'NORMAL'}`, colA, 'middle') : ''}
+      `;
+      paintMskSingle('mskTorgPavlov', 'spineCerv', 'RX PERFIL CERVICAL · TORG-PAVLOV', '', ov,
+        [`A/B: <b>${Number.isFinite(ratio) ? fnum(ratio, 2) : 'A ÷ B'}</b>`, `Corte: <b>&lt; 0,80 estenose</b>`],
+        [
+          '<strong>A (canal):</strong> parede posterior do corpo vertebral até a linha espinolaminar (nível C3–C6).',
+          '<strong>B (corpo):</strong> diâmetro anteroposterior médio do mesmo corpo vertebral; independe de magnificação.'
+        ]
+      );
+    }
+
+    // =========================================================================
+    // 1B. COLUNA — Meyerding (RM Sagital T2 Lombar)
+    // =========================================================================
+    if (document.getElementById('mskMeyerdingSvg')) {
+      const s = getNum('meySlip'), pl = getNum('meyPlate');
+      const pct = (s >= 0 && pl > 0) ? (s / pl) * 100 : NaN;
+      const g = !Number.isFinite(pct) ? 'I–V' : (pct > 100 ? 'V' : (pct >= 75 ? 'IV' : (pct >= 50 ? 'III' : (pct >= 25 ? 'II' : 'I'))));
+      const col = !Number.isFinite(pct) ? '#f59e0b' : (pct >= 50 ? '#ef4444' : (pct >= 25 ? '#f59e0b' : '#10b981'));
+      const slipPx = Number.isFinite(pct) ? clamp((pct / 100) * 24, 2, 26) : 8;
+      const ov = `
+        <line x1="120" y1="136" x2="144" y2="142" stroke="#10b981" stroke-width="1.6"/>
+        <line x1="126" y1="135" x2="126" y2="141" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
+        <line x1="132" y1="136" x2="132" y2="142" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
+        <line x1="138" y1="138" x2="138" y2="144" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
+        <line x1="143" y1="112" x2="143" y2="152" stroke="#10b981" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <line x1="${(143 - slipPx).toFixed(1)}" y1="110" x2="${(143 - slipPx).toFixed(1)}" y2="144" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <line x1="${(143 - slipPx).toFixed(1)}" y1="122" x2="143" y2="122" stroke="${col}" stroke-width="2.0"/>
+        <circle cx="${(143 - slipPx).toFixed(1)}" cy="122" r="2.0" fill="${col}"/>
+        <circle cx="143" cy="122" r="2.0" fill="#10b981"/>
+        ${tagPill(72, 124, Number.isFinite(pct) ? `Desliz.: ${fnum(pct, 0)}%` : 'Deslizamento', col, 'middle')}
+        ${tagPill(188, 144, `Meyerding ${g}`, col, 'middle')}
+      `;
+      paintMskSingle('mskMeyerding', 'spineSag', `RM SAGITAL T2 · MEYERDING ${g}`, '', ov,
+        [`Deslizamento: <b>${Number.isFinite(pct) ? fnum(pct, 0) + '%' : 'A ÷ B'}</b>`, `Grau: <b>${g}</b>`],
+        [
+          '<strong>Linha verde:</strong> platô superior da vértebra inferior (S1) dividido em 4 quartos de 25%.',
+          '<strong>Linha de listese:</strong> distância entre a tangente posterior da vértebra superior (L5) e da inferior (S1).'
+        ]
+      );
     }
 
     // =========================================================================
@@ -310,6 +305,69 @@
           '<strong>I–II:</strong> sinal T2 brilhante e altura preservada (II = fenda hipointensa intranuclear).',
           '<strong>III–V:</strong> desidratação progressiva (cinza → preto) com redução discreta (III), moderada (IV) até colapso discal (V).'
         ]
+      );
+    }
+
+    // =========================================================================
+    // 3B. COLUNA — Alterações de Modic I–III (DUAL PLATE: Sagital T1 vs. T2!)
+    // =========================================================================
+    if (document.getElementById('mskModicSvg')) {
+      const t = document.getElementById('modicType')?.value || 'I';
+      const col = t === 'I' ? '#f59e0b' : (t === 'II' ? '#38bdf8' : '#94a3b8');
+      const t1Fill = t === 'II' ? '#f8fafc' : '#0b1120';
+      const t1Op   = t === 'II' ? 0.78 : (t === 'III' ? 0.90 : 0.80);
+      const t2Fill = t === 'III' ? '#0b1120' : '#f8fafc';
+      const t2Op   = t === 'I' ? 0.82 : (t === 'II' ? 0.65 : 0.90);
+      const t1Lbl  = t === 'II' ? 'T1 ↑ (Gordura)' : (t === 'I' ? 'T1 ↓ (Edema)' : 'T1 ↓ (Esclerose)');
+      const t2Lbl  = t === 'III' ? 'T2 ↓ (Esclerose)' : (t === 'I' ? 'T2 ↑ (Edema)' : 'T2 ↑ (Gordura)');
+      const stirLbl = t === 'I' ? 'STIR ↑ (Brilha)' : 'STIR ↓ (Suprime)';
+
+      // Dual SVG (460x186): Left T1 at x=4,y=6,w=224,h=168; Right T2 at x=232,y=6,w=224,h=168
+      // L4 inferior endplate & L5 superior endplate around x=114..136, y=97..114 (dual left x=108..130, y=103..120; right x=336..358, y=103..120)
+      const svgBox = document.getElementById('mskModicSvg');
+      svgBox.innerHTML = `<svg viewBox="0 0 460 186" xmlns="http://www.w3.org/2000/svg" class="pacs-realistic-svg pacs-dual-svg" data-prefix="mskModic">
+        <defs>
+          <filter id="modicBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>
+          <filter id="simT1"><feColorMatrix type="matrix" values="0.72 0 0 0 0.05  0 0.72 0 0 0.05  0 0 0.72 0 0.05  0 0 0 1 0"/></filter>
+        </defs>
+        <rect width="460" height="186" fill="#000000"/>
+        <!-- Placa Esquerda: Sagital T1 (liquor escurecido para referencia visual T1) -->
+        <image href="${MSK_IMG.spineSag}" x="4" y="6" width="224" height="168" preserveAspectRatio="xMidYMid meet" filter="url(#simT1)"/>
+        <path d="M135,16 Q131,72 135,116 Q138,142 152,168" stroke="#090d16" stroke-width="11" fill="none" opacity="0.76" filter="url(#modicBlur)"/>
+        <!-- Platos L4-L5 em T1 -->
+        <rect x="108" y="99" width="23" height="6.5" rx="2" fill="${t1Fill}" opacity="${t1Op}" filter="url(#modicBlur)"/>
+        <rect x="108" y="114" width="23" height="6.5" rx="2" fill="${t1Fill}" opacity="${t1Op}" filter="url(#modicBlur)"/>
+
+        <line x1="230" y1="6" x2="230" y2="180" stroke="#1e293b" stroke-width="1.5"/>
+
+        <!-- Placa Direita: Sagital T2 -->
+        <image href="${MSK_IMG.spineSag}" x="232" y="6" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
+        <!-- Platos L4-L5 em T2 -->
+        <rect x="336" y="99" width="23" height="6.5" rx="2" fill="${t2Fill}" opacity="${t2Op}" filter="url(#modicBlur)"/>
+        <rect x="336" y="114" width="23" height="6.5" rx="2" fill="${t2Fill}" opacity="${t2Op}" filter="url(#modicBlur)"/>
+
+        <g class="pacs-overlay-layer">
+          <rect x="106" y="97" width="27" height="25" rx="3" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          <line x1="133" y1="109" x2="162" y2="100" stroke="${col}" stroke-width="1"/>
+          ${tagPill(188, 100, t1Lbl, col, 'middle')}
+
+          <rect x="334" y="97" width="27" height="25" rx="3" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          <line x1="361" y1="109" x2="390" y2="100" stroke="${col}" stroke-width="1"/>
+          ${tagPill(416, 100, t2Lbl, col, 'middle')}
+          ${tagPill(416, 116, stirLbl, t === 'I' ? '#fbbf24' : '#94a3b8', 'middle')}
+        </g>
+
+        <rect x="6" y="6" width="118" height="14" rx="3" fill="rgba(2,6,14,0.84)"/>
+        <text x="11" y="15.5" fill="#94a3b8" font-size="7.1" font-family="monospace" font-weight="700">SAGITAL T1 · MODIC ${t}</text>
+        <rect x="234" y="6" width="118" height="14" rx="3" fill="rgba(2,6,14,0.84)"/>
+        <text x="239" y="15.5" fill="#94a3b8" font-size="7.1" font-family="monospace" font-weight="700">SAGITAL T2 · MODIC ${t}</text>
+      </svg>`;
+      attachControls(svgBox, 'mskModic',
+        [`Modic: <b>Tipo ${t}</b>`, `T1: <b>${t === 'II' ? 'Hipersinal' : 'Hipossinal'}</b>`, `T2: <b>${t === 'III' ? 'Hipossinal' : 'Hipersinal'}</b>`, `STIR: <b>${t === 'I' ? 'Hipersinal' : 'Hipossinal'}</b>`],
+        [
+          '<strong>Modic I (edema):</strong> T1↓ T2↑ STIR↑ — fase inflamatória/dolorosa (afastar espondilodiscite se disco brilhante ou erosões).',
+          '<strong>Modic II (gordura):</strong> T1↑ T2↑ STIR↓ (mais comum) · <strong>Modic III (esclerose):</strong> T1↓ T2↓.'
+        ], true
       );
     }
 
@@ -759,109 +817,120 @@
     }
 
     // =========================================================================
-    // 14. MÃO E PUNHO — Frykman & Escafoide (RX PA Punho)
+    // 14A. MÃO E PUNHO — Frykman (RX PA Rádio Distal)
     // =========================================================================
-    if (document.getElementById('mskWristFxSvg')) {
+    if (document.getElementById('mskWristFrykSvg')) {
       const f = document.getElementById('wrFryk')?.value || 'III';
-      const s = document.getElementById('wrScaph')?.value || 'none';
-      const fNum = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 }[f] || 0;
-      const ulnarSty = fNum > 0 && fNum % 2 === 0;
+      const fNum = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 }[f] || 3;
+      const ulnarSty = fNum % 2 === 0;
       const intraRc = fNum === 3 || fNum === 4 || fNum === 7 || fNum === 8;
       const intraDruj = fNum >= 5;
-
-      // Radius distal in wrist_pa_rx.jpg: x=118..162, y=96..118; Ulnar styloid: (88,92); Scaphoid: (138,84) prox, (146,76) waist, (152,66) dist
-      let fx = '';
-      if (fNum > 0) {
-        fx += `<path d="M120,114 L158,110" stroke="#f59e0b" stroke-width="2.0" stroke-linecap="round"/>`;
-        if (intraRc) fx += `<path d="M138,112 L141,94" stroke="#ef4444" stroke-width="2.0" stroke-linecap="round"/>`;
-        if (intraDruj) fx += `<path d="M132,113 L118,101" stroke="#ef4444" stroke-width="2.0" stroke-linecap="round"/>`;
-        if (ulnarSty) fx += `<path d="M84,96 L94,94" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>`;
-      }
-      if (s !== 'none') {
-        const scCol = s === 'prox' ? '#ef4444' : (s === 'waist' ? '#f59e0b' : '#10b981');
-        const scLine = s === 'prox' ? 'M135,86 L143,82' : (s === 'waist' ? 'M140,78 L151,74' : 'M146,69 L157,66');
-        fx += `<path d="${scLine}" stroke="${scCol}" stroke-width="2.3" stroke-linecap="round"/>`;
-        fx += tagPill(196, 62, s === 'prox' ? 'NAV >80%' : (s === 'waist' ? 'Cintura (NAV ~30%)' : 'Distal (Baixo risco)'), scCol, 'middle');
-      }
+      const col = fNum >= 6 ? '#ef4444' : (fNum === 1 ? '#10b981' : '#f59e0b');
+      let fx = `<path d="M120,114 L158,110" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (intraRc) fx += `<path d="M138,112 L141,94" stroke="#ef4444" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (intraDruj) fx += `<path d="M132,113 L118,101" stroke="#ef4444" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (ulnarSty) fx += `<path d="M84,96 L94,94" stroke="#ef4444" stroke-width="2.3" stroke-linecap="round"/>`;
       const ov = `
         ${fx}
-        ${fNum > 0 ? tagPill(196, 114, `Frykman ${f}`, fNum >= 6 ? '#ef4444' : '#f59e0b', 'middle') : ''}
+        ${tagPill(196, 112, `Frykman ${f}`, col, 'middle')}
+        ${intraRc ? tagPill(196, 94, 'Radiocarpal +', '#fca5a5', 'middle') : ''}
+        ${intraDruj ? tagPill(196, 128, 'ARUD +', '#fca5a5', 'middle') : ''}
         ${ulnarSty ? tagPill(52, 94, 'Estiloide Ulnar', '#fca5a5', 'middle') : ''}
       `;
-      paintMskSingle('mskWristFx', 'wristPa', 'RX PA PUNHO · FRYKMAN & ESCAFOIDE', '', ov,
-        [`Frykman: <b>${fNum > 0 ? 'Tipo ' + f : '—'}</b>`, `Escafoide: <b>${s === 'none' ? '—' : (s === 'prox' ? 'Polo proximal' : (s === 'waist' ? 'Cintura' : 'Polo distal'))}</b>`],
+      paintMskSingle('mskWristFryk', 'wristPa', `RX PA PUNHO · FRYKMAN TIPO ${f}`, '', ov,
+        [`Tipo: <b>Frykman ${f}</b>`, `Articular: <b>${intraRc && intraDruj ? 'Radiocarpal + ARUD' : (intraRc ? 'Radiocarpal' : (intraDruj ? 'ARUD' : 'Extra-articular'))}</b>`, `Estiloide Ulnar: <b>${ulnarSty ? 'Fraturada' : 'Íntegra'}</b>`],
         [
-          '<strong>Frykman (pares):</strong> + fratura da estiloide ulnar · <strong>III–IV:</strong> radiocarpal · <strong>V–VI:</strong> ARUD · <strong>VII–VIII:</strong> ambas.',
-          '<strong>Escafoide:</strong> irrigação retrógrada — fraturas do polo proximal apresentam risco &gt; 80% de NAV/pseudoartrose.'
+          '<strong>I–II:</strong> extra-articular · <strong>III–IV:</strong> intra-articular radiocarpal · <strong>V–VI:</strong> ARUD · <strong>VII–VIII:</strong> ambas.',
+          '<strong>Tipos pares (II, IV, VI, VIII):</strong> associam fratura do processo estiloide da ulna.'
         ]
       );
     }
 
     // =========================================================================
-    // 15. OMBRO — Glenoid Track (RX AP) & Retração de Patte (RM Coronal DP FS)
+    // 14B. MÃO E PUNHO — Fratura do Escafoide (RX PA — Risco de NAV)
     // =========================================================================
-    if (document.getElementById('mskShoulderSvg')) {
-      const tab = stateTab('shoulder', 'gt');
-      if (tab === 'gt') {
-        const D = getNum('shD'), d = getNum('shLoss') || 0, hsi = getNum('shHsi');
-        const hasCalc = Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0;
-        const gt = hasCalc ? (0.83 * D - d) : NaN;
-        const off = hasCalc && hsi > gt;
-        const col = !hasCalc ? '#38bdf8' : (off ? '#ef4444' : '#10b981');
-        // En-face glenoid circle inset overlaid cleanly on shoulder_ap_rx.jpg
-        const lossW = (hasCalc && D > 0) ? clamp((d / D) * 34, 0, 14) : 5;
-        const ov = `
-          <!-- Hill-Sachs posterolateral na cabeca umeral -->
-          <path d="M97,44 Q104,48 100,56" fill="none" stroke="${col}" stroke-width="2.2"/>
-          ${tagPill(64, 46, Number.isFinite(hsi) ? `HSI ${fnum(hsi, 1)}mm` : 'Hill-Sachs (HSI)', col, 'middle')}
-          <!-- Inset En Face da Glenoide (calculo GT = 0,83*D - d) -->
-          <rect x="166" y="42" width="70" height="84" rx="5" fill="rgba(4,9,18,0.9)" stroke="${col}" stroke-width="1.1"/>
-          <text x="201" y="53" text-anchor="middle" fill="#94a3b8" font-size="6.3" font-family="monospace" font-weight="700">GLENOIDE EN FACE</text>
-          <circle cx="201" cy="82" r="21" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-          <path d="M${(222 - lossW).toFixed(1)},63 A21,21 0 1,0 ${(222 - lossW).toFixed(1)},101 Z" fill="rgba(56,189,248,0.16)" stroke="#cbd5e1" stroke-width="1.3"/>
-          <!-- Perda ossea anterior (d) -->
-          <line x1="${(222 - lossW).toFixed(1)}" y1="82" x2="222" y2="82" stroke="#ef4444" stroke-width="2.0"/>
-          <!-- Glenoid Track (GT) -->
-          <line x1="184" y1="82" x2="${(222 - lossW).toFixed(1)}" y2="82" stroke="${col}" stroke-width="2.0"/>
-          <text x="201" y="116" text-anchor="middle" fill="${col}" font-size="7.2" font-family="monospace" font-weight="700">${hasCalc ? (off ? 'OFF-TRACK' : 'ON-TRACK') : 'GT = 0,83D − d'}</text>
-        `;
-        paintMskSingle('mskShoulder', 'shoulderAp', 'OMBRO · GLENOID TRACK (ON/OFF-TRACK)', '', ov,
-          [`GT: <b>${Number.isFinite(gt) ? fnum(gt, 1) + ' mm' : '0,83×D − d'}</b>`, `Status: <b>${!hasCalc ? 'Aguardando' : (off ? 'OFF-TRACK' : 'ON-TRACK')}</b>`],
-          [
-            '<strong>GT = 0,83 × D − d</strong> (D = diâmetro do melhor círculo da glenoide inferior; d = perda óssea anterior).',
-            '<strong>HSI &gt; GT → Off-track (engaging):</strong> maior risco de recidiva / falha de Bankart isolado.'
-          ]
-        );
-      } else {
-        const patteTxt = document.getElementById('shPatte')?.value || '';
-        const p = patteTxt.includes('3') ? 3 : (patteTxt.includes('2') ? 2 : (patteTxt.includes('1') ? 1 : 2));
-        const col = p === 1 ? '#10b981' : (p === 2 ? '#f59e0b' : '#ef4444');
-        // Supraspinatus in shoulder_cor_mri.jpg: footprint (74,54), mid-head (102,46), glenoid level (130,44)
-        const stumpX = p === 1 ? 82 : (p === 2 ? 106 : 132);
-        const stumpY = p === 1 ? 51 : (p === 2 ? 46 : 44);
-        // Realistic T2-bright fluid filling retracted tendon gap
-        const tissue = `<path d="M74,54 Q${(74 + stumpX) / 2},${stumpY - 2} ${stumpX},${stumpY}" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.82" filter="url(#mskSoft_mskShoulder)"/>`;
-        const ov = `
-          <!-- Linhas de referencia Patte 1 / 2 / 3 -->
-          <line x1="74" y1="36" x2="74" y2="62" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <line x1="104" y1="32" x2="104" y2="58" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <line x1="132" y1="32" x2="132" y2="62" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <text x="74" y="33" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P1</text>
-          <text x="104" y="29" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P2</text>
-          <text x="132" y="29" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P3</text>
-          <!-- Seta de retracao do coto tendineo -->
-          <line x1="75" y1="53" x2="${stumpX}" y2="${stumpY}" stroke="${col}" stroke-width="1.8"/>
-          <circle cx="${stumpX}" cy="${stumpY}" r="3.0" fill="${col}"/>
-          ${tagPill(192, 34, `Patte Grau ${p}`, col, 'middle')}
-        `;
-        paintMskSingle('mskShoulder', 'shoulderCor', `RM CORONAL DP FS · PATTE GRAU ${p}`, tissue, ov,
-          [`Patte: <b>Grau ${p}</b>`, `Coto: <b>${p === 1 ? 'Próx. inserção' : (p === 2 ? 'Cabeça umeral' : 'Nível glenoide')}</b>`],
-          [
-            '<strong>Patte 1:</strong> coto próximo à inserção óssea (tubérculo maior).',
-            '<strong>Patte 2:</strong> coto no nível da cabeça umeral · <strong>Patte 3:</strong> coto retraído até a glenoide.'
-          ]
-        );
-      }
+    if (document.getElementById('mskWristScaphSvg')) {
+      const s = document.getElementById('wrScaph')?.value || 'waist';
+      const scCol = s === 'prox' ? '#ef4444' : (s === 'waist' ? '#f59e0b' : '#10b981');
+      const scLine = s === 'prox' ? 'M135,86 L143,82' : (s === 'waist' ? 'M140,78 L151,74' : 'M146,69 L157,66');
+      const scTag = s === 'prox' ? 'Polo Proximal (NAV >80%)' : (s === 'waist' ? 'Cintura (NAV ~30%)' : 'Polo Distal (NAV <10%)');
+      const ov = `
+        <!-- Contorno do escafoide -->
+        <ellipse cx="146" cy="76" rx="9" ry="14" transform="rotate(24 146 76)" fill="none" stroke="#38bdf8" stroke-width="1.0" stroke-dasharray="2.5 2"/>
+        <!-- Seta de vascularizacao retrograda (distal -> proximal) -->
+        <path d="M162,62 Q160,76 144,88" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+        <polygon points="141,90 147,89 144,85" fill="#38bdf8"/>
+        <!-- Linha de fratura na zona selecionada -->
+        <path d="${scLine}" stroke="${scCol}" stroke-width="2.5" stroke-linecap="round"/>
+        ${tagPill(192, 54, scTag, scCol, 'middle')}
+        ${tagPill(192, 70, 'Fluxo Retrógrado', '#38bdf8', 'middle')}
+      `;
+      paintMskSingle('mskWristScaph', 'wristPa', `RX PA PUNHO · ESCAFOIDE (${s === 'prox' ? 'PROXIMAL' : (s === 'waist' ? 'CINTURA' : 'DISTAL')})`, '', ov,
+        [`Zona: <b>${s === 'prox' ? 'Polo proximal' : (s === 'waist' ? 'Cintura' : 'Polo distal')}</b>`, `Risco NAV: <b>${s === 'prox' ? '> 80–90%' : (s === 'waist' ? '~30%' : 'Baixo')}</b>`],
+        [
+          '<strong>Irrigação retrógrada:</strong> ramo dorsal da artéria radial entra distalmente e nutre o polo proximal.',
+          '<strong>Quanto mais proximal a fratura, maior o risco de NAV</strong> e pseudoartrose (RM indicada se RX oculta).'
+        ]
+      );
+    }
+
+    // =========================================================================
+    // 15A. OMBRO — Glenoid Track (RX AP Ombro + Inset En Face)
+    // =========================================================================
+    if (document.getElementById('mskShoulderGtSvg')) {
+      const D = getNum('shD'), d = getNum('shLoss') || 0, hsi = getNum('shHsi');
+      const hasCalc = Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0;
+      const gt = hasCalc ? (0.83 * D - d) : NaN;
+      const off = hasCalc && hsi > gt;
+      const col = !hasCalc ? '#38bdf8' : (off ? '#ef4444' : '#10b981');
+      const lossW = (hasCalc && D > 0) ? clamp((d / D) * 34, 0, 14) : 5;
+      const ov = `
+        <path d="M97,44 Q104,48 100,56" fill="none" stroke="${col}" stroke-width="2.2"/>
+        ${tagPill(64, 46, Number.isFinite(hsi) ? `HSI ${fnum(hsi, 1)}mm` : 'Hill-Sachs (HSI)', col, 'middle')}
+        <rect x="166" y="42" width="70" height="84" rx="5" fill="rgba(4,9,18,0.9)" stroke="${col}" stroke-width="1.1"/>
+        <text x="201" y="53" text-anchor="middle" fill="#94a3b8" font-size="6.3" font-family="monospace" font-weight="700">GLENOIDE EN FACE</text>
+        <circle cx="201" cy="82" r="21" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+        <path d="M${(222 - lossW).toFixed(1)},63 A21,21 0 1,0 ${(222 - lossW).toFixed(1)},101 Z" fill="rgba(56,189,248,0.16)" stroke="#cbd5e1" stroke-width="1.3"/>
+        <line x1="${(222 - lossW).toFixed(1)}" y1="82" x2="222" y2="82" stroke="#ef4444" stroke-width="2.0"/>
+        <line x1="184" y1="82" x2="${(222 - lossW).toFixed(1)}" y2="82" stroke="${col}" stroke-width="2.0"/>
+        <text x="201" y="116" text-anchor="middle" fill="${col}" font-size="7.2" font-family="monospace" font-weight="700">${hasCalc ? (off ? 'OFF-TRACK' : 'ON-TRACK') : 'GT = 0,83D − d'}</text>
+      `;
+      paintMskSingle('mskShoulderGt', 'shoulderAp', 'OMBRO · GLENOID TRACK (ON/OFF-TRACK)', '', ov,
+        [`GT: <b>${Number.isFinite(gt) ? fnum(gt, 1) + ' mm' : '0,83×D − d'}</b>`, `Status: <b>${!hasCalc ? 'Aguardando' : (off ? 'OFF-TRACK' : 'ON-TRACK')}</b>`],
+        [
+          '<strong>GT = 0,83 × D − d</strong> (D = diâmetro do melhor círculo da glenoide inferior; d = perda óssea anterior).',
+          '<strong>HSI &gt; GT → Off-track (engaging):</strong> maior risco de recidiva / falha de Bankart isolado.'
+        ]
+      );
+    }
+
+    // =========================================================================
+    // 15B. OMBRO — Retração de Patte (RM Coronal DP FS)
+    // =========================================================================
+    if (document.getElementById('mskShoulderPatteSvg')) {
+      const p = parseInt(document.getElementById('shPatte')?.value || '2', 10) || 2;
+      const col = p === 1 ? '#10b981' : (p === 2 ? '#f59e0b' : '#ef4444');
+      const stumpX = p === 1 ? 82 : (p === 2 ? 106 : 132);
+      const stumpY = p === 1 ? 51 : (p === 2 ? 46 : 44);
+      const tissue = `<path d="M74,54 Q${(74 + stumpX) / 2},${stumpY - 2} ${stumpX},${stumpY}" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.82" filter="url(#mskSoft_mskShoulderPatte)"/>`;
+      const ov = `
+        <line x1="74" y1="36" x2="74" y2="62" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <line x1="104" y1="32" x2="104" y2="58" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <line x1="132" y1="32" x2="132" y2="62" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <text x="74" y="33" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P1</text>
+        <text x="104" y="29" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P2</text>
+        <text x="132" y="29" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-family="monospace">P3</text>
+        <line x1="75" y1="53" x2="${stumpX}" y2="${stumpY}" stroke="${col}" stroke-width="1.8"/>
+        <circle cx="${stumpX}" cy="${stumpY}" r="3.0" fill="${col}"/>
+        ${tagPill(192, 34, `Patte Grau ${p}`, col, 'middle')}
+      `;
+      paintMskSingle('mskShoulderPatte', 'shoulderCor', `RM CORONAL DP FS · PATTE GRAU ${p}`, tissue, ov,
+        [`Patte: <b>Grau ${p}</b>`, `Coto: <b>${p === 1 ? 'Próx. inserção' : (p === 2 ? 'Cabeça umeral' : 'Nível glenoide')}</b>`],
+        [
+          '<strong>Patte 1:</strong> coto próximo à inserção óssea (tubérculo maior).',
+          '<strong>Patte 2:</strong> coto no nível da cabeça umeral · <strong>Patte 3:</strong> coto retraído até a glenoide.'
+        ]
+      );
     }
 
     // =========================================================================
@@ -901,6 +970,40 @@
         [
           '<strong>Avaliar em Sagital T1</strong> no corte mais lateral onde a espinha se une ao corpo da escápula ("Y escapular").',
           '<strong>0–2:</strong> normal a moderado (&lt;50% gordura) · <strong>3–4:</strong> ≥ 50% lipossubstituição (pior prognóstico cirúrgico).'
+        ]
+      );
+    }
+
+    // =========================================================================
+    // 16B. OMBRO — Morfologia do Acrômio: Bigliani I–III (RM Plano Y Escapular)
+    // =========================================================================
+    if (document.getElementById('mskBiglianiSvg')) {
+      const t = document.getElementById('biglianiType')?.value || 'II';
+      const col = t === 'III' ? '#f59e0b' : '#10b981';
+      // Acromion anterior-inferior arch in shoulder_y_t1_mri.jpg: x=68..106, y=38..56 (above supraspinatus outlet!)
+      let acrPath = '';
+      if (t === 'I') {
+        acrPath = `<path d="M74,44 L108,35" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+      } else if (t === 'II') {
+        acrPath = `<path d="M72,48 Q90,38 108,36" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+      } else {
+        acrPath = `<path d="M70,56 Q77,42 90,39 Q100,37 108,36" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M70,56 L77,46 L82,50 Z" fill="rgba(245,158,11,0.35)" stroke="${col}" stroke-width="1.2"/>`;
+      }
+      const ov = `
+        ${acrPath}
+        <!-- Destaque do desfiladeiro do supraespinal abaixo do acromio -->
+        <line x1="78" y1="46" x2="86" y2="57" stroke="${t === 'III' ? '#ef4444' : '#38bdf8'}" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+        <text x="64" y="34" fill="#94a3b8" font-size="6.4" font-family="monospace">ANT</text>
+        <text x="166" y="34" fill="#94a3b8" font-size="6.4" font-family="monospace">POST</text>
+        ${tagPill(192, 52, `Bigliani Tipo ${t}`, col, 'middle')}
+        ${tagPill(192, 67, t === 'I' ? 'Plano (~17%)' : (t === 'II' ? 'Curvo (~43%)' : 'Ganchoso (~40%)'), '#cbd5e1', 'middle')}
+      `;
+      paintMskSingle('mskBigliani', 'shoulderY', `RM SAGITAL (Y) · BIGLIANI TIPO ${t}`, '', ov,
+        [`Bigliani: <b>Tipo ${t}</b>`, `Morfologia: <b>${t === 'I' ? 'Plano' : (t === 'II' ? 'Curvo' : 'Ganchoso')}</b>`, `Impacto: <b>${t === 'III' ? 'Alto risco' : (t === 'II' ? 'Moderado' : 'Baixo')}</b>`],
+        [
+          '<strong>Avaliar no corte Sagital Oblíquo mais lateral</strong> passando pela articulação acromioclavicular / desfiladeiro do supraespinal.',
+          '<strong>Tipo I:</strong> plano · <strong>Tipo II:</strong> curvo · <strong>Tipo III:</strong> ganchoso anteroinferior (maior risco de impacto e rotura do supraespinal).'
         ]
       );
     }
@@ -1066,61 +1169,56 @@
     }
 
     // =========================================================================
-    // 21. TORNOZELO E PÉ — Ângulos do Pé (AP: HVA/IMA | Perfil: Meary/Pitch)
+    // 21A. TORNOZELO E PÉ — Hálux Valgo (RX AP Pé com Carga — HVA & IMA)
     // =========================================================================
-    if (document.getElementById('mskFootSvg')) {
-      const tab = stateTab('foot', 'ap');
-      if (tab === 'ap') {
-        const hva = getNum('ftHva'), ima = getNum('ftIma');
-        const hCol = !Number.isFinite(hva) ? '#38bdf8' : (hva > 40 ? '#ef4444' : (hva >= 15 ? '#f59e0b' : '#10b981'));
-        const iCol = !Number.isFinite(ima) ? '#10b981' : (ima >= 9 ? '#f59e0b' : '#10b981');
-        // In foot_ap_rx.jpg: 1st MTT (106,102)->(98,56), Hallux P1 from (98,56) tilted laterally by HVA, 2nd MTT (120,98)->(114,56)
-        const hAng = Number.isFinite(hva) ? clamp(hva, 0, 50) : 12;
-        const hx = 98 + 32 * Math.sin(degToRad(hAng)), hy = 56 - 32 * Math.cos(degToRad(hAng));
-        const ov = `
-          <!-- Eixo 1o Metatarso -->
-          <line x1="106" y1="104" x2="98" y2="56" stroke="#38bdf8" stroke-width="1.9"/>
-          <line x1="98" y1="56" x2="93" y2="26" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
-          <!-- Eixo Falange Proximal Halux (HVA) -->
-          <line x1="98" y1="56" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${hCol}" stroke-width="2.0"/>
-          <!-- Eixo 2o Metatarso (IMA) -->
-          <line x1="120" y1="102" x2="114" y2="54" stroke="${iCol}" stroke-width="1.8"/>
-          ${tagPill(54, 42, Number.isFinite(hva) ? `HVA ${fnum(hva, 0)}°` : 'HVA < 15°', hCol, 'middle')}
-          ${tagPill(188, 76, Number.isFinite(ima) ? `IMA ${fnum(ima, 0)}°` : 'IMA < 9°', iCol, 'middle')}
-        `;
-        paintMskSingle('mskFoot', 'footAp', 'RX AP PÉ CARGA · HVA & IMA', '', ov,
-          [`HVA: <b>${Number.isFinite(hva) ? fnum(hva, 0) + '°' : '< 15°'}</b>`, `IMA: <b>${Number.isFinite(ima) ? fnum(ima, 0) + '°' : '< 9°'}</b>`],
-          [
-            '<strong>HVA (Hálux Valgo):</strong> eixo do 1º MTT com a falange proximal do hálux (normal &lt; 15°).',
-            '<strong>IMA (Intermetatarsal):</strong> ângulo entre os eixos longitudinais do 1º e 2º MTT (normal &lt; 9°).'
-          ]
-        );
-      } else {
-        const meary = getNum('ftMeary'), pitch = getNum('ftPitch');
-        const mCol = !Number.isFinite(meary) ? '#38bdf8' : (Math.abs(meary) > 4 ? '#f59e0b' : '#10b981');
-        const pCol = !Number.isFinite(pitch) ? '#10b981' : ((pitch < 20 || pitch > 30) ? '#f59e0b' : '#10b981');
-        // In foot_lat_rx.jpg: Talar axis (174,86)->(144,96); 1st MTT axis (144,96)->(72,112 + meary tilt); Calcaneal pitch (190,129)->(148,115) vs ground y=129
-        const mOff = Number.isFinite(meary) ? clamp(-meary * 0.9, -18, 18) : 0;
-        const pAng = Number.isFinite(pitch) ? clamp(pitch, 5, 42) : 23;
-        const pDy = Math.tan(degToRad(pAng)) * 44;
-        const ov = `
-          <!-- Eixo do talus + 1o MTT (Meary) -->
-          <line x1="176" y1="86" x2="144" y2="96" stroke="#38bdf8" stroke-width="1.9"/>
-          <line x1="144" y1="96" x2="72" y2="${(115 + mOff).toFixed(1)}" stroke="${mCol}" stroke-width="2.0"/>
-          <!-- Solo + Pitch do calcaneo -->
-          <line x1="70" y1="130" x2="212" y2="130" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
-          <line x1="190" y1="130" x2="146" y2="${(130 - pDy).toFixed(1)}" stroke="${pCol}" stroke-width="1.9"/>
-          ${tagPill(78, 78, Number.isFinite(meary) ? `Meary ${fnum(meary, 0)}°` : 'Meary ±4°', mCol, 'middle')}
-          ${tagPill(178, 148, Number.isFinite(pitch) ? `Pitch ${fnum(pitch, 0)}°` : 'Pitch 20–30°', pCol, 'middle')}
-        `;
-        paintMskSingle('mskFoot', 'footLat', 'RX PERFIL PÉ CARGA · MEARY & PITCH', '', ov,
-          [`Meary: <b>${Number.isFinite(meary) ? fnum(meary, 0) + '°' : '−4° a +4°'}</b>`, `Pitch: <b>${Number.isFinite(pitch) ? fnum(pitch, 0) + '°' : '20°–30°'}</b>`],
-          [
-            '<strong>Meary:</strong> eixo do tálus vs. eixo do 1º MTT (normal 0° ± 4°; &lt; −4° pé plano; &gt; +4° pé cavo).',
-            '<strong>Pitch do calcâneo:</strong> borda plantar do calcâneo vs. plano de apoio (normal 20°–30°).'
-          ]
-        );
-      }
+    if (document.getElementById('mskFootHalluxSvg')) {
+      const hva = getNum('ftHva'), ima = getNum('ftIma');
+      const hCol = !Number.isFinite(hva) ? '#38bdf8' : (hva > 40 ? '#ef4444' : (hva >= 15 ? '#f59e0b' : '#10b981'));
+      const iCol = !Number.isFinite(ima) ? '#10b981' : (ima >= 9 ? '#f59e0b' : '#10b981');
+      const hAng = Number.isFinite(hva) ? clamp(hva, 0, 50) : 12;
+      const hx = 98 + 32 * Math.sin(degToRad(hAng)), hy = 56 - 32 * Math.cos(degToRad(hAng));
+      const ov = `
+        <line x1="106" y1="104" x2="98" y2="56" stroke="#38bdf8" stroke-width="1.9"/>
+        <line x1="98" y1="56" x2="93" y2="26" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+        <line x1="98" y1="56" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${hCol}" stroke-width="2.0"/>
+        <line x1="120" y1="102" x2="114" y2="54" stroke="${iCol}" stroke-width="1.8"/>
+        ${tagPill(54, 42, Number.isFinite(hva) ? `HVA ${fnum(hva, 0)}°` : 'HVA < 15°', hCol, 'middle')}
+        ${tagPill(188, 76, Number.isFinite(ima) ? `IMA ${fnum(ima, 0)}°` : 'IMA < 9°', iCol, 'middle')}
+      `;
+      paintMskSingle('mskFootHallux', 'footAp', 'RX AP PÉ CARGA · HVA & IMA', '', ov,
+        [`HVA: <b>${Number.isFinite(hva) ? fnum(hva, 0) + '°' : '< 15°'}</b>`, `IMA: <b>${Number.isFinite(ima) ? fnum(ima, 0) + '°' : '< 9°'}</b>`],
+        [
+          '<strong>HVA (Hálux Valgo):</strong> eixo do 1º MTT com a falange proximal do hálux (normal &lt; 15°).',
+          '<strong>IMA (Intermetatarsal):</strong> ângulo entre os eixos longitudinais do 1º e 2º MTT (normal &lt; 9°).'
+        ]
+      );
+    }
+
+    // =========================================================================
+    // 21B. TORNOZELO E PÉ — Arco Plantar (RX Perfil Pé com Carga — Meary & Pitch)
+    // =========================================================================
+    if (document.getElementById('mskFootArchSvg')) {
+      const meary = getNum('ftMeary'), pitch = getNum('ftPitch');
+      const mCol = !Number.isFinite(meary) ? '#38bdf8' : (Math.abs(meary) > 4 ? '#f59e0b' : '#10b981');
+      const pCol = !Number.isFinite(pitch) ? '#10b981' : ((pitch < 20 || pitch > 30) ? '#f59e0b' : '#10b981');
+      const mOff = Number.isFinite(meary) ? clamp(-meary * 0.9, -18, 18) : 0;
+      const pAng = Number.isFinite(pitch) ? clamp(pitch, 5, 42) : 23;
+      const pDy = Math.tan(degToRad(pAng)) * 44;
+      const ov = `
+        <line x1="176" y1="86" x2="144" y2="96" stroke="#38bdf8" stroke-width="1.9"/>
+        <line x1="144" y1="96" x2="72" y2="${(115 + mOff).toFixed(1)}" stroke="${mCol}" stroke-width="2.0"/>
+        <line x1="70" y1="130" x2="212" y2="130" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <line x1="190" y1="130" x2="146" y2="${(130 - pDy).toFixed(1)}" stroke="${pCol}" stroke-width="1.9"/>
+        ${tagPill(78, 78, Number.isFinite(meary) ? `Meary ${fnum(meary, 0)}°` : 'Meary ±4°', mCol, 'middle')}
+        ${tagPill(178, 148, Number.isFinite(pitch) ? `Pitch ${fnum(pitch, 0)}°` : 'Pitch 20–30°', pCol, 'middle')}
+      `;
+      paintMskSingle('mskFootArch', 'footLat', 'RX PERFIL PÉ CARGA · MEARY & PITCH', '', ov,
+        [`Meary: <b>${Number.isFinite(meary) ? fnum(meary, 0) + '°' : '−4° a +4°'}</b>`, `Pitch: <b>${Number.isFinite(pitch) ? fnum(pitch, 0) + '°' : '20°–30°'}</b>`],
+        [
+          '<strong>Meary:</strong> eixo do tálus vs. eixo do 1º MTT (normal 0° ± 4°; &lt; −4° pé plano; &gt; +4° pé cavo).',
+          '<strong>Pitch do calcâneo:</strong> borda plantar do calcâneo vs. plano de apoio (normal 20°–30°).'
+        ]
+      );
     }
 
     // =========================================================================

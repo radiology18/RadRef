@@ -484,68 +484,22 @@
        MSK EXPANDIDO + ORGANIZAÇÃO POR ARTICULAÇÃO
        ========================================================================== */
     function calcMskFoot() {
-      const hva = num('ftHva'), ima = num('ftIma'), meary = num('ftMeary'), pitch = num('ftPitch'), giss = num('ftGissane');
-      const parts = [];
-      let st = 'ok';
-      if (Number.isFinite(hva)) {
-        const cls = hva < 15 ? 'normal' : (hva <= 20 ? 'hálux valgo leve' : (hva <= 40 ? 'hálux valgo moderado' : 'hálux valgo grave'));
-        if (hva >= 15) st = hva > 40 ? 'danger' : 'warn';
-        parts.push(`Ângulo de hálux valgo (HVA) de ${fmt(hva, 0)}° (${cls}).`);
-      }
-      if (Number.isFinite(ima)) {
-        const cls = ima < 9 ? 'normal' : (ima <= 13 ? 'aumentado leve' : (ima <= 16 ? 'moderado' : 'acentuado'));
-        if (ima >= 9 && st === 'ok') st = 'warn';
-        parts.push(`Ângulo intermetatarsal (IMA) de ${fmt(ima, 0)}° (${cls}).`);
-      }
-      if (Number.isFinite(meary)) {
-        const cls = Math.abs(meary) <= 4 ? 'normal' : (meary < -4 ? 'sugestivo de pé plano' : 'sugestivo de pé cavo');
-        if (Math.abs(meary) > 4 && st === 'ok') st = 'warn';
-        parts.push(`Ângulo de Meary de ${fmt(meary, 0)}° (${cls}).`);
-      }
-      if (Number.isFinite(pitch)) {
-        const cls = pitch < 20 ? 'reduzido / pé plano' : (pitch <= 30 ? 'normal' : 'aumentado / pé cavo');
-        if ((pitch < 20 || pitch > 30) && st === 'ok') st = 'warn';
-        parts.push(`Ângulo de inclinação do calcâneo (pitch) de ${fmt(pitch, 0)}° (${cls}).`);
-      }
-      if (Number.isFinite(giss)) {
-        const cls = (giss >= 120 && giss <= 145) ? 'normal' : 'alterado (avaliar fratura de calcâneo)';
-        if (giss < 120 || giss > 145) st = 'danger';
-        parts.push(`Ângulo crucial de Gissane de ${fmt(giss, 0)}° (${cls}).`);
-      }
-      document.getElementById('ftVal').textContent = parts.length ? `${parts.length} medida(s) calculada(s)` : '—';
-      document.getElementById('ftTag').textContent = parts.length ? (st === 'ok' ? 'Dentro da referência' : 'Alteração identificada') : 'Aguardando ângulos';
-      setBoxStatus('ftRes', parts.length ? st : null);
-      document.getElementById('ftReport').textContent = parts.length ? parts.join(' ') : 'Preencha um ou mais ângulos do pé/tornozelo para gerar a frase.';
-      if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+      if (typeof calcMskFootHallux === 'function') calcMskFootHallux();
+      if (typeof calcMskFootArch === 'function') calcMskFootArch();
     }
-    function resetMskFoot() { ['ftHva','ftIma','ftMeary','ftPitch','ftGissane'].forEach(id => document.getElementById(id).value = ''); calcMskFoot(); }
+    function resetMskFoot() {
+      if (typeof resetMskFootHallux === 'function') resetMskFootHallux();
+      if (typeof resetMskFootArch === 'function') resetMskFootArch();
+    }
 
     function calcMskShoulder() {
-      const D = num('shD'), d = num('shLoss') || 0, hsi = num('shHsi');
-      const patte = document.getElementById('shPatte').value;
-      const parts = [];
-      let st = null, val = '—', tag = 'HSI > GT = Off-track', desc = 'Informe D, perda óssea (d) e intervalo de Hill-Sachs (HSI).';
-      if (Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0) {
-        const gt = 0.83 * D - d;
-        const off = hsi > gt;
-        val = `GT: ${fmt(gt, 1)} mm | HSI: ${fmt(hsi, 1)} mm`;
-        tag = off ? 'OFF-TRACK (Engaging)' : 'ON-TRACK (Non-engaging)';
-        st = off ? 'danger' : 'ok';
-        desc = off ? 'Intervalo de Hill-Sachs maior que o Glenoid Track: lesão Off-track (maior risco de instabilidade/recidiva).' : 'Intervalo de Hill-Sachs menor ou igual ao Glenoid Track: lesão On-track.';
-        parts.push(`Cálculo do Glenoid Track: GT estimado em ${fmt(gt, 1)} mm (D = ${fmt(D, 1)} mm; perda óssea = ${fmt(d, 1)} mm) e intervalo de Hill-Sachs de ${fmt(hsi, 1)} mm — lesão ${off ? 'OFF-TRACK' : 'ON-TRACK'}.`);
-      }
-      if (patte) {
-        parts.push(`Retração do tendão do supraespinal classificada como Patte ${patte.toLowerCase()}.`);
-        if (!st) { val = patte.split(' (')[0]; tag = 'Classificação de Patte'; st = 'warn'; }
-      }
-      document.getElementById('shVal').textContent = val;
-      document.getElementById('shTag').textContent = tag;
-      document.getElementById('shDesc').textContent = desc;
-      setBoxStatus('shRes', st);
-      document.getElementById('shReport').textContent = parts.length ? parts.join(' ') : 'Informe os dados do ombro para gerar o texto.';
-      if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+      if (typeof calcMskShoulderGt === 'function') calcMskShoulderGt();
+      if (typeof calcMskShoulderPatte === 'function') calcMskShoulderPatte();
     }
-    function resetMskShoulder() { ['shD','shLoss','shHsi'].forEach(id => document.getElementById(id).value = ''); document.getElementById('shPatte').value = ''; calcMskShoulder(); }
+    function resetMskShoulder() {
+      if (typeof resetMskShoulderGt === 'function') resetMskShoulderGt();
+      if (typeof resetMskShoulderPatte === 'function') resetMskShoulderPatte();
+    }
 
     function calcMskSpine() {
       const lvl = (document.getElementById('spLevel')?.value || '').trim();
@@ -770,44 +724,15 @@
     }
     function resetMskCalc() { ['mskBohler','ftGissane'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; }); calcMskCalc(); }
 
-    // --- 6. COLUNA: TORG-PAVLOV & MEYERDING ---
+    // --- 6. COLUNA: TORG-PAVLOV & MEYERDING (delegados para painéis independentes) ---
     function calcMskSpineAlign() {
-      const parts = [];
-      const c = num('tpCanal'), b = num('tpCorpo');
-      if (Number.isFinite(c) && Number.isFinite(b) && c > 0 && b > 0) {
-        const r = c / b;
-        const low = r < 0.80;
-        document.getElementById('tpVal').textContent = fmt(r, 2);
-        document.getElementById('tpTag').textContent = low ? 'Estenose (< 0,80)' : 'Normal (≥ 0,80)';
-        setBoxStatus('tpRes', low ? 'warn' : 'ok');
-        parts.push(`Índice de Torg-Pavlov de ${fmt(r, 2)} (canal ${fmt(c, 1)} mm / corpo ${fmt(b, 1)} mm — ${low ? 'sugestivo de estenose constitucional do canal cervical' : 'dentro da normalidade'}).`);
-      } else {
-        document.getElementById('tpVal').textContent = '—';
-        document.getElementById('tpTag').textContent = 'Normal ≥ 0,80';
-        setBoxStatus('tpRes', null);
-      }
-
-      const s = num('meySlip'), pl = num('meyPlate');
-      if (Number.isFinite(s) && Number.isFinite(pl) && s >= 0 && pl > 0) {
-        const pct = (s / pl) * 100;
-        let g = 'Grau I (< 25%)', st = 'ok';
-        if (pct > 100) { g = 'Grau V (> 100% — espondiloptose)'; st = 'danger'; }
-        else if (pct >= 75) { g = 'Grau IV (75–100%)'; st = 'danger'; }
-        else if (pct >= 50) { g = 'Grau III (50–75%)'; st = 'danger'; }
-        else if (pct >= 25) { g = 'Grau II (25–50%)'; st = 'warn'; }
-        document.getElementById('meyVal').textContent = `${fmt(pct, 0)}%`;
-        document.getElementById('meyTag').textContent = g;
-        setBoxStatus('meyRes', st);
-        parts.push(`Espondilolistese com deslizamento anterior de ${fmt(pct, 0)}% (${fmt(s, 1)} mm / ${fmt(pl, 1)} mm) — Meyerding ${g}.`);
-      } else {
-        document.getElementById('meyVal').textContent = '—%';
-        document.getElementById('meyTag').textContent = 'Graus I a V';
-        setBoxStatus('meyRes', null);
-      }
-      document.getElementById('spineAlignReport').textContent = parts.length ? parts.join(' ') : 'Informe as medidas cervicais (Torg-Pavlov) ou de listese (Meyerding).';
-      renderAllMskGuides();
+      if (typeof calcMskTorgPavlov === 'function') calcMskTorgPavlov();
+      if (typeof calcMskMeyerdingOnly === 'function') calcMskMeyerdingOnly();
     }
-    function resetMskSpineAlign() { ['tpCanal','tpCorpo','meySlip','meyPlate'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; }); calcMskSpineAlign(); }
+    function resetMskSpineAlign() {
+      if (typeof resetMskTorgPavlov === 'function') resetMskTorgPavlov();
+      if (typeof resetMskMeyerdingOnly === 'function') resetMskMeyerdingOnly();
+    }
 
     // Compatibilidade com funcoes antigas caso chamadas em algum ponto
     window.calcMsk = calcMskPatHeight;

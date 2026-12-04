@@ -42,6 +42,62 @@ function resetMskPfirrmann() {
 }
 
 // =========================================================================
+// 1B. COLUNA — Alterações de Modic (Platôs Vertebrais T1/T2)
+// =========================================================================
+const MODIC_DATA = {
+  I:   ['Tipo I', 'Edema / Inflamatório (T1↓ T2↑)', 'warn', 'Edema medular / tecido fibrovascular subcondral (hipossinal em T1, hipersinal em T2 e STIR); associado à fase inflamatória ativa (correlacionar clinicamente para afastar espondilodiscite).'],
+  II:  ['Tipo II', 'Degeneração Gordurosa (T1↑ T2↑)', 'ok', 'Substituição gordurosa da medula óssea subcondral (hipersinal em T1 e T2, com supressão de sinal em STIR/FS); alteração degenerativa crônica mais frequente.'],
+  III: ['Tipo III', 'Esclerose Óssea (T1↓ T2↓)', 'ok', 'Esclerose óssea subcondral reacional (hipossinal acentuado em T1 e T2), correspondendo à fase crônica avançada da degeneração discal.']
+};
+function calcMskModic() {
+  const el = document.getElementById('modicType'); if (!el) return;
+  const t = el.value;
+  const lvl = (document.getElementById('modicLevel')?.value || '').trim();
+  const [lbl, tag, st, desc] = MODIC_DATA[t] || MODIC_DATA.I;
+  document.getElementById('modicVal').textContent = `Modic ${lbl}`;
+  document.getElementById('modicTag').textContent = tag;
+  document.getElementById('modicDesc').textContent = desc;
+  setBoxStatus('modicRes', st);
+  const lvlTxt = lvl ? ` em ${lvl}` : '';
+  document.getElementById('modicReport').textContent =
+    `Alteração de sinal dos platôs vertebrais adjacentes${lvlTxt} compatível com Modic ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskModic() {
+  const e = document.getElementById('modicType'); if (e) e.value = 'I';
+  const l = document.getElementById('modicLevel'); if (l) l.value = '';
+  calcMskModic();
+}
+
+// =========================================================================
+// 5B. OMBRO — Morfologia do Acrômio (Bigliani I–III)
+// =========================================================================
+const BIGLIANI_DATA = {
+  I:   ['Tipo I', 'Acrômio plano / reto (~17%)', 'ok', 'Superfície inferior do acrômio retilínea, associada a baixo risco intrínseco de impacto subacromial.'],
+  II:  ['Tipo II', 'Acrômio curvo (~43%)', 'ok', 'Superfície inferior do acrômio discretamente curva acompanhando o contorno umeral (morfologia mais frequente; risco moderado de impacto).'],
+  III: ['Tipo III', 'Acrômio ganchoso (~40%)', 'warn', 'Projeção/gancho anteroinferior do acrômio reduzindo o desfiladeiro do supraespinal, com maior associação à síndrome do impacto subacromial e rotura do manguito rotador.']
+};
+function calcMskBigliani() {
+  const el = document.getElementById('biglianiType'); if (!el) return;
+  const t = el.value;
+  const side = (document.getElementById('biglianiSide')?.value || '').trim();
+  const [lbl, tag, st, desc] = BIGLIANI_DATA[t] || BIGLIANI_DATA.II;
+  document.getElementById('biglianiVal').textContent = `Bigliani ${lbl}`;
+  document.getElementById('biglianiTag').textContent = tag;
+  document.getElementById('biglianiDesc').textContent = desc;
+  setBoxStatus('biglianiRes', st);
+  const sideTxt = side ? ` (${side})` : '';
+  document.getElementById('biglianiReport').textContent =
+    `Acrômio com morfologia tipo ${t} de Bigliani${sideTxt} (${tag.split(' (')[0].toLowerCase()}): ${desc.toLowerCase()}`;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskBigliani() {
+  const e = document.getElementById('biglianiType'); if (e) e.value = 'II';
+  const s = document.getElementById('biglianiSide'); if (s) s.value = '';
+  calcMskBigliani();
+}
+
+// =========================================================================
 // 2. COTOVELO — Mason, Carrying Angle/Alinhamento & Epicondilite/Bíceps RM
 // =========================================================================
 const MASON_DATA = {
@@ -296,48 +352,227 @@ function resetMskWristCarpal() {
   calcMskWristCarpal();
 }
 
-function calcMskWristFx() {
-  const fEl = document.getElementById('wrFryk'), sEl = document.getElementById('wrScaph');
-  if (!fEl || !sEl) return;
-  const f = fEl.value, s = sEl.value;
+function calcMskWristFrykman() {
+  const fEl = document.getElementById('wrFryk');
+  if (!fEl) return;
+  const f = fEl.value;
+  const side = (document.getElementById('wrFrykSide')?.value || '').trim();
   const fMap = {
-    I:    ['Extra-articular sem estiloide ulnar', 'ok'],
-    II:   ['Extra-articular + estiloide ulnar', 'warn'],
-    III:  ['Intra-articular radiocarpal', 'warn'],
-    IV:   ['Intra-articular radiocarpal + estiloide ulnar', 'warn'],
-    V:    ['Intra-articular ARUD', 'warn'],
-    VI:   ['Intra-articular ARUD + estiloide ulnar', 'danger'],
-    VII:  ['Intra-articular radiocarpal + ARUD', 'danger'],
-    VIII: ['Intra-articular radiocarpal + ARUD + estiloide ulnar', 'danger']
+    I:    ['Extra-articular sem estiloide ulnar', 'ok', 'Fratura extra-articular do rádio distal sem comprometimento da estiloide ulnar.'],
+    II:   ['Extra-articular + estiloide ulnar', 'warn', 'Fratura extra-articular do rádio distal associada à fratura do processo estiloide da ulna.'],
+    III:  ['Intra-articular radiocarpal', 'warn', 'Fratura do rádio distal com extensão à articulação radiocarpal, preservando a estiloide ulnar.'],
+    IV:   ['Intra-articular radiocarpal + estiloide ulnar', 'warn', 'Fratura intra-articular radiocarpal do rádio distal associada à fratura da estiloide ulnar.'],
+    V:    ['Intra-articular ARUD', 'warn', 'Fratura do rádio distal com extensão à articulação radioulnar distal (ARUD), sem estiloide ulnar.'],
+    VI:   ['Intra-articular ARUD + estiloide ulnar', 'danger', 'Fratura do rádio distal com extensão à ARUD associada à fratura da estiloide ulnar (maior instabilidade).'],
+    VII:  ['Intra-articular radiocarpal + ARUD', 'danger', 'Fratura complexa do rádio distal envolvendo as articulações radiocarpal e radioulnar distal.'],
+    VIII: ['Intra-articular radiocarpal + ARUD + estiloide ulnar', 'danger', 'Fratura cominutiva/complexa comprometendo articulações radiocarpal, ARUD e processo estiloide ulnar.']
   };
+  const [tag, st, desc] = fMap[f] || fMap.III;
+  const sideTxt = side ? ` (${side})` : '';
+  document.getElementById('wrFrykVal').textContent = `Frykman Tipo ${f}`;
+  document.getElementById('wrFrykTag').textContent = tag;
+  document.getElementById('wrFrykDesc').textContent = desc;
+  setBoxStatus('wrFrykRes', st);
+  document.getElementById('wrFrykReport').textContent =
+    `Fratura do rádio distal${sideTxt} classificada como Frykman tipo ${f} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskWristFrykman() {
+  const f = document.getElementById('wrFryk'); if (f) f.value = 'III';
+  const s = document.getElementById('wrFrykSide'); if (s) s.value = '';
+  calcMskWristFrykman();
+}
+
+function calcMskWristScaphoid() {
+  const sEl = document.getElementById('wrScaph');
+  if (!sEl) return;
+  const s = sEl.value;
+  const side = (document.getElementById('wrScaphSide')?.value || '').trim();
   const sMap = {
-    dist:  ['Polo distal / tubérculo do escafoide', 'ok', 'baixo risco de necrose avascular (vascularização distal preservada)'],
-    waist: ['Cintura (terço médio) do escafoide', 'warn', 'região mais frequente (~70%), com risco moderado (~30%) de necrose avascular do polo proximal'],
-    prox:  ['Polo proximal do escafoide', 'danger', 'ALTO RISCO (> 80–90%) de necrose avascular e pseudoartrose por vascularização retrógrada']
+    dist:  ['Polo distal / tubérculo', 'Baixo risco NAV (~10%)', 'ok', 'Fratura no polo distal/tubérculo do escafoide (~10% dos casos), com vascularização preservada e baixo risco de necrose avascular.'],
+    waist: ['Cintura (terço médio)', 'Risco moderado NAV (~30%)', 'warn', 'Fratura na cintura (terço médio) do escafoide (~70% dos casos), com risco moderado (~30%) de necrose avascular do polo proximal e pseudoartrose.'],
+    prox:  ['Polo proximal', 'ALTO RISCO NAV (> 80–90%)', 'danger', 'Fratura do polo proximal do escafoide (~20% dos casos), associada a altíssimo risco (> 80–90%) de necrose avascular e pseudoartrose devido à irrigação retrógrada.']
   };
+  const [lbl, tag, st, desc] = sMap[s] || sMap.waist;
+  const sideTxt = side ? ` (${side})` : '';
+  document.getElementById('wrScaphVal').textContent = `Escafoide — ${lbl}`;
+  document.getElementById('wrScaphTag').textContent = tag;
+  document.getElementById('wrScaphDesc').textContent = desc;
+  setBoxStatus('wrScaphRes', st);
+  document.getElementById('wrScaphReport').textContent =
+    `Fratura do escafoide${sideTxt} acometendo ${lbl.toLowerCase()} — ${desc.toLowerCase()}`;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskWristScaphoid() {
+  const s = document.getElementById('wrScaph'); if (s) s.value = 'waist';
+  const side = document.getElementById('wrScaphSide'); if (side) side.value = '';
+  calcMskWristScaphoid();
+}
+function calcMskWristFx() { calcMskWristFrykman(); calcMskWristScaphoid(); }
+function resetMskWristFx() { resetMskWristFrykman(); resetMskWristScaphoid(); }
+
+// --- Separadores independentes para Coluna (Torg-Pavlov / Meyerding), Ombro (GT / Patte) e Pé (Hálux / Arco) ---
+function calcMskTorgPavlov() {
+  if (!document.getElementById('tpCanal')) return;
+  const c = num('tpCanal'), b = num('tpCorpo');
+  if (Number.isFinite(c) && Number.isFinite(b) && c > 0 && b > 0) {
+    const r = c / b;
+    const low = r < 0.80;
+    document.getElementById('tpVal').textContent = fmt(r, 2);
+    document.getElementById('tpTag').textContent = low ? 'Estenose (< 0,80)' : 'Normal (≥ 0,80)';
+    setBoxStatus('tpRes', low ? 'warn' : 'ok');
+    const rep = document.getElementById('tpReport');
+    if (rep) rep.textContent = `Índice de Torg-Pavlov de ${fmt(r, 2)} (canal AP ${fmt(c, 1)} mm / corpo vertebral AP ${fmt(b, 1)} mm — ${low ? 'sugestivo de estenose constitucional do canal vertebral cervical' : 'dentro dos limites da normalidade'}).`;
+  } else {
+    document.getElementById('tpVal').textContent = '—';
+    document.getElementById('tpTag').textContent = 'Normal ≥ 0,80';
+    setBoxStatus('tpRes', null);
+    const rep = document.getElementById('tpReport');
+    if (rep) rep.textContent = 'Informe as medidas AP do canal e do corpo vertebral cervical.';
+  }
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskTorgPavlov() {
+  ['tpCanal', 'tpCorpo'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  calcMskTorgPavlov();
+}
+
+function calcMskMeyerdingOnly() {
+  if (!document.getElementById('meySlip')) return;
+  const s = num('meySlip'), pl = num('meyPlate');
+  if (Number.isFinite(s) && Number.isFinite(pl) && s >= 0 && pl > 0) {
+    const pct = (s / pl) * 100;
+    let g = 'Grau I (< 25%)', st = 'ok';
+    if (pct > 100) { g = 'Grau V (> 100% — espondiloptose)'; st = 'danger'; }
+    else if (pct >= 75) { g = 'Grau IV (75–100%)'; st = 'danger'; }
+    else if (pct >= 50) { g = 'Grau III (50–75%)'; st = 'danger'; }
+    else if (pct >= 25) { g = 'Grau II (25–50%)'; st = 'warn'; }
+    document.getElementById('meyVal').textContent = `${fmt(pct, 0)}%`;
+    document.getElementById('meyTag').textContent = g;
+    setBoxStatus('meyRes', st);
+    const rep = document.getElementById('meyReport');
+    if (rep) rep.textContent = `Espondilolistese com deslizamento anterior estimado em ${fmt(pct, 0)}% (${fmt(s, 1)} mm / platô ${fmt(pl, 1)} mm), compatível com Meyerding ${g}.`;
+  } else {
+    document.getElementById('meyVal').textContent = '—%';
+    document.getElementById('meyTag').textContent = 'Graus I a V';
+    setBoxStatus('meyRes', null);
+    const rep = document.getElementById('meyReport');
+    if (rep) rep.textContent = 'Informe o deslizamento anterior e o diâmetro AP do platô vertebral inferior.';
+  }
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskMeyerdingOnly() {
+  ['meySlip', 'meyPlate'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  calcMskMeyerdingOnly();
+}
+
+function calcMskShoulderGt() {
+  if (!document.getElementById('shD')) return;
+  const D = num('shD'), d = num('shLoss') || 0, hsi = num('shHsi');
+  let st = null, val = '—', tag = 'GT = 0,83×D − d', desc = 'On-Track (HSI ≤ GT): sem engajamento. Off-Track (HSI > GT): lesão engajante (maior risco de recidiva).';
+  let rep = 'Informe D, d e HSI para calcular o Glenoid Track.';
+  if (Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0) {
+    const gt = 0.83 * D - d;
+    const off = hsi > gt;
+    val = `GT: ${fmt(gt, 1)} mm | HSI: ${fmt(hsi, 1)} mm`;
+    tag = off ? 'OFF-TRACK (Engaging)' : 'ON-TRACK (Non-engaging)';
+    st = off ? 'danger' : 'ok';
+    desc = off ? 'Intervalo de Hill-Sachs maior que o Glenoid Track: lesão Off-track (maior risco de instabilidade/recidiva).' : 'Intervalo de Hill-Sachs menor ou igual ao Glenoid Track: lesão On-track.';
+    rep = `Avaliação de instabilidade glenoumeral (Glenoid Track): GT estimado em ${fmt(gt, 1)} mm (D = ${fmt(D, 1)} mm; perda óssea anterior = ${fmt(d, 1)} mm) e intervalo de Hill-Sachs de ${fmt(hsi, 1)} mm — lesão ${off ? 'OFF-TRACK (engajante)' : 'ON-TRACK (não engajante)'}.`;
+  }
+  document.getElementById('shVal').textContent = val;
+  document.getElementById('shTag').textContent = tag;
+  document.getElementById('shDesc').textContent = desc;
+  setBoxStatus('shRes', st);
+  document.getElementById('shReport').textContent = rep;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskShoulderGt() {
+  ['shD', 'shLoss', 'shHsi'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  calcMskShoulderGt();
+}
+
+function calcMskShoulderPatte() {
+  const el = document.getElementById('shPatte');
+  if (!el) return;
+  const g = parseInt(el.value, 10) || 2;
+  const tend = (document.getElementById('shPatteTendon')?.value || '').trim();
+  const map = {
+    1: ['Grau 1', 'Próximo à inserção', 'ok', 'Coto tendíneo localizado próximo à inserção óssea no tubérculo maior (retração mínima).'],
+    2: ['Grau 2', 'Nível da cabeça umeral', 'warn', 'Coto tendíneo retraído até o nível da superfície articular da cabeça umeral (retração moderada).'],
+    3: ['Grau 3', 'Nível da glenoide', 'danger', 'Coto tendíneo retraído medialmente até o nível da cavidade glenoide (retração acentuada).']
+  };
+  const [lbl, tag, st, desc] = map[g] || map[2];
+  const tendTxt = tend ? ` (${tend})` : ' do tendão do supraespinal';
+  document.getElementById('patteVal').textContent = `Patte ${lbl}`;
+  document.getElementById('patteTag').textContent = tag;
+  document.getElementById('patteDesc').textContent = desc;
+  setBoxStatus('patteRes', st);
+  document.getElementById('patteReport').textContent =
+    `Retração tendínea${tendTxt} classificada como Patte ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskShoulderPatte() {
+  const e = document.getElementById('shPatte'); if (e) e.value = '2';
+  const t = document.getElementById('shPatteTendon'); if (t) t.value = '';
+  calcMskShoulderPatte();
+}
+
+function calcMskFootHallux() {
+  if (!document.getElementById('ftHva')) return;
+  const hva = num('ftHva'), ima = num('ftIma');
   const parts = [], vals = [];
   let st = 'ok';
-  if (f !== 'none' && fMap[f]) {
-    vals.push(`Frykman ${f}`);
-    parts.push(`Fratura do rádio distal classificada como Frykman tipo ${f} (${fMap[f][0].toLowerCase()}).`);
-    st = fMap[f][1];
+  if (Number.isFinite(hva)) {
+    const cls = hva < 15 ? 'normal (< 15°)' : (hva <= 20 ? 'hálux valgo leve (15°–20°)' : (hva <= 40 ? 'hálux valgo moderado (20°–40°)' : 'hálux valgo grave (> 40°)'));
+    if (hva >= 15) st = hva > 40 ? 'danger' : 'warn';
+    vals.push(`HVA ${fmt(hva, 0)}°`);
+    parts.push(`Ângulo de hálux valgo (HVA) de ${fmt(hva, 0)}° (${cls}).`);
   }
-  if (s !== 'none' && sMap[s]) {
-    vals.push(`Escafoide (${s === 'prox' ? 'polo proximal' : (s === 'waist' ? 'cintura' : 'distal')})`);
-    parts.push(`Fratura do ${sMap[s][0].toLowerCase()} — ${sMap[s][2]}.`);
-    if (sMap[s][1] === 'danger' || (sMap[s][1] === 'warn' && st === 'ok')) st = sMap[s][1];
+  if (Number.isFinite(ima)) {
+    const cls = ima < 9 ? 'normal (< 9°)' : (ima <= 13 ? 'aumentado leve (9°–13°)' : (ima <= 16 ? 'moderado (14°–16°)' : 'acentuado (> 16°)'));
+    if (ima >= 9 && st === 'ok') st = 'warn';
+    if (ima > 16) st = 'danger';
+    vals.push(`IMA ${fmt(ima, 0)}°`);
+    parts.push(`Ângulo intermetatarsal 1º–2º (IMA) de ${fmt(ima, 0)}° (${cls}).`);
   }
-  document.getElementById('wrFxVal').textContent = vals.length ? vals.join(' · ') : 'Sem seleção';
-  document.getElementById('wrFxTag').textContent = st === 'danger' ? 'Alta complexidade / risco NAV' : (st === 'warn' ? 'Atenção articular/vascular' : 'Baixo risco');
-  document.getElementById('wrFxDesc').textContent = parts.join(' ');
-  setBoxStatus('wrFxRes', vals.length ? st : null);
-  document.getElementById('wrFxReport').textContent = parts.length ? parts.join(' ') : 'Selecione Frykman e/ou fratura do escafoide.';
-  if (typeof renderExtraMskJointGuides === 'function') renderExtraMskJointGuides();
+  document.getElementById('halluxVal').textContent = vals.length ? vals.join(' · ') : '—';
+  document.getElementById('halluxTag').textContent = vals.length ? (st === 'danger' ? 'Deformidade acentuada' : (st === 'warn' ? 'Hálux valgo' : 'Normal')) : 'HVA < 15° | IMA < 9°';
+  setBoxStatus('halluxRes', vals.length ? st : null);
+  document.getElementById('halluxReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos HVA e/ou IMA no RX AP com carga.';
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
 }
-function resetMskWristFx() {
-  const f = document.getElementById('wrFryk'); if (f) f.value = 'III';
-  const s = document.getElementById('wrScaph'); if (s) s.value = 'none';
-  calcMskWristFx();
+function resetMskFootHallux() {
+  ['ftHva', 'ftIma'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  calcMskFootHallux();
+}
+
+function calcMskFootArch() {
+  if (!document.getElementById('ftMeary')) return;
+  const meary = num('ftMeary'), pitch = num('ftPitch');
+  const parts = [], vals = [];
+  let st = 'ok';
+  if (Number.isFinite(meary)) {
+    const cls = Math.abs(meary) <= 4 ? 'normal (−4° a +4°)' : (meary < -4 ? 'reduzido / sugestivo de pé plano' : 'aumentado / sugestivo de pé cavo');
+    if (Math.abs(meary) > 4) st = Math.abs(meary) > 15 ? 'danger' : 'warn';
+    vals.push(`Meary ${fmt(meary, 0)}°`);
+    parts.push(`Ângulo talo-1º metatarso (Meary) de ${fmt(meary, 0)}° (${cls}).`);
+  }
+  if (Number.isFinite(pitch)) {
+    const cls = pitch < 20 ? 'reduzido (< 20° — pé plano)' : (pitch <= 30 ? 'normal (20°–30°)' : 'aumentado (> 30° — pé cavo)');
+    if ((pitch < 20 || pitch > 30) && st === 'ok') st = 'warn';
+    vals.push(`Pitch ${fmt(pitch, 0)}°`);
+    parts.push(`Ângulo de inclinação do calcâneo (pitch) de ${fmt(pitch, 0)}° (${cls}).`);
+  }
+  document.getElementById('archVal').textContent = vals.length ? vals.join(' · ') : '—';
+  document.getElementById('archTag').textContent = vals.length ? (st === 'ok' ? 'Arco preservado' : 'Alteração do arco plantar') : 'Meary ±4° | Pitch 20–30°';
+  setBoxStatus('archRes', vals.length ? st : null);
+  document.getElementById('archReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos de Meary e/ou Pitch calcâneo no RX Perfil com carga.';
+  if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+}
+function resetMskFootArch() {
+  ['ftMeary', 'ftPitch'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  calcMskFootArch();
 }
 
 // =========================================================================
