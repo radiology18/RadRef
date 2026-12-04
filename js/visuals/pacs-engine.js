@@ -2171,6 +2171,7 @@ window.RadRefVisuals = (function() {
     if (typeof renderMskOrtSvg === 'function') renderMskOrtSvg();
     if (typeof renderImprovedShoulderGuide === 'function') renderImprovedShoulderGuide();
     if (typeof window.renderExtraMskJointGuides === 'function') window.renderExtraMskJointGuides();
+    if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
   }
 
   function renderFullPipeline() {
@@ -2182,6 +2183,7 @@ window.RadRefVisuals = (function() {
     renderIntuitiveMtaGuide();
     if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
     if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
+    if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
     renderVisualFallbacks();
   }
 
@@ -2192,8 +2194,8 @@ window.RadRefVisuals = (function() {
     }
     switch (secId) {
       case 'sec-msk':
-        renderAllMskUnified();
         renderRealisticPacsPreviews();
+        renderAllMskUnified();
         break;
       case 'sec-neuro':
         _renderBaseScorePreviews();

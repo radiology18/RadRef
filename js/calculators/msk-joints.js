@@ -874,6 +874,7 @@ function renderExtraMskJointGuides() {
       ['<strong>A:</strong> abaixo da sindesmose | <strong>B:</strong> no nível da sindesmose | <strong>C:</strong> acima da sindesmose (sempre avaliar espaço claro tibiofibular &lt; 6 mm e fíbula proximal).']
     );
   }
+  if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
 }
 
 window.switchJointSubtab = switchJointSubtab;

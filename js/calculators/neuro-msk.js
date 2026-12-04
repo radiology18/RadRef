@@ -516,6 +516,7 @@
       document.getElementById('ftTag').textContent = parts.length ? (st === 'ok' ? 'Dentro da referência' : 'Alteração identificada') : 'Aguardando ângulos';
       setBoxStatus('ftRes', parts.length ? st : null);
       document.getElementById('ftReport').textContent = parts.length ? parts.join(' ') : 'Preencha um ou mais ângulos do pé/tornozelo para gerar a frase.';
+      if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
     }
     function resetMskFoot() { ['ftHva','ftIma','ftMeary','ftPitch','ftGissane'].forEach(id => document.getElementById(id).value = ''); calcMskFoot(); }
 
@@ -542,6 +543,7 @@
       document.getElementById('shDesc').textContent = desc;
       setBoxStatus('shRes', st);
       document.getElementById('shReport').textContent = parts.length ? parts.join(' ') : 'Informe os dados do ombro para gerar o texto.';
+      if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
     }
     function resetMskShoulder() { ['shD','shLoss','shHsi'].forEach(id => document.getElementById(id).value = ''); document.getElementById('shPatte').value = ''; calcMskShoulder(); }
 
@@ -556,6 +558,7 @@
       setBoxStatus('spRes', st);
       const lvlTxt = lvl ? `No nível ${lvl}: ` : '';
       document.getElementById('spReport').textContent = `${lvlTxt}estenose do canal vertebral classificada como Schizas grau ${scG} (${scD.toLowerCase()}) e estenose foraminal Lee grau ${leG} (${leD.toLowerCase()}).`;
+      if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
     }
     function resetMskSpine() { document.getElementById('spLevel').value = ''; document.getElementById('spSchizas').selectedIndex = 0; document.getElementById('spLee').selectedIndex = 0; calcMskSpine(); }
 
