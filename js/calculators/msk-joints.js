@@ -9,6 +9,7 @@ function switchJointSubtab(cardId, panelId, btn) {
   card.querySelectorAll('.joint-subtab').forEach(b => b.classList.toggle('active', b === btn || b.dataset.panel === panelId));
   card.querySelectorAll('.joint-panel').forEach(p => p.classList.toggle('active', p.dataset.panelId === panelId));
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 
 // =========================================================================
@@ -62,6 +63,7 @@ function calcMskModic() {
   document.getElementById('modicReport').textContent =
     `Alteração de sinal dos platôs vertebrais adjacentes${lvlTxt} compatível com Modic ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskModic() {
   const e = document.getElementById('modicType'); if (e) e.value = 'I';
@@ -90,6 +92,7 @@ function calcMskBigliani() {
   document.getElementById('biglianiReport').textContent =
     `Acrômio com morfologia tipo ${t} de Bigliani${sideTxt} (${tag.split(' (')[0].toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskBigliani() {
   const e = document.getElementById('biglianiType'); if (e) e.value = 'II';
@@ -376,6 +379,7 @@ function calcMskWristFrykman() {
   document.getElementById('wrFrykReport').textContent =
     `Fratura do rádio distal${sideTxt} classificada como Frykman tipo ${f} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskWristFrykman() {
   const f = document.getElementById('wrFryk'); if (f) f.value = 'III';
@@ -402,6 +406,7 @@ function calcMskWristScaphoid() {
   document.getElementById('wrScaphReport').textContent =
     `Fratura do escafoide${sideTxt} acometendo ${lbl.toLowerCase()} — ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskWristScaphoid() {
   const s = document.getElementById('wrScaph'); if (s) s.value = 'waist';
@@ -431,6 +436,7 @@ function calcMskTorgPavlov() {
     if (rep) rep.textContent = 'Informe as medidas AP do canal e do corpo vertebral cervical.';
   }
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskTorgPavlov() {
   ['tpCanal', 'tpCorpo'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -460,6 +466,7 @@ function calcMskMeyerdingOnly() {
     if (rep) rep.textContent = 'Informe o deslizamento anterior e o diâmetro AP do platô vertebral inferior.';
   }
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskMeyerdingOnly() {
   ['meySlip', 'meyPlate'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -486,6 +493,7 @@ function calcMskShoulderGt() {
   setBoxStatus('shRes', st);
   document.getElementById('shReport').textContent = rep;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskShoulderGt() {
   ['shD', 'shLoss', 'shHsi'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -511,6 +519,7 @@ function calcMskShoulderPatte() {
   document.getElementById('patteReport').textContent =
     `Retração tendínea${tendTxt} classificada como Patte ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskShoulderPatte() {
   const e = document.getElementById('shPatte'); if (e) e.value = '2';
@@ -541,6 +550,7 @@ function calcMskFootHallux() {
   setBoxStatus('halluxRes', vals.length ? st : null);
   document.getElementById('halluxReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos HVA e/ou IMA no RX AP com carga.';
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskFootHallux() {
   ['ftHva', 'ftIma'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -569,6 +579,7 @@ function calcMskFootArch() {
   setBoxStatus('archRes', vals.length ? st : null);
   document.getElementById('archReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos de Meary e/ou Pitch calcâneo no RX Perfil com carga.';
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
+  if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
 }
 function resetMskFootArch() {
   ['ftMeary', 'ftPitch'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });

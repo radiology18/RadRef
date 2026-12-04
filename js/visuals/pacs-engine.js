@@ -2184,6 +2184,7 @@ window.RadRefVisuals = (function() {
     if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
     if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
     if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
+    if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     renderVisualFallbacks();
   }
 
@@ -2217,6 +2218,11 @@ window.RadRefVisuals = (function() {
         if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
         break;
       case 'sec-torax':
+        _renderBaseScorePreviews();
+        renderRealisticPacsPreviews();
+        renderCrossSectionGuides();
+        if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+        break;
       case 'sec-geral':
         _renderBaseScorePreviews();
         renderRealisticPacsPreviews();

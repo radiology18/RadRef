@@ -1902,71 +1902,305 @@
               </div>
             </article>
 
-            <article class="card span-2 searchable-card" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr">
+            <article class="card span-2 searchable-card" id="toraxCardBirads" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr descritores nodulo forma margem espiculada circunscrita microlobulada indistinta microcalcificacoes pleomorficas lineares amorfas pipoca vascular densidade composicao distorcao arquitetural assimetria curva cinetica washout">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>ACR BI-RADS (5ª Edição) — Classificação &amp; Conduta</h3>
-                  <div class="card-sub">Estratificação interativa de achados mamográficos, ultrassonográficos e de RM</div>
+                  <h3>ACR BI-RADS (5ª Edição) — Classificação &amp; Atlas de Descritores</h3>
+                  <div class="card-sub">Categorias 0–6 e Atlas Visual Detalhado de Descritores (Nódulos, Microcalcificações, Densidade ACR A–D, Distorção, USG &amp; RM)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ACR BI-RADS / CBR</span>
-                  <button class="btn-clear" onclick="resetBirads()">Limpar</button>
+                  <span class="ref-badge">ACR BI-RADS 5ª Ed.</span>
                 </div>
               </div>
 
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="biMod">Modalidade do Exame</label>
-                  <select id="biMod" class="select" onchange="calcBirads()">
-                    <option value="Mamografia" selected>Mamografia</option>
-                    <option value="Ultrassonografia mamária">Ultrassonografia Mamária</option>
-                    <option value="RM das mamas">RM das Mamas</option>
-                  </select>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="bi-cat" onclick="switchJointSubtab('toraxCardBirads','bi-cat',this)">Categoria &amp; Conduta (0–6)</button>
+                <button type="button" class="joint-subtab" data-panel="bi-mass" onclick="switchJointSubtab('toraxCardBirads','bi-mass',this)">Nódulos: Forma &amp; Margens</button>
+                <button type="button" class="joint-subtab" data-panel="bi-calc" onclick="switchJointSubtab('toraxCardBirads','bi-calc',this)">Calcificações (Morfologia/Distrib.)</button>
+                <button type="button" class="joint-subtab" data-panel="bi-dens" onclick="switchJointSubtab('toraxCardBirads','bi-dens',this)">Densidade (A–D) &amp; Distorção</button>
+                <button type="button" class="joint-subtab" data-panel="bi-usgmri" onclick="switchJointSubtab('toraxCardBirads','bi-usgmri',this)">USG &amp; RM (Descritores/Curvas)</button>
+              </div>
+
+              <!-- Sub-aba 1: Categoria & Conduta (0-6) -->
+              <div class="joint-panel active" data-panel-id="bi-cat">
+                <div class="joint-panel-head">
+                  <h4>Estratificação de Categorias BI-RADS (0 a 6)</h4>
+                  <button type="button" class="btn-clear" onclick="resetBirads()">Limpar</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="biMod">Modalidade do Exame</label>
+                    <select id="biMod" class="select" onchange="calcBirads()">
+                      <option value="Mamografia" selected>Mamografia</option>
+                      <option value="Ultrassonografia mamária">Ultrassonografia Mamária</option>
+                      <option value="RM das mamas">RM das Mamas</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="biAchado">Achado / Cenário Clínico</label>
+                    <select id="biAchado" class="select" onchange="calcBirads()">
+                      <option value="0|Avaliação incompleta|N/A|Necessita avaliação adicional por imagem (incidências complementares, USG dirigida) e/ou exames anteriores.">0 — Avaliação incompleta (exame adicional necessário)</option>
+                      <option value="1|Negativo|~0%|Rastreamento de rotina conforme faixa etária.">1 — Exame negativo (sem achados)</option>
+                      <option value="2|Achado benigno|~0%|Rastreamento de rotina (cisto simples, linfonodo intramamário, fibroadenoma calcificado típico).">2 — Achado benigno definitivo (cisto simples / calcificação benigna)</option>
+                      <option value="3|Provavelmente benigno|> 0% a ≤ 2%|Controle precoce unilateral em 6 meses (e seguimento por 24–36 meses para confirmar estabilidade)." selected>3 — Provavelmente benigno (nódulo oval circunscrito / grupo puntiforme estável)</option>
+                      <option value="4A|Suspeito (4A — Baixa suspeita)|> 2% a ≤ 10%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4A — Suspeita baixa (&gt; 2% a ≤ 10%)</option>
+                      <option value="4B|Suspeito (4B — Suspeita moderada)|> 10% a ≤ 50%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4B — Suspeita moderada (&gt; 10% a ≤ 50%)</option>
+                      <option value="4C|Suspeito (4C — Alta suspeita)|> 50% a < 95%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4C — Suspeita alta (&gt; 50% a &lt; 95%)</option>
+                      <option value="5|Altamente sugestivo de malignidade|≥ 95%|Prosseguir investigação histopatológica e planejamento terapêutico oncológico.">5 — Altamente sugestivo de malignidade (margens espiculadas / microcalcificações pleomórficas)</option>
+                      <option value="6|Malignidade comprovada por biópsia|100%|Exame realizado antes da terapia definitiva (estadiamento / avaliação de resposta neoadjuvante).">6 — Malignidade comprovada por biópsia</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="biLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
+                    <input id="biLoc" class="input" type="text" placeholder="ex: QSE mama esquerda, 1,2 cm" oninput="calcBirads()" />
+                  </div>
                 </div>
 
-                <div class="field">
-                  <label for="biAchado">Achado / Cenário Clínico</label>
-                  <select id="biAchado" class="select" onchange="calcBirads()">
-                    <option value="0|Avaliação incompleta|N/A|Necessita avaliação adicional por imagem (incidências complementares, USG dirigida) e/ou exames anteriores.">0 — Avaliação incompleta (exame adicional necessário)</option>
-                    <option value="1|Negativo|~0%|Rastreamento de rotina conforme faixa etária.">1 — Exame negativo (sem achados)</option>
-                    <option value="2|Achado benigno|~0%|Rastreamento de rotina (cisto simples, linfonodo intramamário, fibroadenoma calcificado típico).">2 — Achado benigno definitivo (cisto simples / calcificação benigna)</option>
-                    <option value="3|Provavelmente benigno|> 0% a ≤ 2%|Controle precoce unilateral em 6 meses (e seguimento por 24–36 meses para confirmar estabilidade)." selected>3 — Provavelmente benigno (nódulo oval circunscrito / grupo puntiforme estável)</option>
-                    <option value="4A|Suspeito (4A — Baixa suspeita)|> 2% a ≤ 10%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4A — Suspeita baixa (> 2% a ≤ 10%)</option>
-                    <option value="4B|Suspeito (4B — Suspeita moderada)|> 10% a ≤ 50%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4B — Suspeita moderada (> 10% a ≤ 50%)</option>
-                    <option value="4C|Suspeito (4C — Alta suspeita)|> 50% a < 95%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4C — Suspeita alta (> 50% a < 95%)</option>
-                    <option value="5|Altamente sugestivo de malignidade|≥ 95%|Prosseguir investigação histopatológica e planejamento terapêutico oncológico.">5 — Altamente sugestivo de malignidade (margens espiculadas / microcalcificações pleomórficas)</option>
-                    <option value="6|Malignidade comprovada por biópsia|100%|Exame realizado antes da terapia definitiva (estadiamento / avaliação de resposta neoadjuvante).">6 — Malignidade comprovada por biópsia</option>
-                  </select>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="biPreviewSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Placa Diagnóstica BI-RADS (MMG / USG / RM)</div>
+                    <div class="usg-chips" id="biPreviewChips"></div>
+                    <div class="msk-howto" id="biPreviewHowto"></div>
+                  </div>
                 </div>
 
-                <div class="field">
-                  <label for="biLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
-                  <input id="biLoc" class="input" type="text" placeholder="ex: QSE mama esquerda, 1,2 cm" oninput="calcBirads()" />
+                <div id="biRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="biVal">BI-RADS 3</span>
+                    <span class="metric-pill" id="biTag">Provavelmente benigno</span>
+                  </div>
+                  <div class="result-desc" id="biDesc"></div>
+                </div>
+
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('biReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="biReport" class="report-text"></div>
                 </div>
               </div>
 
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="biPreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema Morfológico BI-RADS</div>
-                  <div class="usg-chips" id="biPreviewChips"></div>
+              <!-- Sub-aba 2: Descritores de Nódulos (Forma & Margens) -->
+              <div class="joint-panel" data-panel-id="bi-mass">
+                <div class="joint-panel-head">
+                  <h4>Descritores de Nódulos — Forma, Margens &amp; Densidade (MMG / USG)</h4>
+                  <button type="button" class="btn-clear" onclick="resetBiradsMassDesc()">Limpar</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="biMassShape">Forma do Nódulo</label>
+                    <select id="biMassShape" class="select" onchange="calcBiradsMassDesc()">
+                      <option value="oval">Oval (elíptico ou com até 2–3 ondulações suaves)</option>
+                      <option value="round">Redonda (esférica / circular)</option>
+                      <option value="irregular" selected>Irregular (nem oval nem redonda — maior VPP)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="biMassMargin">Margens do Nódulo</label>
+                    <select id="biMassMargin" class="select" onchange="calcBiradsMassDesc()">
+                      <option value="circumscribed">Circunscrita (&gt; 75% nítida — típico benigno/BI-RADS 2–3)</option>
+                      <option value="obscured">Obscurecida (&gt; 25% oculta por parênquima adjacente — BI-RADS 0)</option>
+                      <option value="microlobulated">Microlobulada (pequenas ondulações — suspeito 4A/4B)</option>
+                      <option value="indistinct">Indistinta / Mal definida (sem demarcação — suspeito 4B)</option>
+                      <option value="spiculated" selected>Espiculada (linhas radiadas — altíssimo VPP &gt; 80–95%)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="biMassDensity">Densidade (Mamografia)</label>
+                    <select id="biMassDensity" class="select" onchange="calcBiradsMassDesc()">
+                      <option value="high" selected>Hiperdenso (maior que fibroglandular)</option>
+                      <option value="equal">Isodenso (igual ao fibroglandular)</option>
+                      <option value="low">Hipodenso (sem gordura)</option>
+                      <option value="fat">Conteúdo adiposo (lipoma / hamartoma / cisto oleoso — BI-RADS 2)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="biMassDescSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Atlas Detalhado — Forma &amp; Margens (Mamografia + Detalhe Ampliado)</div>
+                    <div class="usg-chips" id="biMassDescChips"></div>
+                    <div class="msk-howto" id="biMassDescHowto"></div>
+                  </div>
+                </div>
+                <div id="biMassRes" class="result-box status-danger">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="biMassVal">BI-RADS 5 (Sugerido)</span>
+                    <span class="metric-pill" id="biMassTag">VPP &gt; 80–95%</span>
+                  </div>
+                  <div class="result-desc" id="biMassDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('biMassReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="biMassReport" class="report-text"></div>
                 </div>
               </div>
 
-              <div id="biRes" class="result-box status-warn">
-                <div class="result-metrics">
-                  <span class="metric-main" id="biVal">BI-RADS 3</span>
-                  <span class="metric-pill" id="biTag">Provavelmente benigno</span>
+              <!-- Sub-aba 3: Descritores de Calcificações (Morfologia & Distribuição) -->
+              <div class="joint-panel" data-panel-id="bi-calc">
+                <div class="joint-panel-head">
+                  <h4>Calcificações Mamográficas — Morfologia &amp; Distribuição (Ampliação)</h4>
+                  <button type="button" class="btn-clear" onclick="resetBiradsCalcDesc()">Limpar</button>
                 </div>
-                <div class="result-desc" id="biDesc"></div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="biCalcMorph">Morfologia das Calcificações</label>
+                    <select id="biCalcMorph" class="select" onchange="calcBiradsCalcDesc()">
+                      <optgroup label="Tipicamente Benignas (BI-RADS 2)">
+                        <option value="vascular">Vasculares ("trilho de trem" paralelas)</option>
+                        <option value="popcorn">Grosseiras em "pipoca" (fibroadenoma involuído)</option>
+                        <option value="rim">Anelares / "Casca de ovo" (esteatonecrose / cisto)</option>
+                        <option value="rod">Em bastonete / secretórias (ectasia ductal)</option>
+                        <option value="milk">Leite de cálcio (sedimentação em "xícara de chá" no perfil)</option>
+                      </optgroup>
+                      <optgroup label="Morfologia Suspeita (BI-RADS 4B / 4C / 5)">
+                        <option value="amorphous">Amorfas (indistintas / "pó de giz" — VPP ~20%, 4B)</option>
+                        <option value="coarse_het">Grosseiras heterogêneas (irregulares &gt; 0,5 mm — VPP ~15%, 4B)</option>
+                        <option value="pleomorphic">Finas pleomórficas (formas e tamanhos variados — VPP ~29%, 4B/4C)</option>
+                        <option value="linear_branch" selected>Lineares finas / ramificadas ("molde ductal" — VPP ~70%, 4C/5)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="biCalcDist">Distribuição Espacial</label>
+                    <select id="biCalcDist" class="select" onchange="calcBiradsCalcDesc()">
+                      <option value="diffuse">Difusa (espalhada aleatoriamente na mama — geralmente benigna)</option>
+                      <option value="regional">Regional (&gt; 2 cm, não ductal — baixa/mod. suspeita)</option>
+                      <option value="grouped">Agrupada (≥ 5 calcificações em ≤ 2 cm — suspeita se morfologia suspeita)</option>
+                      <option value="linear">Linear (alinhadas em trajeto ductal — VPP elevado ~60%)</option>
+                      <option value="segmental" selected>Segmentar (triangular apontando para papila — VPP ~62%)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="biCalcDescSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Atlas Detalhado — Calcificações em Ampliação Mamográfica</div>
+                    <div class="usg-chips" id="biCalcDescChips"></div>
+                    <div class="msk-howto" id="biCalcDescHowto"></div>
+                  </div>
+                </div>
+                <div id="biCalcRes" class="result-box status-danger">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="biCalcVal">BI-RADS 4C / 5</span>
+                    <span class="metric-pill" id="biCalcTag">VPP ~70%</span>
+                  </div>
+                  <div class="result-desc" id="biCalcDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('biCalcReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="biCalcReport" class="report-text"></div>
+                </div>
               </div>
 
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('biReport')">Copiar para Laudo</button>
+              <!-- Sub-aba 4: Composição Mamária (ACR A-D), Distorção & Assimetrias -->
+              <div class="joint-panel" data-panel-id="bi-dens">
+                <div class="joint-panel-head">
+                  <h4>Composição Mamária (ACR A–D), Distorção Arquitetural &amp; Assimetrias</h4>
+                  <button type="button" class="btn-clear" onclick="resetBiradsDensDesc()">Limpar</button>
                 </div>
-                <div id="biReport" class="report-text"></div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="biDensity">Padrão de Composição Mamária (ACR)</label>
+                    <select id="biDensity" class="select" onchange="calcBiradsDensDesc()">
+                      <option value="A">A — Mamas quase inteiramente adiposas (alta sensibilidade)</option>
+                      <option value="B">B — Áreas esparsas de densidade fibroglandular</option>
+                      <option value="C" selected>C — Mamas heterogeneamente densas (pode obscurecer pequenos nódulos)</option>
+                      <option value="D">D — Mamas extremamente densas (reduz sensibilidade mamográfica)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="biAssoc">Distorção Arquitetural / Assimetria</label>
+                    <select id="biAssoc" class="select" onchange="calcBiradsDensDesc()">
+                      <option value="none">Sem distorção ou assimetria</option>
+                      <option value="distortion" selected>Distorção arquitetural (raios convergentes sem massa central — 4B/4C)</option>
+                      <option value="focal">Assimetria focal (vista em 2 incidências, &lt; 1 quadrante — BI-RADS 0/3)</option>
+                      <option value="developing">Assimetria em desenvolvimento (nova ou maior que exame prévio — 4A/4B)</option>
+                      <option value="global">Assimetria global (&gt; 1 quadrante, sem massa/distorção — usualmente variante)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="biDensDescSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Comparativo Real — Composição ACR (A–D) &amp; Distorção Arquitetural</div>
+                    <div class="usg-chips" id="biDensDescChips"></div>
+                    <div class="msk-howto" id="biDensDescHowto"></div>
+                  </div>
+                </div>
+                <div id="biDensRes" class="result-box status-warn">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="biDensVal">ACR C + Distorção Arquitetural</span>
+                    <span class="metric-pill" id="biDensTag">Investigação / Biópsia</span>
+                  </div>
+                  <div class="result-desc" id="biDensDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('biDensReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="biDensReport" class="report-text"></div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 5: Descritores de USG & RM (Orientação, Acústica, NME & Curvas) -->
+              <div class="joint-panel" data-panel-id="bi-usgmri">
+                <div class="joint-panel-head">
+                  <h4>Descritores de USG Mamária (Orientação/Acústica) &amp; RM (NME / Curvas Cinéticas)</h4>
+                  <button type="button" class="btn-clear" onclick="resetBiradsUsgMriDesc()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="biUsgPattern">Padrão Ultrassonográfico (Modo B)</label>
+                    <select id="biUsgPattern" class="select" onchange="calcBiradsUsgMriDesc()">
+                      <option value="cyst">Cisto simples — Oval, paralelo, circunscrito, anecoico + reforço posterior (BI-RADS 2)</option>
+                      <option value="fibro">Nódulo sólido benigno provável — Oval, paralelo, circunscrito, hipoecoico homogêneo (BI-RADS 3)</option>
+                      <option value="susp" selected>Nódulo suspeito — Irregular, não paralelo ("mais alto que largo"), margens angulares/espiculadas + sombra posterior (4C/5)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="biMriCurve">RM Mamas (DCE) — Realce &amp; Curva Cinética</label>
+                    <select id="biMriCurve" class="select" onchange="calcBiradsUsgMriDesc()">
+                      <option value="type1">Curva Tipo I (Persistente / ascendente contínua — favorece benignidade ~6% malig.)</option>
+                      <option value="type2">Curva Tipo II (Platô — suspeita intermediária ~64% malig.)</option>
+                      <option value="type3" selected>Curva Tipo III (Washout rápido — alta suspeita ~87% malig. + realce anelar/heterogêneo)</option>
+                      <option value="nme_seg">Realce Não-Massa (NME) Segmentar / Clumped ("em anéis agrupados" — típico CDIS / 4B–4C)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="biUsgMriDescSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">Placa Dupla — USG 14 MHz (Modo B) &amp; RM 3T Pós-Contraste + Curva Cinética</div>
+                    <div class="usg-chips" id="biUsgMriDescChips"></div>
+                    <div class="msk-howto" id="biUsgMriDescHowto"></div>
+                  </div>
+                </div>
+                <div id="biUsgMriRes" class="result-box status-danger">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="biUsgMriVal">USG Suspeito · RM Curva Tipo III</span>
+                    <span class="metric-pill" id="biUsgMriTag">Alta suspeita (BI-RADS 4C/5)</span>
+                  </div>
+                  <div class="result-desc" id="biUsgMriDesc"></div>
+                </div>
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('biUsgMriReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="biUsgMriReport" class="report-text"></div>
+                </div>
               </div>
             </article>
 
@@ -5957,6 +6191,7 @@
   <script src="js/visuals/neuro-realistic.js"></script>
   <script src="js/visuals/abdome-realistic.js"></script>
   <script src="js/visuals/msk-realistic.js"></script>
+  <script src="js/visuals/torax-realistic.js"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="showLifeHome();setTimeout(()=>document.getElementById('lpFavorites')?.scrollIntoView({behavior:'smooth'}),50)"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>

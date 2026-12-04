@@ -629,6 +629,7 @@
       setBoxStatus('qanRes', high ? 'danger' : 'warn');
       document.getElementById('qanReport').textContent =
         `Índice de obstrução arterial pulmonar (Qanadli) estimado em ${pts}/40 pontos (${fmt(pct, 0)}%; ${t} segmento(s) com oclusão total e ${p} com oclusão parcial).`;
+      renderAllScorePreviews();
     }
 
     function resetQanadli() {
@@ -683,10 +684,10 @@
 
     function calcHaller(){
       const t=num('halTrans'), ap=num('halAp');
-      if(!Number.isFinite(t)||!Number.isFinite(ap)||t<=0||ap<=0){document.getElementById('halVal').textContent='—';document.getElementById('halTag').textContent='Aguardando medidas';document.getElementById('halReport').textContent='Informe os diâmetros torácicos.';setBoxStatus('halRes',null);return;}
+      if(!Number.isFinite(t)||!Number.isFinite(ap)||t<=0||ap<=0){document.getElementById('halVal').textContent='—';document.getElementById('halTag').textContent='Aguardando medidas';document.getElementById('halReport').textContent='Informe os diâmetros torácicos.';setBoxStatus('halRes',null);renderAllScorePreviews();return;}
       const v=t/ap; let tag=v>3.25?'Acima de 3,25':'Até 3,25'; let st=v>3.25?'warn':'ok';
       document.getElementById('halVal').textContent=fmt(v,2);document.getElementById('halTag').textContent=tag;setBoxStatus('halRes',st);document.getElementById('halReport').textContent=`Índice de Haller de ${fmt(v,2)} (diâmetro transverso interno ${fmt(t,1)} cm; menor diâmetro AP ${fmt(ap,1)} cm).`;
-      setPreview('hallerPreview',`<ellipse cx="80" cy="63" rx="58" ry="36" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M22 63h116M80 44v38" stroke="#10b981" stroke-width="2"/><text x="80" y="58" text-anchor="middle" fill="#cbd5e1" font-size="8">AP</text>`,[`Transverso: <b>${fmt(t,1)} cm</b>`,`AP: <b>${fmt(ap,1)} cm</b>`]);
+      renderAllScorePreviews();
     }
     function resetHaller(){['halTrans','halAp'].forEach(id=>document.getElementById(id).value='');calcHaller();}
 
@@ -970,6 +971,7 @@
       document.getElementById('peReport').textContent = report;
 
       renderPeRadsPreview(prox, isRv, isT, isE, ratio);
+      if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     }
 
 
