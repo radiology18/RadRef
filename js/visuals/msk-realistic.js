@@ -4,28 +4,30 @@
    + camada interativa PACS, toggle de marcações e Lightbox com zoom.
    ========================================================================== */
 (function initRealisticMskModule() {
-  const V = '?v=17';
+  const V = '?v=27';
   const MSK_IMG = {
-    spineCerv:   'assets/exams/msk/spine_cerv_lat_rx.jpg' + V,
-    spineSag:    'assets/exams/msk/spine_sag_t2_mri.jpg' + V,
-    spineAxial:  'assets/exams/msk/spine_axial_t2_mri.jpg' + V,
-    elbowAp:     'assets/exams/msk/elbow_ap_rx.jpg' + V,
-    elbowLat:    'assets/exams/msk/elbow_lat_rx.jpg' + V,
-    elbowMri:    'assets/exams/msk/elbow_cor_mri.jpg' + V,
-    kneeAp:      'assets/exams/msk/knee_ap_rx.jpg' + V,
-    kneeLat:     'assets/exams/msk/knee_lat_rx.jpg' + V,
-    kneeAxial:   'assets/exams/msk/knee_axial_mri.jpg' + V,
-    wristPa:     'assets/exams/msk/wrist_pa_rx.jpg' + V,
-    wristLat:    'assets/exams/msk/wrist_lat_rx.jpg' + V,
-    shoulderAp:  'assets/exams/msk/shoulder_ap_rx.jpg' + V,
-    shoulderCor: 'assets/exams/msk/shoulder_cor_mri.jpg' + V,
-    shoulderY:   'assets/exams/msk/shoulder_y_t1_mri.jpg' + V,
-    hipAp:       'assets/exams/msk/hip_ap_rx.jpg' + V,
-    hipCor:      'assets/exams/msk/hip_cor_mri.jpg' + V,
-    ankleAp:     'assets/exams/msk/ankle_ap_rx.jpg' + V,
-    footAp:      'assets/exams/msk/foot_ap_rx.jpg' + V,
-    footLat:     'assets/exams/msk/foot_lat_rx.jpg' + V,
-    calcLat:     'assets/exams/msk/calcaneus_lat_rx.jpg' + V
+    spineCerv:       'assets/exams/msk/spine_cerv_lat_rx.jpg' + V,
+    spineSag:        'assets/exams/msk/spine_sag_t2_mri.jpg' + V,
+    spineAxial:      'assets/exams/msk/spine_axial_t2_mri.jpg' + V,
+    elbowAp:         'assets/exams/msk/elbow_ap_rx.jpg' + V,
+    elbowLat:        'assets/exams/msk/elbow_lat_rx.jpg' + V,
+    elbowMri:        'assets/exams/msk/elbow_cor_mri.jpg' + V,
+    kneeAp:          'assets/exams/msk/knee_ap_rx.jpg' + V,
+    kneeLat:         'assets/exams/msk/knee_lat_rx.jpg' + V,
+    kneeAxial:       'assets/exams/msk/knee_axial_mri.jpg' + V,
+    wristPa:         'assets/exams/msk/wrist_pa_rx.jpg' + V,
+    wristLat:        'assets/exams/msk/wrist_lat_rx.jpg' + V,
+    shoulderAp:      'assets/exams/msk/shoulder_ap_rx.jpg' + V,
+    shoulderCor:     'assets/exams/msk/shoulder_cor_mri.jpg' + V,
+    shoulderY:       'assets/exams/msk/shoulder_y_t1_mri.jpg' + V,
+    shoulderGlenoid: 'assets/exams/msk/shoulder_glenoid_enface.jpg' + V,
+    shoulderAxialHs: 'assets/exams/msk/shoulder_axial_hillsachs.jpg' + V,
+    hipAp:           'assets/exams/msk/hip_ap_rx.jpg' + V,
+    hipCor:          'assets/exams/msk/hip_cor_mri.jpg' + V,
+    ankleAp:         'assets/exams/msk/ankle_ap_rx.jpg' + V,
+    footAp:          'assets/exams/msk/foot_ap_rx.jpg' + V,
+    footLat:         'assets/exams/msk/foot_lat_rx.jpg' + V,
+    calcLat:         'assets/exams/msk/calcaneus_lat_rx.jpg' + V
   };
 
   function getNum(id) {
@@ -881,32 +883,145 @@
     }
 
     // =========================================================================
-    // 15A. OMBRO — Glenoid Track (RX AP Ombro + Inset En Face)
+    // 15A. OMBRO — Glenoid Track (DUAL TC REAL: Sagital En Face D/d + Axial HSI vs GT)
     // =========================================================================
     if (document.getElementById('mskShoulderGtSvg')) {
       const D = getNum('shD'), d = getNum('shLoss') || 0, hsi = getNum('shHsi');
-      const hasCalc = Number.isFinite(D) && D > 0 && Number.isFinite(hsi) && hsi > 0;
-      const gt = hasCalc ? (0.83 * D - d) : NaN;
+      const hasD = Number.isFinite(D) && D > 0;
+      const hasHsi = Number.isFinite(hsi) && hsi > 0;
+      const hasCalc = hasD && hasHsi;
+      const gt = hasD ? Math.max(0, 0.83 * D - d) : NaN;
       const off = hasCalc && hsi > gt;
       const col = !hasCalc ? '#38bdf8' : (off ? '#ef4444' : '#10b981');
-      const lossW = (hasCalc && D > 0) ? clamp((d / D) * 34, 0, 14) : 5;
-      const ov = `
-        <path d="M97,44 Q104,48 100,56" fill="none" stroke="${col}" stroke-width="2.2"/>
-        ${tagPill(64, 46, Number.isFinite(hsi) ? `HSI ${fnum(hsi, 1)}mm` : 'Hill-Sachs (HSI)', col, 'middle')}
-        <rect x="166" y="42" width="70" height="84" rx="5" fill="rgba(4,9,18,0.9)" stroke="${col}" stroke-width="1.1"/>
-        <text x="201" y="53" text-anchor="middle" fill="#94a3b8" font-size="6.3" font-family="monospace" font-weight="700">GLENOIDE EN FACE</text>
-        <circle cx="201" cy="82" r="21" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-        <path d="M${(222 - lossW).toFixed(1)},63 A21,21 0 1,0 ${(222 - lossW).toFixed(1)},101 Z" fill="rgba(56,189,248,0.16)" stroke="#cbd5e1" stroke-width="1.3"/>
-        <line x1="${(222 - lossW).toFixed(1)}" y1="82" x2="222" y2="82" stroke="#ef4444" stroke-width="2.0"/>
-        <line x1="184" y1="82" x2="${(222 - lossW).toFixed(1)}" y2="82" stroke="${col}" stroke-width="2.0"/>
-        <text x="201" y="116" text-anchor="middle" fill="${col}" font-size="7.2" font-family="monospace" font-weight="700">${hasCalc ? (off ? 'OFF-TRACK' : 'ON-TRACK') : 'GT = 0,83D − d'}</text>
-      `;
-      paintMskSingle('mskShoulderGt', 'shoulderAp', 'OMBRO · GLENOID TRACK (ON/OFF-TRACK)', '', ov,
-        [`GT: <b>${Number.isFinite(gt) ? fnum(gt, 1) + ' mm' : '0,83×D − d'}</b>`, `Status: <b>${!hasCalc ? 'Aguardando' : (off ? 'OFF-TRACK' : 'ON-TRACK')}</b>`],
+
+      // PAINEL ESQUERDO (TC Sagital Obliqua En Face real — image x=4 y=14 w=224 h=168)
+      // Melhor circulo calibrado nos 2/3 inferiores da glenoide real: cx=124, cy=126, r=34 (diam=68px)
+      // ANT=esquerda (coracoide anterossuperior + fragmento Bankart osseo), POST=direita
+      const gR = 34, gCx = 124, gCy = 126;
+      const lossRatio = hasD ? clamp(d / D, 0, 0.44) : 0.20; // default acompanha a perda ossea anterior real da TC (~20%)
+      const lossPx = lossRatio * (gR * 2);
+      const cutX = gCx - gR + lossPx;
+      const dyChord = Math.sqrt(Math.max(0, gR * gR - (cutX - gCx) * (cutX - gCx)));
+      const yTop = gCy - dyChord, yBot = gCy + dyChord;
+      const gtWidthPx = Math.max(6, 0.83 * (gR * 2) - lossPx);
+      const gtRightX = clamp(cutX + gtWidthPx, cutX + 6, gCx + gR);
+
+      // Crescente de perda ossea anterior 'd' (puro SVG path sem IDs -> 100% seguro no Lightbox)
+      const lossCrescentPath = lossPx > 1
+        ? `M${cutX.toFixed(1)},${yTop.toFixed(1)} A${gR},${gR} 0 0,0 ${cutX.toFixed(1)},${yBot.toFixed(1)} Z`
+        : '';
+
+      // PAINEL DIREITO (TC Axial real da cabeca umeral com Hill-Sachs posterolateral — image x=232 y=14 w=224 h=168)
+      // Eixo tangencial calibrado ao longo da cortical posterolateral:
+      // Footprint do manguito (origem t=0) em (280, 112) -> posteromedial ao longo do defeito HS (ux=0.846, uy=0.534)
+      // Normal posterolateral para fora da cortical: (nx=-0.534, ny=0.846)
+      const fpX = 280, fpY = 112;
+      const ux = 0.846, uy = 0.534;
+      const nx = -0.534, ny = 0.846;
+      const scaleMm = hasD ? (50 / Math.max(D, 24)) : 1.85;
+      const gtAxPx = Number.isFinite(gt) ? clamp(gt * scaleMm, 12, 54) : 36;
+      const hsiAxPx = hasHsi ? clamp(hsi * scaleMm, 12, 56) : 25;
+      const bbPx = clamp(hsiAxPx * 0.30, 6, 13);
+
+      // Pontos auxiliares na cortical e nos trilhos paralelos de medicao (HSI a +11px, GT a +23px)
+      const pt = (t, offN) => ({
+        x: (fpX + t * ux + offN * nx).toFixed(1),
+        y: (fpY + t * uy + offN * ny).toFixed(1)
+      });
+      const fpCort = pt(0, 0), fpRailEnd = pt(0, 28);
+      const hsi0 = pt(0, 11), hsiBb = pt(bbPx, 11), hsiEnd = pt(hsiAxPx, 11), hsiCortEnd = pt(hsiAxPx, 0);
+      const gt0 = pt(0, 23), gtEnd = pt(gtAxPx, 23), gtCortEnd = pt(gtAxPx, -2);
+      const bbMid = pt(bbPx * 0.5, 5.5), hsMid = pt(bbPx + (hsiAxPx - bbPx) * 0.55, 5.5);
+      const gtLbl = pt(gtAxPx * 0.52, 34.5);
+
+      const svgBox = document.getElementById('mskShoulderGtSvg');
+      svgBox.innerHTML = `<svg viewBox="0 0 460 186" xmlns="http://www.w3.org/2000/svg" class="pacs-realistic-svg pacs-dual-svg" data-prefix="mskShoulderGt">
+        <rect width="460" height="186" fill="#030710"/>
+
+        <!-- ========== PLACA ESQUERDA: TC SAGITAL EN FACE REAL (GLENOIDE D & d) ========== -->
+        <image href="${MSK_IMG.shoulderGlenoid}" x="4" y="14" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
+        <rect x="4" y="14" width="224" height="168" fill="none" stroke="#1e293b" stroke-width="0.8"/>
+
+        <!-- ========== PLACA DIREITA: TC AXIAL REAL CABEÇA UMERAL (HSI vs. GT) ========== -->
+        <image href="${MSK_IMG.shoulderAxialHs}" x="232" y="14" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
+        <rect x="232" y="14" width="224" height="168" fill="none" stroke="#1e293b" stroke-width="0.8"/>
+
+        <g class="pacs-overlay-layer">
+          <!-- OVERLAYS ESQUERDO: Circulo Best-Fit (D), Perda Ossea Anterior (d) e Glenoid Track (GT) -->
+          ${lossCrescentPath ? `<path d="${lossCrescentPath}" fill="rgba(239,68,68,0.30)" stroke="#ef4444" stroke-width="1.0" stroke-dasharray="2.5 1.8"/>` : ''}
+          <circle cx="${gCx}" cy="${gCy}" r="${gR}" fill="none" stroke="#38bdf8" stroke-width="1.35" stroke-dasharray="3.2 2"/>
+          ${lossPx > 1 ? `<line x1="${cutX.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${cutX.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#ef4444" stroke-width="1.8"/>` : ''}
+
+          <!-- Diametro D -->
+          <line x1="${gCx - gR}" y1="${gCy}" x2="${gCx + gR}" y2="${gCy}" stroke="#38bdf8" stroke-width="1.15" stroke-dasharray="2.5 2"/>
+          <line x1="${gCx - gR}" y1="${gCy - 4}" x2="${gCx - gR}" y2="${gCy + 4}" stroke="#38bdf8" stroke-width="1.2"/>
+          <line x1="${gCx + gR}" y1="${gCy - 4}" x2="${gCx + gR}" y2="${gCy + 4}" stroke="#38bdf8" stroke-width="1.2"/>
+          <line x1="${gCx + gR}" y1="${gCy - 12}" x2="170" y2="108" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+          ${tagPill(192, 108, hasD ? `D=${fnum(D, 1)}mm` : 'D (Best-Fit)', '#38bdf8', 'middle')}
+
+          <!-- Perda ossea anterior 'd' -->
+          ${lossPx > 1 ? `<line x1="${gCx - gR}" y1="${gCy}" x2="${cutX.toFixed(1)}" y2="${gCy}" stroke="#ef4444" stroke-width="2.4"/>
+            <line x1="65" y1="126" x2="${gCx - gR}" y2="126" stroke="#ef4444" stroke-width="0.7" opacity="0.75"/>
+            ${tagPill(40, 126, Number.isFinite(d) && d > 0 ? `d=${fnum(d, 1)}mm` : 'd (perda)', '#ef4444', 'middle')}` : ''}
+
+          <!-- Glenoid Track (GT = 0,83D - d) -->
+          <line x1="${cutX.toFixed(1)}" y1="${gCy + 14}" x2="${gtRightX.toFixed(1)}" y2="${gCy + 14}" stroke="${col}" stroke-width="2.2"/>
+          <circle cx="${cutX.toFixed(1)}" cy="${gCy + 14}" r="2.1" fill="${col}"/>
+          <circle cx="${gtRightX.toFixed(1)}" cy="${gCy + 14}" r="2.1" fill="${col}"/>
+          <line x1="${gtRightX.toFixed(1)}" y1="${gCy + 14}" x2="168" y2="142" stroke="${col}" stroke-width="0.7" opacity="0.75"/>
+          ${tagPill(192, 142, Number.isFinite(gt) ? `GT ${fnum(gt, 1)}mm` : '0,83D − d', col, 'middle')}
+
+          <text x="58" y="54" text-anchor="middle" fill="#cbd5e1" font-size="5.5" font-family="monospace" paint-order="stroke" stroke="#030710" stroke-width="2">CORACOIDE</text>
+          <text x="16" y="102" fill="#94a3b8" font-size="5.8" font-family="monospace">ANT</text>
+          <text x="196" y="88" fill="#94a3b8" font-size="5.8" font-family="monospace">POST</text>
+
+          <!-- OVERLAYS DIREITO: Comparacao HSI (= HS + Ponte Ossea BB) vs. GT na TC Axial real -->
+          ${tagPill(344, 26, hasCalc ? (off ? 'OFF-TRACK (HSI > GT)' : 'ON-TRACK (HSI ≤ GT)') : (hasHsi ? `HSI = ${fnum(hsi, 1)} mm` : 'HSI = HS + BB'), col, 'middle')}
+
+          <!-- Origem: Footprint do manguito rotador (infraespinal) -->
+          <line x1="${fpCort.x}" y1="${fpCort.y}" x2="${fpRailEnd.x}" y2="${fpRailEnd.y}" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2.5 1.5"/>
+          <circle cx="${fpCort.x}" cy="${fpCort.y}" r="2.3" fill="#38bdf8"/>
+          <line x1="256" y1="100" x2="${fpCort.x}" y2="${fpCort.y}" stroke="#38bdf8" stroke-width="0.7" opacity="0.75"/>
+          <text x="254" y="96" text-anchor="middle" fill="#7dd3fc" font-size="5.4" font-family="monospace" font-weight="700" paint-order="stroke" stroke="#030710" stroke-width="2.2">MANGUITO</text>
+
+          <!-- Linha de fronteira medial do Glenoid Track (verde) projetada sobre a cabeca umeral -->
+          <line x1="${gtCortEnd.x}" y1="${gtCortEnd.y}" x2="${gtEnd.x}" y2="${gtEnd.y}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="2.5 1.8"/>
+          <line x1="${gt0.x}" y1="${gt0.y}" x2="${gtEnd.x}" y2="${gtEnd.y}" stroke="#10b981" stroke-width="2.1"/>
+          <circle cx="${gt0.x}" cy="${gt0.y}" r="1.9" fill="#38bdf8"/>
+          <circle cx="${gtEnd.x}" cy="${gtEnd.y}" r="2.1" fill="#10b981"/>
+          <text x="${gtLbl.x}" y="${gtLbl.y}" text-anchor="middle" fill="#34d399" font-size="5.8" font-family="monospace" font-weight="700" paint-order="stroke" stroke="#030710" stroke-width="2.4">${Number.isFinite(gt) ? `GT ${fnum(gt, 1)}mm` : 'Glenoid Track (GT)'}</text>
+
+          <!-- Medida HSI = BB (ponte ossea) + HS (Hill-Sachs) -->
+          <line x1="${hsiCortEnd.x}" y1="${hsiCortEnd.y}" x2="${hsiEnd.x}" y2="${hsiEnd.y}" stroke="${off ? '#ef4444' : '#f59e0b'}" stroke-width="1.0" stroke-dasharray="2 1.5"/>
+          <line x1="${hsi0.x}" y1="${hsi0.y}" x2="${hsiBb.x}" y2="${hsiBb.y}" stroke="#cbd5e1" stroke-width="2.1"/>
+          <line x1="${hsiBb.x}" y1="${hsiBb.y}" x2="${hsiEnd.x}" y2="${hsiEnd.y}" stroke="${off ? '#ef4444' : '#f59e0b'}" stroke-width="2.3"/>
+          <circle cx="${hsi0.x}" cy="${hsi0.y}" r="1.8" fill="#38bdf8"/>
+          <circle cx="${hsiEnd.x}" cy="${hsiEnd.y}" r="2.2" fill="${off ? '#ef4444' : '#f59e0b'}"/>
+          <text x="${bbMid.x}" y="${bbMid.y}" text-anchor="middle" fill="#e2e8f0" font-size="5.1" font-family="monospace" font-weight="700" paint-order="stroke" stroke="#030710" stroke-width="2.2">BB</text>
+          <text x="${hsMid.x}" y="${hsMid.y}" text-anchor="middle" fill="${off ? '#fca5a5' : '#fde68a'}" font-size="5.5" font-family="monospace" font-weight="700" paint-order="stroke" stroke="#030710" stroke-width="2.2">HS</text>
+
+          <text x="425" y="76" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" paint-order="stroke" stroke="#030710" stroke-width="2">GLENOIDE</text>
+          <text x="242" y="176" fill="#94a3b8" font-size="5.6" font-family="monospace">LAT</text>
+          <text x="434" y="108" fill="#94a3b8" font-size="5.6" font-family="monospace" paint-order="stroke" stroke="#030710" stroke-width="2">MED</text>
+        </g>
+
+        <rect x="4" y="1.5" width="204" height="11.5" rx="2.5" fill="rgba(2,6,14,0.92)"/>
+        <text x="9" y="9.8" fill="#94a3b8" font-size="6.4" font-family="monospace" font-weight="700">TC SAGITAL EN FACE · GLENOIDE (D &amp; d)</text>
+        <rect x="232" y="1.5" width="212" height="11.5" rx="2.5" fill="rgba(2,6,14,0.92)"/>
+        <text x="237" y="9.8" fill="${col}" font-size="6.4" font-family="monospace" font-weight="700">TC AXIAL CABEÇA UMERAL · HSI vs. GT</text>
+      </svg>`;
+
+      attachControls(svgBox, 'mskShoulderGt',
         [
-          '<strong>GT = 0,83 × D − d</strong> (D = diâmetro do melhor círculo da glenoide inferior; d = perda óssea anterior).',
-          '<strong>HSI &gt; GT → Off-track (engaging):</strong> maior risco de recidiva / falha de Bankart isolado.'
-        ]
+          `GT: <b>${Number.isFinite(gt) ? fnum(gt, 1) + ' mm' : '0,83 × D − d'}</b>`,
+          `HSI: <b>${hasHsi ? fnum(hsi, 1) + ' mm' : 'HS + Ponte Óssea'}</b>`,
+          `Status: <b>${!hasCalc ? 'Aguardando medidas' : (off ? 'OFF-TRACK (Engaging)' : 'ON-TRACK')}</b>`
+        ],
+        [
+          '<strong>Sagital En Face (esq.):</strong> círculo de melhor ajuste nos 2/3 inferiores da glenoide (<strong>D</strong>) e largura da perda óssea anterior (<strong>d</strong>) → <strong>GT = 0,83 × D − d</strong>.',
+          '<strong>Axial Cabeça Umeral (dir.):</strong> medir <strong>HSI = Hill-Sachs (HS) + ponte óssea intacta (BB)</strong> a partir da borda medial do manguito (footprint). Se <strong>HSI &gt; GT → Off-track</strong>.'
+        ],
+        true
       );
     }
 
