@@ -288,48 +288,6 @@
     }
   }
 
-  function openCloudModal() {
-    ensureModals();
-    closeAuthModal();
-    const cfg = window.RadRefStore.getCloudConfig();
-    document.getElementById('cloudEnabledChk').checked = cfg.enabled;
-    document.getElementById('cloudProjectInput').value = cfg.projectId || '';
-    document.getElementById('cloudApiKeyInput').value = cfg.apiKey || '';
-    document.getElementById('cloudSqlPre').textContent = window.RadRefStore.FIRESTORE_RULES_SETUP;
-    document.getElementById('radrefCloudModal').classList.add('open');
-  }
-
-  function closeCloudModal() {
-    document.getElementById('radrefCloudModal')?.classList.remove('open');
-  }
-
-  async function saveCloudSettings(ev) {
-    ev.preventDefault();
-    const enabled = document.getElementById('cloudEnabledChk').checked;
-    const projectId = document.getElementById('cloudProjectInput').value.trim();
-    const apiKey = document.getElementById('cloudApiKeyInput').value.trim();
-    if (enabled && (!projectId || !apiKey)) {
-      toast('Informe o Project ID e a Web API Key do Firebase.');
-      return;
-    }
-    window.RadRefStore.saveCloudConfig({ enabled, projectId, apiKey });
-    closeCloudModal();
-    toast(enabled ? 'Modo Nuvem (Firebase) ativado! Faça login ou crie sua conta.' : 'Modo Local (IndexedDB) ativado.');
-    await refreshAll();
-  }
-
-  function copyCloudRules() {
-    const rules = window.RadRefStore.FIRESTORE_RULES_SETUP;
-    try {
-      navigator.clipboard.writeText(rules).then(() => toast('Regras do Firestore copiadas!'));
-    } catch (_) {
-      const ta = document.createElement('textarea');
-      ta.value = rules; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta);
-      toast('Regras copiadas!');
-    }
-  }
-
   async function doLogout() {
     await window.RadRefStore.logout();
     formOpen = false;
@@ -1231,7 +1189,6 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeAuthModal();
-        closeCloudModal();
       } else if (document.getElementById('archiveLightboxModal')?.classList.contains('open')) {
         if (e.key === 'ArrowRight') lbStep(1);
         else if (e.key === 'ArrowLeft') lbStep(-1);
@@ -1250,10 +1207,6 @@
     submitAuthModal,
     switchGateTab,
     submitGateAuth,
-    openCloudModal,
-    closeCloudModal,
-    saveCloudSettings,
-    copyCloudRules,
     logout: doLogout,
     toggleCaseForm,
     startNewCaseForDisease,

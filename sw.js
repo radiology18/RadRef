@@ -1,4 +1,4 @@
-const CACHE_NAME = "radref-pwa-v30";
+const CACHE_NAME = "radref-pwa-v31";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -21,8 +21,8 @@ const CORE_ASSETS = [
   "./js/visuals/ped-realistic.js",
   "./js/visuals/obs-realistic.js",
   "./js/visuals/geral-contraste-realistic.js",
-  "./js/archive/auth-store.js",
-  "./js/archive/my-archive.js",
+  "./js/archive/auth-store.js?v=31",
+  "./js/archive/my-archive.js?v=31",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",
@@ -30,6 +30,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
@@ -54,21 +55,38 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  // Stale-while-revalidate para assets locais (inclusive imagens futuras em /assets/)
-  if (url.origin === self.location.origin) {
+  if (url.origin !== self.location.origin) return;
+
+  const isCodeOrDoc = event.request.mode === 'navigate' || /\.(html|js|css)$/i.test(url.pathname);
+  if (isCodeOrDoc) {
+    // Network-first para HTML/JS/CSS: sempre carrega a versão mais recente quando online e usa cache offline
     event.respondWith(
-      caches.match(event.request).then((cached) => {
-        const networkFetch = fetch(event.request)
-          .then((response) => {
-            if (response && response.status === 200) {
-              const clone = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-            }
-            return response;
-          })
-          .catch(() => cached);
-        return cached || networkFetch;
-      })
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
     );
+    return;
   }
+
+  // Stale-while-revalidate para imagens e ícones estáticos
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
 });

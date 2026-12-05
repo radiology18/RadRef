@@ -673,15 +673,6 @@
     return imported;
   }
 
-  const FIRESTORE_RULES_SETUP = `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}`;
-
   window.RadRefStore = {
     getSession,
     getCloudConfig,
@@ -695,7 +686,6 @@ service cloud.firestore {
     optimizeImageFile,
     exportBackupJson,
     importBackupJson,
-    normKey,
-    FIRESTORE_RULES_SETUP
+    normKey
   };
 })();
