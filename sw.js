@@ -1,4 +1,4 @@
-const CACHE_NAME = "radref-pwa-v27";
+const CACHE_NAME = "radref-pwa-v28";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,8 @@ const CORE_ASSETS = [
   "./js/visuals/ped-realistic.js",
   "./js/visuals/obs-realistic.js",
   "./js/visuals/geral-contraste-realistic.js",
+  "./js/archive/auth-store.js",
+  "./js/archive/my-archive.js",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",

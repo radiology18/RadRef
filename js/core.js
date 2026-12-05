@@ -288,7 +288,7 @@
 
     function initSectionTypeFilters() {
       document.querySelectorAll('.section-block').forEach(sec => {
-        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.querySelector('.sec-filter-bar')) return;
+        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.id === 'sec-arquivo' || sec.querySelector('.sec-filter-bar')) return;
         const cards = Array.from(sec.querySelectorAll('.searchable-card'));
         const hasTable = cards.some(c => c.querySelector('table.ref-table'));
         const hasCalc = cards.some(c => !c.querySelector('table.ref-table'));
@@ -387,6 +387,7 @@
 
       // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
       document.querySelectorAll('.section-block .card').forEach(card => {
+        if (card.closest('#sec-arquivo')) return;
         if (card.dataset.accordionReady) return;
         card.dataset.accordionReady = '1';
         card.classList.add('card-collapsed');
@@ -886,10 +887,11 @@ function initRadRefApp() {
   });
   window.__radrefBooting = false;
 
-  // 6. Glossário, Protocolos e Radiopaedia
+  // 6. Glossário, Protocolos, Radiopaedia e Meu Arquivo (Casoteca Pessoal)
   if (typeof initGlossaryUI === 'function') initGlossaryUI();
   if (typeof window.initRadiopaediaObserver === 'function') window.initRadiopaediaObserver();
   if (typeof window.renderProtocols === 'function') window.renderProtocols();
+  if (window.RadRefArchive && typeof window.RadRefArchive.init === 'function') window.RadRefArchive.init();
 
   // 7. Renderização visual única completa
   if (window.RadRefVisuals) window.RadRefVisuals.renderAll();

@@ -103,6 +103,12 @@
           <span>Glossário &amp; Busca Reversa</span>
           <span class="nav-count" id="glossNavCount">204</span>
         </button>
+
+        <button class="nav-btn" data-sec="arquivo" onclick="selectSection('arquivo')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><circle cx="10" cy="13" r="1.5"/><path d="M21 17l-4.5-4.5L12 17"/></svg>
+          <span>Meu Arquivo</span>
+          <span class="nav-count" id="archiveNavCount">🔒</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -128,6 +134,10 @@
             <span class="status-dot"></span>
             <span class="theme-label">ACR · ESUR · CBR</span>
           </div>
+          <button id="accountTopBtn" class="acct-top-btn" onclick="window.RadRefArchive && window.RadRefArchive.handleTopAccountClick()" title="Entrar ou criar conta para acessar Meu Arquivo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="acct-name">Entrar</span>
+          </button>
           <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro">
             <span id="themeIcon">☀️</span>
             <span class="theme-label" id="themeLabel">Modo Claro</span>
@@ -6733,6 +6743,17 @@
 
           <div id="glossGrid" class="gloss-grid"></div>
         </section>
+
+        <!-- ===================================================================
+             12. MEU ARQUIVO (CASOTECA PESSOAL & CORRELAÇÃO COM GLOSSÁRIO)
+             =================================================================== -->
+        <section id="sec-arquivo" class="section-block" data-section-name="Meu Arquivo">
+          <div class="section-header">
+            <h2>Meu Arquivo · Casoteca Pessoal</h2>
+            <p>Salve suas imagens radiológicas por conta própria e correlacione diretamente com as patologias e achados do Glossário</p>
+          </div>
+          <div id="archiveAppRoot"></div>
+        </section>
         <div id="unifiedSearchExtra"></div>
       </main>
     </div>
@@ -6758,6 +6779,8 @@
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
   <script src="js/visuals/geral-contraste-realistic.js"></script>
+  <script src="js/archive/auth-store.js"></script>
+  <script src="js/archive/my-archive.js"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="showLifeHome();setTimeout(()=>document.getElementById('lpFavorites')?.scrollIntoView({behavior:'smooth'}),50)"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>
