@@ -11,6 +11,7 @@ function switchJointSubtab(cardId, panelId, btn) {
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
   if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+  if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
 }
 
 // =========================================================================

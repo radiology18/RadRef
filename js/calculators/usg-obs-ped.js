@@ -696,6 +696,7 @@
       const dumStr = document.getElementById('igDum')?.value;
       const refStr = document.getElementById('igRefDate')?.value;
       const ccn = num('igCcn');
+      const tn = num('igTn');
       const refDate = refStr ? new Date(refStr + 'T12:00:00') : new Date();
       const fmtDateBr = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
       const phrases = [];
@@ -722,15 +723,23 @@
         st = 'ok';
         phrases.push(`Comprimento cabeça-nádega (CCN) medindo ${fmt(ccn, 1)} mm, compatível com idade gestacional de ${w} semanas e ${d} dias (DPP estimada: ${fmtDateBr(dpp)}).`);
       }
+      if (Number.isFinite(tn) && tn > 0) {
+        const tnCls = tn >= 3.5 ? 'aumentada (≥ 3,5 mm — alto risco para aneuploidias e cardiopatias)' : (tn >= 2.5 ? 'limítrofe (correlacionar com percentil 95 para o CCN e risco combinado FMF)' : 'dentro dos limites da normalidade');
+        if (tn >= 3.5) { st = 'danger'; pill = `${pill} · TN ↑ (${fmt(tn, 1)} mm)`; }
+        else if (tn >= 2.5 && st !== 'danger') { st = 'warn'; pill = `${pill} · TN ${fmt(tn, 1)} mm`; }
+        else if (!st) { st = 'ok'; mainTxt = `TN: ${fmt(tn, 1)} mm`; pill = 'Translucência nucal normal'; }
+        phrases.push(`Translucência nucal (TN) medindo ${fmt(tn, 1)} mm (${tnCls}).`);
+      }
       document.getElementById('igVal').textContent = mainTxt;
       document.getElementById('igTag').textContent = pill;
       document.getElementById('igDesc').textContent = phrases.length ? phrases.join(' ') : 'Informe a DUM e/ou o CCN (2 a 84 mm) para estimar a idade gestacional e a DPP.';
       setBoxStatus('igRes', st);
       document.getElementById('igReport').textContent = phrases.length ? phrases.join(' ') : 'Informe a DUM ou o CCN para gerar a frase.';
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
     }
 
     function resetObsIg() {
-      ['igDum', 'igRefDate', 'igCcn'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      ['igDum', 'igRefDate', 'igCcn', 'igTn'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
       calcObsIg();
     }
 
@@ -742,8 +751,10 @@
       if (!hasIla && !hasMbv) {
         document.getElementById('ilaVal').textContent = '—';
         document.getElementById('ilaTag').textContent = 'Normal: ILA 5–24 | MBV 2–8 cm';
+        document.getElementById('ilaDesc').textContent = 'Oligoâmnio: ILA < 5,0 cm ou MBV < 2,0 cm | Polidrâmnio: ILA > 24,0 cm ou MBV > 8,0 cm.';
         document.getElementById('ilaReport').textContent = 'Informe os quatro quadrantes (ILA) ou o MBV para gerar o texto.';
         setBoxStatus('ilaRes', null);
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
         return;
       }
       const parts = [];
@@ -766,12 +777,21 @@
       document.getElementById('ilaDesc').textContent = parts.join(' ');
       setBoxStatus('ilaRes', st);
       document.getElementById('ilaReport').textContent = parts.join(' ');
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
     }
 
     function resetObsIla() {
-      ['ilaQ1', 'ilaQ2', 'ilaQ3', 'ilaQ4', 'ilaMbv'].forEach(id => document.getElementById(id).value = '');
+      ['ilaQ1', 'ilaQ2', 'ilaQ3', 'ilaQ4', 'ilaMbv'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       calcObsIla();
     }
+
+    window.__obsDopplerVessel = 'au';
+    window.setObsDopplerFocus = function(vessel) {
+      if (['au', 'acm', 'aut', 'dv'].includes(vessel)) {
+        window.__obsDopplerVessel = vessel;
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+      }
+    };
 
     window.calcObsDoppler = function() {
       const ig = num('obsIgWeeks');
@@ -904,6 +924,7 @@
       document.getElementById('obsReport').textContent = phrases.length
         ? phrases.join(' ')
         : 'Informe os parâmetros do Doppler obstétrico para gerar o laudo.';
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
     };
 
     window.resetObsDoppler = function() {
@@ -913,6 +934,299 @@
       ['obsAuDiast','obsUtNotch','obsDvOnda'].forEach(id => {
         const el = document.getElementById(id); if (el) el.selectedIndex = 0;
       });
+      window.__obsDopplerVessel = 'au';
       calcObsDoppler();
     };
+
+    /* ==========================================================================
+       COLO UTERINO (USTV) & INSERÇÃO PLACENTÁRIA (OBSTETRÍCIA)
+       ========================================================================== */
+    function calcObsCervix() {
+      const el = document.getElementById('cervixLen');
+      if (!el) return;
+      const len = num('cervixLen');
+      const funnel = document.getElementById('cervixFunnel')?.value || 'none';
+      const plac = num('placDist');
+      const prevCs = document.getElementById('placPrevCsec')?.value === 'yes';
+
+      const hasLen = Number.isFinite(len) && len >= 0;
+      const hasPlac = Number.isFinite(plac) && plac >= 0;
+      if (!hasLen && !hasPlac && funnel === 'none') {
+        document.getElementById('cervixVal').textContent = '—';
+        document.getElementById('cervixTag').textContent = 'Colo > 25 mm | Placenta ≥ 20 mm OI';
+        document.getElementById('cervixDesc').textContent = 'Informe o comprimento cervical (mm) e/ou a distância da borda placentária ao orifício interno do colo (0 mm = placenta prévia).';
+        document.getElementById('cervixReport').textContent = 'Informe o comprimento do colo e/ou a distância placentária ao orifício interno.';
+        setBoxStatus('cervixRes', null);
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+        return;
+      }
+
+      let st = 'ok';
+      const vals = [], tags = [], descs = [], reps = [];
+
+      if (hasLen) {
+        vals.push(`Colo: ${fmt(len, 0)} mm`);
+        if (len <= 15) {
+          st = 'danger'; tags.push('Colo muito curto (≤ 15 mm)');
+          descs.push('Colo muito curto (≤ 15 mm): risco muito elevado de parto prematuro espontâneo — avaliar progesterona vaginal, cerclagem/pessário e conduta obstétrica prioritária.');
+          reps.push(`Colo uterino avaliado por via transvaginal medindo ${fmt(len, 0)} mm de comprimento (acentuadamente encurtado).`);
+        } else if (len <= 25) {
+          st = st === 'danger' ? 'danger' : 'warn'; tags.push('Colo curto (≤ 25 mm)');
+          descs.push('Colo curto (≤ 25 mm antes de 24s): risco aumentado de prematuridade espontânea — considerar progesterona vaginal e seguimento obstétrico.');
+          reps.push(`Colo uterino avaliado por via transvaginal medindo ${fmt(len, 0)} mm de comprimento (encurtado; referência > 25 mm).`);
+        } else {
+          tags.push('Colo preservado (> 25 mm)');
+          reps.push(`Colo uterino avaliado por via transvaginal com comprimento preservado, medindo ${fmt(len, 0)} mm.`);
+        }
+      }
+      if (funnel !== 'none') {
+        if (funnel === 'U') st = 'danger';
+        else if (st === 'ok') st = 'warn';
+        tags.push(`Afunilamento em ${funnel}`);
+        descs.push(`Presença de afunilamento do orifício interno em "${funnel}" (relatar sempre o comprimento funcional residual fechado).`);
+        reps.push(`Observa-se afunilamento do orifício interno de aspecto em "${funnel}".`);
+      } else if (hasLen) {
+        reps.push('Orifício interno fechado, sem afunilamento.');
+      }
+
+      if (hasPlac) {
+        vals.push(plac === 0 ? 'Placenta Prévia' : `Placenta: ${fmt(plac, 0)} mm OI`);
+        if (plac === 0) {
+          st = 'danger'; tags.push('Placenta Prévia (recobre OI)');
+          descs.push('Placenta prévia (recobre o orifício interno do colo) — reavaliar com ~32 semanas e contraindicar toque vaginal.');
+          reps.push('Borda placentária inferior recobrindo o orifício interno do colo uterino (placenta prévia).');
+        } else if (plac < 20) {
+          if (st === 'ok') st = 'warn';
+          tags.push('Inserção baixa (< 20 mm)');
+          descs.push(`Placenta de inserção baixa (distando ${fmt(plac, 0)} mm do OI; < 20 mm) — reavaliar migração placentária em torno de 32 semanas.`);
+          reps.push(`Borda placentária inferior distando ${fmt(plac, 0)} mm do orifício interno do colo (placenta de inserção baixa; referência ≥ 20 mm).`);
+        } else {
+          tags.push('Inserção normal (≥ 20 mm)');
+          reps.push(`Borda placentária inferior normoinserida, distando ${fmt(plac, 0)} mm do orifício interno do colo.`);
+        }
+        if (plac < 20 && prevCs) {
+          st = 'danger';
+          tags.push('Alerta PAS (cesárea prévia)');
+          descs.push('ALERTA PAS: placenta prévia/baixa associada a cesárea anterior exige pesquisa ativa de sinais de espectro da placenta acreta (lacunas vasculares, perda da zona hipoecoica retroplacentária, afinamento miometrial e hipervascularização vesicouterina).');
+          reps.push('Considerando o antecedente de cesárea, recomenda-se avaliação dirigida para pesquisa de sinais do espectro da placenta acreta (PAS).');
+        }
+      }
+
+      document.getElementById('cervixVal').textContent = vals.join(' | ') || `Afunilamento em ${funnel}`;
+      document.getElementById('cervixTag').textContent = tags.join(' · ');
+      document.getElementById('cervixDesc').textContent = descs.length ? descs.join(' ') : 'Comprimento cervical e/ou inserção placentária dentro dos limites esperados.';
+      setBoxStatus('cervixRes', st);
+      document.getElementById('cervixReport').textContent = reps.join(' ');
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+    }
+
+    function resetObsCervix() {
+      ['cervixLen', 'placDist'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      const f = document.getElementById('cervixFunnel'); if (f) f.value = 'none';
+      const c = document.getElementById('placPrevCsec'); if (c) c.value = 'no';
+      calcObsCervix();
+    }
+
+    /* ==========================================================================
+       PESO FETAL ESTIMADO (PFE — HADLOCK IV / III) & PERCENTIL HADLOCK 1991
+       ========================================================================== */
+    function normCdfApprox(z) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+
+    function calcObsPfe() {
+      const ccEl = document.getElementById('pfeCc');
+      if (!ccEl) return;
+      const ig = num('pfeIg');
+      const dbpMm = num('pfeDbp'), ccMm = num('pfeCc'), caMm = num('pfeCa'), cfMm = num('pfeCf');
+      const hasCc = Number.isFinite(ccMm) && ccMm > 0;
+      const hasCa = Number.isFinite(caMm) && caMm > 0;
+      const hasCf = Number.isFinite(cfMm) && cfMm > 0;
+      const hasDbp = Number.isFinite(dbpMm) && dbpMm > 0;
+
+      if (!hasCc || !hasCa || !hasCf) {
+        document.getElementById('pfeVal').textContent = '—';
+        document.getElementById('pfeTag').textContent = 'AIG: p10–p90 | PIG/RCIU: < p10';
+        document.getElementById('pfeDesc').textContent = 'Informe CC, CA e CF (em mm) — e DBP opcionalmente — para calcular o Peso Fetal Estimado por Hadlock e o percentil aproximado pela IG.';
+        document.getElementById('pfeReport').textContent = 'Informe as medidas biométricas fetais (CC, CA e CF em mm) para calcular o PFE.';
+        setBoxStatus('pfeRes', null);
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+        return;
+      }
+
+      const cc = ccMm / 10, ca = caMm / 10, cf = cfMm / 10, dbp = hasDbp ? dbpMm / 10 : NaN;
+      let log10Efw, formulaName;
+      if (hasDbp) {
+        log10Efw = 1.3596 + 0.0064 * cc + 0.0424 * ca + 0.174 * cf + 0.00061 * dbp * ca - 0.00386 * ca * cf;
+        formulaName = 'Hadlock IV (DBP, CC, CA, CF)';
+      } else {
+        log10Efw = 1.326 - 0.00326 * ca * cf + 0.0107 * cc + 0.0438 * ca + 0.158 * cf;
+        formulaName = 'Hadlock III (CC, CA, CF)';
+      }
+      const pfe = Math.round(Math.pow(10, log10Efw));
+      const ccCaRatio = ccMm / caMm;
+
+      let st = 'ok', tag = formulaName, pctTxt = '', pctRep = '';
+      if (Number.isFinite(ig) && ig >= 20 && ig <= 40) {
+        const median = Math.exp(0.578 + 0.332 * ig - 0.00354 * ig * ig);
+        const z = (pfe - median) / (0.12 * median);
+        const pct = Math.max(1, Math.min(99, Math.round(normCdfApprox(z) * 100)));
+        if (pct < 3) {
+          st = 'danger'; tag = `~p${pct} (< p3 · RCIU grave)`;
+          pctTxt = `Percentil aproximado ~p${pct} para ${fmt(ig, 1)} semanas (mediana Hadlock: ${Math.round(median)} g) — abaixo do p3 (critério isolado de RCIU; associar Doppler completo).`;
+          pctRep = `, situando-se abaixo do percentil 3 (~p${pct}) para ${fmt(ig, 1)} semanas (critério biométrico de restrição de crescimento fetal)`;
+        } else if (pct < 10) {
+          st = 'warn'; tag = `~p${pct} (p3–p10 · PIG / RCIU)`;
+          pctTxt = `Percentil aproximado ~p${pct} para ${fmt(ig, 1)} semanas (mediana Hadlock: ${Math.round(median)} g) — entre p3 e p10 (PIG; correlacionar com Doppler AU/ACM/RCP e curva evolutiva para diferenciar RCIU).`;
+          pctRep = `, situando-se no percentil aproximado ${pct} (entre p3 e p10 — pequeno para a idade gestacional; correlacionar com Doppler)`;
+        } else if (pct > 90) {
+          st = 'warn'; tag = `~p${pct} (> p90 · GIG)`;
+          pctTxt = `Percentil aproximado ~p${pct} para ${fmt(ig, 1)} semanas (mediana Hadlock: ${Math.round(median)} g) — acima do p90 (GIG; correlacionar com rastreamento de diabetes gestacional e líquido amniótico).`;
+          pctRep = `, situando-se acima do percentil 90 (~p${pct} — grande para a idade gestacional)`;
+        } else {
+          st = 'ok'; tag = `~p${pct} (AIG · p10–p90)`;
+          pctTxt = `Percentil aproximado ~p${pct} para ${fmt(ig, 1)} semanas (mediana Hadlock: ${Math.round(median)} g) — crescimento fetal adequado para a idade gestacional (AIG).`;
+          pctRep = `, adequado para a idade gestacional (~p${pct} pela curva de Hadlock)`;
+        }
+      } else {
+        pctTxt = `Calculado pela fórmula de ${formulaName}. Informe a IG (20–40 sem) para estimar o percentil na curva de Hadlock.`;
+      }
+
+      const ratioTxt = `Relação CC/CA = ${fmt(ccCaRatio, 2)}${(Number.isFinite(ig) && ig >= 32 && ccCaRatio > 1.15) ? ' (elevada — padrão assimétrico)' : ''}.`;
+      document.getElementById('pfeVal').textContent = `${pfe.toLocaleString('pt-BR')} g`;
+      document.getElementById('pfeTag').textContent = tag;
+      document.getElementById('pfeDesc').textContent = `${pctTxt} ${ratioTxt}`;
+      setBoxStatus('pfeRes', st);
+
+      const bioParts = [];
+      if (hasDbp) bioParts.push(`DBP ${fmt(dbpMm, 0)} mm`);
+      bioParts.push(`CC ${fmt(ccMm, 0)} mm`, `CA ${fmt(caMm, 0)} mm`, `CF ${fmt(cfMm, 0)} mm`);
+      document.getElementById('pfeReport').textContent =
+        `Biometria fetal (${bioParts.join(', ')}) com peso fetal estimado (PFE — ${formulaName}) em ${pfe.toLocaleString('pt-BR')} g (± 10–15%)${pctRep}. ${ratioTxt}`;
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+    }
+
+    function resetObsPfe() {
+      ['pfeIg', 'pfeDbp', 'pfeCc', 'pfeCa', 'pfeCf'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      calcObsPfe();
+    }
+
+    /* ==========================================================================
+       1º TRIMESTRE — VIABILIDADE PRECOCE (SRU 2013) & CORIONICIDADE GEMELAR
+       ========================================================================== */
+    function calcObsSru() {
+      const sgEl = document.getElementById('sruSg');
+      if (!sgEl) return;
+      const sg = num('sruSg');
+      const ccn = num('sruCcn');
+      const bcf = document.getElementById('sruBcf')?.value || 'ausente';
+      const vv = document.getElementById('sruVv')?.value || 'presente';
+
+      const hasSg = Number.isFinite(sg) && sg > 0;
+      const hasCcn = Number.isFinite(ccn) && ccn > 0;
+
+      if (!hasSg && !hasCcn && bcf !== 'presente') {
+        document.getElementById('sruObsVal').textContent = '—';
+        document.getElementById('sruObsTag').textContent = 'Diagnóstico: CCN ≥ 7 mm s/ BCF ou SG ≥ 25 mm s/ embrião';
+        document.getElementById('sruObsDesc').textContent = 'Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios SRU (Doubilet et al.).';
+        document.getElementById('sruObsReport').textContent = 'Informe SG médio e/ou CCN para gerar a interpretação segundo os critérios SRU.';
+        setBoxStatus('sruObsRes', null);
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+        return;
+      }
+
+      let val, tag, st, desc, rep;
+      const vvNote = vv === 'aumentada' ? ' Nota: vesícula vitelínica aumentada (> 6 mm) constitui sinal prognóstico desfavorável.' : '';
+
+      if (bcf === 'presente') {
+        val = 'Gestação Tópica Viável';
+        tag = vv === 'aumentada' ? 'BCF presente · Atenção VV > 6 mm' : 'Atividade cardíaca presente';
+        st = vv === 'aumentada' ? 'warn' : 'ok';
+        desc = `Embrião vivo com atividade cardíaca presente.${vvNote}`;
+        rep = `Gestação tópica com embrião vivo (atividade cardíaca presente)${hasCcn ? ', CCN medindo ' + fmt(ccn, 1) + ' mm' : ''}${hasSg ? ' e saco gestacional médio de ' + fmt(sg, 1) + ' mm' : ''}.${vvNote}`;
+      } else if (hasCcn && ccn >= 7) {
+        val = 'Diagnóstico de Gestação Inviável (SRU)';
+        tag = `CCN ${fmt(ccn, 1)} mm (≥ 7 mm) sem BCF`;
+        st = 'danger';
+        desc = 'Critério diagnóstico definitivo SRU de falha gestacional precoce: embrião com CCN ≥ 7 mm sem atividade cardíaca detectável por via transvaginal.';
+        rep = `Embrião medindo ${fmt(ccn, 1)} mm de CCN sem atividade cardíaca detectável (critério SRU diagnóstico de gestação inviável / óbito embrionário precoce).`;
+      } else if (hasSg && sg >= 25 && !hasCcn) {
+        val = 'Diagnóstico de Gestação Inviável (SRU)';
+        tag = `SG ${fmt(sg, 1)} mm (≥ 25 mm) sem embrião`;
+        st = 'danger';
+        desc = 'Critério diagnóstico definitivo SRU de falha gestacional precoce (gestação anembrionada): saco gestacional com diâmetro médio ≥ 25 mm sem embrião.';
+        rep = `Saco gestacional intrauterino com diâmetro médio de ${fmt(sg, 1)} mm sem polo embrionário identificável (critério SRU diagnóstico de gestação inviável / anembrionada).`;
+      } else if ((hasCcn && ccn < 7) || (hasSg && sg >= 16 && sg < 25)) {
+        val = 'Suspeito — NÃO Diagnóstico (SRU)';
+        tag = 'Repetir USTV em 7–14 dias';
+        st = 'warn';
+        desc = `Achado suspeito para falha gestacional, porém ainda não diagnóstico pelos critérios SRU (${hasCcn ? 'CCN < 7 mm sem BCF' : 'SG médio 16–24 mm sem embrião'}). Repetir USTV em 7–14 dias antes de definir inviabilidade.${vvNote}`;
+        rep = `Gestação tópica de viabilidade ainda indeterminada (${hasSg ? 'SG médio ' + fmt(sg, 1) + ' mm' : ''}${hasSg && hasCcn ? ', ' : ''}${hasCcn ? 'CCN ' + fmt(ccn, 1) + ' mm sem BCF' : 'sem embrião caracterizado'}) — não preenche critérios diagnósticos definitivos SRU de inviabilidade; recomenda-se controle evolutivo por USTV em 7–14 dias.${vvNote}`;
+      } else {
+        val = 'Gestação Precoce Indeterminada';
+        tag = 'SG < 16 mm · Controle em 11–14 dias';
+        st = 'ok';
+        desc = `Saco gestacional pequeno (< 16 mm) compatível com gestação muito inicial. Reavaliar em ≥ 14 dias (se sem VV) ou ≥ 11 dias (se com VV) para documentar embrião com BCF.${vvNote}`;
+        rep = `Saco gestacional intrauterino precoce medindo ${fmt(sg, 1)} mm${vv === 'presente' ? ', contendo vesícula vitelínica' : ''}, ainda sem polo embrionário caracterizado (compatível com gestação muito inicial; sugere-se controle evolutivo por USTV em 11–14 dias).${vvNote}`;
+      }
+
+      document.getElementById('sruObsVal').textContent = val;
+      document.getElementById('sruObsTag').textContent = tag;
+      document.getElementById('sruObsDesc').textContent = desc;
+      setBoxStatus('sruObsRes', st);
+      document.getElementById('sruObsReport').textContent = rep;
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+    }
+
+    function resetObsSru() {
+      ['sruSg', 'sruCcn'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      const b = document.getElementById('sruBcf'); if (b) b.value = 'ausente';
+      const v = document.getElementById('sruVv'); if (v) v.value = 'presente';
+      calcObsSru();
+    }
+
+    function calcObsTwins() {
+      const el = document.getElementById('twinsType');
+      if (!el) return;
+      const t = el.value || 'dcda';
+      const obs = (document.getElementById('twinsObs')?.value || '').trim();
+      const map = {
+        dcda: [
+          'Gestação Dicoriônica Diamniótica (DCDA)',
+          'Sinal do Lambda (λ / Twin Peak)',
+          'ok',
+          'Membrana intergemelar espessa (> 2 mm) com projeção triangular de tecido coriônico na base placentária (Sinal do Lambda / Twin Peak). Menor risco vascular (sem anastomoses placentárias); seguimento ultrassonográfico mensal de crescimento.'
+        ],
+        mcda: [
+          'Gestação Monocoriônica Diamniótica (MCDA)',
+          'Sinal do T · USG a cada 2 sem (≥ 16s)',
+          'warn',
+          'Membrana intergemelar fina (< 2 mm) inserindo-se perpendicularmente em ângulo reto na placenta única (Sinal do T). Alto risco de síndrome de transfusão feto-fetal (STFF), TAPS e RCIU seletivo — exige vigilância ultrassonográfica a cada 2 semanas a partir de 16 semanas (MBV, bexigas e Doppler ACM/AU).'
+        ],
+        mcma: [
+          'Gestação Monocoriônica Monoamniótica (MCMA)',
+          'Alto risco · Sem membrana divisória',
+          'danger',
+          'Ausência de membrana amniótica dividindo os fetos em cavidade amniótica única com placenta única (confirmar em 1º trimestre e pesquisar vesícula vitelínica única). Alto risco de entrelaçamento de cordões — seguimento em centro de medicina fetal.'
+        ]
+      };
+      const [val, tag, st, desc] = map[t] || map.dcda;
+      document.getElementById('twinsVal').textContent = val;
+      document.getElementById('twinsTag').textContent = tag;
+      document.getElementById('twinsDesc').textContent = desc;
+      setBoxStatus('twinsRes', st);
+      const obsTxt = obs ? ` (${obs})` : '';
+      document.getElementById('twinsReport').textContent =
+        `Gestação gemelar${obsTxt} compatível com ${val.toLowerCase()}: ${desc}`;
+      if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+    }
+
+    function resetObsTwins() {
+      const t = document.getElementById('twinsType'); if (t) t.value = 'dcda';
+      const o = document.getElementById('twinsObs'); if (o) o.value = '';
+      calcObsTwins();
+    }
 

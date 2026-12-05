@@ -2187,6 +2187,7 @@ window.RadRefVisuals = (function() {
     if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
     if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+    if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
     renderVisualFallbacks();
   }
 
@@ -2243,6 +2244,7 @@ window.RadRefVisuals = (function() {
       case 'sec-obstetricia':
         _renderBaseScorePreviews();
         renderRealisticPacsPreviews();
+        if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
         break;
       default:
         renderFullPipeline();

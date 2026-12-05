@@ -5285,16 +5285,290 @@
         <section id="sec-obstetricia" class="section-block" data-section-name="Obstetrícia">
           <div class="section-header">
             <h2>Obstetrícia</h2>
-            <p>Idade gestacional e DPP (DUM/CCN), líquido amniótico (ILA/MBV), Doppler obstétrico completo e tabela cronológica</p>
+            <p>Tabela cronológica, Colo Uterino &amp; Placenta, Doppler Obstétrico 4 vasos, IG/DPP (DUM/CCN), Líquido Amniótico, PFE Hadlock e 1º Trimestre (SRU &amp; Gemelaridade)</p>
           </div>
 
           <div class="cards-grid">
-            <!-- Idade Gestacional & DPP -->
-            <article class="card searchable-card" data-keywords="obstetricia idade gestacional ig dpp dum ccn comprimento cabeca nadega robinson fleming primeiro trimestre">
+            <!-- Tabela de Referência Rápida — Obstetrícia (Fixada no topo, sem duplicar calculadoras) -->
+            <article class="card span-2 searchable-card" data-keywords="obstetricia referencia semanas cronologia sg vv saco gestacional vesicula vitelinica translucencia nucal osso nasal morfologico ventriculo lateral cisterna magna prega nucal pelve renal utd antenatal placenta acreta rciu delphi pbf">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Tabela de Referência Rápida — Obstetrícia (Marcos &amp; Cortes por IG)</h3>
+                  <div class="card-sub">Cortes anatômicos do 1º ao 3º trimestre não duplicados nas calculadoras — ISUOG / FMF / SRU / FEBRASGO</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ISUOG / FMF / SRU</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:16%;">Quando Avaliar (IG)</th>
+                      <th style="width:23%;">Estrutura / Critério</th>
+                      <th style="width:24%;">Valor Normal / Corte</th>
+                      <th>Interpretação &amp; Consequência Clínica</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td class="val-mono">4s3d – 6s3d</td>
+                      <td><strong>Marcos Iniciais (USTV)</strong></td>
+                      <td class="val-mono">SG: ~4,5–5s | VV: ~5,5s (≤ 6 mm)<br>Embrião + BCF: ~6s</td>
+                      <td>Vesícula vitelínica &gt; 6–7 mm ou calcificada associa-se a maior risco de perda gestacional.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">11s0d – 13s6d<br>(CCN 45–84 mm)</td>
+                      <td><strong>Morfológico 1º Trimestre (TN &amp; Osso Nasal)</strong></td>
+                      <td class="val-mono">TN &lt; p95 (~2,5–3,0 mm)<br>Osso nasal: presente<br>DV: onda A positiva</td>
+                      <td>TN ≥ p95 (ou ≥ 3,5 mm), osso nasal ausente ou onda A reversa no DV elevam risco de cromossomopatias e cardiopatias congênitas.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">20s0d – 24s0d<br>(Morfológico 2º T)</td>
+                      <td><strong>SNC Fetal (Ventrículos, Cisterna &amp; Prega Nucal)</strong></td>
+                      <td class="val-mono">Átrio ventricular: &lt; 10 mm<br>Cisterna magna: 2 – 10 mm<br>Prega nucal (15–21s): &lt; 6 mm</td>
+                      <td>Átrio 10–12 mm = ventriculomegalia leve; 13–15 mm = moderada; &gt; 15 mm = grave (pesquisar TORCH, cariótipo e RM fetal). Prega nucal ≥ 6 mm é marcador de aneuploidia.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">16s – 27s e<br>≥ 28s (3º trim.)</td>
+                      <td><strong>Pelve Renal Fetal (UTD Antenatal)</strong></td>
+                      <td class="val-mono">16–27s: &lt; 4 mm (UTD A1: 4–6,9)<br>≥ 28s: &lt; 7 mm (UTD A1: 7–9,9)</td>
+                      <td>Medir diâmetro AP intrarrenal no corte axial. ≥ 7 mm no 2ºT ou ≥ 10 mm no 3ºT (ou cálices periféricos/alteração cortical) = <strong>UTD A2–3</strong> (maior risco pós-natal).</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">20s – 36s<br>(Cesárea prévia)</td>
+                      <td><strong>Espectro da Placenta Acreta (PAS)</strong></td>
+                      <td class="val-mono">Perda zona retroplacentária<br>Lacunas vasculares ("queijo suíço")<br>Hipervascularização vesicouterina</td>
+                      <td>Pesquisar obrigatoriamente em toda placenta prévia ou baixa anterior sobre cicatriz de cesárea; complementar com RM placentária em casos duvidosos.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 24s – 36s<br>(Consenso Delphi)</td>
+                      <td><strong>Critérios de RCIU (Precoce vs. Tardio)</strong></td>
+                      <td class="val-mono">PFE ou CA &lt; p3 (isolado)<br>ou &lt; p10 + Doppler alterado</td>
+                      <td><strong>RCIU precoce (&lt; 32s):</strong> &lt; p3 ou AU diástole zero, ou &lt; p10 + IP AU/AUt &gt; p95. <strong>Tardio (≥ 32s):</strong> &lt; p3, ou ≥ 2 de: &lt; p10, queda &gt; 2 quartis, RCP &lt; p5 / AU &gt; p95.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td class="val-mono">≥ 28s – 32s<br>(3º trimestre)</td>
+                      <td><strong>Perfil Biofísico Fetal (PBF — Manning)</strong></td>
+                      <td class="val-mono">8–10/10: Normal<br>6/10: Equívoco (repetir)<br>≤ 4/10: Alterado</td>
+                      <td>5 parâmetros (2 pts cada): tônus, movimentos corporais, movimentos respiratórios, MBV ≥ 2 cm e CTG reativa. Escore ≤ 4/10 sugere acidemia fetal aguda.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- 1. NOVO: Colo Uterino (USTV) & Inserção Placentária -->
+            <article class="card searchable-card" data-keywords="colo uterino comprimento cervical ustv transvaginal colo curto prematuridade afunilamento placenta previa insercao baixa acretismo pas orificio interno">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Colo Uterino (USTV) &amp; Placenta — Comprimento e Inserção</h3>
+                  <div class="card-sub">Rastreamento de parto prematuro (18–24s) e distância da borda placentária ao orifício interno (OI)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ISUOG / FMF</span>
+                  <button class="btn-clear" onclick="resetObsCervix()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cervixLen">Comprimento do Colo (USTV) <span class="unit-hint">mm</span></label>
+                  <input id="cervixLen" class="input" type="number" step="any" min="0" max="70" placeholder="ex: 34" oninput="calcObsCervix()" />
+                </div>
+                <div class="field">
+                  <label for="cervixFunnel">Afunilamento (Funnelling)</label>
+                  <select id="cervixFunnel" class="select" onchange="calcObsCervix()">
+                    <option value="none" selected>Ausente (T — colo fechado)</option>
+                    <option value="Y">Em Y (inicial)</option>
+                    <option value="V">Em V (moderado)</option>
+                    <option value="U">Em U (acentuado / maior risco)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="placDist">Distância Placenta → OI <span class="unit-hint">mm (0 = recobre)</span></label>
+                  <input id="placDist" class="input" type="number" step="any" min="0" max="100" placeholder="ex: 25" oninput="calcObsCervix()" />
+                </div>
+                <div class="field">
+                  <label for="placPrevCsec">Cesárea Anterior (Risco PAS)</label>
+                  <select id="placPrevCsec" class="select" onchange="calcObsCervix()">
+                    <option value="no" selected>Não / Não informado</option>
+                    <option value="yes">Sim (avaliar sinais de acretismo)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="cervixPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">USTV Sagital — Canal Endocervical, OI &amp; Borda Placentária</div>
+                  <div class="usg-chips" id="cervixPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="cervixRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="cervixVal">—</span>
+                  <span class="metric-pill" id="cervixTag">Colo &gt; 25 mm | Placenta ≥ 20 mm OI</span>
+                </div>
+                <div class="result-desc" id="cervixDesc">Informe o comprimento cervical (mm) e/ou a distância da borda placentária ao orifício interno do colo (0 mm = placenta prévia).</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('cervixReport')">Copiar para Laudo</button>
+                </div>
+                <div id="cervixReport" class="report-text">Informe o comprimento do colo e/ou a distância placentária ao orifício interno.</div>
+              </div>
+            </article>
+
+            <!-- 2. Doppler Obstétrico Completo -->
+            <article class="card span-2 searchable-card" data-keywords="doppler obstetrico indice pulsatilidade ip relacao cerebro placentaria rcp cpr acm pvs mom anemia fetal umbilical diastole zero reversa uterina incisura ducto venoso onda a centralizacao">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Doppler Obstétrico Completo — AU, ACM, RCP, Uterinas &amp; Ducto Venoso</h3>
+                  <div class="card-sub">Avaliação integrada de suficiência placentária, centralização fetal, anemia (PVS ACM MoM) e risco de pré-eclâmpsia</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ISUOG / FMF / Mari</span>
+                  <button class="btn-clear" onclick="resetObsDoppler()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="obsIgWeeks">Idade Gestacional <span class="unit-hint">sem (18–40 p/ MoM)</span></label>
+                  <input id="obsIgWeeks" class="input" type="number" step="0.5" min="11" max="42" placeholder="ex: 32" oninput="calcObsDoppler()" />
+                </div>
+                <div class="field">
+                  <label for="obsAuDiast">Artéria Umbilical — Diástole</label>
+                  <select id="obsAuDiast" class="select" onchange="setObsDopplerFocus('au');calcObsDoppler()">
+                    <option value="normal" selected>Positiva normal</option>
+                    <option value="elevado">Positiva com resistência aumentada (IP &gt; p95)</option>
+                    <option value="zero">Diástole zero (ausente)</option>
+                    <option value="reversa">Diástole reversa</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="obsIpAu">IP Artéria Umbilical <span class="unit-hint">opcional</span></label>
+                  <input id="obsIpAu" class="input" type="number" step="any" min="0" placeholder="ex: 1.05" oninput="setObsDopplerFocus('au');calcObsDoppler()" />
+                </div>
+              </div>
+
+              <div class="sub-split">
+                <div class="sub-panel">
+                  <h4>Artéria Cerebral Média (ACM) &amp; RCP</h4>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="obsIpAcm">IP da ACM</label>
+                      <input id="obsIpAcm" class="input" type="number" step="any" min="0" placeholder="ex: 1.65" oninput="setObsDopplerFocus('acm');calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsPvsAcm">PVS da ACM <span class="unit-hint">cm/s</span></label>
+                      <input id="obsPvsAcm" class="input" type="number" step="any" min="0" placeholder="ex: 58" oninput="setObsDopplerFocus('acm');calcObsDoppler()" />
+                    </div>
+                  </div>
+                  <div id="obsRcpRes" class="result-box" style="padding:8px 10px;">
+                    <div class="result-metrics">
+                      <span class="metric-main" id="obsRcpVal" style="font-size:15.5px;">RCP: — | PVS MoM: —</span>
+                      <span class="metric-pill" id="obsRcpTag">RCP &gt; 1,0 | PVS ≤ 1,5 MoM</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-panel">
+                  <h4>Artérias Uterinas &amp; Ducto Venoso</h4>
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="obsUtD">IP AUt Dir.</label>
+                      <input id="obsUtD" class="input" type="number" step="any" min="0" placeholder="ex: 0.95" oninput="setObsDopplerFocus('aut');calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsUtE">IP AUt Esq.</label>
+                      <input id="obsUtE" class="input" type="number" step="any" min="0" placeholder="ex: 1.10" oninput="setObsDopplerFocus('aut');calcObsDoppler()" />
+                    </div>
+                    <div class="field">
+                      <label for="obsUtNotch">Incisura AUt</label>
+                      <select id="obsUtNotch" class="select" onchange="setObsDopplerFocus('aut');calcObsDoppler()">
+                        <option value="ausente" selected>Ausente</option>
+                        <option value="unilateral">Unilateral</option>
+                        <option value="bilateral">Bilateral</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="obsDvOnda">Ducto Venoso — Onda A</label>
+                      <select id="obsDvOnda" class="select" onchange="setObsDopplerFocus('dv');calcObsDoppler()">
+                        <option value="positiva" selected>Positiva (normal)</option>
+                        <option value="ausente">Ausente</option>
+                        <option value="reversa">Reversa</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="obsDvIp">IP Ducto Venoso <span class="unit-hint">opc.</span></label>
+                      <input id="obsDvIp" class="input" type="number" step="any" min="0" placeholder="ex: 0.65" oninput="setObsDopplerFocus('dv');calcObsDoppler()" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-panel" style="padding:10px 12px;">
+                <h4>Cálculo Auxiliar de Índice de Pulsatilidade — IP = (VPS − VDF) / Vmédia</h4>
+                <div class="form-grid-4">
+                  <div class="field">
+                    <label for="obsVps">VPS <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVps" class="input" type="number" step="any" min="0" placeholder="52" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field">
+                    <label for="obsVdf">VDF <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVdf" class="input" type="number" step="any" min="0" placeholder="18" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field">
+                    <label for="obsVm">Vmédia <span class="unit-hint">cm/s</span></label>
+                    <input id="obsVm" class="input" type="number" step="any" min="0" placeholder="32" oninput="calcObsDoppler()" />
+                  </div>
+                  <div class="field" style="justify-content:flex-end;">
+                    <div id="obsIpRes" class="result-box" style="padding:7px 10px;">
+                      <span class="metric-main" id="obsIpVal" style="font-size:15px;">IP: —</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="obsDopplerPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Monitor Espectral PACS — AU, ACM, Uterinas &amp; Ducto Venoso</div>
+                  <div class="usg-chips" id="obsDopplerPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="obsConseqRes" class="result-box status-ok">
+                <div class="result-metrics">
+                  <span class="metric-main" id="obsConseqVal" style="font-size:16.5px;">Doppler sem alterações críticas selecionadas</span>
+                  <span class="metric-pill" id="obsConseqTag">Vigilância de rotina</span>
+                </div>
+                <div class="result-desc" id="obsConseqDesc">Preencha os parâmetros acima para receber automaticamente a interpretação hemodinâmica e a consequência clínica prática.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('obsReport')">Copiar para Laudo</button>
+                </div>
+                <div id="obsReport" class="report-text">Informe os parâmetros do Doppler obstétrico para gerar o laudo.</div>
+              </div>
+            </article>
+
+            <!-- 3. Idade Gestacional & DPP — DUM / CCN + TN (Placa Real 12s) -->
+            <article class="card searchable-card" data-keywords="obstetricia idade gestacional ig dpp dum ccn comprimento cabeca nadega robinson fleming primeiro trimestre translucencia nucal tn">
               <div class="card-head">
                 <div class="card-title-group">
                   <h3>Idade Gestacional (IG) &amp; DPP — DUM / CCN</h3>
-                  <div class="card-sub">Cálculo pela DUM ou pelo CCN (Robinson &amp; Fleming — 1º trimestre, 2 a 84 mm)</div>
+                  <div class="card-sub">Cálculo pela DUM ou pelo CCN (Robinson &amp; Fleming — 1º trimestre, 2 a 84 mm) + referência de TN</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ISUOG / Robinson</span>
@@ -5302,7 +5576,7 @@
                 </div>
               </div>
 
-              <div class="form-grid-3">
+              <div class="form-grid-2">
                 <div class="field">
                   <label for="igDum">DUM (Data Última Menstruação)</label>
                   <input id="igDum" class="input" type="date" onchange="calcObsIg()" />
@@ -5312,8 +5586,20 @@
                   <input id="igRefDate" class="input" type="date" onchange="calcObsIg()" />
                 </div>
                 <div class="field">
-                  <label for="igCcn">Ou CCN (1º trim.) <span class="unit-hint">mm (2–84)</span></label>
-                  <input id="igCcn" class="input" type="number" step="any" min="2" max="84" placeholder="ex: 45" oninput="calcObsIg()" />
+                  <label for="igCcn">CCN (1º trim.) <span class="unit-hint">mm (2–84)</span></label>
+                  <input id="igCcn" class="input" type="number" step="any" min="2" max="84" placeholder="ex: 58" oninput="calcObsIg()" />
+                </div>
+                <div class="field">
+                  <label for="igTn">Translucência Nucal (TN) <span class="unit-hint">mm (opc.)</span></label>
+                  <input id="igTn" class="input" type="number" step="any" min="0" max="15" placeholder="ex: 1.6" oninput="calcObsIg()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="igPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">USG Sagital 1º Trimestre — Plano FMF (CCN &amp; TN)</div>
+                  <div class="usg-chips" id="igPreviewChips"></div>
                 </div>
               </div>
 
@@ -5334,7 +5620,7 @@
               </div>
             </article>
 
-            <!-- Líquido Amniótico (ILA & MBV) -->
+            <!-- 4. Líquido Amniótico (ILA & MBV) -->
             <article class="card searchable-card" data-keywords="liquido amniotico ila indice liquido amniotico mbv maior bolsao vertical oligoamnio polidramnio obstetricia">
               <div class="card-head">
                 <div class="card-title-group">
@@ -5371,6 +5657,14 @@
                 <input id="ilaMbv" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcObsIla()" />
               </div>
 
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="ilaPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Mapeamento 4 Quadrantes (ILA) &amp; Bolsão Vertical (MBV)</div>
+                  <div class="usg-chips" id="ilaPreviewChips"></div>
+                </div>
+              </div>
+
               <div id="ilaRes" class="result-box">
                 <div class="result-metrics">
                   <span class="metric-main" id="ilaVal">—</span>
@@ -5388,234 +5682,185 @@
               </div>
             </article>
 
-            <!-- Doppler Obstétrico Completo -->
-            <article class="card span-2 searchable-card" data-keywords="doppler obstetrico indice pulsatilidade ip relacao cerebro placentaria rcp cpr acm pvs mom anemia fetal umbilical diastole zero reversa uterina incisura ducto venoso onda a centralizacao">
+            <!-- 5. NOVO: Peso Fetal Estimado (PFE — Hadlock) & Percentil -->
+            <article class="card searchable-card" data-keywords="pfe peso fetal estimado hadlock biometria dbp cc ca cf femur percentil rciu pig gig crescimento fetal">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Doppler Obstétrico Completo — AU, ACM, RCP, Uterinas &amp; Ducto Venoso</h3>
-                  <div class="card-sub">Avaliação integrada de suficiência placentária, centralização fetal, anemia (PVS ACM MoM) e risco de pré-eclâmpsia</div>
+                  <h3>Peso Fetal Estimado (PFE — Hadlock) &amp; Percentil</h3>
+                  <div class="card-sub">Fórmula de Hadlock IV (DBP, CC, CA, CF) ou Hadlock III (CC, CA, CF) + estimativa de percentil por IG</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ISUOG / FMF / Mari</span>
-                  <button class="btn-clear" onclick="resetObsDoppler()">Limpar</button>
+                  <span class="ref-badge">Hadlock 1985 / 1991</span>
+                  <button class="btn-clear" onclick="resetObsPfe()">Limpar</button>
                 </div>
               </div>
 
               <div class="form-grid-3">
                 <div class="field">
-                  <label for="obsIgWeeks">Idade Gestacional <span class="unit-hint">sem (18–40 p/ MoM)</span></label>
-                  <input id="obsIgWeeks" class="input" type="number" step="0.5" min="11" max="42" placeholder="ex: 32" oninput="calcObsDoppler()" />
+                  <label for="pfeIg">IG <span class="unit-hint">sem (20–40 p/ %il)</span></label>
+                  <input id="pfeIg" class="input" type="number" step="0.5" min="18" max="42" placeholder="ex: 32" oninput="calcObsPfe()" />
                 </div>
                 <div class="field">
-                  <label for="obsAuDiast">Artéria Umbilical — Diástole</label>
-                  <select id="obsAuDiast" class="select" onchange="calcObsDoppler()">
-                    <option value="normal" selected>Positiva normal</option>
-                    <option value="elevado">Positiva com resistência aumentada (IP &gt; p95)</option>
-                    <option value="zero">Diástole zero (ausente)</option>
-                    <option value="reversa">Diástole reversa</option>
-                  </select>
+                  <label for="pfeDbp">DBP <span class="unit-hint">mm (opc.)</span></label>
+                  <input id="pfeDbp" class="input" type="number" step="any" min="20" max="115" placeholder="ex: 81" oninput="calcObsPfe()" />
                 </div>
                 <div class="field">
-                  <label for="obsIpAu">IP Artéria Umbilical <span class="unit-hint">opcional</span></label>
-                  <input id="obsIpAu" class="input" type="number" step="any" min="0" placeholder="ex: 1.05" oninput="calcObsDoppler()" />
+                  <label for="pfeCc">CC <span class="unit-hint">mm</span></label>
+                  <input id="pfeCc" class="input" type="number" step="any" min="80" max="400" placeholder="ex: 295" oninput="calcObsPfe()" />
+                </div>
+                <div class="field">
+                  <label for="pfeCa">CA <span class="unit-hint">mm</span></label>
+                  <input id="pfeCa" class="input" type="number" step="any" min="80" max="420" placeholder="ex: 280" oninput="calcObsPfe()" />
+                </div>
+                <div class="field">
+                  <label for="pfeCf">CF (Fêmur) <span class="unit-hint">mm</span></label>
+                  <input id="pfeCf" class="input" type="number" step="any" min="15" max="90" placeholder="ex: 62" oninput="calcObsPfe()" />
                 </div>
               </div>
 
-              <div class="sub-split">
-                <div class="sub-panel">
-                  <h4>Artéria Cerebral Média (ACM) &amp; RCP</h4>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="obsIpAcm">IP da ACM</label>
-                      <input id="obsIpAcm" class="input" type="number" step="any" min="0" placeholder="ex: 1.65" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsPvsAcm">PVS da ACM <span class="unit-hint">cm/s</span></label>
-                      <input id="obsPvsAcm" class="input" type="number" step="any" min="0" placeholder="ex: 58" oninput="calcObsDoppler()" />
-                    </div>
-                  </div>
-                  <div id="obsRcpRes" class="result-box" style="padding:8px 10px;">
-                    <div class="result-metrics">
-                      <span class="metric-main" id="obsRcpVal" style="font-size:15.5px;">RCP: — | PVS MoM: —</span>
-                      <span class="metric-pill" id="obsRcpTag">RCP &gt; 1,0 | PVS ≤ 1,5 MoM</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sub-panel">
-                  <h4>Artérias Uterinas &amp; Ducto Venoso</h4>
-                  <div class="form-grid-3">
-                    <div class="field">
-                      <label for="obsUtD">IP AUt Dir.</label>
-                      <input id="obsUtD" class="input" type="number" step="any" min="0" placeholder="ex: 0.95" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsUtE">IP AUt Esq.</label>
-                      <input id="obsUtE" class="input" type="number" step="any" min="0" placeholder="ex: 1.10" oninput="calcObsDoppler()" />
-                    </div>
-                    <div class="field">
-                      <label for="obsUtNotch">Incisura AUt</label>
-                      <select id="obsUtNotch" class="select" onchange="calcObsDoppler()">
-                        <option value="ausente" selected>Ausente</option>
-                        <option value="unilateral">Unilateral</option>
-                        <option value="bilateral">Bilateral</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-grid-2">
-                    <div class="field">
-                      <label for="obsDvOnda">Ducto Venoso — Onda A</label>
-                      <select id="obsDvOnda" class="select" onchange="calcObsDoppler()">
-                        <option value="positiva" selected>Positiva (normal)</option>
-                        <option value="ausente">Ausente</option>
-                        <option value="reversa">Reversa</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="obsDvIp">IP Ducto Venoso <span class="unit-hint">opc.</span></label>
-                      <input id="obsDvIp" class="input" type="number" step="any" min="0" placeholder="ex: 0.65" oninput="calcObsDoppler()" />
-                    </div>
-                  </div>
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="pfePreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Biometria Transtalâmica &amp; Curva de Crescimento (Hadlock)</div>
+                  <div class="usg-chips" id="pfePreviewChips"></div>
                 </div>
               </div>
 
-              <div class="sub-panel" style="padding:10px 12px;">
-                <h4>Cálculo Auxiliar de Índice de Pulsatilidade — IP = (VPS − VDF) / Vmédia</h4>
-                <div class="form-grid-4">
-                  <div class="field">
-                    <label for="obsVps">VPS <span class="unit-hint">cm/s</span></label>
-                    <input id="obsVps" class="input" type="number" step="any" min="0" placeholder="52" oninput="calcObsDoppler()" />
-                  </div>
-                  <div class="field">
-                    <label for="obsVdf">VDF <span class="unit-hint">cm/s</span></label>
-                    <input id="obsVdf" class="input" type="number" step="any" min="0" placeholder="18" oninput="calcObsDoppler()" />
-                  </div>
-                  <div class="field">
-                    <label for="obsVm">Vmédia <span class="unit-hint">cm/s</span></label>
-                    <input id="obsVm" class="input" type="number" step="any" min="0" placeholder="32" oninput="calcObsDoppler()" />
-                  </div>
-                  <div class="field" style="justify-content:flex-end;">
-                    <div id="obsIpRes" class="result-box" style="padding:7px 10px;">
-                      <span class="metric-main" id="obsIpVal" style="font-size:15px;">IP: —</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="obsConseqRes" class="result-box status-ok">
+              <div id="pfeRes" class="result-box">
                 <div class="result-metrics">
-                  <span class="metric-main" id="obsConseqVal" style="font-size:16.5px;">Doppler sem alterações críticas selecionadas</span>
-                  <span class="metric-pill" id="obsConseqTag">Vigilância de rotina</span>
+                  <span class="metric-main" id="pfeVal">—</span>
+                  <span class="metric-pill" id="pfeTag">AIG: p10–p90 | PIG/RCIU: &lt; p10</span>
                 </div>
-                <div class="result-desc" id="obsConseqDesc">Preencha os parâmetros acima para receber automaticamente a interpretação hemodinâmica e a consequência clínica prática.</div>
+                <div class="result-desc" id="pfeDesc">Informe CC, CA e CF (em mm) — e DBP opcionalmente — para calcular o Peso Fetal Estimado por Hadlock e o percentil aproximado pela IG.</div>
               </div>
 
               <div class="report-box">
                 <div class="report-head">
                   <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('obsReport')">Copiar para Laudo</button>
+                  <button class="btn-copy" onclick="copyReport('pfeReport')">Copiar para Laudo</button>
                 </div>
-                <div id="obsReport" class="report-text">Informe os parâmetros do Doppler obstétrico para gerar o laudo.</div>
+                <div id="pfeReport" class="report-text">Informe as medidas biométricas fetais (CC, CA e CF em mm) para calcular o PFE.</div>
               </div>
             </article>
 
-            <!-- Tabela de Referência Rápida — Obstetrícia (Cronológica por IG) -->
-            <article class="card span-2 searchable-card" data-keywords="obstetricia referencia semanas cronologia sru inviavel abortamento ccn saco gestacional vesicula vitelinica translucencia nucal osso nasal morfologico ventriculo lateral cisterna magna prega nucal colo uterino placenta previa acretismo arterias uterinas rciu pfe hadlock ila mbv doppler pbf">
+            <!-- 6. NOVO: Primeiro Trimestre — Viabilidade (SRU) & Corionicidade Gemelar -->
+            <article class="card span-2 searchable-card" id="obsCardFirstTrim" data-keywords="primeiro trimestre sru viabilidade gestacao inviavel abortamento saco gestacional sg ccn bcf vesicula vitelinica gemelar corionicidade dicorionica monocorionica lambda twin peak sinal t stff">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Tabela de Referência Rápida — Obstetrícia (Critérios &amp; Semanas de Avaliação)</h3>
-                  <div class="card-sub">Marcos cronológicos do 1º ao 3º trimestre, cortes de normalidade e impacto clínico — SRU / ISUOG / FMF / FEBRASGO</div>
+                  <h3>Primeiro Trimestre — Viabilidade (SRU) &amp; Corionicidade Gemelar</h3>
+                  <div class="card-sub">Critérios SRU para falha gestacional precoce e classificação gemelar (Sinal do Lambda vs. Sinal do T)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">SRU / ISUOG / FMF</span>
+                  <span class="ref-badge">SRU / ISUOG</span>
                 </div>
               </div>
 
-              <div class="table-wrap">
-                <table class="ref-table">
-                  <thead>
-                    <tr>
-                      <th style="width:15%;">Quando Avaliar (IG)</th>
-                      <th style="width:22%;">Critério / Estrutura</th>
-                      <th style="width:24%;">Valor Normal / Corte</th>
-                      <th>Interpretação &amp; Consequência Clínica</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="searchable-row">
-                      <td class="val-mono">4s3d – 6s3d</td>
-                      <td><strong>Saco Gestacional (SG), VV &amp; Embrião</strong></td>
-                      <td class="val-mono">SG: ~4,5–5s<br>VV: ~5,5s (≤ 6 mm)<br>Embrião/BCF: ~6s</td>
-                      <td>Marcos iniciais por USTV. Vesícula vitelínica &gt; 6–7 mm ou calcificada associa-se a maior risco de perda gestacional.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">&lt; 12 semanas<br>(1º trimestre)</td>
-                      <td><strong>Gestação Inviável (Critérios SRU)</strong></td>
-                      <td class="val-mono">CCN ≥ 7 mm sem BCF<br>SG médio ≥ 25 mm sem embrião</td>
-                      <td>Diagnóstico definitivo de falha gestacional precoce. Também diagnóstico: ausência de embrião com BCF ≥ 14 dias após USG com SG sem VV, ou ≥ 11 dias após SG com VV.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">11s0d – 13s6d<br>(CCN 45–84 mm)</td>
-                      <td><strong>Translucência Nucal (TN), Osso Nasal &amp; DV</strong></td>
-                      <td class="val-mono">TN &lt; p95 (~2,5–3,0 mm)<br>Osso nasal: presente<br>DV: onda A positiva</td>
-                      <td>TN aumentada (≥ p95 ou ≥ 3,5 mm), osso nasal ausente ou onda A reversa no DV elevam risco de cromossomopatias, cardiopatias congênitas e síndromes genéticas.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">11s0d – 13s6d<br>e 20s – 24s</td>
-                      <td><strong>Artérias Uterinas (Rastreamento PE)</strong></td>
-                      <td class="val-mono">2º trim.: IP médio &lt; p95 (~1,45–1,50)<br>Sem incisura bilateral após 24–26s</td>
-                      <td>No 1º trim. integra o algoritmo FMF de pré-eclâmpsia (indicação de AAS antes de 16s). No 2º trim., IP médio elevado ou incisura bilateral sinaliza maior risco de PE e RCIU.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">18s0d – 24s0d</td>
-                      <td><strong>Colo Uterino (USTV)</strong></td>
-                      <td class="val-mono">Normal: &gt; 25 mm<br>Colo curto: ≤ 25 mm</td>
-                      <td>Medido por via transvaginal com bexiga vazia (menor de 3 medidas). Colo ≤ 25 mm antes de 24s aumenta risco de parto prematuro espontâneo.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">20s0d – 24s0d<br>(Morfológico 2º T)</td>
-                      <td><strong>SNC Fetal (Ventrículos, Cisterna &amp; Prega Nucal)</strong></td>
-                      <td class="val-mono">Átrio ventricular: &lt; 10 mm<br>Cisterna magna: 2 – 10 mm<br>Prega nucal (15–21s): &lt; 6 mm</td>
-                      <td>Ventrículo 10–12 mm = ventriculomegalia leve; &gt; 15 mm = grave (pesquisar TORCH, malformações e RM fetal). Prega nucal ≥ 6 mm é marcador de aneuploidia.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">20s – 24s e<br>3º trim. (≥ 28s)</td>
-                      <td><strong>Pelve Renal Fetal (Dilatação UTD)</strong></td>
-                      <td class="val-mono">2º trim. (16–27s): &lt; 4 mm<br>3º trim. (≥ 28s): &lt; 7 mm</td>
-                      <td>Diâmetro anteroposterior intrarrenal no plano axial. Valores acima do corte exigem controle evolutivo no 3º trimestre e USG renal pós-natal.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">20s – 24s<br>(Reavaliar ~32s)</td>
-                      <td><strong>Placenta Prévia, Inserção Baixa &amp; Acretismo</strong></td>
-                      <td class="val-mono">Normal: ≥ 20 mm do OI<br>Baixa: &lt; 20 mm<br>Prévia: recobre o OI</td>
-                      <td>Grande parte das placentas baixas no 2º trim. migra até 32s. Se prévia com cesárea anterior, pesquisar espectro da placenta acreta (lacunas, perda da zona hipoecoica retroplacentária).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">≥ 24s – 28s<br>(Seg. 28–36s)</td>
-                      <td><strong>Crescimento Fetal &amp; RCIU (Delphi / ISUOG)</strong></td>
-                      <td class="val-mono">Normal: p10 – p90<br>PIG/RCIU: PFE ou CA &lt; p10<br>RCIU grave: &lt; p3</td>
-                      <td>PFE/CA &lt; p3 define RCIU isoladamente. Entre p3 e p10, associar Doppler (AU/ACM/RCP/AUt) para diferenciar PIG constitucional de restrição verdadeira.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">≥ 20s – 24s<br>(2º e 3º trim.)</td>
-                      <td><strong>Líquido Amniótico (ILA &amp; MBV)</strong></td>
-                      <td class="val-mono">ILA: 5,0 – 24,0 cm<br>MBV: 2,0 – 8,0 cm</td>
-                      <td>Oligoâmnio (&lt; 5 cm ou MBV &lt; 2 cm): pesquisar RPMO, insuficiência placentária ou anomalia renal. Polidrâmnio (&gt; 24 cm ou MBV &gt; 8 cm): pesquisar DMG, atresias GI/SNC ou hidropsia.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">≥ 24s – 28s<br>(Alto risco / 3º T)</td>
-                      <td><strong>Doppler Fetal (AU, ACM, RCP &amp; DV)</strong></td>
-                      <td class="val-mono">RCP &gt; 1,0 (ou &gt; p5)<br>PVS ACM ≤ 1,5 MoM<br>DV: onda A positiva</td>
-                      <td>Progressão na insuficiência placentária: IP AU↑ → queda IP ACM/RCP (centralização) → diástole zero/reversa AU → onda A ausente/reversa DV (risco iminente de acidemia).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td class="val-mono">≥ 28s – 32s<br>(3º trimestre)</td>
-                      <td><strong>Perfil Biofísico Fetal (PBF)</strong></td>
-                      <td class="val-mono">8–10/10: Normal<br>6/10: Equívoco<br>≤ 4/10: Alterado</td>
-                      <td>Avalia tônus, movimentos corporais, movimentos respiratórios, líquido amniótico (MBV ≥ 2 cm) e CTG. Escore ≤ 4/10 indica alto risco de hipoxemia/acidemia aguda.</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="obs-sru" onclick="switchJointSubtab('obsCardFirstTrim','obs-sru',this)">Viabilidade Precoce (SRU)</button>
+                <button type="button" class="joint-subtab" data-panel="obs-twins" onclick="switchJointSubtab('obsCardFirstTrim','obs-twins',this)">Corionicidade Gemelar (λ vs. T)</button>
+              </div>
+
+              <!-- Sub-aba 6.1: Viabilidade Precoce (SRU 2013) -->
+              <div class="joint-panel active" data-panel-id="obs-sru">
+                <div class="joint-panel-head">
+                  <h4>Critérios SRU — Diagnóstico vs. Suspeita de Falha Gestacional Precoce</h4>
+                  <button type="button" class="btn-clear" onclick="resetObsSru()">Limpar</button>
+                </div>
+                <div class="form-grid-4">
+                  <div class="field">
+                    <label for="sruSg">SG Médio (MSD) <span class="unit-hint">mm</span></label>
+                    <input id="sruSg" class="input" type="number" step="any" min="0" max="60" placeholder="ex: 22" oninput="calcObsSru()" />
+                  </div>
+                  <div class="field">
+                    <label for="sruCcn">CCN Embrião <span class="unit-hint">mm (0 = ausente)</span></label>
+                    <input id="sruCcn" class="input" type="number" step="any" min="0" max="40" placeholder="ex: 6" oninput="calcObsSru()" />
+                  </div>
+                  <div class="field">
+                    <label for="sruBcf">Atividade Cardíaca (BCF)</label>
+                    <select id="sruBcf" class="select" onchange="calcObsSru()">
+                      <option value="ausente" selected>Ausente</option>
+                      <option value="presente">Presente (viável)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="sruVv">Vesícula Vitelínica</label>
+                    <select id="sruVv" class="select" onchange="calcObsSru()">
+                      <option value="presente" selected>Presente (≤ 6 mm)</option>
+                      <option value="aumentada">Aumentada (&gt; 6 mm)</option>
+                      <option value="ausente">Ausente</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="obsSruSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">USTV 1º Trimestre — Saco Gestacional, VV &amp; Polo Embrionário</div>
+                    <div class="usg-chips" id="obsSruChips"></div>
+                  </div>
+                </div>
+
+                <div id="sruObsRes" class="result-box">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="sruObsVal">—</span>
+                    <span class="metric-pill" id="sruObsTag">Diagnóstico: CCN ≥ 7 mm s/ BCF ou SG ≥ 25 mm s/ embrião</span>
+                  </div>
+                  <div class="result-desc" id="sruObsDesc">Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios SRU (Doubilet et al.).</div>
+                </div>
+
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('sruObsReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="sruObsReport" class="report-text">Informe SG médio e/ou CCN para gerar a interpretação segundo os critérios SRU.</div>
+                </div>
+              </div>
+
+              <!-- Sub-aba 6.2: Corionicidade Gemelar -->
+              <div class="joint-panel" data-panel-id="obs-twins">
+                <div class="joint-panel-head">
+                  <h4>Corionicidade &amp; Amnionicidade Gemelar — Avaliação Ideal &lt; 14 Semanas</h4>
+                  <button type="button" class="btn-clear" onclick="resetObsTwins()">Limpar</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="twinsType">Sinal da Membrana Intergemelar</label>
+                    <select id="twinsType" class="select" onchange="calcObsTwins()">
+                      <option value="dcda" selected>Dicoriônica Diamniótica (DCDA) — Sinal do Lambda (λ / Twin Peak)</option>
+                      <option value="mcda">Monocoriônica Diamniótica (MCDA) — Sinal do T (membrana fina &lt; 2 mm)</option>
+                      <option value="mcma">Monocoriônica Monoamniótica (MCMA) — Sem membrana intergemelar</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="twinsObs">Observação <span class="unit-hint">opcional</span></label>
+                    <input id="twinsObs" class="input" type="text" placeholder="ex: 11 semanas, placentas fundidas anteriormente" oninput="calcObsTwins()" />
+                  </div>
+                </div>
+
+                <div class="usg-preview-wrap">
+                  <div class="usg-screen" id="obsTwinsSvg"></div>
+                  <div class="usg-legend">
+                    <div class="usg-legend-title">USG Gemelar 1ºT — Inserção da Membrana Intergemelar</div>
+                    <div class="usg-chips" id="obsTwinsChips"></div>
+                  </div>
+                </div>
+
+                <div id="twinsRes" class="result-box status-ok">
+                  <div class="result-metrics">
+                    <span class="metric-main" id="twinsVal">Gestação Dicoriônica Diamniótica (DCDA)</span>
+                    <span class="metric-pill" id="twinsTag">Sinal do Lambda (λ)</span>
+                  </div>
+                  <div class="result-desc" id="twinsDesc"></div>
+                </div>
+
+                <div class="report-box">
+                  <div class="report-head">
+                    <span class="report-label">Texto para Laudo</span>
+                    <button class="btn-copy" onclick="copyReport('twinsReport')">Copiar para Laudo</button>
+                  </div>
+                  <div id="twinsReport" class="report-text"></div>
+                </div>
               </div>
             </article>
           </div>
@@ -6358,6 +6603,7 @@
   <script src="js/visuals/torax-realistic.js"></script>
   <script src="js/visuals/usg-realistic.js"></script>
   <script src="js/visuals/ped-realistic.js"></script>
+  <script src="js/visuals/obs-realistic.js"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="showLifeHome();setTimeout(()=>document.getElementById('lpFavorites')?.scrollIntoView({behavior:'smooth'}),50)"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>

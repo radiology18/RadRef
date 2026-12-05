@@ -869,6 +869,7 @@ function initRadRefApp() {
     'calcAspects', 'calcPedBio', 'calcNirads', 'calcFazekas',
     'calcMta', 'calcFisher', 'initTnmOrgan', 'calcCcls', 'calcVirads',
     'calcPeRads', 'calcSalter', 'calcObsIg', 'calcObsIla', 'calcObsDoppler',
+    'calcObsCervix', 'calcObsPfe', 'calcObsSru', 'calcObsTwins',
     'calcMskPatHeight', 'calcMskPatInstab', 'calcMskKl', 'calcMskHipOnly',
     'calcMskCalc', 'calcMskSpineAlign', 'calcMskFoot', 'calcMskShoulder',
     'calcMskSpine', 'calcMskKneeExtra', 'initMskJointFilter',
