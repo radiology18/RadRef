@@ -1,13 +1,24 @@
 /* ==========================================================================
-   RADREF — MOTOR DE AUTENTICAÇÃO & ARMAZENAMENTO HÍBRIDO (IndexedDB + Supabase)
+   RADREF — MOTOR DE AUTENTICAÇÃO & ARMAZENAMENTO HÍBRIDO (IndexedDB + Firebase)
    - Funciona 100% offline/estático (GitHub Pages) com IndexedDB + Web Crypto PBKDF2
-   - Suporta sincronização opcional em nuvem via Supabase Auth + REST + Storage
+   - Sincronização em nuvem nativa via Firebase Authentication + Cloud Firestore
+     (funciona 100% no plano gratuito Spark sem cartão de crédito — cada imagem é
+      salva em subcoleção dedicada para suportar múltiplas imagens por caso!)
    ========================================================================== */
 (function initRadRefStore() {
   const DB_NAME = 'RadRefArchiveDB';
   const DB_VERSION = 1;
   const SESSION_KEY = 'radref_archive_session_v1';
-  const CLOUD_CFG_KEY = 'radref_supabase_cfg_v1';
+  const CLOUD_CFG_KEY = 'radref_firebase_cfg_v1';
+
+  // Configuração padrão em nuvem (Firebase Auth + Cloud Firestore do RadRef)
+  const DEFAULT_FIREBASE_CFG = {
+    enabled: true,
+    apiKey: 'AIzaSyCMcboE0rcnAow8GxJ_b9gfuIU-dEo7kQA',
+    projectId: 'radref-25fbf',
+    authDomain: 'radref-25fbf.firebaseapp.com',
+    appId: '1:153073770343:web:48cc8acdc95ace1ae599c2'
+  };
 
   let dbPromise = null;
 
@@ -96,7 +107,6 @@
       return { salt: usedSaltHex, hash: 'pbkdf2$' + bytesToHex(bits) };
     }
 
-    // Fallback determinístico para contextos HTTP não-localhost sem crypto.subtle
     let h = 2166136261;
     const raw = usedSaltHex + ':' + password;
     for (let i = 0; i < raw.length; i++) {
@@ -110,32 +120,37 @@
     return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
-  /* ---------- Configuração Supabase (Nuvem Opcional) ---------- */
+  /* ---------- Configuração Firebase (Nuvem) ---------- */
   function getCloudConfig() {
     try {
       const raw = localStorage.getItem(CLOUD_CFG_KEY);
-      if (!raw) return { enabled: false, url: '', anonKey: '', bucket: 'radref-images' };
-      const parsed = JSON.parse(raw);
-      return {
-        enabled: Boolean(parsed.enabled && parsed.url && parsed.anonKey),
-        url: String(parsed.url || '').replace(/\/+$/, ''),
-        anonKey: String(parsed.anonKey || '').trim(),
-        bucket: String(parsed.bucket || 'radref-images').trim() || 'radref-images'
-      };
-    } catch (_) {
-      return { enabled: false, url: '', anonKey: '', bucket: 'radref-images' };
-    }
+      if (raw) {
+        const p = JSON.parse(raw);
+        return {
+          enabled: Boolean(p.enabled && p.apiKey && p.projectId),
+          apiKey: String(p.apiKey || '').trim(),
+          projectId: String(p.projectId || '').trim(),
+          authDomain: String(p.authDomain || (p.projectId ? `${p.projectId}.firebaseapp.com` : '')).trim()
+        };
+      }
+    } catch (_) {}
+    return {
+      enabled: Boolean(DEFAULT_FIREBASE_CFG.enabled && DEFAULT_FIREBASE_CFG.apiKey && DEFAULT_FIREBASE_CFG.projectId),
+      apiKey: DEFAULT_FIREBASE_CFG.apiKey,
+      projectId: DEFAULT_FIREBASE_CFG.projectId,
+      authDomain: DEFAULT_FIREBASE_CFG.authDomain || (DEFAULT_FIREBASE_CFG.projectId ? `${DEFAULT_FIREBASE_CFG.projectId}.firebaseapp.com` : '')
+    };
   }
 
   function saveCloudConfig(cfg) {
+    const pid = String(cfg.projectId || '').trim();
     const clean = {
-      enabled: Boolean(cfg.enabled && cfg.url && cfg.anonKey),
-      url: String(cfg.url || '').trim().replace(/\/+$/, ''),
-      anonKey: String(cfg.anonKey || '').trim(),
-      bucket: String(cfg.bucket || 'radref-images').trim() || 'radref-images'
+      enabled: Boolean(cfg.enabled && cfg.apiKey && pid),
+      apiKey: String(cfg.apiKey || '').trim(),
+      projectId: pid,
+      authDomain: String(cfg.authDomain || (pid ? `${pid}.firebaseapp.com` : '')).trim()
     };
     localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(clean));
-    // Ao mudar modo, encerra sessão atual para evitar mistura local vs nuvem
     clearSession();
     return clean;
   }
@@ -161,8 +176,8 @@
     localStorage.removeItem(SESSION_KEY);
   }
 
-  /* ---------- Otimização de Imagem (Canvas -> JPEG HD até 1600px) ---------- */
-  function optimizeImageFile(file, maxSide = 1600, quality = 0.86) {
+  /* ---------- Otimização de Imagem (Canvas -> JPEG HD compactado para nuvem/local) ---------- */
+  function optimizeImageFile(file, maxSide = 1400, quality = 0.82) {
     return new Promise((resolve, reject) => {
       if (!file || !file.type || !file.type.startsWith('image/')) {
         reject(new Error('Selecione um arquivo de imagem válido (JPG, PNG, WebP).'));
@@ -188,7 +203,15 @@
           ctx.fillStyle = '#000000';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+          // Garante que cada imagem fique abaixo de ~550 KB para sincronizar rápido no Firestore
+          let q = quality;
+          let dataUrl = canvas.toDataURL('image/jpeg', q);
+          while (dataUrl.length > 720000 && q > 0.45) {
+            q -= 0.1;
+            dataUrl = canvas.toDataURL('image/jpeg', q);
+          }
+
           resolve({
             id: randomId('img'),
             name: file.name || 'imagem.jpg',
@@ -205,24 +228,111 @@
     });
   }
 
-  /* ---------- Helpers Supabase REST ---------- */
-  async function sbFetch(path, opts = {}) {
+  /* ---------- Helpers Firebase Auth & Cloud Firestore REST ---------- */
+  function mapFirebaseError(code) {
+    const map = {
+      'EMAIL_EXISTS': 'Já existe uma conta cadastrada com este e-mail no Firebase.',
+      'EMAIL_NOT_FOUND': 'Conta não encontrada. Clique em "Criar Conta".',
+      'INVALID_PASSWORD': 'Senha incorreta.',
+      'INVALID_LOGIN_CREDENTIALS': 'E-mail ou senha incorretos.',
+      'USER_DISABLED': 'Esta conta foi desativada no Firebase.',
+      'WEAK_PASSWORD : Password should be at least 6 characters': 'A senha deve ter no mínimo 6 caracteres.',
+      'TOO_MANY_ATTEMPTS_TRY_LATER': 'Muitas tentativas. Aguarde alguns instantes e tente novamente.',
+      'CONFIGURATION_NOT_FOUND': 'Ative o Firebase Authentication (E-mail/senha) no Firebase Console → Criação → Authentication.',
+      'OPERATION_NOT_ALLOWED': 'Ative o provedor "E-mail/senha" em Authentication → Sign-in method no Firebase Console.'
+    };
+    return map[code] || code || 'Erro de comunicação com o Firebase.';
+  }
+
+  async function ensureFreshFirebaseToken() {
     const cfg = getCloudConfig();
-    if (!cfg.enabled) throw new Error('Supabase não configurado.');
-    const session = getSession();
+    const sess = getSession();
+    if (!cfg.enabled || !sess || sess.mode !== 'cloud') return null;
+
+    const now = Date.now();
+    if (sess.idToken && sess.expiresAt && now < sess.expiresAt - 60000) {
+      return sess.idToken;
+    }
+    if (!sess.refreshToken) return sess.idToken || null;
+
+    const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(cfg.apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sess.refreshToken)}`
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      clearSession();
+      throw new Error('Sua sessão expirou. Faça login novamente.');
+    }
+    sess.idToken = data.id_token;
+    sess.refreshToken = data.refresh_token || sess.refreshToken;
+    sess.expiresAt = Date.now() + (parseInt(data.expires_in || '3600', 10) * 1000);
+    setSession(sess);
+    return sess.idToken;
+  }
+
+  function fsBaseUrl(cfg) {
+    return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents`;
+  }
+
+  function toFsVal(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(toFsVal) } };
+    if (typeof v === 'object') {
+      const fields = {};
+      Object.keys(v).forEach(k => { fields[k] = toFsVal(v[k]); });
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(v) };
+  }
+
+  function fromFsVal(fv) {
+    if (!fv || typeof fv !== 'object') return null;
+    if ('stringValue' in fv) return fv.stringValue;
+    if ('integerValue' in fv) return parseInt(fv.integerValue, 10);
+    if ('doubleValue' in fv) return parseFloat(fv.doubleValue);
+    if ('booleanValue' in fv) return Boolean(fv.booleanValue);
+    if ('nullValue' in fv) return null;
+    if ('arrayValue' in fv) return (fv.arrayValue.values || []).map(fromFsVal);
+    if ('mapValue' in fv) {
+      const out = {};
+      const f = fv.mapValue.fields || {};
+      Object.keys(f).forEach(k => { out[k] = fromFsVal(f[k]); });
+      return out;
+    }
+    return null;
+  }
+
+  function fromFsDoc(doc) {
+    const out = {};
+    const fields = doc.fields || {};
+    Object.keys(fields).forEach(k => { out[k] = fromFsVal(fields[k]); });
+    if (!out.id && doc.name) out.id = doc.name.split('/').pop();
+    return out;
+  }
+
+  async function fsRequest(path, opts = {}) {
+    const cfg = getCloudConfig();
+    const token = await ensureFreshFirebaseToken();
+    if (!token) throw new Error('Sessão Firebase inválida. Faça login novamente.');
     const headers = Object.assign({
-      'apikey': cfg.anonKey,
+      'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json'
     }, opts.headers || {});
-    if (session && session.mode === 'cloud' && session.accessToken && !headers.Authorization) {
-      headers.Authorization = `Bearer ${session.accessToken}`;
-    }
-    const res = await fetch(`${cfg.url}${path}`, Object.assign({}, opts, { headers }));
+    const res = await fetch(`${fsBaseUrl(cfg)}${path}`, Object.assign({}, opts, { headers }));
+    if (res.status === 404) return null;
     const text = await res.text();
     let json = null;
     try { json = text ? JSON.parse(text) : null; } catch (_) {}
     if (!res.ok) {
-      const msg = (json && (json.error_description || json.msg || json.message || json.error)) || `Erro HTTP ${res.status}`;
+      const msg = json?.error?.message || `Erro Firestore HTTP ${res.status}`;
+      if (/PERMISSION_DENIED/i.test(msg)) {
+        throw new Error('Permissão negada no Firestore. Verifique se publicou as Regras de Segurança no Firebase Console.');
+      }
       throw new Error(msg);
     }
     return json;
@@ -239,30 +349,51 @@
 
     const cfg = getCloudConfig();
     if (cfg.enabled) {
-      const data = await sbFetch('/auth/v1/signup', {
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(cfg.apiKey)}`, {
         method: 'POST',
-        body: JSON.stringify({
-          email: cleanEmail,
-          password,
-          data: { full_name: cleanName, crm: cleanCrm }
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, password, returnSecureToken: true })
       });
-      if (!data.access_token) {
-        return {
-          needsEmailConfirm: true,
-          message: 'Conta criada na nuvem! Confirme o link enviado ao seu e-mail e depois faça login.'
-        };
-      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(mapFirebaseError(data?.error?.message));
+
+      // Atualiza displayName no Auth
+      try {
+        await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${encodeURIComponent(cfg.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: data.idToken, displayName: cleanName, returnSecureToken: false })
+        });
+      } catch (_) {}
+
       const sess = {
         mode: 'cloud',
-        userId: data.user.id,
-        email: data.user.email,
+        provider: 'firebase',
+        userId: data.localId,
+        email: data.email,
         name: cleanName,
         crm: cleanCrm,
-        accessToken: data.access_token,
-        refreshToken: data.refresh_token
+        idToken: data.idToken,
+        refreshToken: data.refreshToken,
+        expiresAt: Date.now() + (parseInt(data.expiresIn || '3600', 10) * 1000)
       };
       setSession(sess);
+
+      // Salva perfil do médico no Firestore (users/{uid})
+      try {
+        await fsRequest(`/users/${encodeURIComponent(sess.userId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            fields: {
+              name: toFsVal(cleanName),
+              email: toFsVal(cleanEmail),
+              crm: toFsVal(cleanCrm),
+              createdAt: toFsVal(new Date().toISOString())
+            }
+          })
+        });
+      } catch (_) {}
+
       return { session: sess };
     }
 
@@ -283,6 +414,7 @@
     await idbTx('users', 'readwrite', (s) => s.put(user));
     const sess = {
       mode: 'local',
+      provider: 'indexeddb',
       userId: user.id,
       email: user.email,
       name: user.name,
@@ -298,21 +430,38 @@
 
     const cfg = getCloudConfig();
     if (cfg.enabled) {
-      const data = await sbFetch('/auth/v1/token?grant_type=password', {
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(cfg.apiKey)}`, {
         method: 'POST',
-        body: JSON.stringify({ email: cleanEmail, password })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, password, returnSecureToken: true })
       });
-      const meta = (data.user && data.user.user_metadata) || {};
+      const data = await res.json();
+      if (!res.ok) throw new Error(mapFirebaseError(data?.error?.message));
+
       const sess = {
         mode: 'cloud',
-        userId: data.user.id,
-        email: data.user.email,
-        name: meta.full_name || cleanEmail.split('@')[0],
-        crm: meta.crm || '',
-        accessToken: data.access_token,
-        refreshToken: data.refresh_token
+        provider: 'firebase',
+        userId: data.localId,
+        email: data.email,
+        name: data.displayName || cleanEmail.split('@')[0],
+        crm: '',
+        idToken: data.idToken,
+        refreshToken: data.refreshToken,
+        expiresAt: Date.now() + (parseInt(data.expiresIn || '3600', 10) * 1000)
       };
       setSession(sess);
+
+      // Carrega CRM/nome salvo no documento de perfil
+      try {
+        const profDoc = await fsRequest(`/users/${encodeURIComponent(sess.userId)}`, { method: 'GET' });
+        if (profDoc) {
+          const p = fromFsDoc(profDoc);
+          if (p.name) sess.name = p.name;
+          if (p.crm) sess.crm = p.crm;
+          setSession(sess);
+        }
+      } catch (_) {}
+
       return { session: sess };
     }
 
@@ -324,6 +473,7 @@
 
     const sess = {
       mode: 'local',
+      provider: 'indexeddb',
       userId: user.id,
       email: user.email,
       name: user.name,
@@ -334,10 +484,6 @@
   }
 
   async function logout() {
-    const sess = getSession();
-    if (sess && sess.mode === 'cloud') {
-      try { await sbFetch('/auth/v1/logout', { method: 'POST' }); } catch (_) {}
-    }
     clearSession();
   }
 
@@ -347,23 +493,38 @@
     if (!sess) return [];
 
     if (sess.mode === 'cloud' && getCloudConfig().enabled) {
-      const rows = await sbFetch(`/rest/v1/radref_cases?user_id=eq.${encodeURIComponent(sess.userId)}&order=updated_at.desc`, {
-        method: 'GET'
-      });
-      return (rows || []).map(r => ({
-        id: r.id,
-        userId: r.user_id,
-        title: r.title,
-        modality: r.modality,
-        sys: r.sys,
-        diseaseName: r.disease_name || '',
-        diseaseKey: normKey(r.disease_name || ''),
-        findings: Array.isArray(r.findings) ? r.findings : [],
-        notes: r.notes || '',
-        images: Array.isArray(r.images) ? r.images : [],
-        createdAt: r.created_at,
-        updatedAt: r.updated_at
+      const base = `/users/${encodeURIComponent(sess.userId)}/cases`;
+      const resp = await fsRequest(`${base}?pageSize=100`, { method: 'GET' });
+      const docs = (resp && resp.documents) || [];
+      const cases = await Promise.all(docs.map(async (doc) => {
+        const c = fromFsDoc(doc);
+        // Carrega subcoleção de imagens (permite múltiplas imagens HD por caso sem limite de 1 MiB)
+        let images = Array.isArray(c.images) ? c.images : [];
+        try {
+          const imgResp = await fsRequest(`${base}/${encodeURIComponent(c.id)}/images?pageSize=30`, { method: 'GET' });
+          const imgDocs = (imgResp && imgResp.documents) || [];
+          if (imgDocs.length > 0) {
+            images = imgDocs
+              .map(fromFsDoc)
+              .sort((a, b) => (a.order || 0) - (b.order || 0));
+          }
+        } catch (_) {}
+        return {
+          id: c.id,
+          userId: sess.userId,
+          title: c.title || '',
+          modality: c.modality || 'TC',
+          sys: c.sys || 'Geral',
+          diseaseName: c.diseaseName || '',
+          diseaseKey: normKey(c.diseaseName || ''),
+          findings: Array.isArray(c.findings) ? c.findings : [],
+          notes: c.notes || '',
+          images,
+          createdAt: c.createdAt || '',
+          updatedAt: c.updatedAt || ''
+        };
       }));
+      return cases.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
     }
 
     const all = await idbTx('cases', 'readonly', (s) => s.index('by_user').getAll(sess.userId));
@@ -393,24 +554,56 @@
     if (record.images.length === 0) throw new Error('Adicione pelo menos 1 imagem ao caso.');
 
     if (sess.mode === 'cloud' && getCloudConfig().enabled) {
-      const payload = {
-        id: record.id,
-        user_id: sess.userId,
-        title: record.title,
-        modality: record.modality,
-        sys: record.sys,
-        disease_name: record.diseaseName,
-        findings: record.findings,
-        notes: record.notes,
-        images: record.images,
-        created_at: record.createdAt,
-        updated_at: record.updatedAt
-      };
-      await sbFetch('/rest/v1/radref_cases?on_conflict=id', {
-        method: 'POST',
-        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify(payload)
+      const casePath = `/users/${encodeURIComponent(sess.userId)}/cases/${encodeURIComponent(record.id)}`;
+      // 1. Grava metadados do caso
+      await fsRequest(casePath, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          fields: {
+            id: toFsVal(record.id),
+            title: toFsVal(record.title),
+            modality: toFsVal(record.modality),
+            sys: toFsVal(record.sys),
+            diseaseName: toFsVal(record.diseaseName),
+            diseaseKey: toFsVal(record.diseaseKey),
+            findings: toFsVal(record.findings),
+            notes: toFsVal(record.notes),
+            imageCount: toFsVal(record.images.length),
+            createdAt: toFsVal(record.createdAt),
+            updatedAt: toFsVal(record.updatedAt)
+          }
+        })
       });
+
+      // 2. Sincroniza subcoleção de imagens (remove imagens deletadas na edição + grava atuais)
+      const existingImgsResp = await fsRequest(`${casePath}/images?pageSize=30`, { method: 'GET' });
+      const existingIds = ((existingImgsResp && existingImgsResp.documents) || []).map(d => d.name.split('/').pop());
+      const keepIds = new Set(record.images.map(im => im.id));
+      for (const oldId of existingIds) {
+        if (!keepIds.has(oldId)) {
+          await fsRequest(`${casePath}/images/${encodeURIComponent(oldId)}`, { method: 'DELETE' });
+        }
+      }
+      for (let i = 0; i < record.images.length; i++) {
+        const im = record.images[i];
+        const imgId = im.id || randomId('img');
+        im.id = imgId;
+        await fsRequest(`${casePath}/images/${encodeURIComponent(imgId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            fields: {
+              id: toFsVal(imgId),
+              order: toFsVal(i),
+              name: toFsVal(im.name || 'imagem.jpg'),
+              mime: toFsVal(im.mime || 'image/jpeg'),
+              width: toFsVal(im.width || 0),
+              height: toFsVal(im.height || 0),
+              caption: toFsVal(im.caption || ''),
+              dataUrl: toFsVal(im.dataUrl || '')
+            }
+          })
+        });
+      }
       return record;
     }
 
@@ -422,9 +615,13 @@
     const sess = getSession();
     if (!sess) throw new Error('Sessão não autenticada.');
     if (sess.mode === 'cloud' && getCloudConfig().enabled) {
-      await sbFetch(`/rest/v1/radref_cases?id=eq.${encodeURIComponent(caseId)}&user_id=eq.${encodeURIComponent(sess.userId)}`, {
-        method: 'DELETE'
-      });
+      const casePath = `/users/${encodeURIComponent(sess.userId)}/cases/${encodeURIComponent(caseId)}`;
+      const imgResp = await fsRequest(`${casePath}/images?pageSize=30`, { method: 'GET' });
+      for (const d of ((imgResp && imgResp.documents) || [])) {
+        const imgId = d.name.split('/').pop();
+        await fsRequest(`${casePath}/images/${encodeURIComponent(imgId)}`, { method: 'DELETE' });
+      }
+      await fsRequest(casePath, { method: 'DELETE' });
       return true;
     }
     const existing = await idbTx('cases', 'readonly', (s) => s.get(caseId));
@@ -476,28 +673,14 @@
     return imported;
   }
 
-  const SUPABASE_SQL_SETUP = `-- Execute no SQL Editor do seu projeto Supabase (gratuito)
-create table if not exists public.radref_cases (
-  id text primary key,
-  user_id uuid not null references auth.users(id) on delete cascade,
-  title text not null,
-  modality text not null default 'TC',
-  sys text not null default 'Geral',
-  disease_name text default '',
-  findings jsonb default '[]'::jsonb,
-  notes text default '',
-  images jsonb not null default '[]'::jsonb,
-  created_at timestamptz default now(),
-  updated_at timestamptz default now()
-);
-
-alter table public.radref_cases enable row level security;
-
-create policy "Usuario gerencia apenas proprios casos"
-  on public.radref_cases
-  for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);`;
+  const FIRESTORE_RULES_SETUP = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}`;
 
   window.RadRefStore = {
     getSession,
@@ -513,6 +696,6 @@ create policy "Usuario gerencia apenas proprios casos"
     exportBackupJson,
     importBackupJson,
     normKey,
-    SUPABASE_SQL_SETUP
+    FIRESTORE_RULES_SETUP
   };
 })();
