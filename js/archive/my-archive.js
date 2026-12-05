@@ -107,7 +107,7 @@
       btn.innerHTML = `
         <span class="acct-avatar">${escHtml(getInitials(sess.name))}</span>
         <span class="acct-name">${escHtml(firstName)}</span>
-        <span class="acct-mode" title="${sess.mode === 'cloud' ? 'Sincronizado na nuvem (Firebase)' : 'Armazenamento local (IndexedDB)'}">${modeIcon}</span>
+        <span class="acct-mode" title="${sess.mode === 'cloud' ? 'Sincronizado na nuvem' : 'Armazenamento local'}">${modeIcon}</span>
       `;
       btn.title = `${sess.name} (${sess.email}) — Abrir Meu Arquivo`;
     } else {
@@ -171,60 +171,11 @@
             </div>
             <div id="authModalMsg" class="arch-form-msg" style="display:none;"></div>
             <button type="submit" id="authSubmitBtn" class="arch-btn-primary" style="width:100%;">Entrar no Meu Arquivo</button>
-            <div class="arch-modal-foot">
-              <button type="button" class="arch-link-btn" onclick="window.RadRefArchive.openCloudModal()">🔥 Configurar sincronização em nuvem (Firebase)</button>
-            </div>
           </form>
         </div>
       `;
       m.addEventListener('click', (e) => { if (e.target === m) closeAuthModal(); });
       document.body.appendChild(m);
-    }
-
-    if (!document.getElementById('radrefCloudModal')) {
-      const cm = document.createElement('div');
-      cm.id = 'radrefCloudModal';
-      cm.className = 'arch-modal-backdrop';
-      cm.innerHTML = `
-        <div class="arch-modal arch-modal-wide" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
-          <div class="arch-modal-head">
-            <div>
-              <h3 id="cloudModalTitle">🔥 Modo Híbrido — Local vs. Nuvem (Firebase)</h3>
-              <div class="arch-modal-sub">Use offline (IndexedDB) ou conecte seu projeto Firebase gratuito (Spark) com Auth + Firestore para sincronizar PC e celular.</div>
-            </div>
-            <button type="button" class="arch-modal-close" onclick="window.RadRefArchive.closeCloudModal()" aria-label="Fechar">✕</button>
-          </div>
-          <form class="arch-modal-body" onsubmit="window.RadRefArchive.saveCloudSettings(event)">
-            <label class="arch-switch-row">
-              <input type="checkbox" id="cloudEnabledChk"/>
-              <span><strong>Ativar sincronização em nuvem (Firebase Auth + Firestore)</strong> — quando desmarcado, usa armazenamento local privado (IndexedDB).</span>
-            </label>
-            <div class="form-grid-2" style="margin-top:12px;">
-              <div class="field">
-                <label for="cloudProjectInput">Project ID (Firebase)</label>
-                <input id="cloudProjectInput" class="input" type="text" placeholder="Ex.: radref-casoteca"/>
-              </div>
-              <div class="field">
-                <label for="cloudApiKeyInput">Web API Key (firebaseConfig.apiKey)</label>
-                <input id="cloudApiKeyInput" class="input" type="text" placeholder="AIzaSy..."/>
-              </div>
-            </div>
-            <div class="arch-sql-box">
-              <div class="arch-sql-head">
-                <span>Regras de Segurança do Firestore (cole em Firestore → Regras):</span>
-                <button type="button" class="btn-mini" onclick="window.RadRefArchive.copyCloudRules()">Copiar Regras</button>
-              </div>
-              <pre id="cloudSqlPre"></pre>
-            </div>
-            <div class="arch-modal-actions">
-              <button type="button" class="arch-btn-ghost" onclick="window.RadRefArchive.closeCloudModal()">Cancelar</button>
-              <button type="submit" class="arch-btn-primary">Salvar Configuração</button>
-            </div>
-          </form>
-        </div>
-      `;
-      cm.addEventListener('click', (e) => { if (e.target === cm) closeCloudModal(); });
-      document.body.appendChild(cm);
     }
 
     if (!document.getElementById('archiveLightboxModal')) {
@@ -267,8 +218,8 @@
     const sub = document.getElementById('authModeSubtitle');
     if (sub) {
       sub.innerHTML = cfg.enabled
-        ? `🔥 Conectado à nuvem <strong>Firebase</strong> (${escHtml(cfg.projectId)})`
-        : '💾 Modo <strong>Local (Offline / IndexedDB)</strong> — dados privados neste dispositivo';
+        ? '☁️ Conta sincronizada na nuvem · acesso privado por usuário'
+        : '💾 Armazenamento local privado neste dispositivo';
     }
     const msg = document.getElementById('authModalMsg');
     if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
@@ -409,8 +360,8 @@
     const totalImgs = cachedCases.reduce((acc, c) => acc + (c.images ? c.images.length : 0), 0);
     const linkedDiseases = new Set(cachedCases.map(c => c.diseaseKey).filter(Boolean)).size;
     const modeLabel = (sess.mode === 'cloud' && cfg?.enabled)
-      ? `<span class="arch-mode-pill cloud">🔥 Nuvem (Firebase)</span>`
-      : '<span class="arch-mode-pill local">💾 Local (IndexedDB Offline)</span>';
+      ? '<span class="arch-mode-pill cloud">☁️ Sincronizado na nuvem</span>'
+      : '<span class="arch-mode-pill local">💾 Armazenamento local</span>';
 
     root.innerHTML = `
       <div class="arch-profile-bar card">
@@ -427,7 +378,6 @@
         </div>
         <div class="arch-profile-actions">
           <button type="button" class="arch-btn-primary" onclick="window.RadRefArchive.toggleCaseForm(true)">+ Novo Caso</button>
-          <button type="button" class="arch-btn-ghost" onclick="window.RadRefArchive.openCloudModal()" title="Configurar sincronização em nuvem (Firebase)">🔥 Nuvem</button>
           <button type="button" class="arch-btn-ghost" onclick="window.RadRefArchive.exportBackup()" title="Exportar backup portátil .JSON">⬇ Backup</button>
           <label class="arch-btn-ghost arch-import-lbl" title="Importar backup .JSON">
             ⬆ Importar
@@ -481,8 +431,8 @@
   function renderAuthGateHtml(cfg) {
     gateMode = 'login';
     const modeText = cfg?.enabled
-      ? `🔥 Conectado à nuvem <strong>Firebase (${escHtml(cfg.projectId)})</strong> — login sincronizado entre PC e celular.`
-      : '💾 <strong>Modo Local (IndexedDB)</strong> pronto offline — ou conecte seu projeto gratuito <strong>Firebase</strong> (Spark) para sincronizar PC e celular.';
+      ? '☁️ <strong>Sincronização em nuvem ativa</strong> — seus casos ficam protegidos na sua conta e acessíveis no computador e no celular.'
+      : '💾 <strong>Armazenamento local ativo</strong> — seus casos ficam salvos de forma privada neste dispositivo.';
 
     return `
       <div class="arch-gate-grid">
@@ -493,11 +443,10 @@
           <ul class="arch-feature-list">
             <li><strong>Correlação bidirecional:</strong> suas fotos aparecem automaticamente dentro dos cards das doenças no Glossário.</li>
             <li><strong>Múltiplas imagens por caso:</strong> agrupe RX + TC + RM da mesma patologia com notas clínicas e Lightbox PACS com zoom e ajuste de janela.</li>
-            <li><strong>Privacidade por conta:</strong> cada login mantém sua própria casoteca isolada, com backup portátil <code>.json</code> e sincronização em nuvem via <strong>Firebase</strong>.</li>
+            <li><strong>Privacidade por conta:</strong> cada login mantém sua própria casoteca isolada, com backup portátil <code>.json</code> e sincronização automática em nuvem.</li>
           </ul>
           <div class="arch-gate-mode-box">
             <div>${modeText}</div>
-            <button type="button" class="arch-btn-ghost" style="margin-top:8px;" onclick="window.RadRefArchive.openCloudModal()">🔥 Configurar Nuvem (Firebase)</button>
           </div>
         </article>
 
