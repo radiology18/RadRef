@@ -8,6 +8,7 @@
 (function initRadRefArchive() {
   const MODALITIES = ['TC', 'RM', 'RX', 'USG', 'Doppler', 'Mamografia', 'PET-TC', 'Angio'];
   const SYSTEMS = ['Abdome & Pelve', 'Tórax', 'Neuro & C/P', 'MSK', 'Mama & Gineco', 'Pediatria', 'Variações Anatômicas', 'Gamuts & DDx', 'Geral'];
+  const DEFAULT_FOLDERS = ['Geral', 'Plantão', 'Aulas', 'Casos Raros', 'Prova CBR', 'Residência'];
 
   let cachedCases = [];
   let draftImages = [];
@@ -87,6 +88,12 @@
     injectGlossaryAttachments();
     if (window.RadRefFavorites && typeof window.RadRefFavorites.syncFromAccount === 'function') {
       window.RadRefFavorites.syncFromAccount();
+    }
+    if (window.RadRefTemplates && typeof window.RadRefTemplates.syncFromAccount === 'function') {
+      window.RadRefTemplates.syncFromAccount();
+    }
+    if (window.RadRefStudy && typeof window.RadRefStudy.refresh === 'function') {
+      window.RadRefStudy.refresh();
     }
   }
 
@@ -200,6 +207,7 @@
               <button type="button" class="pacs-ctrl-btn" onclick="window.RadRefArchive.lbStep(1)">Próx ▶</button>
               <button type="button" class="pacs-ctrl-btn" id="archLbZoomBtn" onclick="window.RadRefArchive.lbToggleZoom()">🔍 Zoom 1×</button>
               <button type="button" class="pacs-ctrl-btn" id="archLbFilterBtn" onclick="window.RadRefArchive.lbCycleFilter()">◐ Janela</button>
+              <button type="button" class="pacs-ctrl-btn" onclick="window.RadRefArchive.exportCurrentLbPdf()">🖨️ PDF</button>
               <button type="button" class="pacs-ctrl-btn pacs-lb-close" onclick="window.RadRefArchive.closeLightbox()">✕ Fechar</button>
             </div>
           </div>
@@ -373,6 +381,13 @@
             </select>
           </div>
           <div class="field">
+            <label for="archFolderFilter">Pasta / Coleção</label>
+            <select id="archFolderFilter" class="select" onchange="window.RadRefArchive.renderCaseGrid()">
+              <option value="all">Todas as pastas</option>
+              ${Array.from(new Set([...DEFAULT_FOLDERS, ...cachedCases.map(c => c.folder || 'Geral')])).map(fl => `<option value="${escHtml(fl)}">${escHtml(fl)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
             <label for="archLinkFilter">Correlação</label>
             <select id="archLinkFilter" class="select" onchange="window.RadRefArchive.renderCaseGrid()">
               <option value="all">Todos os casos</option>
@@ -501,7 +516,7 @@
   /* ========================================================================
      FORMULÁRIO DE NOVO / EDITAR CASO (UPLOAD + CORRELAÇÃO GLOSSÁRIO)
      ======================================================================== */
-  let draftMeta = { title: '', modality: 'TC', sys: 'Abdome & Pelve', diseaseName: '', notes: '' };
+  let draftMeta = { title: '', modality: 'TC', sys: 'Abdome & Pelve', folder: 'Geral', diseaseName: '', notes: '' };
 
   function toggleCaseForm(open, reset = true) {
     formOpen = open;
@@ -509,7 +524,7 @@
       editingCaseId = null;
       draftImages = [];
       draftFindings = new Set();
-      draftMeta = { title: '', modality: 'TC', sys: 'Abdome & Pelve', diseaseName: '', notes: '' };
+      draftMeta = { title: '', modality: 'TC', sys: 'Abdome & Pelve', folder: 'Geral', diseaseName: '', notes: '' };
     }
     renderArchiveSection();
     if (open) {
@@ -532,6 +547,7 @@
       title: diseaseName ? `${diseaseName} — Caso Clínico` : '',
       modality: 'TC',
       sys: SYSTEMS.includes(sys) ? sys : 'Geral',
+      folder: 'Geral',
       diseaseName: diseaseName || '',
       notes: ''
     };
@@ -551,6 +567,7 @@
       title: c.title || '',
       modality: c.modality || 'TC',
       sys: c.sys || 'Geral',
+      folder: c.folder || 'Geral',
       diseaseName: c.diseaseName || '',
       notes: c.notes || ''
     };
@@ -595,11 +612,11 @@
             </div>
           </div>
 
-          <div class="form-grid-2" style="margin-top:10px;">
+          <div class="form-grid-3" style="margin-top:10px;">
             <div class="field arch-disease-picker-wrap">
-              <label for="caseDiseaseSearch">Correlacionar com Patologia do Glossário (${getGlossaryList().length} disponíveis)</label>
+              <label for="caseDiseaseSearch">Correlacionar com Patologia do Glossário (${getGlossaryList().length})</label>
               <div class="arch-disease-input-row">
-                <input id="caseDiseaseSearch" class="input" type="text" autocomplete="off" value="${escHtml(draftMeta.diseaseName)}" placeholder="Digite para buscar doença do Glossário (ex.: Hemangioma, Bankart, Meningioma)..."/>
+                <input id="caseDiseaseSearch" class="input" type="text" autocomplete="off" value="${escHtml(draftMeta.diseaseName)}" placeholder="Buscar doença/variante do Glossário..."/>
                 <button type="button" class="btn-mini" onclick="window.RadRefArchive.clearSelectedDisease()" title="Limpar patologia vinculada">✕</button>
               </div>
               <div id="caseDiseaseDropdown" class="arch-disease-dropdown"></div>
@@ -609,6 +626,13 @@
               <select id="caseSysInput" class="select">
                 ${SYSTEMS.map(s => `<option value="${escHtml(s)}"${draftMeta.sys === s ? ' selected' : ''}>${escHtml(s)}</option>`).join('')}
               </select>
+            </div>
+            <div class="field">
+              <label for="caseFolderInput">Pasta / Coleção</label>
+              <input id="caseFolderInput" class="input" list="archFolderDatalist" value="${escHtml(draftMeta.folder || 'Geral')}" placeholder="Ex.: Plantão, Aulas, Prova CBR"/>
+              <datalist id="archFolderDatalist">
+                ${Array.from(new Set([...DEFAULT_FOLDERS, ...cachedCases.map(c => c.folder || 'Geral')])).map(fl => `<option value="${escHtml(fl)}"></option>`).join('')}
+              </datalist>
             </div>
           </div>
 
@@ -650,9 +674,23 @@
           <button type="button" class="arch-draft-rm" onclick="window.RadRefArchive.removeDraftImage(${idx})" title="Remover imagem">✕</button>
           <span class="arch-draft-dim">${im.width}×${im.height}</span>
         </div>
+        <button type="button" class="btn-mini arch-anon-btn" onclick="window.RadRefArchive.editDraftImage(${idx})" title="Aplicar tarja preta (LGPD), recortar ou marcar seta">⬛ Anonimizar / Marcar</button>
         <input type="text" class="input arch-draft-cap" value="${escHtml(im.caption || '')}" placeholder="Legenda (ex.: TC portal, RM T2...)" oninput="window.RadRefArchive.updateDraftCaption(${idx}, this.value)"/>
       </div>
     `).join('');
+  }
+
+  function editDraftImage(idx) {
+    const im = draftImages[idx];
+    if (!im || !window.RadRefImgEditor) return;
+    window.RadRefImgEditor.open(im, (res) => {
+      draftImages[idx].dataUrl = res.dataUrl;
+      draftImages[idx].width = res.width;
+      draftImages[idx].height = res.height;
+      const thumbs = document.getElementById('archDraftThumbs');
+      if (thumbs) thumbs.innerHTML = renderDraftThumbsHtml();
+      toast('Imagem atualizada com anonimização/marcações!');
+    });
   }
 
   function bindFormEvents() {
@@ -807,6 +845,7 @@
     const title = document.getElementById('caseTitleInput').value.trim();
     const modality = document.getElementById('caseModInput').value;
     const sys = document.getElementById('caseSysInput').value;
+    const folder = (document.getElementById('caseFolderInput')?.value || 'Geral').trim() || 'Geral';
     const diseaseName = document.getElementById('caseDiseaseSearch').value.trim();
     const notes = document.getElementById('caseNotesInput').value.trim();
 
@@ -825,6 +864,7 @@
         title,
         modality,
         sys,
+        folder,
         diseaseName,
         findings: Array.from(draftFindings),
         notes,
@@ -890,16 +930,18 @@
     const q = window.RadRefStore.normKey(document.getElementById('archSearchInput')?.value || '');
     const sys = document.getElementById('archSysFilter')?.value || 'all';
     const mod = document.getElementById('archModFilter')?.value || 'all';
+    const folder = document.getElementById('archFolderFilter')?.value || 'all';
     const link = document.getElementById('archLinkFilter')?.value || 'all';
 
     const filtered = cachedCases.filter(c => {
       if (sys !== 'all' && c.sys !== sys) return false;
       if (mod !== 'all' && c.modality !== mod) return false;
+      if (folder !== 'all' && (c.folder || 'Geral') !== folder) return false;
       if (link === 'linked' && !c.diseaseName) return false;
       if (link === 'unlinked' && c.diseaseName) return false;
       if (activeFindingFilter && !(c.findings || []).includes(activeFindingFilter)) return false;
       if (q) {
-        const blob = window.RadRefStore.normKey(`${c.title} ${c.diseaseName} ${c.sys} ${c.modality} ${(c.findings || []).join(' ')} ${c.notes}`);
+        const blob = window.RadRefStore.normKey(`${c.title} ${c.diseaseName} ${c.sys} ${c.folder || ''} ${c.modality} ${(c.findings || []).join(' ')} ${c.notes}`);
         if (!blob.includes(q)) return false;
       }
       return true;
@@ -941,7 +983,10 @@
           <div class="arch-case-body">
             <div class="arch-case-head">
               <h4>${escHtml(c.title)}</h4>
-              <span class="gloss-sys">${escHtml(c.sys)}</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                <span class="arch-folder-tag">🗂️ ${escHtml(c.folder || 'Geral')}</span>
+                <span class="gloss-sys">${escHtml(c.sys)}</span>
+              </div>
             </div>
             ${c.diseaseName ? `
               <button type="button" class="arch-disease-badge" onclick="window.RadRefArchive.jumpToGlossaryDisease('${escHtml(c.diseaseName).replace(/'/g, "\\'")}')" title="Abrir esta patologia no Glossário">
@@ -957,6 +1002,7 @@
             <div class="arch-case-foot">
               <span class="arch-case-date">${formatDateBr(c.updatedAt || c.createdAt)}</span>
               <div class="arch-case-btns">
+                <button type="button" class="btn-mini" onclick="window.RadRefArchive.exportCasePdf('${escHtml(c.id)}')" title="Gerar lâmina limpa para PDF / Impressão">🖨️ PDF</button>
                 <button type="button" class="btn-mini" onclick="window.RadRefArchive.editCase('${escHtml(c.id)}')">Editar</button>
                 <button type="button" class="btn-mini arch-del-mini" onclick="window.RadRefArchive.deleteCase('${escHtml(c.id)}')">Excluir</button>
               </div>
@@ -1202,9 +1248,100 @@
     refreshAll();
   }
 
+  function exportCurrentLbPdf() {
+    if (lbState.caseObj) exportCasePdf(lbState.caseObj.id);
+  }
+
+  function exportCasePdf(caseId) {
+    const c = cachedCases.find(x => x.id === caseId);
+    if (!c) return;
+    const sess = window.RadRefStore?.getSession();
+    const gloss = c.diseaseKey
+      ? getGlossaryList().find(g => window.RadRefStore.normKey(g.name) === c.diseaseKey)
+      : null;
+
+    const imgsHtml = (c.images || []).map((im, i) => `
+      <figure class="img-card">
+        <img src="${im.dataUrl}" alt="${escHtml(im.caption || c.title)}"/>
+        <figcaption><strong>Imagem ${i + 1}:</strong> ${escHtml(im.caption || c.modality)}</figcaption>
+      </figure>
+    `).join('');
+
+    const glossHtml = gloss ? `
+      <section class="box">
+        <h3>Resumo do Glossário RadRef — ${escHtml(gloss.name)}</h3>
+        <div class="mod-grid">
+          <div><strong>RX:</strong> ${escHtml(gloss.rx)}</div>
+          <div><strong>USG:</strong> ${escHtml(gloss.usg)}</div>
+          <div><strong>TC:</strong> ${escHtml(gloss.tc)}</div>
+          <div><strong>RM:</strong> ${escHtml(gloss.rm)}</div>
+          <div style="grid-column:1/-1;"><strong>DDx:</strong> ${escHtml(gloss.ddx)}</div>
+        </div>
+      </section>
+    ` : '';
+
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escHtml(c.title)} — RadRef Casoteca</title>
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; margin: 24px; line-height: 1.45; }
+        header { border-bottom: 2px solid #0284c7; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+        .brand { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #0284c7; font-weight: 800; }
+        h1 { margin: 4px 0 0; font-size: 20px; }
+        .meta { font-size: 12px; color: #475569; text-align: right; }
+        .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+        .pill-gray { background: #f1f5f9; color: #334155; }
+        .imgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .img-card { margin: 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #030710; page-break-inside: avoid; }
+        .img-card img { width: 100%; max-height: 360px; object-fit: contain; display: block; background: #000; }
+        .img-card figcaption { background: #f8fafc; color: #1e293b; padding: 6px 10px; font-size: 12px; border-top: 1px solid #e2e8f0; }
+        .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; background: #f8fafc; page-break-inside: avoid; }
+        .box h3 { margin: 0 0 8px; font-size: 14px; color: #0369a1; }
+        .mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 12px; }
+        footer { margin-top: 18px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 8px; display: flex; justify-content: space-between; }
+        @media print { body { margin: 10mm; } }
+      </style></head><body>
+      <header>
+        <div>
+          <div class="brand">LIFE PACS · RADREF · LÂMINA DE CASO CLÍNICO</div>
+          <h1>${escHtml(c.title)}</h1>
+        </div>
+        <div class="meta">
+          <div><strong>${escHtml(c.modality)}</strong> · ${escHtml(c.sys)} · Pasta: ${escHtml(c.folder || 'Geral')}</div>
+          <div>${sess ? escHtml(sess.name + (sess.crm ? ' (' + sess.crm + ')' : '')) : ''} · ${formatDateBr(c.updatedAt || c.createdAt)}</div>
+        </div>
+      </header>
+      <div class="pills">
+        ${c.diseaseName ? `<span class="pill">📚 ${escHtml(c.diseaseName)}</span>` : ''}
+        ${(c.findings || []).map(f => `<span class="pill pill-gray">${escHtml(f)}</span>`).join('')}
+      </div>
+      <div class="imgs">${imgsHtml}</div>
+      ${c.notes ? `<section class="box"><h3>Notas Clínicas &amp; Pérolas de Laudo</h3><div style="font-size:13px;white-space:pre-wrap;">${escHtml(c.notes)}</div></section>` : ''}
+      ${glossHtml}
+      <footer>
+        <span>Gerado por RadRef — Casoteca Pessoal</span>
+        <span>Material educacional anonimizado</span>
+      </footer>
+      <script>window.onload = () => setTimeout(() => window.print(), 250);</script>
+    </body></html>`;
+
+    const w = window.open('', '_blank', 'width=960,height=780');
+    if (!w) {
+      toast('Permita pop-ups para gerar o PDF do caso.');
+      return;
+    }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  }
+
+  function getCachedCases() {
+    return cachedCases.slice();
+  }
+
   window.RadRefArchive = {
     init,
     refreshAll,
+    getCachedCases,
     handleTopAccountClick,
     openAuthModal,
     closeAuthModal,
@@ -1219,6 +1356,7 @@
     deleteCase: confirmDeleteCase,
     submitCaseForm,
     removeDraftImage,
+    editDraftImage,
     updateDraftCaption,
     toggleDraftFinding,
     addCustomFinding,
@@ -1232,6 +1370,8 @@
     lbStep,
     lbToggleZoom,
     lbCycleFilter,
+    exportCasePdf,
+    exportCurrentLbPdf,
     exportBackup,
     importBackup,
     injectGlossaryAttachments

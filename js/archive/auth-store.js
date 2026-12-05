@@ -515,6 +515,7 @@
           title: c.title || '',
           modality: c.modality || 'TC',
           sys: c.sys || 'Geral',
+          folder: c.folder || 'Geral',
           diseaseName: c.diseaseName || '',
           diseaseKey: normKey(c.diseaseName || ''),
           findings: Array.isArray(c.findings) ? c.findings : [],
@@ -542,6 +543,7 @@
       title: String(caseInput.title || '').trim(),
       modality: String(caseInput.modality || 'TC').trim(),
       sys: String(caseInput.sys || 'Geral').trim(),
+      folder: String(caseInput.folder || 'Geral').trim() || 'Geral',
       diseaseName: String(caseInput.diseaseName || '').trim(),
       diseaseKey: normKey(caseInput.diseaseName || ''),
       findings: Array.isArray(caseInput.findings) ? Array.from(new Set(caseInput.findings.filter(Boolean))) : [],
@@ -564,6 +566,7 @@
             title: toFsVal(record.title),
             modality: toFsVal(record.modality),
             sys: toFsVal(record.sys),
+            folder: toFsVal(record.folder),
             diseaseName: toFsVal(record.diseaseName),
             diseaseKey: toFsVal(record.diseaseKey),
             findings: toFsVal(record.findings),
@@ -662,6 +665,7 @@
         title: item.title,
         modality: item.modality || 'TC',
         sys: item.sys || 'Geral',
+        folder: item.folder || 'Geral',
         diseaseName: item.diseaseName || '',
         findings: Array.isArray(item.findings) ? item.findings : [],
         notes: item.notes || '',
@@ -750,6 +754,146 @@
     return { items: clean, synced: false };
   }
 
+  /* ---------- Recentes Sincronizados por Conta (Firebase Firestore + Local) ---------- */
+  const LOCAL_REC_KEY = 'radref_recents_v2';
+
+  async function loadRecents() {
+    const sess = getSession();
+    if (!sess) return { items: readLocalFavs(LOCAL_REC_KEY), synced: false };
+    const userKey = `radref_recents_user_${sess.userId}`;
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        const doc = await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/recents`, { method: 'GET' });
+        if (doc) {
+          const parsed = fromFsDoc(doc);
+          const items = Array.isArray(parsed.items) ? parsed.items : [];
+          writeLocalFavs(items, userKey);
+          writeLocalFavs(items, LOCAL_REC_KEY);
+          return { items, synced: true };
+        }
+        const guest = readLocalFavs(LOCAL_REC_KEY);
+        if (guest.length > 0) {
+          await saveRecents(guest);
+          return { items: guest, synced: true };
+        }
+        return { items: [], synced: true };
+      } catch (_) {
+        return { items: readLocalFavs(userKey), synced: false };
+      }
+    }
+    return { items: readLocalFavs(userKey), synced: false };
+  }
+
+  async function saveRecents(items) {
+    const clean = Array.isArray(items) ? items.slice(0, 10).map(r => ({
+      key: String(r.key || ''),
+      title: String(r.title || ''),
+      secId: String(r.secId || ''),
+      secName: String(r.secName || '')
+    })).filter(r => r.key && r.title) : [];
+
+    writeLocalFavs(clean, LOCAL_REC_KEY);
+    const sess = getSession();
+    if (!sess) return { items: clean, synced: false };
+    writeLocalFavs(clean, `radref_recents_user_${sess.userId}`);
+
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/recents`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            fields: {
+              items: toFsVal(clean),
+              updatedAt: toFsVal(new Date().toISOString())
+            }
+          })
+        });
+        return { items: clean, synced: true };
+      } catch (_) {}
+    }
+    return { items: clean, synced: false };
+  }
+
+  /* ---------- Máscaras de Laudo Personalizadas (Firebase Firestore + Local) ---------- */
+  const LOCAL_TPL_KEY = 'radref_custom_templates_v1';
+
+  async function listCustomTemplates() {
+    const sess = getSession();
+    if (!sess) return readLocalFavs(LOCAL_TPL_KEY);
+    const userKey = `radref_templates_user_${sess.userId}`;
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        const resp = await fsRequest(`/users/${encodeURIComponent(sess.userId)}/templates?pageSize=100`, { method: 'GET' });
+        const docs = (resp && resp.documents) || [];
+        const items = docs.map(fromFsDoc).map(t => ({
+          id: t.id,
+          title: t.title || '',
+          modality: t.modality || 'TC',
+          sys: t.sys || 'Geral',
+          category: t.category || 'Máscara Completa',
+          body: t.body || '',
+          updatedAt: t.updatedAt || ''
+        })).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+        writeLocalFavs(items, userKey);
+        return items;
+      } catch (err) {
+        console.warn('[RadRefStore] erro ao carregar máscaras:', err);
+        return readLocalFavs(userKey);
+      }
+    }
+    return readLocalFavs(userKey);
+  }
+
+  async function saveCustomTemplate(tplInput) {
+    const now = new Date().toISOString();
+    const rec = {
+      id: tplInput.id || randomId('tpl'),
+      title: String(tplInput.title || '').trim(),
+      modality: String(tplInput.modality || 'TC').trim(),
+      sys: String(tplInput.sys || 'Geral').trim(),
+      category: String(tplInput.category || 'Máscara Completa').trim(),
+      body: String(tplInput.body || '').trim(),
+      updatedAt: now
+    };
+    if (!rec.title || !rec.body) throw new Error('Preencha o título e o texto da máscara/frase.');
+
+    const sess = getSession();
+    const key = sess ? `radref_templates_user_${sess.userId}` : LOCAL_TPL_KEY;
+    const cur = readLocalFavs(key).filter(x => x.id !== rec.id);
+    cur.unshift(rec);
+    writeLocalFavs(cur, key);
+
+    if (sess && sess.mode === 'cloud' && getCloudConfig().enabled) {
+      await fsRequest(`/users/${encodeURIComponent(sess.userId)}/templates/${encodeURIComponent(rec.id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          fields: {
+            id: toFsVal(rec.id),
+            title: toFsVal(rec.title),
+            modality: toFsVal(rec.modality),
+            sys: toFsVal(rec.sys),
+            category: toFsVal(rec.category),
+            body: toFsVal(rec.body),
+            updatedAt: toFsVal(rec.updatedAt)
+          }
+        })
+      });
+    }
+    return rec;
+  }
+
+  async function deleteCustomTemplate(tplId) {
+    const sess = getSession();
+    const key = sess ? `radref_templates_user_${sess.userId}` : LOCAL_TPL_KEY;
+    writeLocalFavs(readLocalFavs(key).filter(x => x.id !== tplId), key);
+    if (sess && sess.mode === 'cloud' && getCloudConfig().enabled) {
+      await fsRequest(`/users/${encodeURIComponent(sess.userId)}/templates/${encodeURIComponent(tplId)}`, {
+        method: 'DELETE'
+      });
+    }
+    return true;
+  }
+
   window.RadRefStore = {
     getSession,
     getCloudConfig,
@@ -762,6 +906,11 @@
     deleteCase,
     loadFavorites,
     saveFavorites,
+    loadRecents,
+    saveRecents,
+    listCustomTemplates,
+    saveCustomTemplate,
+    deleteCustomTemplate,
     optimizeImageFile,
     exportBackupJson,
     importBackupJson,

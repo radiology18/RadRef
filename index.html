@@ -44,6 +44,11 @@
           <span class="nav-count" id="favNavCount">0</span>
         </button>
 
+        <button class="nav-btn nav-btn-urgent" data-sec="plantao" onclick="selectSection('plantao')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Plantão / Urgência</span>
+        </button>
+
         <button class="nav-btn active" data-sec="geral" onclick="selectSection('geral')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span>Geral</span>
@@ -115,6 +120,18 @@
           <span>Meu Arquivo</span>
           <span class="nav-count" id="archiveNavCount">🔒</span>
         </button>
+
+        <button class="nav-btn" data-sec="mascaras" onclick="selectSection('mascaras')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Máscaras de Laudo</span>
+          <span class="nav-count" id="templatesNavCount">16</span>
+        </button>
+
+        <button class="nav-btn" data-sec="estudo" onclick="selectSection('estudo')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Modo Estudo</span>
+          <span class="nav-count">Quiz</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -136,6 +153,10 @@
         </div>
 
         <div class="topbar-actions">
+          <button class="plantao-top-btn" onclick="selectSection('plantao')" title="Modo Plantão / Urgência — acesso imediato a emergência e anafilaxia">
+            <span>🚨</span>
+            <span class="theme-label">Plantão</span>
+          </button>
           <div class="topbar-status" title="Base atualizada com diretrizes ACR, ESUR, CBR e Fleischner">
             <span class="status-dot"></span>
             <span class="theme-label">ACR · ESUR · CBR</span>
@@ -6788,6 +6809,112 @@
           </div>
           <div id="favoritesAppRoot"></div>
         </section>
+
+        <!-- ===================================================================
+             14. MODO PLANTÃO / URGÊNCIA
+             =================================================================== -->
+        <section id="sec-plantao" class="section-block" data-section-name="Plantão e Urgência">
+          <div class="section-header">
+            <h2>🚨 Modo Plantão &amp; Urgência</h2>
+            <p>Acesso em 1 clique aos módulos críticos de emergência, trauma, AVC, abdome agudo e reações ao contraste</p>
+          </div>
+
+          <div class="plantao-anaphylaxis-banner">
+            <div class="plantao-ana-head">
+              <strong>⚠️ ANAFILAXIA / EDEMA DE GLOTE / BRONCOESPASMO GRAVE — CONDUTA IMEDIATA (ACR / ESUR)</strong>
+              <button type="button" class="arch-btn-danger" onclick="openCardByQuery('Reações Adversas')">Abrir Calculadora Completa ↗</button>
+            </div>
+            <div class="plantao-ana-grid">
+              <div><strong>Adrenalina 1:1000 (1 mg/mL) IM:</strong> Adulto <code>0,3 a 0,5 mg</code> (0,3–0,5 mL) na face anterolateral da coxa; repetir a cada 5–15 min. Pediatria: <code>0,01 mg/kg</code> (máx. 0,3 mg).</div>
+              <div><strong>Suporte imediato:</strong> O₂ alto fluxo (6–10 L/min), elevar MMII, SF 0,9% rápido (1 L se hipotensão), chamar equipe de emergência / vaga de choque.</div>
+            </div>
+          </div>
+
+          <div class="plantao-grid">
+            <button type="button" class="card plantao-tile plantao-red" onclick="openCardByQuery('Reações Adversas')">
+              <span class="plantao-tag">CONTRASTE · EMERGÊNCIA</span>
+              <h4>Reações Adversas ao Contraste</h4>
+              <p>Conduta imediata, doses de adrenalina, anti-histamínico, broncodilatador e hidratação</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-red" onclick="openCardByQuery('Extravasamento')">
+              <span class="plantao-tag">CONTRASTE</span>
+              <h4>Extravasamento de Contraste</h4>
+              <p>Critérios de alerta compartimental, conduta conservadora e avaliação cirúrgica</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-amber" onclick="openCardByQuery('ASPECTS')">
+              <span class="plantao-tag">NEURO · AVC AGUDO</span>
+              <h4>Escala ASPECTS (ACM)</h4>
+              <p>Pontuação interativa 0–10 na TC sem contraste para trombólise / trombectomia</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-amber" onclick="openCardByQuery('Volume de Hematoma')">
+              <span class="plantao-tag">NEURO · HEMORRAGIA</span>
+              <h4>Volume de Hematoma (ABC/2)</h4>
+              <p>Cálculo rápido do volume de HIP intraparenquimatoso e desvio de linha média</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-amber" onclick="openCardByQuery('Fisher')">
+              <span class="plantao-tag">NEURO · HSA</span>
+              <h4>Escala de Fisher Modificada</h4>
+              <p>Estratificação de risco de vasoespasmo na hemorragia subaracnoidea aguda</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-cyan" onclick="openCardByQuery('AAST')">
+              <span class="plantao-tag">TRAUMA ABDOMINAL</span>
+              <h4>AAST — Baço, Fígado &amp; Rim</h4>
+              <p>Classificação de trauma fechado/penetrante (Graus I–V) + extravasamento ativo</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-cyan" onclick="openCardByQuery('CTSI')">
+              <span class="plantao-tag">ABDOME AGUDO</span>
+              <h4>CTSI / Balthazar (Pancreatite)</h4>
+              <p>Escore de gravidade tomográfica + necrose pancreática e coleções</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-cyan" onclick="selectSection('glossario');document.getElementById('glossQuery').value='Dissecção Aórtica';filterGlossary();">
+              <span class="plantao-tag">TÓRAX · VASCULAR</span>
+              <h4>Síndrome Aórtica Aguda &amp; TEP</h4>
+              <p>Critérios de dissecção (Stanford A/B), hematoma intramural e sobrecarga VD no TEP</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-emerald" onclick="openCardByQuery('Urgências Pediátricas')">
+              <span class="plantao-tag">PEDIATRIA · URGÊNCIA</span>
+              <h4>Invaginação, Torção Testicular &amp; Quadril</h4>
+              <p>Sinal do alvo/pseudorrim, Doppler escrotal e sinovite vs. artrite séptica</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-emerald" onclick="openCardByQuery('Salter-Harris')">
+              <span class="plantao-tag">PEDIATRIA · TRAUMA</span>
+              <h4>Fraturas Fisárias — Salter-Harris</h4>
+              <p>Classificação I–V (mnemônico SALTR) com esquema PACS e texto pronto para laudo</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-cyan" onclick="selectSection('mascaras')">
+              <span class="plantao-tag">PRODUTIVIDADE</span>
+              <h4>Máscaras Rápidas de Plantão</h4>
+              <p>TC Crânio, Angio-TC TEP, TC Abdome Litíase/Contraste e frases prontas em 1 clique</p>
+            </button>
+            <button type="button" class="card plantao-tile plantao-emerald" onclick="openCardByQuery('NASCET')">
+              <span class="plantao-tag">VASCULAR · DOPPLER</span>
+              <h4>Estenose Carotídea (NASCET &amp; Doppler)</h4>
+              <p>Cálculo percentual NASCET + critérios velocimétricos SRU (VPS / razão ACI/ACC)</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             15. MÁSCARAS DE LAUDO ESTRUTURADO & FRASES PESSOAIS
+             =================================================================== -->
+        <section id="sec-mascaras" class="section-block" data-section-name="Máscaras de Laudo">
+          <div class="section-header">
+            <h2>📝 Máscaras de Laudo Estruturado</h2>
+            <p>Modelos prontos editáveis em 1 clique + suas próprias máscaras e frases-padrão sincronizadas na sua conta</p>
+          </div>
+          <div id="templatesAppRoot"></div>
+        </section>
+
+        <!-- ===================================================================
+             16. MODO ESTUDO & FLASHCARDS
+             =================================================================== -->
+        <section id="sec-estudo" class="section-block" data-section-name="Modo Estudo">
+          <div class="section-header">
+            <h2>🧠 Modo Estudo &amp; Flashcards</h2>
+            <p>Treine diagnóstico ativo com as imagens da sua Casoteca Pessoal e com as 287 patologias e variações do Glossário</p>
+          </div>
+          <div id="studyAppRoot"></div>
+        </section>
         <div id="unifiedSearchExtra"></div>
       </main>
     </div>
@@ -6814,8 +6941,11 @@
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
   <script src="js/visuals/geral-contraste-realistic.js"></script>
-  <script src="js/archive/auth-store.js?v=33"></script>
-  <script src="js/archive/my-archive.js?v=33"></script>
+  <script src="js/archive/auth-store.js?v=34"></script>
+  <script src="js/archive/image-editor.js?v=34"></script>
+  <script src="js/archive/my-archive.js?v=34"></script>
+  <script src="js/archive/report-templates.js?v=34"></script>
+  <script src="js/archive/study-mode.js?v=34"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="selectSection('favoritos')"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>

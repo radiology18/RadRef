@@ -288,7 +288,7 @@
 
     function initSectionTypeFilters() {
       document.querySelectorAll('.section-block').forEach(sec => {
-        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.id === 'sec-arquivo' || sec.id === 'sec-favoritos' || sec.querySelector('.sec-filter-bar')) return;
+        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.id === 'sec-arquivo' || sec.id === 'sec-favoritos' || sec.id === 'sec-plantao' || sec.id === 'sec-mascaras' || sec.id === 'sec-estudo' || sec.querySelector('.sec-filter-bar')) return;
         const cards = Array.from(sec.querySelectorAll('.searchable-card'));
         const hasTable = cards.some(c => c.querySelector('table.ref-table'));
         const hasCalc = cards.some(c => !c.querySelector('table.ref-table'));
@@ -361,6 +361,36 @@
         }
       }
 
+      // Busca nos Casos do Meu Arquivo (Casoteca Pessoal)
+      if (window.RadRefArchive && typeof window.RadRefArchive.getCachedCases === 'function') {
+        const myCases = window.RadRefArchive.getCachedCases().filter(c => {
+          const blob = normText(`${c.title} ${c.diseaseName} ${c.sys} ${c.folder || ''} ${c.modality} ${(c.findings || []).join(' ')} ${c.notes}`);
+          return blob.includes(q);
+        }).slice(0, 6);
+
+        if (myCases.length) {
+          extraCount += myCases.length;
+          html += `<div class="uni-group-title">📁 Meu Arquivo — Seus Casos (${myCases.length})</div><div class="uni-grid">` +
+            myCases.map(c => `<div class="uni-card" onclick="window.RadRefArchive.openLightbox('${String(c.id).replace(/'/g, '')}', 0)"><h4>${escapeLife(c.title)}</h4><p><strong>${escapeLife(c.modality)} · ${escapeLife(c.sys)}</strong>${c.diseaseName ? ' · ' + escapeLife(c.diseaseName) : ''}</p></div>`).join('') +
+            `</div>`;
+        }
+      }
+
+      // Busca nas Máscaras de Laudo
+      if (window.RadRefTemplates && typeof window.RadRefTemplates.getAllTemplates === 'function') {
+        const tHits = window.RadRefTemplates.getAllTemplates().filter(t => {
+          const blob = normText(`${t.title} ${t.modality} ${t.sys} ${t.category} ${t.body}`);
+          return blob.includes(q);
+        }).slice(0, 4);
+
+        if (tHits.length) {
+          extraCount += tHits.length;
+          html += `<div class="uni-group-title">📝 Máscaras de Laudo (${tHits.length})</div><div class="uni-grid">` +
+            tHits.map(t => `<div class="uni-card" onclick="selectSection('mascaras');setTimeout(()=>{const i=document.getElementById('tplSearchIn');if(i){i.value='${String(t.title).replace(/'/g, '')}';window.RadRefTemplates.renderGrid();}},50);"><h4>${escapeLife(t.title)}</h4><p>${escapeLife(t.modality)} · ${escapeLife(t.sys)} · ${escapeLife(t.category)}</p></div>`).join('') +
+            `</div>`;
+        }
+      }
+
       box.innerHTML = html;
       box.classList.toggle('visible', extraCount > 0);
       if (extraCount > 0) {
@@ -387,7 +417,7 @@
 
       // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
       document.querySelectorAll('.section-block .card').forEach(card => {
-        if (card.closest('#sec-arquivo') || card.closest('#sec-favoritos')) return;
+        if (card.closest('#sec-arquivo, #sec-favoritos, #sec-plantao, #sec-mascaras, #sec-estudo')) return;
         if (card.dataset.accordionReady) return;
         card.dataset.accordionReady = '1';
         card.classList.add('card-collapsed');
@@ -691,11 +721,17 @@
         recents = recents.slice(0, 10);
         saveList(REC_KEY, recents);
         renderHomeRecents();
+        if (window.RadRefStore && typeof window.RadRefStore.saveRecents === 'function') {
+          window.RadRefStore.saveRecents(recents).catch(() => {});
+        }
       }
 
       function clearRecents() {
         saveList(REC_KEY, []);
         renderHomeRecents();
+        if (window.RadRefStore && typeof window.RadRefStore.saveRecents === 'function') {
+          window.RadRefStore.saveRecents([]).catch(() => {});
+        }
         if (typeof showToast === 'function') showToast('Histórico de recentes limpo.');
       }
 
@@ -739,9 +775,16 @@
           currentFavs = loadList(FAV_KEY);
           favSyncedCloud = false;
         }
+        if (window.RadRefStore && typeof window.RadRefStore.loadRecents === 'function') {
+          try {
+            const rRes = await window.RadRefStore.loadRecents();
+            if (rRes && Array.isArray(rRes.items)) saveList(REC_KEY, rRes.items);
+          } catch (_) {}
+        }
         syncAllStarButtons();
         updateFavCounters();
         renderFavoritesTab();
+        renderHomeRecents();
       }
 
       function toggleFavoriteForCard(card) {
@@ -955,7 +998,7 @@
       function attachOpenObserver() {
         document.addEventListener('click', (e) => {
           const card = e.target.closest('.section-block .card, .protocol-card, .gloss-card');
-          if (!card || card.closest('#sec-arquivo, #sec-favoritos') || e.target.closest('button, a, input, select, label')) return;
+          if (!card || card.closest('#sec-arquivo, #sec-favoritos, #sec-plantao, #sec-mascaras, #sec-estudo') || e.target.closest('button, a, input, select, label')) return;
           setTimeout(() => {
             if (!card.classList.contains('card-collapsed')) {
               if (card.classList.contains('searchable-card')) registerRecent(card);
@@ -1071,11 +1114,13 @@ function initRadRefApp() {
   });
   window.__radrefBooting = false;
 
-  // 6. Glossário, Protocolos, Radiopaedia e Meu Arquivo (Casoteca Pessoal)
+  // 6. Glossário, Protocolos, Radiopaedia, Meu Arquivo, Máscaras & Modo Estudo
   if (typeof initGlossaryUI === 'function') initGlossaryUI();
   if (typeof window.initRadiopaediaObserver === 'function') window.initRadiopaediaObserver();
   if (typeof window.renderProtocols === 'function') window.renderProtocols();
   if (window.RadRefArchive && typeof window.RadRefArchive.init === 'function') window.RadRefArchive.init();
+  if (window.RadRefTemplates && typeof window.RadRefTemplates.init === 'function') window.RadRefTemplates.init();
+  if (window.RadRefStudy && typeof window.RadRefStudy.init === 'function') window.RadRefStudy.init();
 
   // 7. Renderização visual única completa
   if (window.RadRefVisuals) window.RadRefVisuals.renderAll();
