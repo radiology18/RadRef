@@ -243,7 +243,7 @@
       `;
       const ov = `
         <line x1="22" y1="${rpLine.toFixed(1)}" x2="224" y2="${rpLine.toFixed(1)}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
-        <text x="224" y="${(rpLine - 3).toFixed(1)}" text-anchor="end" fill="#10b981" font-size="5.8" font-family="monospace">-30% (RP)</text>
+        <text x="24" y="${(rpLine - 3).toFixed(1)}" text-anchor="start" fill="#10b981" font-size="5.8" font-family="monospace">-30% (RP)</text>
         <line x1="22" y1="${pdLine.toFixed(1)}" x2="224" y2="${pdLine.toFixed(1)}" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 2"/>
         <text x="224" y="${(pdLine - 3).toFixed(1)}" text-anchor="end" fill="#ef4444" font-size="5.8" font-family="monospace">+20%/+5mm (PD)</text>
       `;
@@ -352,14 +352,14 @@
           rec = w * mlKg; maxD = rec * 3;
         }
       }
-      const pct = hasW && maxD > 0 ? clamp(rec / maxD, 0, 1) : 0.45;
+      const pct = hasW && maxD > 0 ? clamp(rec / maxD, 0, 1) : 0;
       const col = (Number.isFinite(egfr) && egfr < 30) ? '#ef4444' : ((Number.isFinite(giRatio) && giRatio > 1.0) ? '#f59e0b' : '#10b981');
 
       const body = `
         <text x="16" y="46" fill="#cbd5e1" font-size="6.8" font-family="monospace" font-weight="700">DOSE POR EXAME vs. LIMITE 24H</text>
         <rect x="16" y="54" width="212" height="22" rx="4" fill="#0d172a" stroke="#334155" stroke-width="0.9"/>
-        <rect x="18" y="56" width="${Math.max(4, pct * 208).toFixed(1)}" height="18" rx="3" fill="${col}" opacity="0.78"/>
-        <text x="122" y="68" text-anchor="middle" fill="#ffffff" font-size="7.4" font-family="monospace" font-weight="700">${hasW ? fnum(rec, isIodo ? 0 : 1) + ' mL / Máx 24h: ' + fnum(maxD, isIodo ? 0 : 1) + ' mL' : 'Informe o peso (kg)'}</text>
+        ${hasW ? `<rect x="18" y="56" width="${Math.max(4, pct * 208).toFixed(1)}" height="18" rx="3" fill="${col}" opacity="0.78"/>` : ''}
+        <text x="122" y="68" text-anchor="middle" fill="${hasW ? '#ffffff' : '#94a3b8'}" font-size="7.2" font-family="monospace" font-weight="700">${hasW ? fnum(rec, isIodo ? 0 : 1) + ' mL / Máx 24h: ' + fnum(maxD, isIodo ? 0 : 1) + ' mL' : 'Informe o peso (kg)'}</text>
         <!-- Bloco Seguranca Renal & Intervalo -->
         <rect x="16" y="92" width="100" height="54" rx="5" fill="#07101f" stroke="#1e293b"/>
         <text x="66" y="106" text-anchor="middle" fill="#94a3b8" font-size="6.1" font-family="monospace">RAZÃO gI / TFGe</text>
@@ -541,7 +541,7 @@
       const sc = document.getElementById('pmScenario')?.value || 'eletiva';
       let nodes = [], col = '#f59e0b', subtitle = '';
       if (sc === 'eletiva') {
-        col = '#f59e0b'; subtitle = 'Protocolo Eletivo 13h (Prednisona 50mg VO + Anti-H1)';
+        col = '#f59e0b'; subtitle = 'Eletivo 13h · Prednisona 50mg + Anti-H1';
         nodes = [
           { x: 28,  t: '-13h', l: 'Pred 50mg' },
           { x: 92,  t: '-7h',  l: 'Pred 50mg' },
@@ -549,21 +549,21 @@
           { x: 216, t: '0h',   l: 'EXAME' }
         ];
       } else if (sc === 'urgencia') {
-        col = '#ef4444'; subtitle = 'Protocolo Urgência 5h (Hidrocortisona 200mg IV)';
+        col = '#ef4444'; subtitle = 'Urgência 5h · Hidrocortisona 200mg IV';
         nodes = [
           { x: 42,  t: '-5h', l: 'Hidro 200IV' },
           { x: 122, t: '-1h', l: 'Hidro+Dif.' },
           { x: 204, t: '0h',  l: 'EXAME' }
         ];
       } else if (sc === 'met_ok') {
-        col = '#10b981'; subtitle = 'TFGe ≥ 30 (sem IRA): Manter Metformina';
+        col = '#10b981'; subtitle = 'TFGe ≥ 30 (sem IRA) · Manter Metformina';
         nodes = [
           { x: 48,  t: 'Antes', l: 'Manter' },
           { x: 122, t: '0h',    l: 'EXAME' },
           { x: 196, t: 'Após',  l: 'Manter' }
         ];
       } else {
-        col = '#ef4444'; subtitle = 'TFGe < 30 / IRA: Suspender Metformina por 48h';
+        col = '#ef4444'; subtitle = 'TFGe < 30 / IRA · Suspender 48h';
         nodes = [
           { x: 42,  t: '0h',   l: 'Suspender' },
           { x: 122, t: '+48h', l: 'Checar Cr' },
@@ -579,7 +579,7 @@
           <text x="${n.x}" y="106" text-anchor="middle" fill="#e2e8f0" font-size="6.4" font-family="monospace">${n.l}</text>
         `).join('')}
       `;
-      const ov = tagPill(122, 144, subtitle.slice(0, 44), col, 'middle');
+      const ov = tagPill(122, 144, subtitle, col, 'middle');
 
       paintCardSvg('premedPreview', 'ACR / ESUR · LINHA DO TEMPO DE PREPARO', body, ov,
         [

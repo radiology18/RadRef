@@ -970,7 +970,8 @@
       setBoxStatus('peRes', st);
       document.getElementById('peReport').textContent = report;
 
-      renderPeRadsPreview(prox, isRv, isT, isE, ratio);
+      if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+      else if (typeof renderPeRadsPreview === 'function') renderPeRadsPreview(prox, isRv, isT, isE, ratio);
       if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     }
 

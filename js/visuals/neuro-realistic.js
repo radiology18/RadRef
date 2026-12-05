@@ -121,8 +121,8 @@
         <!-- Setas discretas apontando fissura coroideia, corno temporal e hipocampo -->
         <g stroke-width="0.9" fill="none" opacity="0.92">
           <!-- Fissura coroideia (apontando lado D) -->
-          <path d="M40,93 L86,102" stroke="#38bdf8"/>
-          <circle cx="88" cy="102.5" r="1.4" fill="#38bdf8"/>
+          <path d="M40,93 L92,102" stroke="#38bdf8"/>
+          <circle cx="94" cy="102" r="1.4" fill="#38bdf8"/>
           <rect x="4" y="86" width="40" height="10" rx="2" fill="rgba(2,6,14,0.82)"/>
           <text x="24" y="93" text-anchor="middle" fill="#7dd3fc" font-size="5.6" font-family="monospace">F. coroid.</text>
           <!-- Corno temporal (apontando lado E) -->
@@ -255,12 +255,12 @@
       const mx = (cx, dx) => isLeftHem ? (cx + dx) : (cx - dx);
 
       const gangRegions = [
-        { k: 'C',  dx: 13, y: 66,  rx: 6.5, ry: 8.5 },
-        { k: 'L',  dx: 26, y: 82,  rx: 8.5, ry: 12.5 },
-        { k: 'IC', dx: 15, y: 83,  rx: 4.2, ry: 8.5 },
-        { k: 'I',  dx: 38, y: 82,  rx: 4.2, ry: 13.5 },
+        { k: 'C',  dx: 13, y: 66,  rx: 6.2, ry: 8.2 },
+        { k: 'L',  dx: 25, y: 82,  rx: 7.8, ry: 12.0 },
+        { k: 'IC', dx: 15, y: 83,  rx: 4.0, ry: 8.2 },
+        { k: 'I',  dx: 39, y: 82,  rx: 3.8, ry: 13.0 },
         { k: 'M1', dx: 46, y: 49,  rx: 12,  ry: 8.5 },
-        { k: 'M2', dx: 52, y: 82,  rx: 9.5, ry: 14.5 },
+        { k: 'M2', dx: 53, y: 82,  rx: 8.8, ry: 14.0 },
         { k: 'M3', dx: 45, y: 117, rx: 12,  ry: 9.5 }
       ];
 
@@ -399,8 +399,8 @@
         <text x="158.5" y="68.5" text-anchor="middle" fill="#38bdf8" font-size="7" font-family="monospace" font-weight="700">A</text>
         <line x1="135" y1="80" x2="155" y2="75" stroke="#fbbf24" stroke-width="2"/>
         <circle cx="135" cy="80" r="2" fill="#fbbf24"/><circle cx="155" cy="75" r="2" fill="#fbbf24"/>
-        <rect x="158" y="75" width="13" height="10" rx="2" fill="rgba(2,6,14,0.85)"/>
-        <text x="164.5" y="82.5" text-anchor="middle" fill="#fbbf24" font-size="7" font-family="monospace" font-weight="700">B</text>
+        <rect x="162" y="75" width="13" height="10" rx="2" fill="rgba(2,6,14,0.85)"/>
+        <text x="168.5" y="82.5" text-anchor="middle" fill="#fbbf24" font-size="7" font-family="monospace" font-weight="700">B</text>
         <rect x="44" y="150" width="156" height="13" rx="3" fill="rgba(2,6,14,0.82)"/>
         <text x="122" y="159" text-anchor="middle" fill="${col}" font-size="7.2" font-family="monospace" font-weight="700">
           ${vol !== null ? `VOLUME ≈ ${fmt(vol, 1)} mL (A×B×C / 2)` : 'A (MAIOR) × B (90°) × C (ALTURA) / 2'}

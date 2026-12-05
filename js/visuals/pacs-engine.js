@@ -837,8 +837,8 @@
     function cleanupAndInjectPacsContainers() {
       // Remove esquemas de baixa utilidade via DOM (nunca quebra HTML)
       const lowUtility = [
-        'rxMedPreview', 'qanPreview',
-        'abdRefPreview', 'toraxRefPreview', 'neuroCritPreview', 'niradsPreview',
+        'rxMedPreview',
+        'abdRefPreview', 'toraxRefPreview', 'neuroCritPreview',
         'neuroScalesPreview', 'huntSeiosPreview', 'mskRefPreview', 'mskClassPreview',
         'sruTablePreview', 'ginecoRefPreview', 'pedAgeTablePreview',
         'pedGenTablePreview', 'pedUrgTablePreview'
@@ -857,10 +857,7 @@
       // Injeta novos esquemas uteis via DOM
       const addList = [
         ['cclsRes', 'cclsPreview', 'RM Renal Axial (T2 / Corticomedular / OP)'],
-        ['ormRes', 'ormPreview', 'RM Pélvica — Lesão Anexial & Curva DCE'],
-        ['ftRes', 'ftPreview', 'RX Pé com Carga (HVA · IMA · Meary)'],
-        ['shRes', 'shPreview', 'Glenoide En Face — Glenoid Track'],
-        ['spRes', 'spPreview', 'RM Lombar Axial T2 — Saco Dural (Schizas)']
+        ['ormRes', 'ormPreview', 'RM Pélvica — Lesão Anexial & Curva DCE']
       ];
       addList.forEach(([anchorId, id, title]) => {
         if (document.getElementById(id + 'Svg')) return;
@@ -2166,20 +2163,10 @@ window.RadRefVisuals = (function() {
   let pendingScope = null;
 
   function renderAllMskUnified() {
-    if (typeof _renderMskBaseGuides === 'function') _renderMskBaseGuides();
-    if (typeof renderMskOrtSvg === 'function') renderMskOrtSvg();
-    if (typeof renderImprovedShoulderGuide === 'function') renderImprovedShoulderGuide();
-    if (typeof window.renderExtraMskJointGuides === 'function') window.renderExtraMskJointGuides();
     if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
   }
 
   function renderFullPipeline() {
-    _renderBaseScorePreviews();
-    renderRealisticPacsPreviews();
-    renderAllMskUnified();
-    renderCrossSectionGuides();
-    renderPedNeuroGuides();
-    renderIntuitiveMtaGuide();
     if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
     if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
     if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
@@ -2198,54 +2185,28 @@ window.RadRefVisuals = (function() {
     }
     switch (secId) {
       case 'sec-msk':
-        renderRealisticPacsPreviews();
         renderAllMskUnified();
         break;
       case 'sec-neuro':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
-        renderCrossSectionGuides();
-        renderPedNeuroGuides();
-        renderIntuitiveMtaGuide();
         if (typeof window.renderRealisticNeuroExams === 'function') window.renderRealisticNeuroExams();
         break;
       case 'sec-pediatria':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
-        renderPedNeuroGuides();
         if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
         break;
       case 'sec-abdome':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
-        renderCrossSectionGuides();
         if (typeof window.renderRealisticAbdomeExams === 'function') window.renderRealisticAbdomeExams();
         break;
       case 'sec-torax':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
-        renderCrossSectionGuides();
         if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
         break;
       case 'sec-geral':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
-        renderCrossSectionGuides();
-        if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
-        break;
       case 'sec-contraste':
-        renderContrastPreviews();
-        renderTablePreviews();
         if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
         break;
       case 'sec-usg':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
         if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
         break;
       case 'sec-obstetricia':
-        _renderBaseScorePreviews();
-        renderRealisticPacsPreviews();
         if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
         break;
       default:

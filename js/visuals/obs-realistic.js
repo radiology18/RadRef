@@ -143,22 +143,22 @@
       const tnCol = !hasTn ? '#38bdf8' : (tn >= 3.5 ? '#ef4444' : (tn >= 2.5 ? '#f59e0b' : '#10b981'));
 
       // Calibrated coordinates on obs_crl_nt.jpg (640x480 inside x=10..234, y=0..168):
-      // Crown ~(70, 82), Rump ~(178, 92), Nasal bone ~(111, 79), Dorsal neck NT space ~(118, 104..111)
+      // Crown ~(70, 82), Rump ~(170, 90), Nasal bone ~(109, 77), Dorsal neck NT space ~(118, 99..106)
       const ov = `
         <!-- Caliper CCN (Crown to Rump) -->
-        <line x1="70" y1="82" x2="178" y2="92" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3.5 2"/>
+        <line x1="70" y1="82" x2="170" y2="90" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3.5 2"/>
         <path d="M67,82 L73,82 M70,79 L70,85" stroke="#38bdf8" stroke-width="1.6"/>
-        <path d="M175,92 L181,92 M178,89 L178,95" stroke="#38bdf8" stroke-width="1.6"/>
-        ${tagPill(124, 52, gaLbl, '#38bdf8', 'middle')}
+        <path d="M167,90 L173,90 M170,87 L170,93" stroke="#38bdf8" stroke-width="1.6"/>
+        ${tagPill(122, 52, gaLbl, '#38bdf8', 'middle')}
 
         <!-- Caliper Translucencia Nucal (TN) -->
-        <line x1="118" y1="103" x2="118" y2="112" stroke="${tnCol}" stroke-width="2.0"/>
-        <line x1="114" y1="103" x2="122" y2="103" stroke="${tnCol}" stroke-width="1.3"/>
-        <line x1="114" y1="112" x2="122" y2="112" stroke="${tnCol}" stroke-width="1.3"/>
-        ${tagPill(118, 134, hasTn ? `TN ${fnum(tn, 1)} mm` : 'TN < p95', tnCol, 'middle')}
+        <line x1="118" y1="99" x2="118" y2="107" stroke="${tnCol}" stroke-width="2.0"/>
+        <line x1="114" y1="99" x2="122" y2="99" stroke="${tnCol}" stroke-width="1.3"/>
+        <line x1="114" y1="107" x2="122" y2="107" stroke="${tnCol}" stroke-width="1.3"/>
+        ${tagPill(118, 132, hasTn ? `TN ${fnum(tn, 1)} mm` : 'TN < p95', tnCol, 'middle')}
 
         <!-- Osso Nasal -->
-        <circle cx="111" cy="79" r="3.5" fill="none" stroke="#10b981" stroke-width="1.1"/>
+        <circle cx="109" cy="77" r="3.5" fill="none" stroke="#10b981" stroke-width="1.1"/>
         ${tagPill(184, 34, 'Osso Nasal', '#10b981', 'middle')}
       `;
 

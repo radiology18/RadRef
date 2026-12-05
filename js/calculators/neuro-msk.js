@@ -476,7 +476,7 @@
       if(!Number.isFinite(d)||!Number.isFinite(p)||d<0||p<=0){document.getElementById('meyVal').textContent='—%';document.getElementById('meyTag').textContent='Aguardando medidas';document.getElementById('meyReport').textContent='Informe as medidas.';setBoxStatus('meyRes',null);return;}
       const v=d/p*100; let g=v<25?'I':v<50?'II':v<75?'III':v<=100?'IV':'V';
       document.getElementById('meyVal').textContent=fmt(v,1)+'%';document.getElementById('meyTag').textContent='Meyerding '+g;setBoxStatus('meyRes',v>=50?'danger':v>=25?'warn':'ok');document.getElementById('meyReport').textContent=`Espondilolistese com deslizamento estimado em ${fmt(v,1)}%, correspondente ao grau ${g} de Meyerding.`;
-      const x=Math.min(44,v*.35);setPreview('meyPreview',`<rect x="38" y="68" width="72" height="18" rx="3" fill="#27354f" stroke="#64748b"/><rect x="${38+x}" y="42" width="72" height="18" rx="3" fill="#1e6382" stroke="#38bdf8"/><path d="M38 98h72M38 93v10M110 93v10" stroke="#10b981"/><path d="M38 33h${38+x}M38 29v8M${38+x} 29v8" stroke="#f59e0b"/>`,[`Deslizamento: <b>${fmt(d,1)} mm</b>`,`Plataforma: <b>${fmt(p,1)} mm</b>`]);
+      if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
     }
     function resetMeyerding(){['meySlip','meyPlate'].forEach(id=>document.getElementById(id).value='');calcMeyerding();}
 

@@ -83,6 +83,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.sec === sec);
       });
+      if (window.RadRefVisuals) window.RadRefVisuals.renderForSection('sec-' + sec);
       toggleSidebar(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

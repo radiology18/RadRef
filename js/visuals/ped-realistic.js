@@ -304,7 +304,7 @@
         fxSvg = `
           <polygon points="124,74 124,63 102,63" fill="rgba(245,158,11,0.28)" stroke="none"/>
           <path d="M124,88 L124,74 L100,62" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-          ${tagPill(86, 46, 'Thurston-Holland', col, 'middle')}
+          ${tagPill(64, 42, 'Thurston-Holland', col, 'middle')}
           ${tagPill(172, 136, 'A — Fise + Metáfise', col, 'middle')}
         `;
       } else if (t === 'III') {

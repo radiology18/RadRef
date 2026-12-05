@@ -760,6 +760,10 @@ function resetMskWeber() {
 // ESQUEMAS PACS DEDICADOS PARA TODAS AS NOVAS SUB-ABAS MSK (14 ESQUEMAS)
 // =========================================================================
 function renderExtraMskJointGuides() {
+  if (typeof window.renderRealisticMskExams === 'function') {
+    window.renderRealisticMskExams();
+    return;
+  }
   if (typeof paintMskViewport !== 'function') return;
 
   // 1. Pfirrmann (Coluna)

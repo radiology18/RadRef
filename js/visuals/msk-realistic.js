@@ -140,16 +140,20 @@
       const ratio = (c > 0 && b > 0) ? (c / b) : NaN;
       const low = Number.isFinite(ratio) && ratio < 0.80;
       const colA = low ? '#ef4444' : '#38bdf8';
-      const canalEnd = Number.isFinite(ratio) ? clamp(122 + ratio * 18, 130, 146) : 139;
+      const canalEnd = Number.isFinite(ratio) ? clamp(122 + ratio * 22, 132, 148) : 142;
       const ov = `
-        <line x1="104" y1="81" x2="104" y2="91" stroke="#10b981" stroke-width="1.2"/>
-        <line x1="122" y1="81" x2="122" y2="91" stroke="#10b981" stroke-width="1.2"/>
-        <line x1="104" y1="86" x2="122" y2="86" stroke="#10b981" stroke-width="1.8"/>
-        <line x1="${canalEnd.toFixed(1)}" y1="81" x2="${canalEnd.toFixed(1)}" y2="91" stroke="${colA}" stroke-width="1.2"/>
-        <line x1="122" y1="86" x2="${canalEnd.toFixed(1)}" y2="86" stroke="${colA}" stroke-width="1.8"/>
-        <line x1="${canalEnd.toFixed(1)}" y1="54" x2="${(canalEnd + 3).toFixed(1)}" y2="124" stroke="${colA}" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.8"/>
-        ${tagPill(76, 88, Number.isFinite(b) ? `B: ${fnum(b, 0)}mm` : 'B (Corpo)', '#34d399', 'middle')}
-        ${tagPill(176, 88, Number.isFinite(c) ? `A: ${fnum(c, 0)}mm` : 'A (Canal)', colA, 'middle')}
+        <!-- Linha espinolaminar discreta de referencia -->
+        <line x1="${canalEnd.toFixed(1)}" y1="54" x2="${(canalEnd + 3).toFixed(1)}" y2="122" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.55"/>
+        <!-- Caliper B (Corpo Vertebral - HORIZONTAL AP) -->
+        <line x1="100" y1="81" x2="100" y2="91" stroke="#10b981" stroke-width="1.4"/>
+        <line x1="120" y1="81" x2="120" y2="91" stroke="#10b981" stroke-width="1.4"/>
+        <line x1="100" y1="86" x2="120" y2="86" stroke="#10b981" stroke-width="2.2"/>
+        <!-- Caliper A (Canal Espinhal - HORIZONTAL AP) -->
+        <line x1="122" y1="81" x2="122" y2="91" stroke="${colA}" stroke-width="1.4"/>
+        <line x1="${canalEnd.toFixed(1)}" y1="81" x2="${canalEnd.toFixed(1)}" y2="91" stroke="${colA}" stroke-width="1.4"/>
+        <line x1="122" y1="86" x2="${canalEnd.toFixed(1)}" y2="86" stroke="${colA}" stroke-width="2.2"/>
+        ${tagPill(70, 88, Number.isFinite(b) ? `B: ${fnum(b, 0)}mm` : 'B (Corpo)', '#34d399', 'middle')}
+        ${tagPill(182, 88, Number.isFinite(c) ? `A: ${fnum(c, 0)}mm` : 'A (Canal AP)', colA, 'middle')}
         ${Number.isFinite(ratio) ? tagPill(122, 155, `A/B = ${fnum(ratio, 2)} ${low ? 'ESTENOSE' : 'NORMAL'}`, colA, 'middle') : ''}
       `;
       paintMskSingle('mskTorgPavlov', 'spineCerv', 'RX PERFIL CERVICAL · TORG-PAVLOV', '', ov,
@@ -169,19 +173,21 @@
       const pct = (s >= 0 && pl > 0) ? (s / pl) * 100 : NaN;
       const g = !Number.isFinite(pct) ? 'I–V' : (pct > 100 ? 'V' : (pct >= 75 ? 'IV' : (pct >= 50 ? 'III' : (pct >= 25 ? 'II' : 'I'))));
       const col = !Number.isFinite(pct) ? '#f59e0b' : (pct >= 50 ? '#ef4444' : (pct >= 25 ? '#f59e0b' : '#10b981'));
-      const slipPx = Number.isFinite(pct) ? clamp((pct / 100) * 24, 2, 26) : 8;
+      const slipPx = Number.isFinite(pct) ? clamp((pct / 100) * 28, 3, 28) : 9;
       const ov = `
-        <line x1="120" y1="136" x2="144" y2="142" stroke="#10b981" stroke-width="1.6"/>
-        <line x1="126" y1="135" x2="126" y2="141" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-        <line x1="132" y1="136" x2="132" y2="142" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-        <line x1="138" y1="138" x2="138" y2="144" stroke="#34d399" stroke-width="0.9" opacity="0.8"/>
-        <line x1="143" y1="112" x2="143" y2="152" stroke="#10b981" stroke-width="1.1" stroke-dasharray="3 2"/>
-        <line x1="${(143 - slipPx).toFixed(1)}" y1="110" x2="${(143 - slipPx).toFixed(1)}" y2="144" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 2"/>
-        <line x1="${(143 - slipPx).toFixed(1)}" y1="122" x2="143" y2="122" stroke="${col}" stroke-width="2.0"/>
-        <circle cx="${(143 - slipPx).toFixed(1)}" cy="122" r="2.0" fill="${col}"/>
-        <circle cx="143" cy="122" r="2.0" fill="#10b981"/>
-        ${tagPill(72, 124, Number.isFinite(pct) ? `Desliz.: ${fnum(pct, 0)}%` : 'Deslizamento', col, 'middle')}
-        ${tagPill(188, 144, `Meyerding ${g}`, col, 'middle')}
+        <!-- Plato superior de S1 dividido em 4 quartos de 25% -->
+        <line x1="112" y1="128" x2="140" y2="136" stroke="#10b981" stroke-width="1.8"/>
+        <line x1="119" y1="127" x2="119" y2="133" stroke="#34d399" stroke-width="1.0"/>
+        <line x1="126" y1="129" x2="126" y2="135" stroke="#34d399" stroke-width="1.0"/>
+        <line x1="133" y1="131" x2="133" y2="137" stroke="#34d399" stroke-width="1.0"/>
+        <!-- Tangente posterior de S1 (verde) e L5 (ambar/vermelho) -->
+        <line x1="140" y1="108" x2="140" y2="148" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="${(140 - slipPx).toFixed(1)}" y1="106" x2="${(140 - slipPx).toFixed(1)}" y2="134" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <line x1="${(140 - slipPx).toFixed(1)}" y1="118" x2="140" y2="118" stroke="${col}" stroke-width="2.1"/>
+        <circle cx="${(140 - slipPx).toFixed(1)}" cy="118" r="2.0" fill="${col}"/>
+        <circle cx="140" cy="118" r="2.0" fill="#10b981"/>
+        ${tagPill(68, 118, Number.isFinite(pct) ? `Desliz.: ${fnum(pct, 0)}%` : 'Deslizamento', col, 'middle')}
+        ${tagPill(190, 140, `Meyerding ${g}`, col, 'middle')}
       `;
       paintMskSingle('mskMeyerding', 'spineSag', `RM SAGITAL T2 · MEYERDING ${g}`, '', ov,
         [`Deslizamento: <b>${Number.isFinite(pct) ? fnum(pct, 0) + '%' : 'A ÷ B'}</b>`, `Grau: <b>${g}</b>`],
@@ -436,12 +442,12 @@
 
       const ov = `
         <!-- Centro do capitulo umeral -->
-        <circle cx="152" cy="122" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
-        <circle cx="152" cy="122" r="2.2" fill="#38bdf8"/>
+        <circle cx="150" cy="120" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+        <circle cx="150" cy="120" r="2.2" fill="#38bdf8"/>
         <!-- Linha radiocapitelar (eixo do colo do radio -> centro do capitulo) -->
-        <line x1="68" y1="${isLux ? 142 : 131}" x2="174" y2="${isLux ? 136 : 119}" stroke="${rclCol}" stroke-width="1.8" stroke-dasharray="4 2"/>
-        <!-- Linha umeral anterior -->
-        <line x1="150" y1="32" x2="150" y2="132" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.75"/>
+        <line x1="68" y1="${isLux ? 142 : 131}" x2="174" y2="${isLux ? 136 : 117}" stroke="${rclCol}" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <!-- Linha umeral anterior (cortical anterior do umero -> terco medio do capitulo) -->
+        <line x1="146" y1="32" x2="146" y2="132" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.82"/>
         <!-- Coxins adiposos -->
         ${(fat === 'ant' || fat === 'post') ? `<path d="M148,112 L134,106 L146,86 Z" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2 1.5"/>${tagPill(96, 86, 'Sinal da Vela (+)', '#fbbf24', 'middle')}` : ''}
         ${fat === 'post' ? `<path d="M167,114 Q177,105 168,90 Z" fill="none" stroke="#ef4444" stroke-width="1.3"/>${tagPill(206, 98, 'Coxim Post. (+)', '#fca5a5', 'middle')}` : ''}
@@ -639,7 +645,7 @@
         <line x1="140" y1="81" x2="150" y2="81" stroke="${col}" stroke-width="1.2"/>
         <line x1="140" y1="${g === 4 ? 86 : (g === 3 ? 88 : 92)}" x2="150" y2="${g === 4 ? 86 : (g === 3 ? 88 : 92)}" stroke="${col}" stroke-width="1.2"/>
         <!-- Osteofitos marginais (KL >= 2) -->
-        ${g >= 2 ? `<path d="M164,83 L175,86 L163,91" fill="none" stroke="#f59e0b" stroke-width="1.5"/><path d="M77,85 L67,87 L78,92" fill="none" stroke="#f59e0b" stroke-width="1.3"/>` : ''}
+        ${g >= 2 ? `<path d="M164,83 L175,86 L163,91" fill="none" stroke="#f59e0b" stroke-width="1.5"/><path d="M88,84 L78,87 L89,91" fill="none" stroke="#f59e0b" stroke-width="1.3"/>` : ''}
         ${tagPill(200, 74, `KL Grau ${g}`, col, 'middle')}
         ${tagPill(200, 90, g === 0 ? 'Normal' : (g === 1 ? 'Duvidoso' : (g === 2 ? 'Osteófito' : (g === 3 ? 'Red. Espaço' : 'Osso-Osso'))), '#cbd5e1', 'middle')}
       `;
@@ -694,22 +700,22 @@
       const t = document.getElementById('schatzType')?.value || 'II';
       const dep = getNum('schatzDep');
       const col = (t === 'I' || t === 'II' || t === 'III') ? '#f59e0b' : '#ef4444';
-      // Tibial plateau in knee_ap_rx.jpg: lateral (left, above fibular head) x=78..118 y=92..118; medial (right) x=122..164 y=92..118
+      // Tibial plateau in knee_ap_rx.jpg: lateral (left, above fibular head) x=80..118 y=87..115; medial (right) x=122..164 y=87..115
       let fx = '';
       if (t === 'I') {
-        fx = `<path d="M100,92 L92,118 L79,112" fill="none" stroke="${col}" stroke-width="2.0" stroke-linecap="round"/>`;
+        fx = `<path d="M100,87 L92,114 L79,108" fill="none" stroke="${col}" stroke-width="2.0" stroke-linecap="round"/>`;
       } else if (t === 'II') {
-        fx = `<path d="M102,92 L92,120" fill="none" stroke="${col}" stroke-width="2.0"/>
-          <path d="M84,99 L101,99" fill="none" stroke="#ef4444" stroke-width="2.2"/>
-          <path d="M92,92 L92,98" stroke="#ef4444" stroke-width="1.3"/>`;
+        fx = `<path d="M102,87 L92,116" fill="none" stroke="${col}" stroke-width="2.0"/>
+          <path d="M84,94 L101,94" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+          <path d="M92,87 L92,93" stroke="#ef4444" stroke-width="1.3"/>`;
       } else if (t === 'III') {
-        fx = `<path d="M88,92 L88,101 L106,101 L106,92" fill="rgba(245,158,11,0.18)" stroke="${col}" stroke-width="1.9"/>`;
+        fx = `<path d="M88,87 L88,96 L106,96 L106,87" fill="rgba(245,158,11,0.18)" stroke="${col}" stroke-width="1.9"/>`;
       } else if (t === 'IV') {
-        fx = `<path d="M126,92 L138,126 L162,116" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
+        fx = `<path d="M126,87 L138,122 L162,112" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
       } else if (t === 'V') {
-        fx = `<path d="M102,92 L90,122 M132,92 L144,122" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
+        fx = `<path d="M102,87 L90,118 M132,87 L144,118" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
       } else {
-        fx = `<path d="M102,92 L90,122 M132,92 L144,122 M86,126 L154,126" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
+        fx = `<path d="M102,87 L90,118 M132,87 L144,118 M86,122 L154,122" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/>`;
       }
       const ov = `
         ${fx}
@@ -789,23 +795,23 @@
       const abn = isDisi || isVisi || (Number.isFinite(cl) && cl > 20) || (Number.isFinite(gap) && gap >= 3);
       const col = abn ? '#ef4444' : '#10b981';
 
-      // Lunate center (124, 78) in wrist_lat_rx.jpg; normal lunate axis ~0° vertical, DISI tilts dorsal (-25°), VISI tilts volar (+22°)
+      // Lunate center (124, 62) in wrist_lat_rx.jpg (carpus is at y=46..86, above distal radius!)
       const lunDeg = isDisi ? -24 : (isVisi ? 22 : 0);
       const scaphDeg = Number.isFinite(sl) ? clamp(sl + lunDeg, 15, 78) : 45;
       const lr = degToRad(lunDeg), sr = degToRad(scaphDeg);
       const ov = `
-        <!-- Eixo do capitato (referencia vertical) -->
-        <line x1="124" y1="36" x2="124" y2="78" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <!-- Eixo do capitato (referencia vertical superior) -->
+        <line x1="124" y1="24" x2="124" y2="62" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2"/>
         <!-- Eixo do semilunar -->
-        <line x1="${(124 - Math.sin(lr) * 20).toFixed(1)}" y1="${(78 + Math.cos(lr) * 20).toFixed(1)}" x2="${(124 + Math.sin(lr) * 26).toFixed(1)}" y2="${(78 - Math.cos(lr) * 26).toFixed(1)}" stroke="${col}" stroke-width="2.0"/>
+        <line x1="${(124 - Math.sin(lr) * 18).toFixed(1)}" y1="${(62 + Math.cos(lr) * 18).toFixed(1)}" x2="${(124 + Math.sin(lr) * 24).toFixed(1)}" y2="${(62 - Math.cos(lr) * 24).toFixed(1)}" stroke="${col}" stroke-width="2.0"/>
         <!-- Eixo do escafoide -->
-        <line x1="${(124 - Math.sin(sr) * 18).toFixed(1)}" y1="${(78 + Math.cos(sr) * 18).toFixed(1)}" x2="${(124 + Math.sin(sr) * 28).toFixed(1)}" y2="${(78 - Math.cos(sr) * 28).toFixed(1)}" stroke="#f59e0b" stroke-width="2.0"/>
-        <circle cx="124" cy="78" r="2.3" fill="#ffffff"/>
-        <text x="66" y="42" fill="#94a3b8" font-size="6.8" font-family="monospace">DORSAL</text>
-        <text x="166" y="42" fill="#94a3b8" font-size="6.8" font-family="monospace">VOLAR</text>
-        ${tagPill(192, 68, isDisi ? 'DISI (>60°)' : (isVisi ? 'VISI (<30°)' : (Number.isFinite(sl) ? `SL ${fnum(sl, 0)}°` : 'SL 30°–60°')), col, 'middle')}
-        ${Number.isFinite(cl) ? tagPill(192, 84, `CL ${fnum(cl, 0)}°`, cl > 20 ? '#ef4444' : '#38bdf8', 'middle') : ''}
-        ${Number.isFinite(gap) ? tagPill(192, 100, `Gap ${fnum(gap, 1)}mm`, gap >= 3 ? '#ef4444' : '#34d399', 'middle') : ''}
+        <line x1="${(124 - Math.sin(sr) * 16).toFixed(1)}" y1="${(62 + Math.cos(sr) * 16).toFixed(1)}" x2="${(124 + Math.sin(sr) * 26).toFixed(1)}" y2="${(62 - Math.cos(sr) * 26).toFixed(1)}" stroke="#f59e0b" stroke-width="2.0"/>
+        <circle cx="124" cy="62" r="2.3" fill="#ffffff"/>
+        <text x="66" y="38" fill="#94a3b8" font-size="6.8" font-family="monospace">DORSAL</text>
+        <text x="166" y="38" fill="#94a3b8" font-size="6.8" font-family="monospace">VOLAR</text>
+        ${tagPill(192, 64, isDisi ? 'DISI (>60°)' : (isVisi ? 'VISI (<30°)' : (Number.isFinite(sl) ? `SL ${fnum(sl, 0)}°` : 'SL 30°–60°')), col, 'middle')}
+        ${Number.isFinite(cl) ? tagPill(192, 80, `CL ${fnum(cl, 0)}°`, cl > 20 ? '#ef4444' : '#38bdf8', 'middle') : ''}
+        ${Number.isFinite(gap) ? tagPill(192, 96, `Gap ${fnum(gap, 1)}mm`, gap >= 3 ? '#ef4444' : '#34d399', 'middle') : ''}
       `;
       paintMskSingle('mskWristCarpal', 'wristLat', 'RX PERFIL PUNHO · ESCAFOLUNAR / DISI-VISI', '', ov,
         [`Âng. SL: <b>${Number.isFinite(sl) ? fnum(sl, 0) + '°' : '30°–60°'}</b>`, `Âng. CL: <b>${Number.isFinite(cl) ? fnum(cl, 0) + '°' : '≤ 20°'}</b>`, `Gap SL: <b>${Number.isFinite(gap) ? fnum(gap, 1) + ' mm' : '< 3 mm'}</b>`],
@@ -862,8 +868,8 @@
         <polygon points="141,90 147,89 144,85" fill="#38bdf8"/>
         <!-- Linha de fratura na zona selecionada -->
         <path d="${scLine}" stroke="${scCol}" stroke-width="2.5" stroke-linecap="round"/>
-        ${tagPill(192, 54, scTag, scCol, 'middle')}
-        ${tagPill(192, 70, 'Fluxo Retrógrado', '#38bdf8', 'middle')}
+        ${tagPill(196, 48, scTag, scCol, 'middle')}
+        ${tagPill(198, 108, 'Fluxo Retrógrado', '#38bdf8', 'middle')}
       `;
       paintMskSingle('mskWristScaph', 'wristPa', `RX PA PUNHO · ESCAFOIDE (${s === 'prox' ? 'PROXIMAL' : (s === 'waist' ? 'CINTURA' : 'DISTAL')})`, '', ov,
         [`Zona: <b>${s === 'prox' ? 'Polo proximal' : (s === 'waist' ? 'Cintura' : 'Polo distal')}</b>`, `Risco NAV: <b>${s === 'prox' ? '> 80–90%' : (s === 'waist' ? '~30%' : 'Baixo')}</b>`],
@@ -963,7 +969,7 @@
       const ov = `
         <ellipse cx="${mp.cx}" cy="${mp.cy}" rx="${mp.rx}" ry="${mp.ry}" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 2"/>
         ${tagPill(mp.lx, mp.ly, `${mp.lbl}`, col, 'middle')}
-        ${tagPill(mp.lx, mp.ly + 14, `Goutallier ${g} (${gTag})`, '#f8fafc', 'middle')}
+        ${tagPill(122, 156, `Goutallier ${g} · ${gTag}`, '#f8fafc', 'middle')}
       `;
       paintMskSingle('mskGoutallier', 'shoulderY', `RM SAGITAL T1 (Y) · GOUTALLIER ${g}`, fatSvg, ov,
         [`Músculo: <b>${mp.lbl}</b>`, `Grau: <b>Goutallier ${g}</b> (${gTag})`],
@@ -1176,12 +1182,12 @@
       const hCol = !Number.isFinite(hva) ? '#38bdf8' : (hva > 40 ? '#ef4444' : (hva >= 15 ? '#f59e0b' : '#10b981'));
       const iCol = !Number.isFinite(ima) ? '#10b981' : (ima >= 9 ? '#f59e0b' : '#10b981');
       const hAng = Number.isFinite(hva) ? clamp(hva, 0, 50) : 12;
-      const hx = 98 + 32 * Math.sin(degToRad(hAng)), hy = 56 - 32 * Math.cos(degToRad(hAng));
+      const hx = 106 + 32 * Math.sin(degToRad(hAng)), hy = 56 - 32 * Math.cos(degToRad(hAng));
       const ov = `
-        <line x1="106" y1="104" x2="98" y2="56" stroke="#38bdf8" stroke-width="1.9"/>
-        <line x1="98" y1="56" x2="93" y2="26" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
-        <line x1="98" y1="56" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${hCol}" stroke-width="2.0"/>
-        <line x1="120" y1="102" x2="114" y2="54" stroke="${iCol}" stroke-width="1.8"/>
+        <line x1="112" y1="104" x2="106" y2="56" stroke="#38bdf8" stroke-width="1.9"/>
+        <line x1="106" y1="56" x2="102" y2="26" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+        <line x1="106" y1="56" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${hCol}" stroke-width="2.0"/>
+        <line x1="122" y1="102" x2="117" y2="54" stroke="${iCol}" stroke-width="1.8"/>
         ${tagPill(54, 42, Number.isFinite(hva) ? `HVA ${fnum(hva, 0)}°` : 'HVA < 15°', hCol, 'middle')}
         ${tagPill(188, 76, Number.isFinite(ima) ? `IMA ${fnum(ima, 0)}°` : 'IMA < 9°', iCol, 'middle')}
       `;

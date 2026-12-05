@@ -290,16 +290,16 @@
 
         <g class="pacs-overlay-layer">
           <!-- ROI Adrenal Esquerda + Baco (In-Phase) -->
-          <circle cx="136" cy="103" r="7.5" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+          <circle cx="141" cy="102" r="7.2" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2 1.5"/>
           <circle cx="177" cy="122" r="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 1.5"/>
-          <path d="M160,44 L139,95" stroke="#38bdf8" stroke-width="0.85" fill="none"/>
+          <path d="M162,44 L144,94" stroke="#38bdf8" stroke-width="0.85" fill="none"/>
           <rect x="134" y="32" width="60" height="10" rx="2" fill="rgba(2,6,14,0.85)"/>
           <text x="164" y="39" text-anchor="middle" fill="#7dd3fc" font-size="5.8" font-family="monospace" font-weight="700">Adrenal (IP)</text>
 
           <!-- ROI Adrenal Esquerda + Baco (Out-of-Phase: queda real de sinal!) -->
-          <circle cx="364" cy="103" r="7.5" fill="none" stroke="${col}" stroke-width="1.5"/>
+          <circle cx="369" cy="102" r="7.2" fill="none" stroke="${col}" stroke-width="1.5"/>
           <circle cx="405" cy="122" r="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 1.5"/>
-          <path d="M388,44 L367,95" stroke="${col}" stroke-width="0.85" fill="none"/>
+          <path d="M390,44 L372,94" stroke="${col}" stroke-width="0.85" fill="none"/>
           <rect x="356" y="32" width="74" height="10" rx="2" fill="rgba(2,6,14,0.85)"/>
           <text x="393" y="39" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">Queda de sinal (OP)</text>
         </g>
@@ -336,17 +336,17 @@
         ? ((ven - del) / ven) * 100 : null;
       const isAd = (Number.isFinite(pre) && pre <= 10) || (apw !== null && apw >= 60) || (rpw !== null && rpw >= 40);
       const col = (apw === null && rpw === null && !Number.isFinite(pre)) ? '#38bdf8' : (isAd ? '#10b981' : '#f59e0b');
-      // Nódulo adrenal esquerdo discreto realista na loja adrenal esquerda (x=136, y=104)
+      // Nódulo adrenal esquerdo discreto realista na loja adrenal esquerda (anterolateral à aorta: x=148, y=94)
       const nodTone = Number.isFinite(pre) && pre <= 10 ? '#334155' : '#738294';
       const imgMarkup = `
         <image href="${ABD_IMG.adrenal}" x="10" y="0" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
-        <ellipse cx="136" cy="104" rx="7.5" ry="6" fill="${nodTone}" opacity="0.88" filter="url(#abSoft_washPreview)"/>
+        <ellipse cx="148" cy="94" rx="7.2" ry="5.8" fill="${nodTone}" opacity="0.88" filter="url(#abSoft_washPreview)"/>
       `;
       const ov = `
-        <circle cx="136" cy="104" r="5" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 1.5"/>
-        <path d="M180,82 L141,102" stroke="${col}" stroke-width="0.9" fill="none"/>
-        <rect x="166" y="71" width="66" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
-        <text x="199" y="78.5" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">ROI Adrenal E</text>
+        <circle cx="148" cy="94" r="5" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+        <path d="M184,74 L153,91" stroke="${col}" stroke-width="0.9" fill="none"/>
+        <rect x="166" y="63" width="66" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
+        <text x="199" y="70.5" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">ROI Adrenal E</text>
         <rect x="26" y="150" width="192" height="13" rx="3" fill="rgba(2,6,14,0.86)"/>
         <text x="122" y="159" text-anchor="middle" fill="${col}" font-size="6.8" font-family="monospace" font-weight="700">
           ${apw !== null ? `APW ${fmt(apw, 0)}% · RPW ${fmt(rpw, 0)}% (${isAd ? 'ADENOMA' : 'INDETERMINADO'})` : (rpw !== null ? `RPW ${fmt(rpw, 0)}% (CORTE ≥ 40%)` : 'PRÉ (≤10 HU) · PORTAL 60s · TARDIA 15m')}
@@ -379,26 +379,26 @@
       const wallW = wall === 'espessa' ? 2.8 : (wall === 'minimamente' ? 1.8 : 0.9);
       const wallStroke = wall === 'fina' ? '#94a3b8' : '#e2e8f0';
       const septSvg = sept === '0' ? '' : (sept === '1_3'
-        ? `<line x1="160" y1="98" x2="180" y2="112" stroke="#cbd5e1" stroke-width="0.9"/>`
-        : `<line x1="158" y1="98" x2="182" y2="110" stroke="#e2e8f0" stroke-width="1.2"/>
-           <line x1="160" y1="112" x2="180" y2="96" stroke="#e2e8f0" stroke-width="1.2"/>
-           <line x1="170" y1="92" x2="170" y2="118" stroke="#cbd5e1" stroke-width="1.1"/>
-           <line x1="158" y1="106" x2="182" y2="104" stroke="#cbd5e1" stroke-width="1.0"/>`);
+        ? `<line x1="152" y1="89" x2="170" y2="101" stroke="#cbd5e1" stroke-width="0.9"/>`
+        : `<line x1="151" y1="89" x2="171" y2="100" stroke="#e2e8f0" stroke-width="1.2"/>
+           <line x1="152" y1="101" x2="170" y2="88" stroke="#e2e8f0" stroke-width="1.2"/>
+           <line x1="161" y1="84" x2="161" y2="106" stroke="#cbd5e1" stroke-width="1.1"/>
+           <line x1="150" y1="95" x2="172" y2="95" stroke="#cbd5e1" stroke-width="1.0"/>`);
       const nodSvg = isIV
-        ? `<circle cx="176" cy="108" r="5.2" fill="#f1f5f9" opacity="0.95" filter="url(#abGlow_bosPreview)"/>`
-        : (prot === 'obtuso_3' ? `<ellipse cx="177" cy="108" rx="3.2" ry="2.2" fill="#e2e8f0" opacity="0.9"/>` : '');
+        ? `<circle cx="166" cy="98" r="4.6" fill="#f1f5f9" opacity="0.95" filter="url(#abGlow_bosPreview)"/>`
+        : (prot === 'obtuso_3' ? `<ellipse cx="167" cy="98" rx="3.0" ry="2.0" fill="#e2e8f0" opacity="0.9"/>` : '');
 
       const imgMarkup = `
         <image href="${ABD_IMG.kidney}" x="10" y="0" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
-        <circle cx="170" cy="105" r="13.5" fill="${fluidFill}" stroke="${wallStroke}" stroke-width="${wallW}"/>
+        <circle cx="161" cy="95" r="11.5" fill="${fluidFill}" stroke="${wallStroke}" stroke-width="${wallW}"/>
         ${septSvg}
         ${nodSvg}
       `;
       const ov = `
-        <path d="M206,66 L179,95" stroke="${col}" stroke-width="0.95" fill="none"/>
-        <circle cx="178" cy="96" r="1.4" fill="${col}"/>
-        <rect x="166" y="54" width="68" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
-        <text x="200" y="61.5" text-anchor="middle" fill="${col}" font-size="6" font-family="monospace" font-weight="700">Bosniak ${cls}</text>
+        <path d="M202,62 L170,86" stroke="${col}" stroke-width="0.95" fill="none"/>
+        <circle cx="169" cy="87" r="1.4" fill="${col}"/>
+        <rect x="166" y="50" width="68" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
+        <text x="200" y="57.5" text-anchor="middle" fill="${col}" font-size="6" font-family="monospace" font-weight="700">Bosniak ${cls}</text>
         <rect x="34" y="150" width="176" height="13" rx="3" fill="rgba(2,6,14,0.86)"/>
         <text x="122" y="159" text-anchor="middle" fill="${col}" font-size="6.9" font-family="monospace" font-weight="700">
           BOSNIAK ${cls} · PAREDE ${wall==='espessa'?'≥4mm':(wall==='minimamente'?'3mm':'≤2mm')}${isIV?' · NÓDULO +':''}
@@ -422,13 +422,13 @@
 
       const imgMarkup = `
         <image href="${ABD_IMG.kidney}" x="10" y="0" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
-        <circle cx="168" cy="105" r="13" fill="${fill}" opacity="0.90" filter="url(#abSoft_cclsPreview)"/>
+        <circle cx="161" cy="95" r="11.5" fill="${fill}" opacity="0.88" filter="url(#abSoft_cclsPreview)"/>
       `;
       const ov = `
-        <circle cx="168" cy="105" r="13.5" fill="none" stroke="${ring}" stroke-width="1.3" stroke-dasharray="${micro ? '3 2' : 'none'}"/>
-        <path d="M204,66 L177,94" stroke="${ring}" stroke-width="0.95" fill="none"/>
-        <rect x="164" y="54" width="70" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
-        <text x="199" y="61.5" text-anchor="middle" fill="${ring}" font-size="5.8" font-family="monospace" font-weight="700">Massa renal</text>
+        <circle cx="161" cy="95" r="12.0" fill="none" stroke="${ring}" stroke-width="1.3" stroke-dasharray="${micro ? '3 2' : 'none'}"/>
+        <path d="M202,62 L170,86" stroke="${ring}" stroke-width="0.95" fill="none"/>
+        <rect x="164" y="50" width="70" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
+        <text x="199" y="57.5" text-anchor="middle" fill="${ring}" font-size="5.8" font-family="monospace" font-weight="700">Massa renal</text>
         <rect x="30" y="150" width="184" height="13" rx="3" fill="rgba(2,6,14,0.86)"/>
         <text x="122" y="159" text-anchor="middle" fill="${ring}" font-size="6.8" font-family="monospace" font-weight="700">
           T2 ${t2.toUpperCase()} · REALCE ${enh.toUpperCase()}${micro ? ' · GORD. MICRO +' : ''}
@@ -465,8 +465,8 @@
         ${necSvg}
       `;
       const ov = `
-        <path d="M188,40 L152,72" stroke="${col}" stroke-width="0.95" fill="none"/>
-        <circle cx="151" cy="73" r="1.5" fill="${col}"/>
+        <path d="M184,40 L136,79" stroke="${col}" stroke-width="0.95" fill="none"/>
+        <circle cx="135" cy="80" r="1.6" fill="${col}"/>
         <rect x="160" y="28" width="74" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
         <text x="197" y="35.5" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">${nec > 0 ? (nec >= 4 ? 'Necrose >30%' : 'Necrose ≤30%') : (inf >= 4 ? 'Coleções perip.' : 'Pâncreas')}</text>
         ${ext > 0 ? `<rect x="12" y="128" width="84" height="11" rx="2" fill="rgba(2,6,14,0.86)"/><text x="54" y="135.5" text-anchor="middle" fill="#fca5a5" font-size="5.8" font-family="monospace" font-weight="700">+ Extrapancreática</text>` : ''}

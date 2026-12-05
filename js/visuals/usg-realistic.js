@@ -168,8 +168,8 @@
             : `M${cx},${cy - 22} C${cx + 16},${cy - 26} ${cx + 34},${cy - 14} ${cx + 31},${cy - 2} C${cx + 36},${cy + 10} ${cx + 24},${cy + 22} ${cx + 10},${cy + 21} C${cx - 6},${cy + 26} ${cx - 26},${cy + 20} ${cx - 32},${cy + 8} C${cx - 36},${cy - 6} ${cx - 22},${cy - 22} ${cx},${cy - 22} Z`;
           tissue += `<path d="${d}" fill="${fill}" opacity="0.90" filter="url(#usgMicro_trPreview)"/>`;
         } else {
-          const filt = (margRaw === '0' && margIdx === 1) ? 'url(#usgSoft_trPreview)' : 'url(#usgMicro_trPreview)';
-          tissue += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${compRaw === '0' ? 0.94 : 0.88}" filter="${filt}"/>`;
+          const filt = 'url(#usgSoft_trPreview)';
+          tissue += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${compRaw === '0' ? 0.90 : 0.68}" filter="${filt}"/>`;
         }
         // Mixed cystic areas inside nodule
         if (compRaw === '1') {

@@ -335,20 +335,20 @@
         clotOv += tagPill(118, 34, prox === 'N' ? 'Não diagnóstico (N)' : 'Sem TEP central/lobar', '#10b981', 'middle');
       }
 
-      // Right plate (chest_ct_4c.jpg at x=232,y=6): RV (354,54), LV (376,62), RA (332,64)
+      // Right plate (chest_ct_4c.jpg at x=232,y=6): RV mid-cavity (344,58)->(368,68), LV mid-cavity (370,69)->(394,79), RA (332,68)
       const rvCol = isRv ? '#ef4444' : '#38bdf8';
-      const rightTissue = isT ? `<ellipse cx="332" cy="64" rx="5.5" ry="4" fill="#1e293b" opacity="0.9" filter="url(#txMicro_peRadsPreview)"/>` : '';
+      const rightTissue = isT ? `<ellipse cx="332" cy="68" rx="5.5" ry="4" fill="#1e293b" opacity="0.9" filter="url(#txMicro_peRadsPreview)"/>` : '';
       const rightOv = `
-        <!-- Caliper VD -->
-        <line x1="340" y1="49" x2="${isRv ? 370 : 364}" y2="57" stroke="${rvCol}" stroke-width="2.0"/>
-        <circle cx="340" cy="49" r="2" fill="${rvCol}"/><circle cx="${isRv ? 370 : 364}" cy="57" r="2" fill="${rvCol}"/>
+        <!-- Caliper VD (perpendicular ao septo interventricular) -->
+        <line x1="344" y1="56" x2="${isRv ? 371 : 366}" y2="66" stroke="${rvCol}" stroke-width="2.0"/>
+        <circle cx="344" cy="56" r="2" fill="${rvCol}"/><circle cx="${isRv ? 371 : 366}" cy="66" r="2" fill="${rvCol}"/>
         <!-- Caliper VE -->
-        <line x1="368" y1="60" x2="390" y2="70" stroke="#10b981" stroke-width="1.8"/>
-        <circle cx="368" cy="60" r="2" fill="#10b981"/><circle cx="390" cy="70" r="2" fill="#10b981"/>
-        ${isT ? `<circle cx="332" cy="64" r="8" fill="none" stroke="#ef4444" stroke-width="1.4"/>${tagPill(290, 56, 'Trombo AD/VD (T+)', '#ef4444', 'middle')}` : ''}
+        <line x1="370" y1="68" x2="393" y2="79" stroke="#10b981" stroke-width="1.8"/>
+        <circle cx="370" cy="68" r="2" fill="#10b981"/><circle cx="393" cy="79" r="2" fill="#10b981"/>
+        ${isT ? `<circle cx="332" cy="68" r="8" fill="none" stroke="#ef4444" stroke-width="1.4"/>${tagPill(290, 56, 'Trombo AD/VD (T+)', '#ef4444', 'middle')}` : ''}
         ${tagPill(352, 30, isRv ? `RV+ (VD/VE ${Number.isFinite(ratio) ? fnum(ratio, 2) : '≥ 1,0'})` : `VD/VE ${Number.isFinite(ratio) ? fnum(ratio, 2) : '< 1,0 (Normal)'}`, rvCol, 'middle')}
-        <text x="352" y="45" fill="${rvCol}" font-size="6.8" font-family="monospace" font-weight="700">VD</text>
-        <text x="385" y="56" fill="#34d399" font-size="6.8" font-family="monospace" font-weight="700">VE</text>
+        ${tagPill(330, 48, 'VD', rvCol, 'middle')}
+        ${tagPill(408, 72, 'VE', '#34d399', 'middle')}
       `;
 
       paintDual('peRadsPreview', 'ctPa', 'ct4c', 'ANGIOTC · ÁRVORE PULMONAR', '4 CÂMARAS · VD/VE & T+',
@@ -453,16 +453,16 @@
       const ictHigh = Number.isFinite(ict) && ict > 0.50;
       const ictCol = !Number.isFinite(ict) ? '#38bdf8' : (ictHigh ? '#f59e0b' : '#10b981');
 
-      // Left plate (chest_ct_pa.jpg at x=4,y=6): Aorta Asc (97,62, x=84..110), MPA trunk (121,62, x=110..133)
+      // Left plate (chest_ct_pa.jpg at x=4,y=6): Aorta Asc (94..114, y=62), MPA trunk perpendicular (122,64)->(138,48)
       // Right plate (chest_pa_rx.jpg at x=232,y=6): Cardiac width x=318..381 y=118; Thoracic inner width x=278..406 y=126
       const ov = `
-        <!-- TC: Aorta Ascendente (verde) & Tronco AP (azul/ambar) -->
-        <line x1="85" y1="62" x2="109" y2="62" stroke="#10b981" stroke-width="2.0"/>
-        <circle cx="85" cy="62" r="2" fill="#10b981"/><circle cx="109" cy="62" r="2" fill="#10b981"/>
-        <line x1="112" y1="60" x2="134" y2="60" stroke="${apCol}" stroke-width="2.1"/>
-        <circle cx="112" cy="60" r="2" fill="${apCol}"/><circle cx="134" cy="60" r="2" fill="${apCol}"/>
+        <!-- TC: Aorta Ascendente (verde) & Tronco AP perpendicular ao eixo (azul/ambar) -->
+        <line x1="94" y1="62" x2="114" y2="62" stroke="#10b981" stroke-width="2.0"/>
+        <circle cx="94" cy="62" r="2" fill="#10b981"/><circle cx="114" cy="62" r="2" fill="#10b981"/>
+        <line x1="121" y1="65" x2="138" y2="48" stroke="${apCol}" stroke-width="2.1"/>
+        <circle cx="121" cy="65" r="2" fill="${apCol}"/><circle cx="138" cy="48" r="2" fill="${apCol}"/>
         ${tagPill(64, 42, Number.isFinite(ao) ? `Ao ${fnum(ao, 0)}mm` : 'Aorta Asc.', '#34d399', 'middle')}
-        ${tagPill(162, 42, Number.isFinite(ap) ? `AP ${fnum(ap, 0)}mm` : 'Tronco AP', apCol, 'middle')}
+        ${tagPill(168, 40, Number.isFinite(ap) ? `AP ${fnum(ap, 0)}mm` : 'Tronco AP', apCol, 'middle')}
         ${Number.isFinite(rApAo) ? tagPill(116, 166, `AP/Ao = ${fnum(rApAo, 2)}`, apCol, 'middle') : ''}
 
         <!-- RX PA: Diametro Cardiaco (C) / Diametro Toracico Interno (T) -->
@@ -499,11 +499,12 @@
       const barW = clamp((pct / 100) * 164, 0, 164);
       const ov = `
         <path d="M100,82 Q122,72 148,88" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="${pct > 0 ? '4 2' : 'none'}" opacity="0.88"/>
-        <!-- Barra de carga embolica no rodape -->
-        <rect x="40" y="138" width="164" height="10" rx="3" fill="rgba(2,6,14,0.86)" stroke="#334155" stroke-width="0.9"/>
+        <!-- Barra de carga embolica no rodape com fundo escuro nitido -->
+        <rect x="34" y="120" width="176" height="36" rx="4" fill="rgba(2,6,14,0.88)" stroke="#1e293b" stroke-width="0.8"/>
+        <rect x="40" y="138" width="164" height="10" rx="3" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
         <rect x="40" y="138" width="${barW.toFixed(1)}" height="10" rx="3" fill="${col}" opacity="0.88"/>
         <line x1="${(40 + 164 * 0.4).toFixed(1)}" y1="134" x2="${(40 + 164 * 0.4).toFixed(1)}" y2="152" stroke="#f8fafc" stroke-width="1.1" stroke-dasharray="2 1.5"/>
-        <text x="${(40 + 164 * 0.4).toFixed(1)}" y="131" text-anchor="middle" fill="#cbd5e1" font-size="6.2" font-family="monospace">40% (16 pts)</text>
+        <text x="${(40 + 164 * 0.4).toFixed(1)}" y="131" text-anchor="middle" fill="#e2e8f0" font-size="6.3" font-family="monospace" font-weight="700">40% (16 pts)</text>
         ${tagPill(122, 34, `${pts}/40 pts (${fnum(pct, 0)}%)`, col, 'middle')}
       `;
       paintSingle('qanPreview', 'ctPa', 'ANGIOTC · CARGA EMBÓLICA (QANADLI)', '', ov,
@@ -603,17 +604,23 @@
         );
       } else {
         const key = isHigh ? 'mammoSpic' : 'mammoParB';
+        const defsBi = `<radialGradient id="biOvalGrad" cx="46%" cy="44%" r="58%">
+          <stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.58"/>
+          <stop offset="72%" stop-color="#cbd5e1" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.06"/>
+        </radialGradient>`;
         const tissue = (!isHigh && (cat === '2' || cat === '3'))
-          ? `<ellipse cx="118" cy="84" rx="18" ry="13" fill="#e2e8f0" opacity="0.82" filter="url(#txMicro_biPreview)"/>`
+          ? `<ellipse cx="118" cy="84" rx="18" ry="13" fill="url(#biOvalGrad)" filter="url(#txSoft_biPreview)"/>`
           : '';
         const ov = isHigh
           ? `<circle cx="118" cy="78" r="26" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 2"/>${tagPill(186, 44, `BI-RADS ${cat} (Espiculado)`, col, 'middle')}`
           : (cat === '1'
             ? tagPill(122, 84, 'Parênquima sem lesões (BI-RADS 1)', '#10b981', 'middle')
-            : `<ellipse cx="118" cy="84" rx="21" ry="16" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 2"/>${tagPill(184, 54, `BI-RADS ${cat} (${cat === '0' ? 'Incompleto' : 'Circunscrito'})`, col, 'middle')}`);
+            : `<ellipse cx="118" cy="84" rx="20" ry="15" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 2"/>${tagPill(184, 54, `BI-RADS ${cat} (${cat === '0' ? 'Incompleto' : 'Circunscrito'})`, col, 'middle')}`);
         paintSingle('biPreview', key, `MAMOGRAFIA · BI-RADS ${cat}`, tissue, ov,
           [`Modalidade: <b>Mamografia</b>`, `Categoria: <b>BI-RADS ${cat}</b>`],
-          ['Explore as abas ao lado (<strong>Nódulos</strong>, <strong>Calcificações</strong>, <strong>Densidade/Distorção</strong> e <strong>USG/RM</strong>) para o atlas visual detalhado de cada descritor.']
+          ['Explore as abas ao lado (<strong>Nódulos</strong>, <strong>Calcificações</strong>, <strong>Densidade/Distorção</strong> e <strong>USG/RM</strong>) para o atlas visual detalhado de cada descritor.'],
+          defsBi
         );
       }
     }
@@ -792,13 +799,13 @@
       // Right plate: architectural distortion or asymmetry on real mammogram parenchyma (x=232..456)
       let rightTissue = '', rightOv = '';
       if (assoc === 'distortion') {
-        rightTissue = `<g stroke="#e2e8f0" stroke-width="1.3" opacity="0.72" filter="url(#txMicro_biDensDesc)">
-          <line x1="344" y1="92" x2="344" y2="48"/><line x1="344" y1="92" x2="386" y2="62"/>
-          <line x1="344" y1="92" x2="394" y2="96"/><line x1="344" y1="92" x2="380" y2="132"/>
-          <line x1="344" y1="92" x2="342" y2="138"/><line x1="344" y1="92" x2="306" y2="128"/>
-          <line x1="344" y1="92" x2="296" y2="90"/><line x1="344" y1="92" x2="310" y2="56"/>
+        rightTissue = `<g stroke="#cbd5e1" stroke-width="0.9" opacity="0.45" filter="url(#txSoft_biDensDesc)">
+          <line x1="344" y1="92" x2="344" y2="54"/><line x1="344" y1="92" x2="378" y2="66"/>
+          <line x1="344" y1="92" x2="386" y2="96"/><line x1="344" y1="92" x2="374" y2="126"/>
+          <line x1="344" y1="92" x2="342" y2="132"/><line x1="344" y1="92" x2="312" y2="122"/>
+          <line x1="344" y1="92" x2="304" y2="90"/><line x1="344" y1="92" x2="314" y2="62"/>
         </g>
-        <circle cx="344" cy="92" r="5" fill="#0f172a" opacity="0.65" filter="url(#txSoft_biDensDesc)"/>`;
+        <circle cx="344" cy="92" r="4" fill="#0f172a" opacity="0.45" filter="url(#txSoft_biDensDesc)"/>`;
         rightOv = `<circle cx="344" cy="92" r="24" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="3 2"/>
           ${tagPill(344, 148, 'Raios convergentes SEM massa central', '#fca5a5', 'middle')}`;
       } else if (assoc === 'focal' || assoc === 'developing') {
@@ -846,10 +853,10 @@
 
       const leftOv = usg === 'susp'
         ? `<!-- Calipers: Altura > Largura (Nao paralelo) + Sombra posterior -->
-           <line x1="118" y1="39" x2="118" y2="79" stroke="#ef4444" stroke-width="1.8"/>
-           <line x1="103" y1="59" x2="133" y2="59" stroke="#38bdf8" stroke-width="1.5"/>
-           ${tagPill(64, 48, 'Não paralelo (A > L)', '#ef4444', 'middle')}
-           ${tagPill(178, 126, 'Sombra Posterior', '#fca5a5', 'middle')}`
+           <line x1="115" y1="50" x2="115" y2="92" stroke="#ef4444" stroke-width="1.8"/>
+           <line x1="101" y1="71" x2="129" y2="71" stroke="#38bdf8" stroke-width="1.5"/>
+           ${tagPill(64, 52, 'Não paralelo (A > L)', '#ef4444', 'middle')}
+           ${tagPill(178, 134, 'Sombra Posterior', '#fca5a5', 'middle')}`
         : `<!-- Calipers: Largura > Altura (Paralelo) + Reforco posterior -->
            <line x1="120" y1="66" x2="168" y2="66" stroke="#10b981" stroke-width="1.8"/>
            <line x1="144" y1="51" x2="144" y2="81" stroke="#38bdf8" stroke-width="1.5"/>
