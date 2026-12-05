@@ -568,7 +568,7 @@
         `, [`Idade: <b>${ref.label.split(' (')[0]}</b>`, `Rins: <b>${fmt(ref.rimMin, 1)}–${fmt(ref.rimMax, 1)} cm</b>`]);
       }
 
-      if (document.getElementById('pedUrgTablePreviewSvg')) {
+      if (document.getElementById('pedUrgTablePreviewSvg') && document.getElementById('pedUrgType') && typeof pedUrgData !== 'undefined') {
         const t = document.getElementById('pedUrgType').value;
         let svg = '';
         if (t.startsWith('sh')) {
@@ -841,7 +841,7 @@
         'psadPreview', 'vdtPreview', 'recPreview', 'qanPreview',
         'abdRefPreview', 'toraxRefPreview', 'neuroCritPreview', 'niradsPreview',
         'neuroScalesPreview', 'huntSeiosPreview', 'mskRefPreview', 'mskClassPreview',
-        'sruTablePreview', 'ginecoRefPreview', 'pedBioPreview', 'pedAgeTablePreview',
+        'sruTablePreview', 'ginecoRefPreview', 'pedAgeTablePreview',
         'pedGenTablePreview', 'pedUrgTablePreview'
       ];
       lowUtility.forEach(id => {
@@ -1871,7 +1871,7 @@
       if (typeof paintSectionGuide !== 'function') return;
 
       // 1. DDQ — MÉTODO DE GRAF (USG CORONAL PADRÃO)
-      if (document.getElementById('grafPreviewSvg')) {
+      if (document.getElementById('grafPreviewSvg') && typeof window.renderRealisticPedExams !== 'function') {
         const a = num('grafAlfa'), b = num('grafBeta');
         const alfa = Number.isFinite(a) && a > 0 ? a : 62;
         const beta = Number.isFinite(b) && b > 0 ? b : 52;
@@ -1914,7 +1914,7 @@
       }
 
       // 2. ESTENOSE HIPERTRÓFICA DO PILORO — EHP (LONGITUDINAL & TRANSVERSO)
-      if (document.getElementById('pilPreviewSvg')) {
+      if (document.getElementById('pilPreviewSvg') && typeof window.renderRealisticPedExams !== 'function') {
         const m = num('pilMusc'), c = num('pilComp'), d = num('pilDiam');
         const tabsHtml = `<div class="msk-scheme-tabs">
           <button type="button" class="msk-stab ${pilGuideTab === 'long' ? 'active' : ''}" data-group="pilGuide" data-tab="long" onclick="setPilGuideTab('long',event)">Longitudinal (Canal/Músculo)</button>
@@ -2186,6 +2186,7 @@ window.RadRefVisuals = (function() {
     if (typeof window.renderRealisticMskExams === 'function') window.renderRealisticMskExams();
     if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
+    if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
     renderVisualFallbacks();
   }
 
@@ -2211,6 +2212,7 @@ window.RadRefVisuals = (function() {
         _renderBaseScorePreviews();
         renderRealisticPacsPreviews();
         renderPedNeuroGuides();
+        if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
         break;
       case 'sec-abdome':
         _renderBaseScorePreviews();

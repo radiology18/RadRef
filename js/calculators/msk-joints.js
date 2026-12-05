@@ -10,6 +10,7 @@ function switchJointSubtab(cardId, panelId, btn) {
   card.querySelectorAll('.joint-panel').forEach(p => p.classList.toggle('active', p.dataset.panelId === panelId));
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 
 // =========================================================================
@@ -64,6 +65,7 @@ function calcMskModic() {
     `Alteração de sinal dos platôs vertebrais adjacentes${lvlTxt} compatível com Modic ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskModic() {
   const e = document.getElementById('modicType'); if (e) e.value = 'I';
@@ -93,6 +95,7 @@ function calcMskBigliani() {
     `Acrômio com morfologia tipo ${t} de Bigliani${sideTxt} (${tag.split(' (')[0].toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskBigliani() {
   const e = document.getElementById('biglianiType'); if (e) e.value = 'II';
@@ -380,6 +383,7 @@ function calcMskWristFrykman() {
     `Fratura do rádio distal${sideTxt} classificada como Frykman tipo ${f} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskWristFrykman() {
   const f = document.getElementById('wrFryk'); if (f) f.value = 'III';
@@ -407,6 +411,7 @@ function calcMskWristScaphoid() {
     `Fratura do escafoide${sideTxt} acometendo ${lbl.toLowerCase()} — ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskWristScaphoid() {
   const s = document.getElementById('wrScaph'); if (s) s.value = 'waist';
@@ -437,6 +442,7 @@ function calcMskTorgPavlov() {
   }
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskTorgPavlov() {
   ['tpCanal', 'tpCorpo'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -467,6 +473,7 @@ function calcMskMeyerdingOnly() {
   }
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskMeyerdingOnly() {
   ['meySlip', 'meyPlate'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -494,6 +501,7 @@ function calcMskShoulderGt() {
   document.getElementById('shReport').textContent = rep;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskShoulderGt() {
   ['shD', 'shLoss', 'shHsi'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -520,6 +528,7 @@ function calcMskShoulderPatte() {
     `Retração tendínea${tendTxt} classificada como Patte ${lbl.toLowerCase()} (${tag.toLowerCase()}): ${desc.toLowerCase()}`;
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskShoulderPatte() {
   const e = document.getElementById('shPatte'); if (e) e.value = '2';
@@ -551,6 +560,7 @@ function calcMskFootHallux() {
   document.getElementById('halluxReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos HVA e/ou IMA no RX AP com carga.';
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskFootHallux() {
   ['ftHva', 'ftIma'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
@@ -580,6 +590,7 @@ function calcMskFootArch() {
   document.getElementById('archReport').textContent = parts.length ? parts.join(' ') : 'Informe os ângulos de Meary e/ou Pitch calcâneo no RX Perfil com carga.';
   if (typeof renderAllMskGuides === 'function') renderAllMskGuides();
   if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
+  if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
 }
 function resetMskFootArch() {
   ['ftMeary', 'ftPitch'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });

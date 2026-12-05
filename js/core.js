@@ -861,7 +861,8 @@ function initRadRefApp() {
   window.__radrefBooting = true;
   const initialCalcs = [
     'calcHaller', 'calcMeyerding', 'calcPremed', 'calcAast', 'initOrtClass',
-    'calcPedUrg', 'calcReacao', 'calcExtrav', 'calcContrastDose',
+    'calcPapile', 'calcUtd', 'calcPedInvag', 'calcPedScrotum', 'calcPedHipUrg',
+    'calcReacao', 'calcExtrav', 'calcContrastDose',
     'calcBosniak', 'calcCtsi', 'calcFleischner', 'calcLungrads',
     'calcTirads', 'calcLirads', 'calcPirads', 'calcOrads', 'calcOradsMri',
     'calcBirads', 'calcBiradsMassDesc', 'calcBiradsCalcDesc', 'calcBiradsDensDesc', 'calcBiradsUsgMriDesc',

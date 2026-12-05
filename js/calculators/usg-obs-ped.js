@@ -288,6 +288,7 @@
       document.getElementById('pedBioReport').textContent = phrases.length
         ? phrases.join(' ')
         : `Valores de referência para ${ref.label}: Fígado ≤ ${fmt(ref.figMax, 1)} cm; Baço ≤ ${fmt(ref.bacoMax, 1)} cm; Rins ${fmt(ref.rimMin, 1)}–${fmt(ref.rimMax, 1)} cm.`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
     }
 
     function resetPedBio() {
@@ -400,32 +401,261 @@
     }
 
 
-    const pedUrgData = {
-      sh1: ['Salter-Harris Tipo I', 'Bom prognóstico', 'ok', 'Fratura restrita à placa fisária (fise), sem extensão metafisária ou epifisária (S — Straight across).'],
-      sh2: ['Salter-Harris Tipo II', 'Mais comum (~75%)', 'warn', 'Traço através da fise estendendo-se para a metáfise (fragmento de Thurston-Holland; A — Above).'],
-      sh3: ['Salter-Harris Tipo III', 'Intra-articular', 'danger', 'Traço da fise estendendo-se para a epífise até a superfície articular (L — Lower).'],
-      sh4: ['Salter-Harris Tipo IV', 'Intra-articular + metáfise', 'danger', 'Traço atravessa metáfise, fise e epífise (T — Through everything); risco de barra fisária.'],
-      sh5: ['Salter-Harris Tipo V', 'Alto risco de fechamento', 'danger', 'Compressão/esmagamento axial da fise (R — Rammed); alto risco de parada de crescimento.'],
-      invag_col: ['Invaginação Ileocólica', 'Urgência pediátrica', 'danger', 'Sinal do "alvo" (transverso) e "pseudo-rim" (longitudinal), tipicamente no QSD, com diâmetro > 2,5–3,0 cm.'],
-      invag_ile: ['Invaginação Ileoileal Transitória', 'Provável resolução espontânea', 'ok', 'Alça invaginada de pequeno calibre (< 2,0–2,5 cm), curta, sem ponto de liderança ou obstrução; reavaliar evolução.'],
-      torcao: ['Escroto Agudo — Torção Testicular', 'EMERGÊNCIA CIRÚRGICA', 'danger', 'Ausência/redução acentuada de fluxo intratesticular ao Doppler, aumento volumétrico testicular e sinal do "redemoinho" no cordão.'],
-      derrame: ['Derrame Articular do Quadril', 'Sinovite vs Artrite Séptica', 'warn', 'Espaço capsular anterior > 5 mm ou assimetria > 2 mm em relação ao contralateral (correlacionar com clínica/laboratório).'],
-      scfe: ['Epifisiólise (SCFE)', 'Sinal de Trethowan', 'danger', 'Deslizamento da epífise femoral proximal: a linha de Klein (borda superior do colo) não intercepta adequadamente a epífise.']
+    /* ==========================================================================
+       HEMORRAGIA DA MATRIZ GERMINATIVA / HPIV — PAPILE / VOLPE (USTF NEONATAL)
+       ========================================================================== */
+    const PAPILE_DATA = {
+      I: [
+        'Papile Grau I (HMG isolada)',
+        'Restrita ao sulco caudotalâmico',
+        'ok',
+        'Hemorragia limitada à matriz germinativa (região do sulco caudotalâmico), sem extensão para a luz ventricular. Melhor prognóstico neurológico; acompanhar com USTF seriada.'
+      ],
+      II: [
+        'Papile Grau II (HIV sem dilatação)',
+        'Intraventricular ≤ 50% · sem dilatação',
+        'warn',
+        'Hemorragia estendendo-se para o interior do sistema ventricular lateral (ocupando ≤ 50% da luz), sem dilatação ventricular aguda. Indicar controle evolutivo por USTF para rastrear hidrocefalia pós-hemorrágica.'
+      ],
+      III: [
+        'Papile Grau III (HIV com dilatação)',
+        'Intraventricular > 50% · dilatação aguda',
+        'danger',
+        'Hemorragia intraventricular volumosa (> 50% da área ventricular) associada a dilatação ventricular aguda. Alto risco de hidrocefalia pós-hemorrágica progressiva — monitorar índice ventricular (Levene) e largura do corno anterior.'
+      ],
+      IV: [
+        'Papile Grau IV (Infarto Venoso Periventricular)',
+        'Extensão parenquimatosa · alto risco',
+        'danger',
+        'Hemorragia da matriz germinativa/intraventricular associada a área hiperecogênica em leque na substância branca periventricular, representando infarto hemorrágico venoso (congestão de veias medulares terminais — Volpe). Elevado risco de sequela motora e porencefalia.'
+      ]
     };
-    function calcPedUrg() {
-      const t = document.getElementById('pedUrgType').value;
-      const loc = document.getElementById('pedUrgLoc').value.trim();
-      const [val, tag, st, desc] = pedUrgData[t];
-      document.getElementById('pedUrgVal').textContent = val;
-      document.getElementById('pedUrgTag').textContent = tag;
-      document.getElementById('pedUrgDesc').textContent = desc;
-      setBoxStatus('pedUrgRes', st);
-      const locTxt = loc ? ` em ${loc}` : '';
-      document.getElementById('pedUrgReport').textContent =
-        `Achados compatíveis com ${val}${locTxt}: ${desc.toLowerCase()}`;
-      renderAllScorePreviews();
+
+    function calcPapile() {
+      const el = document.getElementById('papileGrade');
+      if (!el) return;
+      const g = el.value || 'II';
+      const side = (document.getElementById('papileSide')?.value || '').trim();
+      const [val, tag, st, desc] = PAPILE_DATA[g] || PAPILE_DATA.II;
+      document.getElementById('papileVal').textContent = val;
+      document.getElementById('papileTag').textContent = tag;
+      document.getElementById('papileDesc').textContent = desc;
+      setBoxStatus('papileRes', st);
+      const sideTxt = side ? ` (${side})` : '';
+      document.getElementById('papileReport').textContent =
+        `Ultrassonografia transfontanelar (USTF) demonstrando achados compatíveis com hemorragia da matriz germinativa / intraventricular classificada como ${val}${sideTxt}: ${desc}`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
     }
-    function resetPedUrg() { document.getElementById('pedUrgType').value = 'sh2'; document.getElementById('pedUrgLoc').value = ''; }
+
+    function resetPapile() {
+      const el = document.getElementById('papileGrade');
+      if (el) el.value = 'II';
+      const s = document.getElementById('papileSide');
+      if (s) s.value = '';
+      calcPapile();
+    }
+
+    /* ==========================================================================
+       HIDRONEFROSE PEDIÁTRICA — CLASSIFICAÇÃO UTD PÓS-NATAL (P1–P3) + SFU
+       ========================================================================== */
+    function calcUtd() {
+      const calyxEl = document.getElementById('utdCalyx');
+      if (!calyxEl) return;
+      const aprpd = num('utdAprpd');
+      const calyx = calyxEl.value || 'central';
+      const parench = document.getElementById('utdParench')?.value || 'normal';
+      const ureter = document.getElementById('utdUreter')?.value || 'normal';
+
+      const hasAprpd = Number.isFinite(aprpd) && aprpd >= 0;
+      let grade = 'Normal', risk = 'Sem dilatação significativa', sfu = 'SFU Grau 0', st = 'ok';
+      let desc = 'Diâmetro anteroposterior da pelve renal < 10 mm, sem dilatação calicial, ureteral ou alterações parenquimatosas/vesicais.';
+      let conduta = 'Sem necessidade de seguimento nefrourológico adicional na ausência de clínica.';
+
+      if (parench === 'abnormal') {
+        grade = 'UTD P3 (Alto risco)';
+        risk = 'Alteração parenquimatosa ou vesical';
+        sfu = 'Equiv. SFU Grau 4';
+        st = 'danger';
+        desc = 'Dilatação do trato urinário associada a afinamento/hiperecogenicidade cortical, perda da diferenciação corticomedular, cistos corticais ou anormalidade vesical (ureterocele/espessamento).';
+        conduta = 'Conduta UTD: USG em 1 mês, UCM (uretrocistografia miccional), antibiótico profilático conforme protocolo e avaliação nefrourológica pediátrica prioritária.';
+      } else if ((hasAprpd && aprpd >= 15) || calyx === 'peripheral' || ureter === 'dilated') {
+        grade = 'UTD P2 (Risco intermediário)';
+        risk = 'APRPD ≥ 15 mm, cálices periféricos ou ureter dilatado';
+        sfu = calyx === 'peripheral' ? 'Equiv. SFU Grau 3' : 'Equiv. SFU Grau 2–3';
+        st = 'warn';
+        desc = 'Dilatação moderada do trato urinário caracterizada por APRPD ≥ 15 mm, dilatação de cálices periféricos e/ou dilatação ureteral, com parênquima renal e bexiga preservados.';
+        conduta = 'Conduta UTD: USG de controle em 1–3 meses, considerar UCM e cintilografia/estudo funcional conforme critério do nefrourologista pediátrico.';
+      } else if ((hasAprpd && aprpd >= 10) || calyx === 'central') {
+        grade = 'UTD P1 (Baixo risco)';
+        risk = 'APRPD 10–14,9 mm e/ou cálices centrais';
+        sfu = calyx === 'central' ? 'Equiv. SFU Grau 2' : 'Equiv. SFU Grau 1';
+        st = 'warn';
+        desc = 'Dilatação leve do trato urinário pós-natal (APRPD entre 10 e 14,9 mm e/ou dilatação restrita aos cálices centrais), sem dilatação de cálices periféricos, ureter ou alteração parenquimatosa.';
+        conduta = 'Conduta UTD: USG renal de controle em 1–6 meses; UCM e profilaxia antibiótica geralmente não indicadas de rotina.';
+      }
+
+      document.getElementById('utdVal').textContent = grade;
+      document.getElementById('utdTag').textContent = `${sfu} · ${hasAprpd ? 'APRPD ' + fmt(aprpd, 1) + ' mm' : 'APRPD não inf.'}`;
+      document.getElementById('utdDesc').textContent = `${desc} ${conduta}`;
+      setBoxStatus('utdRes', st);
+
+      const parts = [];
+      if (hasAprpd) parts.push(`diâmetro anteroposterior da pelve renal (APRPD) medindo ${fmt(aprpd, 1)} mm`);
+      parts.push(calyx === 'peripheral' ? 'dilatação de cálices centrais e periféricos' : (calyx === 'central' ? 'dilatação restrita aos cálices centrais' : 'sem dilatação calicial'));
+      parts.push(ureter === 'dilated' ? 'dilatação ureteral associada' : 'ureter não dilatado');
+      parts.push(parench === 'abnormal' ? 'sinais de comprometimento parenquimatoso cortical e/ou alteração vesical' : 'parênquima renal e bexiga de aspecto preservado');
+
+      document.getElementById('utdReport').textContent =
+        `Ultrassonografia renal pediátrica evidenciando ${parts.join(', ')}, classificada pelo consenso UTD pós-natal como ${grade} (${sfu}). ${conduta}`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+    }
+
+    function resetUtd() {
+      const a = document.getElementById('utdAprpd'); if (a) a.value = '';
+      const c = document.getElementById('utdCalyx'); if (c) c.value = 'central';
+      const p = document.getElementById('utdParench'); if (p) p.value = 'normal';
+      const u = document.getElementById('utdUreter'); if (u) u.value = 'normal';
+      calcUtd();
+    }
+
+    /* ==========================================================================
+       URGÊNCIAS PEDIÁTRICAS — 3 SUB-ABAS INDEPENDENTES
+       1. Invaginação Intestinal  2. Escroto Agudo  3. Quadril (SCFE & Derrame)
+       ========================================================================== */
+    function calcPedInvag() {
+      const el = document.getElementById('invagType');
+      if (!el) return;
+      const t = el.value || 'ileocolic';
+      const diam = num('invagDiam');
+      const loc = (document.getElementById('invagLoc')?.value || '').trim();
+      const hasD = Number.isFinite(diam) && diam > 0;
+      const isColic = t === 'ileocolic' || (hasD && diam >= 2.5);
+
+      let val, tag, st, desc;
+      if (isColic) {
+        val = 'Invaginação Ileocólica';
+        tag = hasD ? `Ø ${fmt(diam, 1)} cm · Urgência pediátrica` : 'Ø > 2,5 cm · Urgência pediátrica';
+        st = 'danger';
+        desc = 'Imagem concêntrica em "alvo/donut" no plano transverso e aspecto em "pseudo-rim" no plano longitudinal, tipicamente no QSD, com diâmetro > 2,5–3,0 cm e linfonodos mesentéricos invaginados. Pesquisar líquido livre aprisionado e ausência de fluxo ao Doppler (sinais de maior risco de isquemia/falha na redução pneumática ou hidrostática).';
+      } else {
+        val = 'Invaginação Ileoileal Transitória';
+        tag = hasD ? `Ø ${fmt(diam, 1)} cm · Provável resolução espontânea` : 'Ø < 2,0–2,5 cm · Benigna / Transitória';
+        st = 'ok';
+        desc = 'Alça de delgado invaginada de pequeno calibre (< 2,0–2,5 cm) e curta extensão (< 3,5 cm), frequentemente paraumbilical/QIE, sem ponto de liderança ou obstrução intestinal significativa. Recomenda-se reavaliação dinâmica durante o exame para confirmar redução espontânea.';
+      }
+
+      document.getElementById('invagVal').textContent = val;
+      document.getElementById('invagTag').textContent = tag;
+      document.getElementById('invagDesc').textContent = desc;
+      setBoxStatus('invagRes', st);
+
+      const locTxt = loc ? ` localizada em ${loc}` : (isColic ? ' localizada no quadrante superior direito' : ' em região mesogástrica/paraumbilical');
+      const diamTxt = hasD ? `, medindo cerca de ${fmt(diam, 1)} cm de diâmetro transverso` : '';
+      document.getElementById('invagReport').textContent =
+        `Alça intestinal exibindo sinal do "alvo" ao plano transverso${locTxt}${diamTxt}, compatível com ${val.toLowerCase()}. ${isColic ? 'Achado de urgência — sugerida avaliação imediata pela cirurgia pediátrica para redução.' : 'Aspecto compatível com invaginação transitória de delgado; correlacionar clinicamente e reavaliar resolução espontânea.'}`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+    }
+
+    function resetPedInvag() {
+      const t = document.getElementById('invagType'); if (t) t.value = 'ileocolic';
+      const d = document.getElementById('invagDiam'); if (d) d.value = '';
+      const l = document.getElementById('invagLoc'); if (l) l.value = '';
+      calcPedInvag();
+    }
+
+    function calcPedScrotum() {
+      const el = document.getElementById('scrotType');
+      if (!el) return;
+      const t = el.value || 'torsion';
+      const side = document.getElementById('scrotSide')?.value || 'esquerdo';
+      const map = {
+        torsion: [
+          'Torção Testicular Aguda',
+          'EMERGÊNCIA CIRÚRGICA (< 6h)',
+          'danger',
+          `Ausência ou redução acentuada do fluxo vascular intratesticular no testículo ${side} ao estudo Doppler colorido e espectral comparativo ("buddy view"), associada a aumento volumétrico, heterogeneidade parenquimatosa e sinal do "redemoinho" (whirlpool sign) no cordão espermático. Comunicar imediatamente a equipe cirúrgica — taxa de salvamento > 90% se destorção em < 6 horas.`
+        ],
+        appendix: [
+          'Torção de Apêndice Testicular',
+          'Tratamento conservador',
+          'warn',
+          `Nódulo hiperecogênico/heterogêneo avascular adjacente ao polo superior do testículo ${side} / cabeça do epidídimo (> 5 mm), associado a hiperemia reacional perilesional e discreta hidrocele, com fluxo intratesticular preservado. Manejo habitualmente conservador (analgesia/repouso).`
+        ],
+        epidid: [
+          'Orquiepididimite Aguda',
+          'Hiperemia difusa ao Doppler',
+          'warn',
+          `Espessamento e hipoecogenicidade do epidídimo ${side} associados a hiperemia difusa ao estudo Color Doppler, fluxo intratesticular preservado ou aumentado, espessamento cutâneo escrotal e hidrocele reacional. Correlacionar com quadro infeccioso/urinário.`
+        ]
+      };
+      const [val, tag, st, desc] = map[t] || map.torsion;
+      document.getElementById('scrotVal').textContent = val;
+      document.getElementById('scrotTag').textContent = tag;
+      document.getElementById('scrotDesc').textContent = desc;
+      setBoxStatus('scrotRes', st);
+      document.getElementById('scrotReport').textContent =
+        `Ultrassonografia de bolsa escrotal com Doppler colorido comparativo bilateral ("buddy view") demonstrando achados compatíveis com ${val.toLowerCase()} à ${side === 'esquerdo' ? 'esquerda' : 'direita'}: ${desc}`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+    }
+
+    function resetPedScrotum() {
+      const t = document.getElementById('scrotType'); if (t) t.value = 'torsion';
+      const s = document.getElementById('scrotSide'); if (s) s.value = 'esquerdo';
+      calcPedScrotum();
+    }
+
+    function calcPedHipUrg() {
+      const el = document.getElementById('hipUrgType');
+      if (!el) return;
+      const t = el.value || 'scfe';
+      const side = (document.getElementById('hipUrgSide')?.value || '').trim();
+      const map = {
+        scfe: [
+          'Epifisiólise Femoral Proximal (SCFE)',
+          'Sinal de Trethowan + (Linha de Klein)',
+          'danger',
+          'Deslizamento posteromedial da epífise femoral proximal em relação à metáfise: a Linha de Klein (tangente à cortical superior do colo femoral no RX AP) não intercepta adequadamente o terço lateral da epífise (sinal de Trethowan). Complementar sempre com incidência em rã (Lauenstein) e avaliar bilateralidade (~20–40%). Descarga imediata e avaliação ortopédica urgente.'
+        ],
+        effusion: [
+          'Derrame Articular do Quadril (USG)',
+          'Cápsula–colo > 5 mm ou Δ > 2 mm',
+          'warn',
+          'Distensão líquida do recesso capsular anterior do quadril com distância cápsula–colo > 5 mm ou diferença > 2 mm em relação ao lado contralateral. A ultrassonografia não diferencia de forma definitiva sinovite transitória de artrite séptica — correlacionar com critérios de Kocher (febre, recusa à marcha, leucocitose, VHS/PCR) para decidir punção articular.'
+        ],
+        perthes: [
+          'Doença de Legg-Calvé-Perthes',
+          'Osteonecrose epifisária (4–8 anos)',
+          'warn',
+          'Necrose avascular idiopática da epífise femoral proximal em crianças (pico 4–8 anos): inicialmente observa-se núcleo epifisário menor/esclerótico e fratura subcondral ("sinal do crescente" na incidência em rã), evoluindo com fragmentação, achatamento e alargamento do colo (coxa plana/magna). Classificar envolvimento do pilar lateral (Herring).'
+        ]
+      };
+      const [val, tag, st, desc] = map[t] || map.scfe;
+      document.getElementById('hipUrgVal').textContent = val;
+      document.getElementById('hipUrgTag').textContent = tag;
+      document.getElementById('hipUrgDesc').textContent = desc;
+      setBoxStatus('hipUrgRes', st);
+      const sideTxt = side ? ` (${side})` : '';
+      document.getElementById('hipUrgReport').textContent =
+        `Avaliação de quadril pediátrico${sideTxt} com achados compatíveis com ${val}: ${desc}`;
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
+    }
+
+    function resetPedHipUrg() {
+      const t = document.getElementById('hipUrgType'); if (t) t.value = 'scfe';
+      const s = document.getElementById('hipUrgSide'); if (s) s.value = '';
+      calcPedHipUrg();
+    }
+
+    function calcPedUrg() {
+      calcPedInvag();
+      calcPedScrotum();
+      calcPedHipUrg();
+    }
+    function resetPedUrg() {
+      resetPedInvag();
+      resetPedScrotum();
+      resetPedHipUrg();
+    }
 
     /* ==========================================================================
        SALTER-HARRIS INDEPENDENTE + LIMPEZA DOM-SAFE + ESQUEMAS PACS REALISTAS
@@ -450,6 +680,7 @@
       const locTxt = loc ? ` em ${loc}` : '';
       document.getElementById('shCardReport').textContent = `Fratura fisária${locTxt} classificada como ${val}: ${desc}`;
       if (typeof renderRealisticPacsPreviews === 'function') renderRealisticPacsPreviews();
+      if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
     }
 
     function resetSalter() {
