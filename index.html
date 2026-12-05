@@ -107,7 +107,7 @@
         <button class="nav-btn" data-sec="glossario" onclick="selectSection('glossario')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="10" r="2.5"/><path d="M14 12l2.5 2.5"/></svg>
           <span>Glossário &amp; Busca Reversa</span>
-          <span class="nav-count" id="glossNavCount">204</span>
+          <span class="nav-count" id="glossNavCount">287</span>
         </button>
 
         <button class="nav-btn" data-sec="arquivo" onclick="selectSection('arquivo')">
@@ -215,7 +215,7 @@
                 <button type="button" class="lp-area-tile" onclick="selectSection('pediatria')"><strong>Pediatria</strong><span>Graf · Piloro · UTD · Papile · Urgências</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('contraste')"><strong>Contraste &amp; Geral</strong><span>Reações · Pré-med · eGFR · RECIST · TNM</span></button>
                 <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('protocolos')"><strong>Protocolos &amp; Critérios</strong><span>30 protocolos de TC, RM e USG</span></button>
-                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>204 patologias + busca por achados</span></button>
+                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>287 patologias, variantes + busca por achados</span></button>
               </div>
             </div>
           </div>
@@ -6798,6 +6798,7 @@
   <!-- Módulos JavaScript do RadRef (sem dependências externas) -->
   <script src="js/core.js"></script>
   <script src="js/data/glossary.js"></script>
+  <script src="js/data/glossary-extra.js?v=33"></script>
   <script src="js/data/protocols.js"></script>
   <script src="js/calculators/geral-contraste.js"></script>
   <script src="js/calculators/abdome-torax.js"></script>
@@ -6813,8 +6814,8 @@
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
   <script src="js/visuals/geral-contraste-realistic.js"></script>
-  <script src="js/archive/auth-store.js?v=32"></script>
-  <script src="js/archive/my-archive.js?v=32"></script>
+  <script src="js/archive/auth-store.js?v=33"></script>
+  <script src="js/archive/my-archive.js?v=33"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="selectSection('favoritos')"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>

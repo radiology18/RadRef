@@ -7,7 +7,7 @@
    ========================================================================== */
 (function initRadRefArchive() {
   const MODALITIES = ['TC', 'RM', 'RX', 'USG', 'Doppler', 'Mamografia', 'PET-TC', 'Angio'];
-  const SYSTEMS = ['Abdome & Pelve', 'Tórax', 'Neuro', 'MSK', 'Mama & Gineco', 'Pediatria', 'Gamuts & DDx', 'Geral'];
+  const SYSTEMS = ['Abdome & Pelve', 'Tórax', 'Neuro & C/P', 'MSK', 'Mama & Gineco', 'Pediatria', 'Variações Anatômicas', 'Gamuts & DDx', 'Geral'];
 
   let cachedCases = [];
   let draftImages = [];
