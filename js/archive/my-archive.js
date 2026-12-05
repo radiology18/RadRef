@@ -85,13 +85,18 @@
     updateNavBadge();
     renderArchiveSection();
     injectGlossaryAttachments();
+    if (window.RadRefFavorites && typeof window.RadRefFavorites.syncFromAccount === 'function') {
+      window.RadRefFavorites.syncFromAccount();
+    }
   }
 
   function updateNavBadge() {
-    const badge = document.getElementById('archiveNavCount');
-    if (!badge) return;
     const sess = window.RadRefStore?.getSession();
-    badge.textContent = sess ? String(cachedCases.length) : '🔒';
+    const txt = sess ? String(cachedCases.length) : '🔒';
+    const badge = document.getElementById('archiveNavCount');
+    if (badge) badge.textContent = txt;
+    const homeArch = document.getElementById('homeArchiveCount');
+    if (homeArch) homeArch.textContent = sess ? `${cachedCases.length}` : 'Entrar';
   }
 
   function updateAccountTopbar() {

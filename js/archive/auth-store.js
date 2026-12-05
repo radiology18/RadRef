@@ -673,6 +673,83 @@
     return imported;
   }
 
+  /* ---------- Favoritos Sincronizados por Conta (Firebase Firestore + Local) ---------- */
+  const LOCAL_FAV_KEY = 'radref_favorites_v2';
+
+  function readLocalFavs(key = LOCAL_FAV_KEY) {
+    try {
+      const raw = localStorage.getItem(key);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function writeLocalFavs(items, key = LOCAL_FAV_KEY) {
+    try { localStorage.setItem(key, JSON.stringify(items || [])); } catch (_) {}
+  }
+
+  async function loadFavorites() {
+    const sess = getSession();
+    if (!sess) {
+      return { items: readLocalFavs(LOCAL_FAV_KEY), synced: false };
+    }
+    const userLocalKey = `radref_favorites_user_${sess.userId}`;
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        const doc = await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/favorites`, { method: 'GET' });
+        if (doc) {
+          const parsed = fromFsDoc(doc);
+          const items = Array.isArray(parsed.items) ? parsed.items : [];
+          writeLocalFavs(items, userLocalKey);
+          return { items, synced: true };
+        }
+        // Primeira vez nesta conta: se houver favoritos locais anônimos, migra automaticamente para a nuvem
+        const guest = readLocalFavs(LOCAL_FAV_KEY);
+        if (guest.length > 0) {
+          await saveFavorites(guest);
+          return { items: guest, synced: true };
+        }
+        return { items: [], synced: true };
+      } catch (err) {
+        console.warn('[RadRefStore] erro ao carregar favoritos da nuvem:', err);
+        return { items: readLocalFavs(userLocalKey), synced: false };
+      }
+    }
+    return { items: readLocalFavs(userLocalKey), synced: false };
+  }
+
+  async function saveFavorites(items) {
+    const clean = Array.isArray(items) ? items.map(f => ({
+      key: String(f.key || ''),
+      title: String(f.title || ''),
+      secId: String(f.secId || ''),
+      secName: String(f.secName || ''),
+      addedAt: f.addedAt || new Date().toISOString()
+    })).filter(f => f.key && f.title) : [];
+
+    const sess = getSession();
+    if (!sess) {
+      writeLocalFavs(clean, LOCAL_FAV_KEY);
+      return { items: clean, synced: false };
+    }
+    const userLocalKey = `radref_favorites_user_${sess.userId}`;
+    writeLocalFavs(clean, userLocalKey);
+
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/favorites`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          fields: {
+            items: toFsVal(clean),
+            updatedAt: toFsVal(new Date().toISOString())
+          }
+        })
+      });
+      return { items: clean, synced: true };
+    }
+    return { items: clean, synced: false };
+  }
+
   window.RadRefStore = {
     getSession,
     getCloudConfig,
@@ -683,6 +760,8 @@
     listCases,
     saveCase,
     deleteCase,
+    loadFavorites,
+    saveFavorites,
     optimizeImageFile,
     exportBackupJson,
     importBackupJson,

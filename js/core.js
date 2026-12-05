@@ -184,9 +184,9 @@
     function lpDecorateCards(){ document.querySelectorAll('.searchable-card').forEach((card,i)=>{ const id=lpCardId(card,i); card.dataset.lpTitle=lpCardTitle(card); card.dataset.lpType=lpType(card); const head=card.querySelector('.card-head'); const isJointCard=!!card.querySelector('.joint-subtabs'); if(head && !head.querySelector('.favorite-btn')){ if(!isJointCard && !head.querySelector('.lp-type-badge')){ const badge=document.createElement('span'); badge.className='lp-type-badge'; badge.textContent=card.dataset.lpType; const title=head.querySelector('h2,h3,h4'); if(title) title.appendChild(badge); } const fav=document.createElement('button'); fav.className='favorite-btn'; fav.type='button'; fav.title='Favoritar'; fav.setAttribute('aria-label','Favoritar '+card.dataset.lpTitle); fav.textContent='★'; fav.onclick=(e)=>{e.stopPropagation();toggleFavorite(id)}; head.appendChild(fav); } if(card.querySelector('.result-box')) card.classList.add('lp-result-emphasis'); if(/contraste|reação|extravasamento|trauma|aast|aspect/i.test((card.dataset.keywords||'')+' '+card.dataset.lpTitle)) card.classList.add('lp-shift-visible'); }); lpSyncFavorites(); }
     function toggleFavorite(id){ let a=lpLoad(LP_FAV_KEY); a=a.includes(id)?a.filter(x=>x!==id):[id,...a].slice(0,16); lpSave(LP_FAV_KEY,a); lpSyncFavorites(); renderLifeHome(); }
     function lpSyncFavorites(){ const fav=lpLoad(LP_FAV_KEY); document.querySelectorAll('.favorite-btn').forEach(b=>b.classList.toggle('active',fav.includes(b.closest('.searchable-card')?.id))); }
-    function lpOpenCard(id){ const card=document.getElementById(id); if(!card)return; const sec=card.closest('.section-block'); if(sec) selectSection(sec.id.replace('sec-','')); let r=lpLoad(LP_RECENT_KEY).filter(x=>x!==id); r.unshift(id); lpSave(LP_RECENT_KEY,r.slice(0,8)); setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),80); renderLifeHome(); }
+    function lpOpenCard(id){ const card=document.getElementById(id); if(!card)return; if(window.RadRefFavorites && typeof window.RadRefFavorites.openCardByEl==='function'){ window.RadRefFavorites.openCardByEl(card); return; } const sec=card.closest('.section-block'); if(sec) selectSection(sec.id.replace('sec-','')); card.classList.remove('hidden','card-collapsed'); setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),80); }
     function openCardByQuery(q){ const low=q.toLowerCase(); const card=[...document.querySelectorAll('.searchable-card')].find(c=>((c.dataset.lpTitle||'')+' '+(c.dataset.keywords||'')).toLowerCase().includes(low)); if(card)lpOpenCard(card.id); else { const inp=document.getElementById('globalSearch');inp.value=q;handleGlobalSearch();focusGlobalSearch(); } }
-    function renderLifeHome(){ const titles=ids=>ids.map(id=>{const c=document.getElementById(id);if(!c)return '';return `<button class="lp-recent" onclick="lpOpenCard('${id}')"><span>${escapeLife(c.dataset.lpTitle||lpCardTitle(c))}</span><span style="font-size:10px;color:var(--text-muted)">${c.dataset.lpType||''}</span></button>`}).join(''); const f=lpLoad(LP_FAV_KEY),r=lpLoad(LP_RECENT_KEY); const fe=document.getElementById('lpFavorites'),re=document.getElementById('lpRecents'); if(fe)fe.innerHTML=f.length?titles(f):'<span style="color:var(--text-muted);font-size:12px">Use ★ nos módulos que mais consulta.</span>'; if(re)re.innerHTML=r.length?titles(r):'<span style="color:var(--text-muted);font-size:12px">Os módulos abertos aparecerão aqui.</span>'; }
+    function renderLifeHome(){ if(typeof window.refreshHomeFavsAndRecents==='function') window.refreshHomeFavsAndRecents(); }
     function escapeLife(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
     function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active')); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
     function focusGlobalSearch(){ const i=document.getElementById('globalSearch'); if(i){i.focus();i.select();} }
@@ -288,7 +288,7 @@
 
     function initSectionTypeFilters() {
       document.querySelectorAll('.section-block').forEach(sec => {
-        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.id === 'sec-arquivo' || sec.querySelector('.sec-filter-bar')) return;
+        if (sec.id === 'sec-glossario' || sec.id === 'sec-protocolos' || sec.id === 'sec-arquivo' || sec.id === 'sec-favoritos' || sec.querySelector('.sec-filter-bar')) return;
         const cards = Array.from(sec.querySelectorAll('.searchable-card'));
         const hasTable = cards.some(c => c.querySelector('table.ref-table'));
         const hasCalc = cards.some(c => !c.querySelector('table.ref-table'));
@@ -387,7 +387,7 @@
 
       // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
       document.querySelectorAll('.section-block .card').forEach(card => {
-        if (card.closest('#sec-arquivo')) return;
+        if (card.closest('#sec-arquivo') || card.closest('#sec-favoritos')) return;
         if (card.dataset.accordionReady) return;
         card.dataset.accordionReady = '1';
         card.classList.add('card-collapsed');
@@ -618,6 +618,12 @@
 
       const FAV_KEY = 'radref_favorites_v2';
       const REC_KEY = 'radref_recents_v2';
+      let currentFavs = [];
+      let favSyncedCloud = false;
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
       function loadList(key) {
         try {
@@ -632,8 +638,7 @@
       }
 
       function getCardTitle(card) {
-        const h3 = card.querySelector('h3');
-        return h3 ? h3.textContent.trim() : '';
+        return typeof lpCardTitle === 'function' ? lpCardTitle(card) : (card.querySelector('h3')?.textContent?.trim() || '');
       }
 
       function getCardKey(card) {
@@ -648,16 +653,20 @@
         return { secId, secName };
       }
 
-      function openCardByKey(cardKey) {
-        const cards = Array.from(document.querySelectorAll('.section-block .searchable-card'));
-        const target = cards.find(c => getCardKey(c) === cardKey);
-        if (!target) return;
+      function getAllModuleCards() {
+        return Array.from(document.querySelectorAll('.section-block .searchable-card'));
+      }
 
+      function findCardByKey(cardKey) {
+        return getAllModuleCards().find(c => getCardKey(c) === cardKey) || null;
+      }
+
+      function openCardByEl(target) {
+        if (!target) return;
         const { secId } = getCardSectionInfo(target);
         document.getElementById('lpHome')?.classList.remove('active');
         if (typeof selectSection === 'function') selectSection(secId);
 
-        // Garante visibilidade mesmo se algum filtro da aba estiver ativo
         target.classList.remove('hidden');
         target.classList.remove('card-collapsed');
         registerRecent(target);
@@ -667,41 +676,101 @@
         }, 60);
       }
 
+      function openCardByKey(cardKey) {
+        const target = findCardByKey(cardKey);
+        if (target) openCardByEl(target);
+      }
+
       function registerRecent(card) {
         const key = getCardKey(card);
         const title = getCardTitle(card);
         if (!key || !title) return;
-        const { secName } = getCardSectionInfo(card);
+        const { secId, secName } = getCardSectionInfo(card);
         let recents = loadList(REC_KEY).filter(r => r.key !== key);
-        recents.unshift({ key, title, secName });
-        recents = recents.slice(0, 8);
+        recents.unshift({ key, title, secId, secName });
+        recents = recents.slice(0, 10);
         saveList(REC_KEY, recents);
-        renderHomeFavsAndRecents();
+        renderHomeRecents();
+      }
+
+      function clearRecents() {
+        saveList(REC_KEY, []);
+        renderHomeRecents();
+        if (typeof showToast === 'function') showToast('Histórico de recentes limpo.');
+      }
+
+      function updateFavCounters() {
+        const n = String(currentFavs.length);
+        const nav = document.getElementById('favNavCount');
+        if (nav) nav.textContent = n;
+        const home = document.getElementById('homeFavCount');
+        if (home) home.textContent = n;
+      }
+
+      async function persistFavorites(nextFavs) {
+        currentFavs = nextFavs;
+        syncAllStarButtons();
+        updateFavCounters();
+        renderFavoritesTab();
+        if (window.RadRefStore && typeof window.RadRefStore.saveFavorites === 'function') {
+          try {
+            const res = await window.RadRefStore.saveFavorites(currentFavs);
+            favSyncedCloud = Boolean(res && res.synced);
+            renderFavoritesTab();
+          } catch (err) {
+            console.warn('[RadRefFavorites] erro ao sincronizar favoritos:', err);
+          }
+        } else {
+          saveList(FAV_KEY, currentFavs);
+        }
+      }
+
+      async function syncFromAccount() {
+        if (window.RadRefStore && typeof window.RadRefStore.loadFavorites === 'function') {
+          try {
+            const res = await window.RadRefStore.loadFavorites();
+            currentFavs = Array.isArray(res.items) ? res.items : [];
+            favSyncedCloud = Boolean(res.synced);
+          } catch (err) {
+            currentFavs = loadList(FAV_KEY);
+            favSyncedCloud = false;
+          }
+        } else {
+          currentFavs = loadList(FAV_KEY);
+          favSyncedCloud = false;
+        }
+        syncAllStarButtons();
+        updateFavCounters();
+        renderFavoritesTab();
       }
 
       function toggleFavoriteForCard(card) {
         const key = getCardKey(card);
         const title = getCardTitle(card);
         if (!key || !title) return;
-        const { secName } = getCardSectionInfo(card);
+        const { secId, secName } = getCardSectionInfo(card);
 
-        let favs = loadList(FAV_KEY);
-        const exists = favs.some(f => f.key === key);
+        const exists = currentFavs.some(f => f.key === key);
+        let next;
         if (exists) {
-          favs = favs.filter(f => f.key !== key);
+          next = currentFavs.filter(f => f.key !== key);
           if (typeof showToast === 'function') showToast('Removido dos favoritos');
         } else {
-          favs.unshift({ key, title, secName });
+          next = [{ key, title, secId, secName, addedAt: new Date().toISOString() }, ...currentFavs];
           if (typeof showToast === 'function') showToast('Adicionado aos favoritos ★');
         }
-        saveList(FAV_KEY, favs);
-        syncAllStarButtons();
-        renderHomeFavsAndRecents();
+        persistFavorites(next);
+      }
+
+      function removeFavoriteByKey(cardKey) {
+        const next = currentFavs.filter(f => f.key !== cardKey);
+        if (typeof showToast === 'function') showToast('Removido dos favoritos');
+        persistFavorites(next);
       }
 
       function syncAllStarButtons() {
-        const favKeys = new Set(loadList(FAV_KEY).map(f => f.key));
-        document.querySelectorAll('.section-block .searchable-card').forEach(card => {
+        const favKeys = new Set(currentFavs.map(f => f.key));
+        getAllModuleCards().forEach(card => {
           const btn = card.querySelector('.favorite-btn');
           if (!btn) return;
           const active = favKeys.has(getCardKey(card));
@@ -712,48 +781,154 @@
         });
       }
 
-      function renderHomeFavsAndRecents() {
-        const favBox = document.getElementById('lpFavorites');
+      function renderFavoritesTab() {
+        const root = document.getElementById('favoritesAppRoot');
+        if (!root) return;
+
+        const sess = window.RadRefStore?.getSession();
+        const prevQ = document.getElementById('favSearchInput')?.value || '';
+        const prevSec = document.getElementById('favSecFilter')?.value || 'all';
+
+        const sections = Array.from(new Set(currentFavs.map(f => f.secName).filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        const statusBar = sess
+          ? `<div class="fav-sync-bar card">
+               <div class="fav-sync-left">
+                 <span class="arch-mode-pill ${favSyncedCloud ? 'cloud' : 'local'}">${favSyncedCloud ? '☁️ Sincronizado na conta' : '💾 Conta local'}</span>
+                 <span><strong>${esc(sess.name)}</strong> · ${currentFavs.length} ${currentFavs.length === 1 ? 'card favoritado' : 'cards favoritados'}</span>
+               </div>
+               <div class="fav-sync-right">
+                 <button type="button" class="arch-btn-ghost" onclick="selectSection('arquivo')">📁 Meu Arquivo</button>
+               </div>
+             </div>`
+          : `<div class="fav-sync-bar card">
+               <div class="fav-sync-left">
+                 <span class="arch-mode-pill local">💾 Salvo neste dispositivo</span>
+                 <span>${currentFavs.length} ${currentFavs.length === 1 ? 'card favoritado' : 'cards favoritados'} · Entre na sua conta para sincronizar no PC e no celular.</span>
+               </div>
+               <div class="fav-sync-right">
+                 <button type="button" class="arch-btn-primary" onclick="window.RadRefArchive && window.RadRefArchive.openAuthModal('login')">Entrar / Criar Conta</button>
+               </div>
+             </div>`;
+
+        const filterBar = currentFavs.length > 0
+          ? `<div class="card fav-filter-bar">
+               <div class="fav-filter-grid">
+                 <div class="field">
+                   <label for="favSearchInput">Filtrar favoritos</label>
+                   <input id="favSearchInput" class="input" type="text" value="${esc(prevQ)}" placeholder="Ex.: LI-RADS, Bosniak, ASPECTS, Glenoid Track..." oninput="window.RadRefFavorites.renderCardsGrid()"/>
+                 </div>
+                 <div class="field">
+                   <label for="favSecFilter">Área</label>
+                   <select id="favSecFilter" class="select" onchange="window.RadRefFavorites.renderCardsGrid()">
+                     <option value="all">Todas as áreas (${currentFavs.length})</option>
+                     ${sections.map(s => `<option value="${esc(s)}"${prevSec === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+                   </select>
+                 </div>
+               </div>
+             </div>`
+          : '';
+
+        root.innerHTML = `${statusBar}${filterBar}<div id="favCardsGrid" class="fav-cards-grid"></div>`;
+        renderFavoritesCardsGrid();
+      }
+
+      function renderFavoritesCardsGrid() {
+        const grid = document.getElementById('favCardsGrid');
+        if (!grid) return;
+
+        if (currentFavs.length === 0) {
+          grid.innerHTML = `
+            <div class="card fav-empty-state">
+              <div class="fav-empty-star">☆</div>
+              <h4>Você ainda não adicionou cards aos Favoritos</h4>
+              <p>Clique na estrela <strong>☆</strong> no cabeçalho de qualquer calculadora, critério RADS ou tabela para fixá-la aqui e sincronizar com a sua conta.</p>
+              <div class="fav-suggest-row">
+                <span class="lp-quick-label">Explorar populares:</span>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('LI-RADS')">LI-RADS</button>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('PI-RADS')">PI-RADS</button>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('BI-RADS')">BI-RADS</button>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('ASPECTS')">ASPECTS</button>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('TI-RADS')">TI-RADS</button>
+                <button type="button" class="jump-pill" onclick="openCardByQuery('Reações Adversas')">Contraste</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const q = typeof normText === 'function' ? normText(document.getElementById('favSearchInput')?.value || '') : '';
+        const secFilter = document.getElementById('favSecFilter')?.value || 'all';
+
+        const filtered = currentFavs.filter(item => {
+          if (secFilter !== 'all' && item.secName !== secFilter) return false;
+          if (q) {
+            const cardEl = findCardByKey(item.key);
+            const sub = cardEl?.querySelector('.card-sub')?.textContent || '';
+            const kw = cardEl?.dataset?.keywords || '';
+            const blob = normText(`${item.title} ${item.secName} ${sub} ${kw}`);
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="card fav-empty-state"><h4>Nenhum favorito corresponde ao filtro</h4><p>Tente outro termo ou selecione "Todas as áreas".</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+          const cardEl = findCardByKey(item.key);
+          const sub = cardEl?.querySelector('.card-sub')?.textContent?.trim() || 'Módulo interativo do RadRef';
+          const refBadge = cardEl?.querySelector('.ref-badge')?.textContent?.trim() || '';
+          const typeLbl = cardEl?.dataset?.lpType || '';
+          const safeKey = esc(item.key).replace(/'/g, "\\'");
+          return `
+            <article class="card fav-module-card" onclick="window.RadRefFavorites.openCardByKey('${safeKey}')">
+              <div class="fav-card-top">
+                <div class="fav-card-badges">
+                  <span class="gloss-sys">${esc(item.secName)}</span>
+                  ${refBadge ? `<span class="ref-badge">${esc(refBadge)}</span>` : ''}
+                  ${typeLbl ? `<span class="lp-type-badge" style="margin-left:0;">${esc(typeLbl)}</span>` : ''}
+                </div>
+                <button type="button" class="favorite-btn active" title="Remover dos favoritos" aria-label="Remover dos favoritos" onclick="event.stopPropagation(); window.RadRefFavorites.removeFavoriteByKey('${safeKey}')">★</button>
+              </div>
+              <h4 class="fav-card-title">${esc(item.title)}</h4>
+              <p class="fav-card-sub">${esc(sub)}</p>
+              <div class="fav-card-foot">
+                <span class="fav-open-hint">Abrir calculadora / referência ↗</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderHomeRecents() {
         const recBox = document.getElementById('lpRecents');
+        const clearBtn = document.getElementById('lpClearRecentsBtn');
+        if (!recBox) return;
 
-        if (favBox) {
-          const favs = loadList(FAV_KEY);
-          if (favs.length === 0) {
-            favBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim);padding:8px 2px;">Nenhum favorito ainda. Clique na estrela ☆ em qualquer card para fixá-lo aqui.</div>';
-          } else {
-            favBox.innerHTML = '';
-            favs.forEach(item => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'lp-recent';
-              btn.innerHTML = `<span style="font-weight:600;font-size:13px;">★ ${item.title}</span><span class="nav-count">${item.secName}</span>`;
-              btn.addEventListener('click', () => openCardByKey(item.key));
-              favBox.appendChild(btn);
-            });
-          }
-        }
+        const recents = loadList(REC_KEY);
+        if (clearBtn) clearBtn.style.display = recents.length > 0 ? 'inline-flex' : 'none';
 
-        if (recBox) {
-          const recents = loadList(REC_KEY);
-          if (recents.length === 0) {
-            recBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim);padding:8px 2px;">Os módulos que você abrir aparecerão aqui para acesso rápido.</div>';
-          } else {
-            recBox.innerHTML = '';
-            recents.forEach(item => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'lp-recent';
-              btn.innerHTML = `<span style="font-weight:500;font-size:13px;">${item.title}</span><span class="nav-count">${item.secName}</span>`;
-              btn.addEventListener('click', () => openCardByKey(item.key));
-              recBox.appendChild(btn);
-            });
-          }
+        if (recents.length === 0) {
+          recBox.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim);padding:10px 2px;">Os módulos que você abrir aparecerão aqui para acesso rápido no plantão.</div>';
+          return;
         }
+        recBox.innerHTML = '';
+        recents.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lp-recent';
+          btn.innerHTML = `<span style="font-weight:500;font-size:13px;">${esc(item.title)}</span><span class="nav-count">${esc(item.secName)}</span>`;
+          btn.addEventListener('click', () => openCardByKey(item.key));
+          recBox.appendChild(btn);
+        });
       }
 
       function attachCleanFavoriteButtons() {
-        document.querySelectorAll('.section-block .searchable-card').forEach(card => {
-          // Remove botoes antigos quebrados para evitar conflito/duplicidade
+        getAllModuleCards().forEach(card => {
           card.querySelectorAll('.favorite-btn').forEach(oldBtn => oldBtn.remove());
 
           const headRight = card.querySelector('.head-right') || card.querySelector('.card-head');
@@ -777,11 +952,10 @@
         syncAllStarButtons();
       }
 
-      // Observa abertura de cards para registrar nos Recentes e manter o card visivel ao expandir para 100%
       function attachOpenObserver() {
         document.addEventListener('click', (e) => {
           const card = e.target.closest('.section-block .card, .protocol-card, .gloss-card');
-          if (!card || e.target.closest('button, a, input, select, label')) return;
+          if (!card || card.closest('#sec-arquivo, #sec-favoritos') || e.target.closest('button, a, input, select, label')) return;
           setTimeout(() => {
             if (!card.classList.contains('card-collapsed')) {
               if (card.classList.contains('searchable-card')) registerRecent(card);
@@ -791,13 +965,23 @@
         });
       }
 
-      // Atualiza painel da Home sempre que voltar para Inicio
+      window.RadRefFavorites = {
+        syncFromAccount,
+        openCardByEl,
+        openCardByKey,
+        removeFavoriteByKey,
+        renderFavoritesTab,
+        renderCardsGrid: renderFavoritesCardsGrid,
+        clearRecents
+      };
+
       window.initFavoritesAndRecents = function() {
         attachCleanFavoriteButtons();
-        renderHomeFavsAndRecents();
+        renderHomeRecents();
         attachOpenObserver();
+        syncFromAccount();
       };
-      window.refreshHomeFavsAndRecents = renderHomeFavsAndRecents;
+      window.refreshHomeFavsAndRecents = renderHomeRecents;
     })();
 
 /* ==========================================================================

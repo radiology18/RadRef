@@ -38,6 +38,12 @@
           <span>Início</span>
         </button>
 
+        <button class="nav-btn" data-sec="favoritos" onclick="selectSection('favoritos')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Favoritos</span>
+          <span class="nav-count" id="favNavCount">0</span>
+        </button>
+
         <button class="nav-btn active" data-sec="geral" onclick="selectSection('geral')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span>Geral</span>
@@ -160,10 +166,12 @@
               <div>
                 <div class="lp-eyebrow">LIFE PACS · RADREF</div>
                 <h2>Consulta Rápida em Radiologia</h2>
-                <p>Calculadoras, critérios RADS, protocolos e glossário com busca reversa.</p>
+                <p>Calculadoras, critérios RADS, protocolos, glossário com busca reversa e sua casoteca sincronizada.</p>
               </div>
               <div class="lp-cmd-bar">
                 <button type="button" class="lp-cmd-primary" onclick="focusGlobalSearch()">⌕ Buscar <span style="font-family:var(--font-mono);font-size:11px;opacity:0.85;">Ctrl+K</span></button>
+                <button type="button" class="lp-cmd-btn" onclick="selectSection('favoritos')"><span style="color:#fbbf24;">★</span> Favoritos <span class="lp-pill-num" id="homeFavCount">0</span></button>
+                <button type="button" class="lp-cmd-btn" onclick="selectSection('arquivo')"><span>📁</span> Meu Arquivo <span class="lp-pill-num" id="homeArchiveCount">Entrar</span></button>
                 <span class="lp-cmd-btn" style="cursor:default;"><span class="lp-offline-dot"></span><span id="lpOfflineText">Offline pronto</span></span>
               </div>
             </div>
@@ -180,20 +188,35 @@
             </div>
           </div>
 
-          <div class="lp-home-grid">
-            <div class="lp-panel-v2">
-              <div class="lp-panel-head">
-                <h3><span style="color:#fbbf24;">★</span> Favoritos</h3>
-                <span class="lp-panel-hint">Fixe cards com a estrela</span>
-              </div>
-              <div id="lpFavorites" class="lp-list"></div>
-            </div>
+          <div class="lp-home-grid lp-home-grid-v3">
             <div class="lp-panel-v2">
               <div class="lp-panel-head">
                 <h3><span style="color:var(--accent);">↻</span> Recentes</h3>
-                <span class="lp-panel-hint">Últimos módulos acessados</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="lp-panel-hint">Últimos módulos acessados</span>
+                  <button type="button" class="btn-mini" id="lpClearRecentsBtn" onclick="window.RadRefFavorites && window.RadRefFavorites.clearRecents()" style="display:none;">Limpar</button>
+                </div>
               </div>
               <div id="lpRecents" class="lp-list"></div>
+            </div>
+
+            <div class="lp-panel-v2">
+              <div class="lp-panel-head">
+                <h3><span style="color:#10b981;">⚡</span> Áreas Clínicas &amp; Recursos</h3>
+                <span class="lp-panel-hint">Navegação direta</span>
+              </div>
+              <div class="lp-areas-grid">
+                <button type="button" class="lp-area-tile" onclick="selectSection('abdome')"><strong>Abdome &amp; Pelve</strong><span>LI-RADS · PI-RADS · Bosniak · CTSI</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('torax')"><strong>Tórax &amp; Mama</strong><span>Fleischner · Lung-RADS · BI-RADS</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('neuro')"><strong>Neuro &amp; C/P</strong><span>ASPECTS · NI-RADS · Fazekas · MTA</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('msk')"><strong>Musculoesquelético</strong><span>Glenoid Track · Goutallier · Coluna · Joelho</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('usg')"><strong>USG &amp; Doppler</strong><span>TI-RADS · O-RADS · NASCET · Renal</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('obstetricia')"><strong>Obstetrícia</strong><span>IG · Hadlock PFE · Doppler · 1º Trim.</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('pediatria')"><strong>Pediatria</strong><span>Graf · Piloro · UTD · Papile · Urgências</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('contraste')"><strong>Contraste &amp; Geral</strong><span>Reações · Pré-med · eGFR · RECIST · TNM</span></button>
+                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('protocolos')"><strong>Protocolos &amp; Critérios</strong><span>30 protocolos de TC, RM e USG</span></button>
+                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>204 patologias + busca por achados</span></button>
+              </div>
             </div>
           </div>
 
@@ -6754,6 +6777,17 @@
           </div>
           <div id="archiveAppRoot"></div>
         </section>
+
+        <!-- ===================================================================
+             13. FAVORITOS (SINCRONIZADOS POR CONTA)
+             =================================================================== -->
+        <section id="sec-favoritos" class="section-block" data-section-name="Favoritos">
+          <div class="section-header">
+            <h2>★ Favoritos</h2>
+            <p>Seus cards, calculadoras e tabelas fixados para acesso imediato — sincronizados automaticamente na sua conta</p>
+          </div>
+          <div id="favoritesAppRoot"></div>
+        </section>
         <div id="unifiedSearchExtra"></div>
       </main>
     </div>
@@ -6779,9 +6813,9 @@
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
   <script src="js/visuals/geral-contraste-realistic.js"></script>
-  <script src="js/archive/auth-store.js?v=31"></script>
-  <script src="js/archive/my-archive.js?v=31"></script>
-  <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="showLifeHome();setTimeout(()=>document.getElementById('lpFavorites')?.scrollIntoView({behavior:'smooth'}),50)"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
+  <script src="js/archive/auth-store.js?v=32"></script>
+  <script src="js/archive/my-archive.js?v=32"></script>
+  <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="selectSection('favoritos')"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>
 
