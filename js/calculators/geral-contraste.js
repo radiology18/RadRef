@@ -300,6 +300,7 @@
       setBoxStatus('psadRes', high ? 'warn' : 'ok');
       document.getElementById('psadReport').textContent =
         `Próstata com volume estimado em ${fmt(vol, 1)} cm³. Considerando o PSA informado de ${fmt(psa, 2)} ng/mL, a densidade de PSA (PSAD) é calculada em ${fmt(psad, 2)} ng/mL/cm³ (${high ? 'elevada, ≥ 0,15' : 'dentro dos limites de baixo risco, < 0,15'}).`;
+      if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
     }
 
     function resetPsad() {
@@ -377,6 +378,7 @@
       setBoxStatus('vdtRes', status);
       document.getElementById('vdtReport').textContent =
         `Houve aumento dimensional de ${fmt(m1, 1)} ${u} para ${fmt(m2, 1)} ${u} em intervalo de ${dt} dias, com tempo de duplicação volumétrica (VDT) estimado em ${Math.round(vdt)} dias (${tag.toLowerCase()}).`;
+      if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
     }
 
     function resetVdt() {
@@ -424,6 +426,7 @@
       setBoxStatus('recRes', status);
       document.getElementById('recReport').textContent =
         `Avaliação das lesões-alvo (RECIST 1.1): soma atual de ${fmt(curr, 1)} mm (baseline: ${fmt(base, 1)} mm; nadir: ${fmt(nadir, 1)} mm), representando variação de ${varBase >= 0 ? '+' : ''}${fmt(varBase, 1)}% em relação ao baseline e ${varNadir >= 0 ? '+' : ''}${fmt(varNadir, 1)}% (${diffNadir >= 0 ? '+' : ''}${fmt(diffNadir, 1)} mm) em relação ao nadir — compatível com ${cat}.`;
+      if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
     }
 
     function resetRecist() {
@@ -493,7 +496,7 @@
       document.getElementById('pmReport').textContent = rep;
       renderAllScorePreviews();
     }
-    function resetPremed() { document.getElementById('pmScenario').selectedIndex = 0; document.getElementById('pmAgent').selectedIndex = 0; }
+    function resetPremed() { document.getElementById('pmScenario').selectedIndex = 0; document.getElementById('pmAgent').selectedIndex = 0; calcPremed(); }
 
     /* ==========================================================================
        TNM ONCOLÓGICO (AJCC) & ccLS v2.0 (RM RENAL)
@@ -557,6 +560,39 @@
           if (m !== 'M0') return ['Estádio IV', 'danger'];
           if (n !== 'N0') return ['Estádio III', 'danger'];
           if (t === 'T3' || t === 'T4a' || t === 'T4b') return ['Estádio II', 'warn'];
+          return ['Estádio I', 'ok'];
+        }
+      },
+      reto: {
+        label: 'Reto — RM Estadiamento (AJCC 8ª / ESGAR)',
+        T: [
+          ['T1',  'T1 — Invade submucosa'],
+          ['T2',  'T2 — Invade muscular própria (sem ultrapassá-la)'],
+          ['T3a', 'T3a — Extensão extramural ≤ 1 mm na gordura mesorretal'],
+          ['T3b', 'T3b — Extensão extramural > 1 a ≤ 5 mm'],
+          ['T3c', 'T3c — Extensão extramural > 5 a ≤ 15 mm (risco aumentado CRM/EMVI)'],
+          ['T3d', 'T3d — Extensão extramural > 15 mm (alto risco de CRM+ / EMVI+)'],
+          ['T4a', 'T4a — Invade a reflexão peritoneal anterior'],
+          ['T4b', 'T4b — Invade órgãos adjacentes ou complexo esfincteriano externo / elevador do ânus']
+        ],
+        N: [
+          ['N0',  'N0 — Sem linfonodos mesorretais suspeitos (critérios ESGAR)'],
+          ['N1a', 'N1a — 1 linfonodo regional suspeito'],
+          ['N1b', 'N1b — 2 a 3 linfonodos regionais suspeitos'],
+          ['N1c', 'N1c — Depósito(s) tumoral(is) mesorretal(is) sem linfonodo positivo'],
+          ['N2a', 'N2a — 4 a 6 linfonodos regionais suspeitos'],
+          ['N2b', 'N2b — ≥ 7 linfonodos regionais suspeitos']
+        ],
+        M: [
+          ['M0',  'M0 — Sem metástase à distância'],
+          ['M1a', 'M1a — Metástase em 1 órgão (ex: fígado ou pulmão)'],
+          ['M1b', 'M1b — Metástase em ≥ 2 órgãos'],
+          ['M1c', 'M1c — Carcinomatose peritoneal']
+        ],
+        stage: (t, n, m) => {
+          if (m !== 'M0') return ['Estádio IV', 'danger'];
+          if (n !== 'N0') return ['Estádio III (N+)', 'danger'];
+          if (t.startsWith('T3') || t.startsWith('T4')) return ['Estádio II (Avaliar CRM / EMVI)', 'warn'];
           return ['Estádio I', 'ok'];
         }
       },
@@ -834,6 +870,7 @@
       const agentLabel = agentEl.selectedOptions[0].text;
       document.getElementById('cdReport').textContent =
         `Prescrição de contraste (${isPed ? 'pediátrico' : 'adulto'}, ${fmt(w, 1)} kg): ${agentLabel} — volume calculado de ${fmt(recVol, isIodo ? 0 : 1)} mL (${unitDetail}). ${tag}.`;
+      if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
     }
 
     function resetContrastDose() {
@@ -843,5 +880,49 @@
       document.getElementById('cdEgfr').value = '';
       document.getElementById('cdIodoScenario').value = 'rotina';
       calcContrastDose();
+    }
+
+    /* ==========================================================================
+       DOSE EFETIVA DE RADIAÇÃO EM TC (DLP -> mSv — AAPM / ICRP 103)
+       ========================================================================== */
+    function calcRadDose() {
+      const regEl = document.getElementById('radRegion');
+      if (!regEl) return;
+      const [kStr, regName] = (regEl.value || '0.014|Tórax (Adulto)').split('|');
+      const k = parseFloat(kStr) || 0.014;
+      const dlp = num('radDlp');
+
+      if (!Number.isFinite(dlp) || dlp <= 0) {
+        document.getElementById('radVal').textContent = '— mSv';
+        document.getElementById('radTag').textContent = 'Fundo natural: ~3 mSv/ano';
+        document.getElementById('radDesc').textContent = 'Informe o DLP total (mGy·cm) do relatório de dose do tomógrafo para estimar a dose efetiva em mSv.';
+        document.getElementById('radReport').textContent = 'Informe o DLP (mGy·cm) e a região anatômica para calcular a dose efetiva estimada.';
+        setBoxStatus('radRes', null);
+        if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
+        return;
+      }
+
+      const msv = dlp * k;
+      const rxEq = Math.round(msv / 0.02);
+      const bgMonths = (msv / 3.0) * 12;
+      const bgTxt = bgMonths >= 12 ? `${fmt(bgMonths / 12, 1)} ano(s)` : `${fmt(bgMonths, 1)} mês(es)`;
+
+      let st = 'ok', tag = `≈ ${rxEq.toLocaleString('pt-BR')} RX Tórax PA`;
+      if (msv > 20) st = 'danger';
+      else if (msv > 10) st = 'warn';
+
+      document.getElementById('radVal').textContent = `${fmt(msv, 2)} mSv`;
+      document.getElementById('radTag').textContent = `${tag} · ${bgTxt} fundo natural`;
+      document.getElementById('radDesc').textContent =
+        `Região ${regName} (fator k = ${fmt(k, 4)} mSv/mGy·cm): DLP de ${fmt(dlp, 0)} mGy·cm corresponde a ~${fmt(msv, 2)} mSv (equivalente a cerca de ${rxEq.toLocaleString('pt-BR')} radiografias de tórax PA ou ${bgTxt} de radiação natural ambiental de ~3 mSv/ano).`;
+      setBoxStatus('radRes', st);
+      document.getElementById('radReport').textContent =
+        `Dose efetiva estimada da TC de ${regName} (DLP = ${fmt(dlp, 0)} mGy·cm; k = ${fmt(k, 4)}): ${fmt(msv, 2)} mSv (equivalente aproximado a ${bgTxt} de radiação natural de fundo).`;
+      if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
+    }
+
+    function resetRadDose() {
+      const d = document.getElementById('radDlp'); if (d) d.value = '';
+      calcRadDose();
     }
 

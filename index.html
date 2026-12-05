@@ -191,89 +191,88 @@
         </section>
         <section id="sec-geral" class="section-block active" data-section-name="Geral">
           <div class="section-header">
-            <h2>Geral</h2>
-            <p>Volumetria elipsoide, densidade de PSA (PSAD), tempo de duplicação tumoral (VDT) e avaliação de resposta RECIST 1.1</p>
+            <h2>Geral &amp; Oncologia</h2>
+            <p>Tabela de linfonodos/UH/RM, volumetria elipsoide, densidade de PSA (PSAD), VDT, RECIST 1.1, estadiamento TNM e dose efetiva de TC (DLP → mSv)</p>
           </div>
 
           <div class="cards-grid">
-            <!-- 1.1 Volume Elipsoide -->
-            <article class="card searchable-card" data-keywords="volume elipsoide prostata bexiga residuo tireoide utero ovario colecao cm mm ml">
+            <!-- Tabela de Referência Rápida — Geral (Linfonodos, UH & Sinal RM) -->
+            <article class="card span-2 searchable-card" data-keywords="geral referencia linfonodo eixo curto mediastino retroperitonio pelve mesorretal hounsfield uh densidade tc atenuacao sinal rm t1 t2 gordura sangue calcio">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Volume Elipsoide Universal</h3>
-                  <div class="card-sub" id="elipFormulaLabel">Fórmula ajustada ao órgão selecionado</div>
+                  <h3>Tabela de Referência Rápida — Linfonodos, Unidades Hounsfield (UH) &amp; Sinal RM</h3>
+                  <div class="card-sub">Cortes de eixo curto linfonodal por região anatômica, atenuação típica em TC e comportamento de sinal em RM</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">Fórmula Elipsoide</span>
-                  <button class="btn-clear" onclick="resetElipsoide()">Limpar</button>
+                  <span class="ref-badge">TC / RM Geral</span>
                 </div>
               </div>
 
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="elipOrgao">Órgão / Estrutura</label>
-                  <select id="elipOrgao" class="select" onchange="calcElipsoide()">
-                    <option value="Próstata">Próstata</option>
-                    <option value="Bexiga (resíduo pós-miccional)">Bexiga / Resíduo</option>
-                    <option value="Lobo Tireoidiano">Tireoide (Lobo)</option>
-                    <option value="Útero">Útero</option>
-                    <option value="Ovário">Ovário</option>
-                    <option value="Coleção / Lesão">Coleção / Geral</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label>Unidade de Entrada</label>
-                  <div class="seg-group">
-                    <button type="button" class="seg-btn active" id="elipUnitCm" onclick="setElipUnit('cm')">cm</button>
-                    <button type="button" class="seg-btn" id="elipUnitMm" onclick="setElipUnit('mm')">mm</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-grid-3">
-                <div class="field">
-                  <label for="elipL">Longitudinal (L) <span class="unit-hint elip-u">cm</span></label>
-                  <input id="elipL" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcElipsoide()" />
-                </div>
-                <div class="field">
-                  <label for="elipA">Anteroposterior (A) <span class="unit-hint elip-u">cm</span></label>
-                  <input id="elipA" class="input" type="number" step="any" min="0" placeholder="ex: 3.8" oninput="calcElipsoide()" />
-                </div>
-                <div class="field">
-                  <label for="elipP">Transverso (P) <span class="unit-hint elip-u">cm</span></label>
-                  <input id="elipP" class="input" type="number" step="any" min="0" placeholder="ex: 4.8" oninput="calcElipsoide()" />
-                </div>
-              </div>
-
-              <div class="usg-preview-wrap">
-                <div class="usg-screen" id="elipPreviewSvg"></div>
-                <div class="usg-legend">
-                  <div class="usg-legend-title">Onde Medir: Eixos L × A × P</div>
-                  <div class="usg-chips" id="elipPreviewChips"></div>
-                </div>
-              </div>
-
-              <div id="elipRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="elipVal">— cm³</span>
-                  <span class="metric-pill" id="elipRef">Aguardando medidas</span>
-                </div>
-                <div class="result-note" id="elipHint">Insira as três dimensões ortogonais para cálculo automático.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <div style="display:flex;gap:6px;">
-                    <button id="btnSendPsad" class="btn-mini" onclick="sendVolToPsad()" title="Enviar volume para Densidade de PSA">Enviar p/ PSAD</button>
-                    <button class="btn-copy" onclick="copyReport('elipReport')">Copiar para Laudo</button>
-                  </div>
-                </div>
-                <div id="elipReport" class="report-text">Preencha as três dimensões para gerar a frase.</div>
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th style="width:19%;">Domínio</th>
+                      <th style="width:24%;">Estrutura / Tecido</th>
+                      <th style="width:24%;">Valor Normal / Faixa</th>
+                      <th>Nota Prática de Rotina</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row">
+                      <td rowspan="4"><strong>Linfonodos<br>(Eixo Curto)</strong></td>
+                      <td>Mediastino, Hilo &amp; Retroperitônio</td>
+                      <td class="val-mono">&lt; 10 mm</td>
+                      <td>Exceção: cadeia subcarinal pode medir até 12 mm; avaliar forma, hilo gorduroso e necrose.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Pelve (Ilíacos / Obturatórios)</td>
+                      <td class="val-mono">&lt; 8 mm</td>
+                      <td>Linfonodos arredondados ou com necrose/extensão extracapsular são suspeitos mesmo &lt; 8 mm.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Retrofaríngeo / Mesorretal / Gastro-hepático</td>
+                      <td class="val-mono">Retrofar.: &lt; 5–8 mm<br>Mesorretal: &lt; 5 mm<br>Gastro-hep.: &lt; 8 mm</td>
+                      <td>No reto (ESGAR), critérios morfológicos (borda irregular, sinal heterogêneo, forma redonda) são decisivos entre 5–8 mm.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Cervicais &amp; Inguinais</td>
+                      <td class="val-mono">Cerv. I/II: &lt; 11–15 mm<br>Demais cerv.: &lt; 10 mm<br>Inguinais: &lt; 15 mm</td>
+                      <td>Na axila, valorizar espessura cortical (&lt; 3 mm normal) e perda do hilo gorduroso.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td rowspan="3"><strong>Atenuação TC<br>(Hounsfield — UH)</strong></td>
+                      <td>Ar, Pulmão &amp; Gordura</td>
+                      <td class="val-mono">Ar: −1000 UH<br>Pulmão: −900 a −500<br>Gordura: −120 a −30</td>
+                      <td>Gordura macroscópica negativa em lesão renal/adrenal/ovariana sugere angiomiolipoma, mielolipoma ou teratoma.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Água, Líquido Simples &amp; Exsudato</td>
+                      <td class="val-mono">Água: 0 UH<br>Cisto simples: −10 a +20<br>Exsudato/pus: +20 a +40</td>
+                      <td>Realce verdadeiro pós-contraste na TC: incremento ≥ 15–20 UH em relação à fase pré-contraste.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Músculo, Sangue Agudo &amp; Osso</td>
+                      <td class="val-mono">Músculo: +35 a +55<br>Sangue agudo: +45 a +75<br>Osso/cálcio: +300 a +1000</td>
+                      <td>Coágulo sentinela (&gt; 45–60 UH) ajuda a localizar foco de hemorragia abdominal/retroperitoneal ativa.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td rowspan="2"><strong>Sinal Típico<br>em RM (T1 / T2)</strong></td>
+                      <td>Hiperintensos em T1</td>
+                      <td class="val-mono">Gordura, Meta-Hb (subaguda), Melanina, Proteína densa, Gadolínio</td>
+                      <td>Sempre comparar com sequência com saturação de gordura (FatSat/DIXON) para diferenciar gordura de sangue/melanina.</td>
+                    </tr>
+                    <tr class="searchable-row">
+                      <td>Hipointensos em T1 e T2</td>
+                      <td class="val-mono">Ar, Osso cortical, Calcificação, Fibrose densa, Hemossiderina</td>
+                      <td>Em SWI/T2*, hemossiderina e cálcio geram artefato de suscetibilidade (blooming); fase filtrada diferencia os dois.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </article>
 
-            <!-- 1.2 Densidade de PSA (PSAD) -->
+            <!-- 1.1 Densidade de PSA (PSAD) -->
             <article class="card searchable-card" data-keywords="psad densidade psa prostata pirads pi-rads volume risco">
               <div class="card-head">
                 <div class="card-title-group">
@@ -309,8 +308,15 @@
                 </div>
               </div>
 
-                            <div class="usg-preview-wrap"><div class="usg-screen" id="psadPreviewSvg"></div><div class="usg-legend"><div class="usg-legend-title">Esquema: Densidade de PSA (PSAD)</div><div class="usg-chips" id="psadPreviewChips"></div></div></div>
-<div id="psadRes" class="result-box">
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="psadPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Faixa de Risco — Densidade de PSA (ng/mL/cm³)</div>
+                  <div class="usg-chips" id="psadPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="psadRes" class="result-box">
                 <div class="result-metrics">
                   <span class="metric-main" id="psadVal">— ng/mL/cm³</span>
                   <span class="metric-pill" id="psadTag">Aguardando dados</span>
@@ -327,7 +333,182 @@
               </div>
             </article>
 
-            <!-- 1.3 Tempo de Duplicação Tumoral (VDT) -->
+            <!-- 1.2 NOVO: Dose Efetiva de Radiação em TC (DLP -> mSv) -->
+            <article class="card searchable-card" data-keywords="dose radiacao efetiva tc dlp msv ctdi protecao radiologica aapm icrp equivalencia rx torax">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Dose Efetiva de TC (DLP → mSv)</h3>
+                  <div class="card-sub">Conversão rápida DLP × fator k (AAPM / ICRP 103) + equivalência em RX de tórax e radiação natural</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">AAPM / ICRP</span>
+                  <button class="btn-clear" onclick="resetRadDose()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="radRegion">Região / Faixa Etária</label>
+                  <select id="radRegion" class="select" onchange="calcRadDose()">
+                    <option value="0.0021|Crânio (Adulto)">Crânio — Adulto (k = 0,0021)</option>
+                    <option value="0.0059|Pescoço (Adulto)">Pescoço — Adulto (k = 0,0059)</option>
+                    <option value="0.014|Tórax (Adulto)" selected>Tórax — Adulto (k = 0,014)</option>
+                    <option value="0.015|Abdome / Pelve (Adulto)">Abdome / Pelve — Adulto (k = 0,015)</option>
+                    <option value="0.015|Tórax + Abdome + Pelve (Adulto)">Tórax + Abdome + Pelve (k = 0,015)</option>
+                    <option value="0.0040|Crânio Pediátrico (5 anos)">Crânio Pediátrico ~5 anos (k = 0,0040)</option>
+                    <option value="0.018|Tórax Pediátrico (5 anos)">Tórax Pediátrico ~5 anos (k = 0,018)</option>
+                    <option value="0.020|Abdome Pediátrico (5 anos)">Abdome Pediátrico ~5 anos (k = 0,020)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="radDlp">DLP Total do Exame <span class="unit-hint">mGy·cm</span></label>
+                  <input id="radDlp" class="input" type="number" step="any" min="0" placeholder="ex: 380" oninput="calcRadDose()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="radDosePreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Escala de Dose Efetiva (mSv) vs. Radiação de Fundo</div>
+                  <div class="usg-chips" id="radDosePreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="radRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="radVal">— mSv</span>
+                  <span class="metric-pill" id="radTag">Fundo natural: ~3 mSv/ano</span>
+                </div>
+                <div class="result-desc" id="radDesc">Informe o DLP total (mGy·cm) do relatório de dose do tomógrafo para estimar a dose efetiva em mSv.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Nota de Dose / Orientação</span>
+                  <button class="btn-copy" onclick="copyReport('radReport')">Copiar Nota</button>
+                </div>
+                <div id="radReport" class="report-text">Informe o DLP (mGy·cm) e a região anatômica para calcular a dose efetiva estimada.</div>
+              </div>
+            </article>
+
+            <!-- 1.3 Estadiamento TNM (AJCC) -->
+            <article class="card span-2 searchable-card" data-keywords="tnm estadiamento oncologia ajcc pulmao colorretal reto rm rim prostata mama figado chc pancreas estadio">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Estadiamento TNM Oncológico (AJCC 8ª/9ª Ed.)</h3>
+                  <div class="card-sub">Selecione o órgão primário e os descritores T, N e M para consulta rápida e geração de frase</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">AJCC TNM</span>
+                  <button class="btn-clear" onclick="resetTnm()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="tnmOrgan">Órgão / Sítio Primário</label>
+                  <select id="tnmOrgan" class="select" onchange="initTnmOrgan()">
+                    <option value="pulmao" selected>Pulmão (CPNPC)</option>
+                    <option value="colorretal">Colorretal (Cólon)</option>
+                    <option value="reto">Reto (RM Estadiamento)</option>
+                    <option value="rim">Rim (CCR)</option>
+                    <option value="prostata">Próstata</option>
+                    <option value="mama">Mama</option>
+                    <option value="figado">Fígado (CHC)</option>
+                    <option value="pancreas">Pâncreas</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tnmT">Tumor Primário (T)</label>
+                  <select id="tnmT" class="select" onchange="calcTnm()"></select>
+                </div>
+                <div class="field">
+                  <label for="tnmN">Linfonodos Regionais (N)</label>
+                  <select id="tnmN" class="select" onchange="calcTnm()"></select>
+                </div>
+                <div class="field">
+                  <label for="tnmM">Metástase à Distância (M)</label>
+                  <select id="tnmM" class="select" onchange="calcTnm()"></select>
+                </div>
+              </div>
+
+              <div id="tnmRes" class="result-box status-warn">
+                <div class="result-metrics">
+                  <span class="metric-main" id="tnmVal">cT1 N0 M0</span>
+                  <span class="metric-pill" id="tnmTag">Estádio I</span>
+                </div>
+                <div class="result-desc" id="tnmDesc"></div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('tnmReport')">Copiar para Laudo</button>
+                </div>
+                <div id="tnmReport" class="report-text"></div>
+              </div>
+            </article>
+
+            <!-- 1.4 RECIST 1.1 -->
+            <article class="card searchable-card" data-keywords="recist 1.1 oncologia lesoes alvo resposta completa parcial progressao doenca estavel nadir baseline">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>RECIST 1.1 — Lesões Alvo</h3>
+                  <div class="card-sub">Avaliação objetiva de resposta tumoral (Eisenhauer et al., 2009)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">RECIST 1.1</span>
+                  <button class="btn-clear" onclick="resetRecist()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="clinical-review"><strong>Revisão clínica</strong><span>Até 5 lesões-alvo no total, no máximo 2 por órgão; linfonodos são mensuráveis quando o eixo curto é ≥ 15 mm.</span></div>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="recBase">Soma Baseline <span class="unit-hint">mm</span></label>
+                  <input id="recBase" class="input" type="number" step="any" min="0" placeholder="ex: 85" oninput="calcRecist()" />
+                </div>
+                <div class="field">
+                  <label for="recNadir">Soma Nadir <span class="unit-hint">mm</span></label>
+                  <input id="recNadir" class="input" type="number" step="any" min="0" placeholder="ex: 60" oninput="calcRecist()" />
+                </div>
+                <div class="field">
+                  <label for="recCurr">Soma Atual <span class="unit-hint">mm</span></label>
+                  <input id="recCurr" class="input" type="number" step="any" min="0" placeholder="ex: 55" oninput="calcRecist()" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <label class="check-item"><input id="recNewLesion" type="checkbox" onchange="calcRecist()"><span>Nova lesão inequívoca</span><span class="pts-tag">PD</span></label>
+                <label class="check-item"><input id="recNonTargetPD" type="checkbox" onchange="calcRecist()"><span>Progressão inequívoca de lesão não-alvo</span><span class="pts-tag">PD</span></label>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="recPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Gráfico RECIST 1.1 — Baseline, Nadir &amp; Atual</div>
+                  <div class="usg-chips" id="recPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="recRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="recVal">—</span>
+                  <span class="metric-pill" id="recTag">Aguardando somas</span>
+                </div>
+                <div class="result-desc" id="recDesc">RC: 0 mm | RP: redução ≥ 30% vs Baseline | PD: aumento ≥ 20% vs Nadir E aumento absoluto ≥ 5 mm | DE: demais casos.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Texto para Laudo</span>
+                  <button class="btn-copy" onclick="copyReport('recReport')">Copiar para Laudo</button>
+                </div>
+                <div id="recReport" class="report-text">Informe as somas das lesões-alvo (em mm) para classificar segundo RECIST 1.1.</div>
+              </div>
+            </article>
+
+            <!-- 1.5 Tempo de Duplicação Tumoral (VDT) -->
             <article class="card searchable-card" data-keywords="vdt tempo duplicacao tumoral schwartz nodulo pulmonar crescimento diametro volume">
               <div class="card-head">
                 <div class="card-title-group">
@@ -383,8 +564,15 @@
                 </div>
               </div>
 
-                            <div class="usg-preview-wrap"><div class="usg-screen" id="vdtPreviewSvg"></div><div class="usg-legend"><div class="usg-legend-title">Esquema: Curva de Crescimento (VDT)</div><div class="usg-chips" id="vdtPreviewChips"></div></div></div>
-<div id="vdtRes" class="result-box">
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="vdtPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Curva Exponencial de Crescimento (VDT)</div>
+                  <div class="usg-chips" id="vdtPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="vdtRes" class="result-box">
                 <div class="result-metrics">
                   <span class="metric-main" id="vdtVal">— dias</span>
                   <span class="metric-pill" id="vdtTag">Aguardando dados</span>
@@ -401,107 +589,80 @@
               </div>
             </article>
 
-            <!-- 1.4 RECIST 1.1 -->
-            <article class="card searchable-card" data-keywords="recist 1.1 oncologia lesoes alvo resposta completa parcial progressao doenca estavel nadir baseline">
+            <!-- 1.6 Volume Elipsoide Universal -->
+            <article class="card searchable-card" data-keywords="volume elipsoide prostata bexiga residuo tireoide utero ovario colecao cm mm ml">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>RECIST 1.1 — Lesões Alvo</h3>
-                  <div class="card-sub">Avaliação objetiva de resposta tumoral (Eisenhauer et al., 2009)</div>
+                  <h3>Volume Elipsoide Universal</h3>
+                  <div class="card-sub" id="elipFormulaLabel">Fórmula ajustada ao órgão selecionado</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">RECIST 1.1</span>
-                  <button class="btn-clear" onclick="resetRecist()">Limpar</button>
+                  <span class="ref-badge">Fórmula Elipsoide</span>
+                  <button class="btn-clear" onclick="resetElipsoide()">Limpar</button>
                 </div>
               </div>
 
-              <div class="clinical-review"><strong>Revisão clínica</strong><span>Revisado: até 5 lesões-alvo no total, no máximo 2 por órgão; linfonodos são mensuráveis quando o eixo curto é ≥ 15 mm.</span></div>
-              <div class="form-grid-3">
+              <div class="form-grid-2">
                 <div class="field">
-                  <label for="recBase">Soma Baseline <span class="unit-hint">mm</span></label>
-                  <input id="recBase" class="input" type="number" step="any" min="0" placeholder="ex: 85" oninput="calcRecist()" />
-                </div>
-                <div class="field">
-                  <label for="recNadir">Soma Nadir <span class="unit-hint">mm</span></label>
-                  <input id="recNadir" class="input" type="number" step="any" min="0" placeholder="ex: 60" oninput="calcRecist()" />
-                </div>
-                <div class="field">
-                  <label for="recCurr">Soma Atual <span class="unit-hint">mm</span></label>
-                  <input id="recCurr" class="input" type="number" step="any" min="0" placeholder="ex: 55" oninput="calcRecist()" />
-                </div>
-              </div>
-
-                            <div class="form-grid-2"><label class="check-item"><input id="recNewLesion" type="checkbox" onchange="calcRecist()"><span>Nova lesão inequívoca</span><span class="pts-tag">PD</span></label><label class="check-item"><input id="recNonTargetPD" type="checkbox" onchange="calcRecist()"><span>Progressão inequívoca de lesão não-alvo</span><span class="pts-tag">PD</span></label></div>
-                            <div class="usg-preview-wrap"><div class="usg-screen" id="recPreviewSvg"></div><div class="usg-legend"><div class="usg-legend-title">Esquema: Comparativo Baseline / Nadir / Atual</div><div class="usg-chips" id="recPreviewChips"></div></div></div>
-<div id="recRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="recVal">—</span>
-                  <span class="metric-pill" id="recTag">Aguardando somas</span>
-                </div>
-                <div class="result-desc" id="recDesc">RC: 0 mm | RP: redução ≥ 30% vs Baseline | PD: aumento ≥ 20% vs Nadir E aumento absoluto ≥ 5 mm | DE: demais casos.</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('recReport')">Copiar para Laudo</button>
-                </div>
-                <div id="recReport" class="report-text">Informe as somas das lesões-alvo (em mm) para classificar segundo RECIST 1.1.</div>
-              </div>
-            </article>
-            <!-- 1.5 Estadiamento TNM (AJCC) -->
-            <article class="card span-2 searchable-card" data-keywords="tnm estadiamento oncologia ajcc pulmao colorretal rim prostata mama figado chc pancreas estadio">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Estadiamento TNM Oncológico (AJCC 8ª/9ª Ed.)</h3>
-                  <div class="card-sub">Selecione o órgão primário e os descritores T, N e M para consulta rápida e geração de frase</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">AJCC TNM</span>
-                  <button class="btn-clear" onclick="resetTnm()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-4">
-                <div class="field">
-                  <label for="tnmOrgan">Órgão / Sítio Primário</label>
-                  <select id="tnmOrgan" class="select" onchange="initTnmOrgan()">
-                    <option value="pulmao" selected>Pulmão (CPNPC)</option>
-                    <option value="colorretal">Colorretal</option>
-                    <option value="rim">Rim (CCR)</option>
-                    <option value="prostata">Próstata</option>
-                    <option value="mama">Mama</option>
-                    <option value="figado">Fígado (CHC)</option>
-                    <option value="pancreas">Pâncreas</option>
+                  <label for="elipOrgao">Órgão / Estrutura</label>
+                  <select id="elipOrgao" class="select" onchange="calcElipsoide()">
+                    <option value="Próstata">Próstata</option>
+                    <option value="Bexiga (resíduo pós-miccional)">Bexiga / Resíduo</option>
+                    <option value="Lobo Tireoidiano">Tireoide (Lobo)</option>
+                    <option value="Útero">Útero</option>
+                    <option value="Ovário">Ovário</option>
+                    <option value="Coleção / Lesão">Coleção / Geral</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="tnmT">Tumor Primário (T)</label>
-                  <select id="tnmT" class="select" onchange="calcTnm()"></select>
-                </div>
-                <div class="field">
-                  <label for="tnmN">Linfonodos Regionais (N)</label>
-                  <select id="tnmN" class="select" onchange="calcTnm()"></select>
-                </div>
-                <div class="field">
-                  <label for="tnmM">Metástase à Distância (M)</label>
-                  <select id="tnmM" class="select" onchange="calcTnm()"></select>
+                  <label>Unidade de Entrada</label>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn active" id="elipUnitCm" onclick="setElipUnit('cm')">cm</button>
+                    <button type="button" class="seg-btn" id="elipUnitMm" onclick="setElipUnit('mm')">mm</button>
+                  </div>
                 </div>
               </div>
 
-              <div id="tnmRes" class="result-box status-warn">
-                <div class="result-metrics">
-                  <span class="metric-main" id="tnmVal">cT1 N0 M0</span>
-                  <span class="metric-pill" id="tnmTag">Estádio I</span>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="elipL">Longitudinal (L) <span class="unit-hint elip-u">cm</span></label>
+                  <input id="elipL" class="input" type="number" step="any" min="0" placeholder="ex: 4.5" oninput="calcElipsoide()" />
                 </div>
-                <div class="result-desc" id="tnmDesc"></div>
+                <div class="field">
+                  <label for="elipA">Anteroposterior (A) <span class="unit-hint elip-u">cm</span></label>
+                  <input id="elipA" class="input" type="number" step="any" min="0" placeholder="ex: 3.8" oninput="calcElipsoide()" />
+                </div>
+                <div class="field">
+                  <label for="elipP">Transverso (P) <span class="unit-hint elip-u">cm</span></label>
+                  <input id="elipP" class="input" type="number" step="any" min="0" placeholder="ex: 4.8" oninput="calcElipsoide()" />
+                </div>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="elipPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">Planos Ortogonais — Eixos L × A × P</div>
+                  <div class="usg-chips" id="elipPreviewChips"></div>
+                </div>
+              </div>
+
+              <div id="elipRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="elipVal">— cm³</span>
+                  <span class="metric-pill" id="elipRef">Aguardando medidas</span>
+                </div>
+                <div class="result-note" id="elipHint">Insira as três dimensões ortogonais para cálculo automático.</div>
               </div>
 
               <div class="report-box">
                 <div class="report-head">
                   <span class="report-label">Texto para Laudo</span>
-                  <button class="btn-copy" onclick="copyReport('tnmReport')">Copiar para Laudo</button>
+                  <div style="display:flex;gap:6px;">
+                    <button id="btnSendPsad" class="btn-mini" onclick="sendVolToPsad()" title="Enviar volume para Densidade de PSA">Enviar p/ PSAD</button>
+                    <button class="btn-copy" onclick="copyReport('elipReport')">Copiar para Laudo</button>
+                  </div>
                 </div>
-                <div id="tnmReport" class="report-text"></div>
+                <div id="elipReport" class="report-text">Preencha as três dimensões para gerar a frase.</div>
               </div>
             </article>
           </div>
@@ -512,149 +673,303 @@
              =================================================================== -->
         <section id="sec-contraste" class="section-block" data-section-name="Contraste e Reações">
           <div class="section-header">
-            <h2>Contraste &amp; Reações</h2>
-            <p>Manejo de reações adversas agudas, doses de emergência (adulto/pediátrico), extravasamento, função renal (CKD-EPI 2021) e pré-medicação (ACR / ESUR / CBR)</p>
+            <h2>Contraste &amp; Segurança</h2>
+            <p>Guia unificado (medicações, CBR e segurança em RM), dosagem por peso, CKD-EPI 2021, extravasamento, manejo de reações agudas e pré-medicação</p>
           </div>
 
           <div class="cards-grid">
-            <!-- 2.1 Manejo de Reações Adversas Agudas ao Contraste -->
-            <article class="card span-2 searchable-card" data-keywords="reacao adversa contraste alergia anafilaxia broncoespasmo urticaria hipotensao edema laringe adrenalina epinefrina difenidramina hidrocortisona salbutamol acr esur">
+            <!-- Tabela Unificada em 3 Sub-abas (Fixada no topo) -->
+            <article class="card span-2 searchable-card" id="ctRefCard" data-keywords="tabela medicacao reacao contraste adrenalina 1:1000 epinefrina atropina difenidramina hidrocortisona salbutamol cbr contraindicacao iodo gadolinio fsn gestacao lactacao medicina nuclear rm ressonancia seguranca marcapasso cdi clipe acr mr safety">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Manejo de Reações Adversas Agudas ao Meio de Contraste</h3>
-                  <div class="card-sub">Conduta imediata e cálculo automático de doses por peso (Adulto e Pediátrico) — ACR Manual on Contrast Media &amp; ESUR</div>
+                  <h3>Referência Rápida — Medicações de Emergência, Contraindicações (CBR) &amp; Segurança em RM</h3>
+                  <div class="card-sub">Guias de consulta imediata em sala de exame — ACR Contrast Manual, Diretrizes CBR / ESUR v10 e ACR MR Safety</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ACR / ESUR Emergência</span>
-                  <button class="btn-clear" onclick="resetReacao()">Limpar</button>
+                  <span class="ref-badge">ACR / CBR / ESUR</span>
                 </div>
               </div>
 
-              <div class="danger-banner">
-                <div><strong>Conduta Inicial Universal (ABCDE):</strong> 1) Interromper imediatamente a infusão do contraste (manter acesso venoso pérvio); 2) Avaliar via aérea, respiração, circulação e nível de consciência; 3) Monitorizar PA, FC, SpO₂ e fornecer O₂ suplementar (6–10 L/min sob máscara) se dispneia/hipotensão.</div>
+              <div class="joint-subtabs" role="tablist">
+                <button type="button" class="joint-subtab active" data-panel="ct-meds" onclick="switchJointSubtab('ctRefCard','ct-meds',this)">Medicações de Emergência</button>
+                <button type="button" class="joint-subtab" data-panel="ct-cbr" onclick="switchJointSubtab('ctRefCard','ct-cbr',this)">Iodo &amp; Gadolínio (CBR)</button>
+                <button type="button" class="joint-subtab" data-panel="ct-mri" onclick="switchJointSubtab('ctRefCard','ct-mri',this)">Segurança em RM (ACR)</button>
               </div>
 
-              <div class="form-grid-3">
+              <!-- Sub-aba 1: Medicações de Emergência -->
+              <div class="joint-panel active" data-panel-id="ct-meds">
+                <div class="table-wrap">
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th style="width:20%;">Fármaco</th>
+                        <th style="width:22%;">Indicação Principal</th>
+                        <th style="width:29%;">Dose Adulto</th>
+                        <th style="width:29%;">Dose Pediátrica</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="searchable-row">
+                        <td><strong>Adrenalina (Epinefrina)</strong><br><span style="font-size:11px;color:var(--text-muted);">Ampola 1 mg/mL (1:1.000)</span></td>
+                        <td>Anafilaxia, choque, edema de laringe, broncoespasmo grave</td>
+                        <td class="val-mono">0,3 a 0,5 mg IM (face anterolateral da coxa — vasto lateral). Repetir a cada 5–15 min se necessário.</td>
+                        <td class="val-mono">0,01 mg/kg IM (0,01 mL/kg da sol. 1:1.000), máx. 0,3 mg/dose (0,5 mg em adolescentes).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Salbutamol (Spray / Neb.)</strong><br><span style="font-size:11px;color:var(--text-muted);">100 mcg/jato ou sol. 5 mg/mL</span></td>
+                        <td>Broncoespasmo leve a moderado</td>
+                        <td class="val-mono">2–4 jatos (200–400 mcg) com espaçador (até 3× a cada 20 min) OU nebulização 2,5–5 mg em 3 mL SF 0,9%.</td>
+                        <td class="val-mono">2–4 jatos com espaçador OU nebulização 0,15 mg/kg (mín. 2,5 mg; máx. 5 mg).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Difenidramina</strong><br><span style="font-size:11px;color:var(--text-muted);">Anti-H1 (50 mg/mL ou comp.)</span></td>
+                        <td>Urticária moderada/difusa e prurido intenso</td>
+                        <td class="val-mono">25 a 50 mg VO, IM ou IV lento (em 1–2 min).</td>
+                        <td class="val-mono">1 a 1,25 mg/kg VO, IM ou IV lento (máx. 50 mg/dose).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Hidrocortisona / Metilprednisolona</strong><br><span style="font-size:11px;color:var(--text-muted);">Corticosteroide sistêmico</span></td>
+                        <td>Adjuvante em reações moderadas/graves (prevenção de fase bifásica; início em 4–6h)</td>
+                        <td class="val-mono">Hidrocortisona 100–200 mg IV OU Metilprednisolona 40–80 mg IV.</td>
+                        <td class="val-mono">Hidrocortisona 2–4 mg/kg IV (máx. 100 mg) OU Metilprednisolona 1–2 mg/kg IV (máx. 60 mg).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Atropina</strong><br><span style="font-size:11px;color:var(--text-muted);">Ampola 0,5 mg/mL ou 0,25 mg/mL</span></td>
+                        <td>Reação vasovagal grave (hipotensão + bradicardia refratária)</td>
+                        <td class="val-mono">0,5 a 1,0 mg IV rápido; repetir a cada 3–5 min até dose máxima total de 3 mg.</td>
+                        <td class="val-mono">0,02 mg/kg IV (dose mínima 0,1 mg; dose máxima única 0,5 mg).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Expansão Volêmica (SF 0,9% / RL)</strong></td>
+                        <td>Hipotensão (vasovagal ou anafilática)</td>
+                        <td class="val-mono">500 a 1.000 mL IV rápido (bolus) + elevação de membros inferiores.</td>
+                        <td class="val-mono">20 mL/kg IV rápido (bolus), podendo repetir conforme resposta hemodinâmica.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Sub-aba 2: Contraindicações & Cuidados CBR -->
+              <div class="joint-panel" data-panel-id="ct-cbr">
+                <div class="table-wrap">
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th style="width:22%;">Agente / Situação</th>
+                        <th style="width:26%;">Classificação / Critério CBR</th>
+                        <th>Conduta &amp; Recomendações Práticas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="searchable-row">
+                        <td><strong>Iodo — Contraindicações / Alto Risco</strong></td>
+                        <td class="val-mono">Hipertireoidismo manifesto<br>Reação grave prévia<br>Asma descompensada</td>
+                        <td><strong>Não administrar</strong> em hipertireoidismo manifesto (risco de crise tireotóxica). Em reação moderada/grave prévia ao mesmo agente ou asma mal controlada: avaliar método alternativo; se imprescindível, trocar o agente, considerar pré-medicação e manter suporte avançado em sala.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Iodo — Função Renal &amp; Diálise</strong></td>
+                        <td class="val-mono">TFGe &lt; 30 ou IRA<br>Intervalo 2 injeções</td>
+                        <td>Risco aumentado de LRA pós-contraste se TFGe &lt; 30 mL/min/1,73m² ou IRA (hidratar e usar menor dose). Diálise não protege contra LRA pós-contraste. <strong>Intervalo entre 2 injeções de iodo:</strong> ≥ 4h (TFGe &gt; 30) ou ≥ 48h (TFGe &lt; 30 / diálise com função residual).</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Iodo — Medicina Nuclear</strong></td>
+                        <td class="val-mono">Iodo-131: 2 meses<br>Cintilografia óssea: 24h</td>
+                        <td>Evitar cintilografia da tireoide ou radioiodoterapia com I-131 por <strong>2 meses</strong> após contraste iodado. Para cintilografia óssea ou com hemácias marcadas, evitar contraste iodado pelo menos 24h antes.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Gadolínio — Contraindicações (FSN)</strong></td>
+                        <td class="val-mono">FSN prévia (absoluta)<br>Lineares se TFGe &lt; 30 / IRA / Diálise</td>
+                        <td><strong>Não injetar</strong> se houver diagnóstico prévio de FSN. Agentes lineares de alto risco são <strong>contraindicados</strong> em DRC 4–5 (TFGe &lt; 30), IRA ou diálise. Preferir sempre <strong>agentes macrocíclicos (Grupo II ACR)</strong> na menor dose diagnóstica.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Gadolínio — Intervalo &amp; Diálise</strong></td>
+                        <td class="val-mono">Intervalo 2 injeções:<br>4h (&gt; 30) | 7d (&lt; 30)</td>
+                        <td>Respeitar intervalo mínimo de 4h entre duas injeções se TFGe &gt; 30, ou <strong>7 dias</strong> se TFGe &lt; 30 ou diálise. Em hemodiálise, orientar sessão o quanto antes (até 3h após) conforme protocolo local.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Gestação &amp; Lactação (CBR)</strong></td>
+                        <td class="val-mono">Iodo gestação: só se essencial<br>Gd gestação: evitar<br>Lactação: manter (macroc./iodo)</td>
+                        <td><strong>Gestação:</strong> Iodo apenas se essencial (checar função tireoidiana do RN na 1ª semana). Gadolínio <strong>não recomendado</strong> na gravidez. <strong>Lactação:</strong> manter amamentação após Iodo ou Gd macrocíclico de baixo risco.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Sub-aba 3: Segurança em RM (ACR MR Safety) -->
+              <div class="joint-panel" data-panel-id="ct-mri">
+                <div class="table-wrap">
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th style="width:24%;">Categoria</th>
+                        <th style="width:28%;">Dispositivos / Situações</th>
+                        <th>Conduta / Recomendação</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="searchable-row">
+                        <td><strong style="color:var(--red);">Contraindicações Absolutas (Não realizar)</strong></td>
+                        <td class="val-mono">Marca-passo / CDI não condicional<br>Corpo estranho metálico intraocular<br>Clipes de aneurisma ferromagnéticos<br>Implante coclear / Neuroestim. não cond.</td>
+                        <td>Risco de deslocamento, aquecimento térmico grave, falha do dispositivo ou lesão ocular irreversível. Se história de solda/esmerilhadeira sem proteção ocular, realizar <strong>RX de órbitas</strong> antes da RM.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong style="color:var(--amber);">Condicionais (Checar manual/modelo)</strong></td>
+                        <td class="val-mono">Marca-passo / CDI MR-Conditional<br>Válvulas de DVP programáveis<br>Bombas de infusão / Neuroestimuladores<br>Cateteres c/ termistor (Swan-Ganz)</td>
+                        <td>Exigem validação do modelo exato (1,5T vs 3,0T, limite de SAR), programação pré-exame pela cardiologia/neurocirurgia e reprogramação imediatamente após a RM.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong style="color:var(--emerald);">Geralmente Seguros (Após confirmação)</strong></td>
+                        <td class="val-mono">Stents coronarianos / vasculares modernos<br>Próteses ortopédicas / placas / parafusos<br>Clipes cirúrgicos de titânio · DIU<br>Próteses valvares cardíacas modernas</td>
+                        <td>Em geral seguros em 1,5T e 3,0T (podem gerar artefato de suscetibilidade local). Clipes/molas recentes ou modelos antigos devem ter documentação checada.</td>
+                      </tr>
+                      <tr class="searchable-row">
+                        <td><strong>Gestação, Tatuagens &amp; Adesivos</strong></td>
+                        <td class="val-mono">Gestação (qualquer trimestre)<br>Tatuagens extensas / maquiagem def.<br>Adesivos transdérmicos metálicos</td>
+                        <td><strong>Gestação:</strong> RM sem contraste pode ser realizada em qualquer trimestre se clinicamente indicada (preferir 1,5T; evitar gadolínio). <strong>Adesivos</strong> (nicotina/fentanil/nitroglicerina) devem ser removidos antes do exame pelo risco de queimadura.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2.1 Dosagem de Contraste por Peso & Dose Máxima Diária -->
+            <article class="card span-2 searchable-card" data-keywords="dosagem contraste peso dose maxima diaria ml kg iodo gadolinio gadobutrol dotarem primovist gadoxetico pediatria adulto tfge volume maximo">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3>Dosagem de Contraste por Peso &amp; Dose Máxima Diária</h3>
+                  <div class="card-sub">Cálculo de volume (mL), carga de iodo (gI) / mmol e limites máximos em 24h — Adulto e Pediatria (ACR / ESUR / CBR)</div>
+                </div>
+                <div class="head-right">
+                  <span class="ref-badge">ACR / ESUR / CBR</span>
+                  <button class="btn-clear" onclick="resetContrastDose()">Limpar</button>
+                </div>
+              </div>
+
+              <div class="form-grid-4">
                 <div class="field">
-                  <label for="rxType">Cenário Clínico / Gravidade</label>
-                  <select id="rxType" class="select" onchange="calcReacao()">
-                    <option value="urticaria_leve">Urticária / Prurido Leve (autolimitado ou sintomático)</option>
-                    <option value="urticaria_mod">Urticária Moderada / Difusa (sem comprometimento respiratório)</option>
-                    <option value="broncoespasmo">Broncoespasmo (leve a moderado, PA normal)</option>
-                    <option value="edema_laringe">Edema de Laringe / Estridor / Angioedema Grave</option>
-                    <option value="hipotensao_bradi">Hipotensão + Bradicardia (Reação Vasovagal)</option>
-                    <option value="anafilaxia">Hipotensão + Taquicardia / Choque Anafilático</option>
+                  <label for="cdAgent">Agente / Concentração</label>
+                  <select id="cdAgent" class="select" onchange="calcContrastDose()">
+                    <option value="iodo_300" selected>Iodado — 300 mgI/mL (TC)</option>
+                    <option value="iodo_320">Iodado — 320 mgI/mL (Iso-osmolar)</option>
+                    <option value="iodo_350">Iodado — 350 mgI/mL (TC)</option>
+                    <option value="iodo_370">Iodado — 370 mgI/mL (TC)</option>
+                    <option value="gd_05">Gadolínio 0,5 mmol/mL (Dotarem / ProHance)</option>
+                    <option value="gd_10">Gadolínio 1,0 mmol/mL (Gadobutrol)</option>
+                    <option value="gd_eob">Ác. Gadoxético 0,25 mmol/mL (Primovist)</option>
                   </select>
                 </div>
+
                 <div class="field">
-                  <label for="rxGroup">Faixa Etária</label>
-                  <select id="rxGroup" class="select" onchange="calcReacao()">
-                    <option value="adulto" selected>Adulto (≥ 18 anos / ≥ 50 kg)</option>
-                    <option value="ped">Pediátrico (calcular por peso)</option>
+                  <label for="cdGroup">Faixa Etária</label>
+                  <select id="cdGroup" class="select" onchange="calcContrastDose()">
+                    <option value="adulto" selected>Adulto</option>
+                    <option value="ped">Pediátrico</option>
                   </select>
                 </div>
+
                 <div class="field">
-                  <label for="rxWeight">Peso do Paciente <span class="unit-hint">kg (obrigatório em pediatria)</span></label>
-                  <input id="rxWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18 na criança)" oninput="calcReacao()" />
+                  <label for="cdWeight">Peso do Paciente <span class="unit-hint">kg</span></label>
+                  <input id="cdWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18)" oninput="calcContrastDose()" />
                 </div>
+
+                <div class="field">
+                  <label for="cdEgfr">TFGe <span class="unit-hint">mL/min (opc.)</span></label>
+                  <input id="cdEgfr" class="input" type="number" step="any" min="1" max="150" placeholder="ex: 65" oninput="calcContrastDose()" />
+                </div>
+              </div>
+
+              <div id="cdIodoScenarioWrap" class="field">
+                <label for="cdIodoScenario">Protocolo / Objetivo (Contraste Iodado)</label>
+                <select id="cdIodoScenario" class="select" onchange="calcContrastDose()">
+                  <option value="rotina" selected>Rotina / Portal (1,5 mL/kg — ~450–525 mgI/kg)</option>
+                  <option value="angio">AngioTC / Fígado Multifásico (1,8 mL/kg — ~550–600 mgI/kg)</option>
+                  <option value="cranio">Crânio / Pescoço / Dose Reduzida (1,0 mL/kg)</option>
+                </select>
               </div>
 
               <div class="usg-preview-wrap">
-                <div class="usg-screen" id="rxPreviewSvg"></div>
+                <div class="usg-screen" id="cdPreviewSvg"></div>
                 <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema de Gravidade &amp; Via IM (Reação Aguda)</div>
-                  <div class="usg-chips" id="rxPreviewChips"></div>
+                  <div class="usg-legend-title">Dose por Exame vs. Teto em 24h &amp; Razão gI/TFGe</div>
+                  <div class="usg-chips" id="cdPreviewChips"></div>
                 </div>
               </div>
 
-              <div id="rxRes" class="result-box status-warn">
+              <div id="cdRes" class="result-box">
                 <div class="result-metrics">
-                  <span class="metric-main" id="rxVal" style="font-size:17px;">Urticária Leve</span>
-                  <span class="metric-pill" id="rxTag">Grau Leve</span>
+                  <span class="metric-main" id="cdVal">— mL</span>
+                  <span class="metric-pill" id="cdTag">Informe o peso</span>
                 </div>
-                <div class="result-desc" id="rxDesc"></div>
-                <div class="result-note" id="rxNote"></div>
+                <div class="result-desc" id="cdDesc">Informe o peso para calcular a dose recomendada por exame e o limite máximo diário (24h).</div>
+                <div class="result-note" id="cdNote">Referências gerais: Iodo adulto 1–2 mL/kg (teto usual 120–150 mL/exame; máx. 24h ~200–250 mL se função renal normal) | Pediatria 1,5–2 mL/kg (máx. 3 mL/kg/dia) | Gadolínio 0,1 mmol/kg (máx. 0,3 mmol/kg/dia; evitar &gt; 0,1 mmol/kg se TFGe &lt; 30).</div>
               </div>
 
               <div class="report-box">
                 <div class="report-head">
-                  <span class="report-label">Registro de Prontuário / Evolução Médica</span>
-                  <button class="btn-copy" onclick="copyReport('rxReport')">Copiar Evolução</button>
+                  <span class="report-label">Nota de Dosagem / Prescrição de Sala</span>
+                  <button class="btn-copy" onclick="copyReport('cdReport')">Copiar Nota</button>
                 </div>
-                <div id="rxReport" class="report-text"></div>
+                <div id="cdReport" class="report-text">Informe o peso do paciente para gerar a prescrição de contraste.</div>
               </div>
             </article>
 
-            <!-- 2.2 Tabela Guia Rápido de Medicações em Reações ao Contraste -->
-            <article class="card span-2 searchable-card" data-keywords="tabela medicacao reacao contraste adrenalina 1:1000 epinefrina atropina difenidramina prometazina hidrocortisona metilprednisolona salbutamol">
+            <!-- 2.2 TFGe (CKD-EPI 2021) -->
+            <article class="card span-2 searchable-card" data-keywords="ckd-epi tfge creatinina contraste iodado gadolinio esur acr nefrotoxicidade fns fibrose nefrogenica sistemica metformina">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Guia Rápido de Medicações — Reações Agudas ao Contraste</h3>
-                  <div class="card-sub">Apresentações, vias, doses adulto/pediátrico e alertas críticos (ACR / ESUR)</div>
+                  <h3>Função Renal (CKD-EPI 2021) &amp; Segurança de Contraste</h3>
+                  <div class="card-sub">TFGe sem fator raça + orientação automática para Iodo e Gadolínio</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ACR Contrast Manual</span>
+                  <span class="ref-badge">ESUR v10 / ACR 2024</span>
+                  <button class="btn-clear" onclick="resetCkd()">Limpar</button>
                 </div>
               </div>
 
-              <div class="lp-visual-note"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="20" r="15"/><path d="M12 20h16M20 12v16"/><circle cx="20" cy="20" r="4"/></svg><span><strong style="color:var(--text)">Fluxo visual de vias e resgate</strong><br>O esquema abaixo acompanha o conteúdo do módulo e ajuda a localizar visualmente os pontos principais.</span></div>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="ckdCr">Creatinina <span class="unit-hint">mg/dL</span></label>
+                  <input id="ckdCr" class="input" type="number" step="any" min="0.1" placeholder="ex: 1.4" oninput="calcCkd()" />
+                </div>
+                <div class="field">
+                  <label for="ckdAge">Idade <span class="unit-hint">anos</span></label>
+                  <input id="ckdAge" class="input" type="number" step="1" min="18" max="120" placeholder="ex: 68" oninput="calcCkd()" />
+                </div>
+                <div class="field">
+                  <label for="ckdSex">Sexo Biológico</label>
+                  <select id="ckdSex" class="select" onchange="calcCkd()">
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="usg-preview-wrap">
-                <div class="usg-screen" id="rxMedPreviewSvg"></div>
+                <div class="usg-screen" id="ckdPreviewSvg"></div>
                 <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema: Vias de Emergência &amp; Resgate</div>
-                  <div class="usg-chips" id="rxMedPreviewChips"></div>
+                  <div class="usg-legend-title">Estadiamento KDIGO &amp; Segurança Iodo / Gadolínio</div>
+                  <div class="usg-chips" id="ckdPreviewChips"></div>
                 </div>
               </div>
 
-              <div class="table-wrap">
-                <table class="ref-table">
-                  <thead>
-                    <tr>
-                      <th style="width:20%;">Fármaco</th>
-                      <th style="width:22%;">Indicação Principal</th>
-                      <th style="width:29%;">Dose Adulto</th>
-                      <th style="width:29%;">Dose Pediátrica</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="searchable-row">
-                      <td><strong>Adrenalina (Epinefrina)</strong><br><span style="font-size:11px;color:var(--text-muted);">Ampola 1 mg/mL (1:1.000)</span></td>
-                      <td>Anafilaxia, choque, edema de laringe, broncoespasmo grave</td>
-                      <td class="val-mono">0,3 a 0,5 mg IM (face anterolateral da coxa — vasto lateral). Repetir a cada 5–15 min se necessário.</td>
-                      <td class="val-mono">0,01 mg/kg IM (0,01 mL/kg da sol. 1:1.000), máx. 0,3 mg/dose (0,5 mg em adolescentes).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Salbutamol (Spray / Neb.)</strong><br><span style="font-size:11px;color:var(--text-muted);">100 mcg/jato ou sol. 5 mg/mL</span></td>
-                      <td>Broncoespasmo leve a moderado</td>
-                      <td class="val-mono">2–4 jatos (200–400 mcg) com espaçador (até 3× a cada 20 min) OU nebulização 2,5–5 mg em 3 mL SF 0,9%.</td>
-                      <td class="val-mono">2–4 jatos com espaçador OU nebulização 0,15 mg/kg (mín. 2,5 mg; máx. 5 mg).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Difenidramina</strong><br><span style="font-size:11px;color:var(--text-muted);">Anti-H1 (50 mg/mL ou comp.)</span></td>
-                      <td>Urticária moderada/difusa e prurido intenso</td>
-                      <td class="val-mono">25 a 50 mg VO, IM ou IV lento (em 1–2 min).</td>
-                      <td class="val-mono">1 a 1,25 mg/kg VO, IM ou IV lento (máx. 50 mg/dose).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Hidrocortisona / Metilprednisolona</strong><br><span style="font-size:11px;color:var(--text-muted);">Corticosteroide sistêmico</span></td>
-                      <td>Adjuvante em reações moderadas/graves (prevenção de fase bifásica; início em 4–6h)</td>
-                      <td class="val-mono">Hidrocortisona 100–200 mg IV OU Metilprednisolona 40–80 mg IV.</td>
-                      <td class="val-mono">Hidrocortisona 2–4 mg/kg IV (máx. 100 mg) OU Metilprednisolona 1–2 mg/kg IV (máx. 60 mg).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Atropina</strong><br><span style="font-size:11px;color:var(--text-muted);">Ampola 0,5 mg/mL ou 0,25 mg/mL</span></td>
-                      <td>Reação vasovagal grave (hipotensão + bradicardia refratária à elevação de MMII e volume)</td>
-                      <td class="val-mono">0,5 a 1,0 mg IV rápido; repetir a cada 3–5 min até dose máxima total de 3 mg.</td>
-                      <td class="val-mono">0,02 mg/kg IV (dose mínima 0,1 mg; dose máxima única 0,5 mg).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Expansão Volêmica (SF 0,9% / Ringer Lactato)</strong></td>
-                      <td>Hipotensão (vasovagal ou anafilática)</td>
-                      <td class="val-mono">500 a 1.000 mL IV rápido (bolus) + elevação de membros inferiores.</td>
-                      <td class="val-mono">20 mL/kg IV rápido (bolus), podendo repetir conforme resposta hemodinâmica.</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div id="ckdRes" class="result-box">
+                <div class="result-metrics">
+                  <span class="metric-main" id="ckdVal">— mL/min/1,73m²</span>
+                  <span class="metric-pill" id="ckdTag">Aguardando dados</span>
+                </div>
+                <div class="result-desc" id="ckdDesc">ESUR: risco significativo de nefropatia induzida por contraste iodado IV se TFGe &lt; 30 mL/min/1,73m² (ou &lt; 45 se intra-arterial / IRA).</div>
+                <div class="result-note">Gadolínio Grupo II ACR (gadobutrol, gadoterato, gadoteridol): risco extremamente baixo de FNS mesmo com TFGe &lt; 30.</div>
+              </div>
+
+              <div class="report-box">
+                <div class="report-head">
+                  <span class="report-label">Nota de Segurança / Prontuário</span>
+                  <button class="btn-copy" onclick="copyReport('ckdReport')">Copiar Nota</button>
+                </div>
+                <div id="ckdReport" class="report-text">Informe creatinina, idade e sexo para calcular a TFGe (CKD-EPI 2021).</div>
               </div>
             </article>
 
@@ -722,7 +1037,7 @@
               <div class="usg-preview-wrap">
                 <div class="usg-screen" id="extPreviewSvg"></div>
                 <div class="usg-legend">
-                  <div class="usg-legend-title">Esquema de Extravasamento &amp; Sinais de Alarme</div>
+                  <div class="usg-legend-title">Avaliação de Risco Compartimental &amp; Sinais de Alarme</div>
                   <div class="usg-chips" id="extPreviewChips"></div>
                 </div>
               </div>
@@ -745,141 +1060,80 @@
               </div>
             </article>
 
-            <!-- 2.4 TFGe (CKD-EPI 2021) -->
-            <article class="card span-2 searchable-card" data-keywords="ckd-epi tfge creatinina contraste iodado gadolinio esur acr nefrotoxicidade fns fibrose nefrogenica sistemica metformina">
+            <!-- 2.4 Manejo de Reações Adversas Agudas ao Contraste -->
+            <article class="card span-2 searchable-card" data-keywords="reacao adversa contraste alergia anafilaxia broncoespasmo urticaria hipotensao edema laringe adrenalina epinefrina difenidramina hidrocortisona salbutamol acr esur">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Função Renal (CKD-EPI 2021) &amp; Segurança de Contraste</h3>
-                  <div class="card-sub">TFGe sem fator raça + orientação automática para Iodo e Gadolínio</div>
+                  <h3>Manejo de Reações Adversas Agudas ao Meio de Contraste</h3>
+                  <div class="card-sub">Conduta imediata e cálculo automático de doses por peso (Adulto e Pediátrico) — ACR Manual on Contrast Media &amp; ESUR</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ESUR v10 / ACR 2024</span>
-                  <button class="btn-clear" onclick="resetCkd()">Limpar</button>
+                  <span class="ref-badge">ACR / ESUR Emergência</span>
+                  <button class="btn-clear" onclick="resetReacao()">Limpar</button>
                 </div>
+              </div>
+
+              <div class="danger-banner">
+                <div><strong>Conduta Inicial Universal (ABCDE):</strong> 1) Interromper imediatamente a infusão do contraste (manter acesso venoso pérvio); 2) Avaliar via aérea, respiração, circulação e nível de consciência; 3) Monitorizar PA, FC, SpO₂ e fornecer O₂ suplementar (6–10 L/min sob máscara) se dispneia/hipotensão.</div>
               </div>
 
               <div class="form-grid-3">
                 <div class="field">
-                  <label for="ckdCr">Creatinina <span class="unit-hint">mg/dL</span></label>
-                  <input id="ckdCr" class="input" type="number" step="any" min="0.1" placeholder="ex: 1.4" oninput="calcCkd()" />
-                </div>
-                <div class="field">
-                  <label for="ckdAge">Idade <span class="unit-hint">anos</span></label>
-                  <input id="ckdAge" class="input" type="number" step="1" min="18" max="120" placeholder="ex: 68" oninput="calcCkd()" />
-                </div>
-                <div class="field">
-                  <label for="ckdSex">Sexo Biológico</label>
-                  <select id="ckdSex" class="select" onchange="calcCkd()">
-                    <option value="M">Masculino</option>
-                    <option value="F">Feminino</option>
+                  <label for="rxType">Cenário Clínico / Gravidade</label>
+                  <select id="rxType" class="select" onchange="calcReacao()">
+                    <option value="urticaria_leve">Urticária / Prurido Leve (autolimitado ou sintomático)</option>
+                    <option value="urticaria_mod">Urticária Moderada / Difusa (sem comprometimento respiratório)</option>
+                    <option value="broncoespasmo">Broncoespasmo (leve a moderado, PA normal)</option>
+                    <option value="edema_laringe">Edema de Laringe / Estridor / Angioedema Grave</option>
+                    <option value="hipotensao_bradi">Hipotensão + Bradicardia (Reação Vasovagal)</option>
+                    <option value="anafilaxia">Hipotensão + Taquicardia / Choque Anafilático</option>
                   </select>
+                </div>
+                <div class="field">
+                  <label for="rxGroup">Faixa Etária</label>
+                  <select id="rxGroup" class="select" onchange="calcReacao()">
+                    <option value="adulto" selected>Adulto (≥ 18 anos / ≥ 50 kg)</option>
+                    <option value="ped">Pediátrico (calcular por peso)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rxWeight">Peso do Paciente <span class="unit-hint">kg (obrigatório em pediatria)</span></label>
+                  <input id="rxWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18 na criança)" oninput="calcReacao()" />
                 </div>
               </div>
 
               <div class="usg-preview-wrap">
-                <div class="usg-screen" id="ckdPreviewSvg"></div>
+                <div class="usg-screen" id="rxPreviewSvg"></div>
                 <div class="usg-legend">
-                  <div class="usg-legend-title">Faixa de TFGe &amp; Risco Renal (CKD-EPI 2021)</div>
-                  <div class="usg-chips" id="ckdPreviewChips"></div>
+                  <div class="usg-legend-title">Algoritmo Visual de Gravidade &amp; Droga de 1ª Linha</div>
+                  <div class="usg-chips" id="rxPreviewChips"></div>
                 </div>
               </div>
 
-              <div id="ckdRes" class="result-box">
+              <div id="rxRes" class="result-box status-warn">
                 <div class="result-metrics">
-                  <span class="metric-main" id="ckdVal">— mL/min/1,73m²</span>
-                  <span class="metric-pill" id="ckdTag">Aguardando dados</span>
+                  <span class="metric-main" id="rxVal" style="font-size:17px;">Urticária Leve</span>
+                  <span class="metric-pill" id="rxTag">Grau Leve</span>
                 </div>
-                <div class="result-desc" id="ckdDesc">ESUR: risco significativo de nefropatia induzida por contraste iodado IV se TFGe &lt; 30 mL/min/1,73m² (ou &lt; 45 se intra-arterial / IRA).</div>
-                <div class="result-note">Gadolínio Grupo II ACR (gadobutrol, gadoterato, gadoteridol): risco extremamente baixo de FNS mesmo com TFGe &lt; 30.</div>
+                <div class="result-desc" id="rxDesc"></div>
+                <div class="result-note" id="rxNote"></div>
               </div>
 
               <div class="report-box">
                 <div class="report-head">
-                  <span class="report-label">Nota de Segurança / Prontuário</span>
-                  <button class="btn-copy" onclick="copyReport('ckdReport')">Copiar Nota</button>
+                  <span class="report-label">Registro de Prontuário / Evolução Médica</span>
+                  <button class="btn-copy" onclick="copyReport('rxReport')">Copiar Evolução</button>
                 </div>
-                <div id="ckdReport" class="report-text">Informe creatinina, idade e sexo para calcular a TFGe (CKD-EPI 2021).</div>
-              </div>
-            </article>
-            <!-- 2.4b Dosagem de Contraste por Peso & Dose Máxima Diária -->
-            <article class="card span-2 searchable-card" data-keywords="dosagem contraste peso dose maxima diaria ml kg iodo gadolinio gadobutrol dotarem primovist gadoxetico pediatria adulto tfge volume maximo">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Dosagem de Contraste por Peso &amp; Dose Máxima Diária</h3>
-                  <div class="card-sub">Cálculo de volume (mL), carga de iodo (gI) / mmol e limites máximos em 24h — Adulto e Pediatria (ACR / ESUR / CBR)</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">ACR / ESUR / CBR</span>
-                  <button class="btn-clear" onclick="resetContrastDose()">Limpar</button>
-                </div>
-              </div>
-
-              <div class="form-grid-4">
-                <div class="field">
-                  <label for="cdAgent">Agente / Concentração</label>
-                  <select id="cdAgent" class="select" onchange="calcContrastDose()">
-                    <option value="iodo_300" selected>Iodado — 300 mgI/mL (TC)</option>
-                    <option value="iodo_320">Iodado — 320 mgI/mL (Iso-osmolar)</option>
-                    <option value="iodo_350">Iodado — 350 mgI/mL (TC)</option>
-                    <option value="iodo_370">Iodado — 370 mgI/mL (TC)</option>
-                    <option value="gd_05">Gadolínio 0,5 mmol/mL (Dotarem / ProHance)</option>
-                    <option value="gd_10">Gadolínio 1,0 mmol/mL (Gadobutrol)</option>
-                    <option value="gd_eob">Ác. Gadoxético 0,25 mmol/mL (Primovist)</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="cdGroup">Faixa Etária</label>
-                  <select id="cdGroup" class="select" onchange="calcContrastDose()">
-                    <option value="adulto" selected>Adulto</option>
-                    <option value="ped">Pediátrico</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="cdWeight">Peso do Paciente <span class="unit-hint">kg</span></label>
-                  <input id="cdWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18)" oninput="calcContrastDose()" />
-                </div>
-
-                <div class="field">
-                  <label for="cdEgfr">TFGe <span class="unit-hint">mL/min (opc.)</span></label>
-                  <input id="cdEgfr" class="input" type="number" step="any" min="1" max="150" placeholder="ex: 65" oninput="calcContrastDose()" />
-                </div>
-              </div>
-
-              <div id="cdIodoScenarioWrap" class="field">
-                <label for="cdIodoScenario">Protocolo / Objetivo (Contraste Iodado)</label>
-                <select id="cdIodoScenario" class="select" onchange="calcContrastDose()">
-                  <option value="rotina" selected>Rotina / Portal (1,5 mL/kg — ~450–525 mgI/kg)</option>
-                  <option value="angio">AngioTC / Fígado Multifásico (1,8 mL/kg — ~550–600 mgI/kg)</option>
-                  <option value="cranio">Crânio / Pescoço / Dose Reduzida (1,0 mL/kg)</option>
-                </select>
-              </div>
-
-              <div id="cdRes" class="result-box">
-                <div class="result-metrics">
-                  <span class="metric-main" id="cdVal">— mL</span>
-                  <span class="metric-pill" id="cdTag">Informe o peso</span>
-                </div>
-                <div class="result-desc" id="cdDesc">Informe o peso para calcular a dose recomendada por exame e o limite máximo diário (24h).</div>
-                <div class="result-note" id="cdNote">Referências gerais: Iodo adulto 1–2 mL/kg (teto usual 120–150 mL/exame; máx. 24h ~200–250 mL se função renal normal) | Pediatria 1,5–2 mL/kg (máx. 3 mL/kg/dia) | Gadolínio 0,1 mmol/kg (máx. 0,3 mmol/kg/dia; evitar &gt; 0,1 mmol/kg se TFGe &lt; 30).</div>
-              </div>
-
-              <div class="report-box">
-                <div class="report-head">
-                  <span class="report-label">Nota de Dosagem / Prescrição de Sala</span>
-                  <button class="btn-copy" onclick="copyReport('cdReport')">Copiar Nota</button>
-                </div>
-                <div id="cdReport" class="report-text">Informe o peso do paciente para gerar a prescrição de contraste.</div>
+                <div id="rxReport" class="report-text"></div>
               </div>
             </article>
 
             <!-- 2.5 Pré-Medicação & Metformina -->
-                        <article class="card span-2 searchable-card" data-keywords="pre-medicacao alergia contraste prednisona difenidramina hidrocortisona metformina esur acr cbr">
+            <article class="card span-2 searchable-card" data-keywords="pre-medicacao alergia contraste prednisona difenidramina hidrocortisona metformina esur acr cbr">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Pré-medicação Antialérgica</h3>
-                  <div class="card-sub">Protocolo preventivo antialérgico — ACR / ESUR / CBR</div>
+                  <h3>Pré-medicação Antialérgica &amp; Metformina</h3>
+                  <div class="card-sub">Protocolos preventivos antialérgicos (13h / 5h) e conduta para metformina — ACR / ESUR v10 / CBR</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ACR / ESUR / CBR</span>
@@ -892,6 +1146,8 @@
                   <select id="pmScenario" class="select" onchange="calcPremed()">
                     <option value="eletiva" selected>Pré-medicação Eletiva (13h) — Reação prévia mod./grave</option>
                     <option value="urgencia">Pré-medicação Urgência (5h) — Exame inadiável</option>
+                    <option value="met_ok">Metformina — TFGe ≥ 30 mL/min (sem IRA)</option>
+                    <option value="met_low">Metformina — TFGe &lt; 30 mL/min, IRA ou Intra-arterial</option>
                   </select>
                 </div>
                 <div class="field">
@@ -905,7 +1161,7 @@
               <div class="usg-preview-wrap">
                 <div class="usg-screen" id="premedPreviewSvg"></div>
                 <div class="usg-legend">
-                  <div class="usg-legend-title">Linha do Tempo: Preparo / Conduta</div>
+                  <div class="usg-legend-title">Linha do Tempo de Preparo &amp; Janela de Segurança</div>
                   <div class="usg-chips" id="premedPreviewChips"></div>
                 </div>
               </div>
@@ -922,109 +1178,6 @@
                   <button class="btn-copy" onclick="copyReport('pmReport')">Copiar Nota</button>
                 </div>
                 <div id="pmReport" class="report-text"></div>
-              </div>
-            </article>
-            <!-- 2.6 Contraindicações e Cuidados — Contraste Iodado e Gadolínio (CBR) -->
-            <article class="card span-2 searchable-card" data-keywords="cbr contraindicacao contraste iodado gadolinio fsn fibrose nefrogenica tireotoxicose asma gestacao lactacao medicina nuclear intervalo dialise">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Contraindicações &amp; Cuidados — Contraste Iodado e Gadolínio (CBR)</h3>
-                  <div class="card-sub">Revisado conforme Diretrizes para o Uso de Meios de Contraste Intravenosos — CBR / ESUR v10</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">Diretrizes CBR</span>
-                </div>
-              </div>
-
-              <div class="table-wrap">
-                <table class="ref-table">
-                  <thead>
-                    <tr>
-                      <th style="width:22%;">Agente / Situação</th>
-                      <th style="width:26%;">Classificação / Critério CBR</th>
-                      <th>Conduta &amp; Recomendações Práticas</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="searchable-row">
-                      <td><strong>Iodo — Contraindicações / Alto Risco</strong></td>
-                      <td class="val-mono">Hipertireoidismo manifesto<br>Reação grave prévia<br>Asma descompensada</td>
-                      <td><strong>Não administrar</strong> em hipertireoidismo manifesto (risco de crise tireotóxica). Em reação moderada/grave prévia ao mesmo agente ou asma mal controlada: avaliar método alternativo; se imprescindível, trocar o agente, considerar pré-medicação e manter suporte avançado em sala.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Iodo — Função Renal &amp; Diálise</strong></td>
-                      <td class="val-mono">TFGe &lt; 30 ou IRA<br>Intervalo 2 injeções</td>
-                      <td>Risco aumentado de LRA pós-contraste se TFGe &lt; 30 mL/min/1,73m² ou IRA (hidratar e usar menor dose). Diálise não protege contra LRA pós-contraste. <strong>Intervalo entre 2 injeções de iodo:</strong> ≥ 4h (TFGe &gt; 30) ou ≥ 48h (TFGe &lt; 30 / diálise com função residual).</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Iodo — Medicina Nuclear</strong></td>
-                      <td class="val-mono">Iodo-131: 2 meses<br>Cintilografia óssea: 24h</td>
-                      <td>Evitar cintilografia da tireoide ou radioiodoterapia com I-131 por <strong>2 meses</strong> após contraste iodado. Para cintilografia óssea ou com hemácias marcadas, evitar contraste iodado pelo menos 24h antes.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Gadolínio — Contraindicações (FSN)</strong></td>
-                      <td class="val-mono">FSN prévia (absoluta)<br>Agentes lineares se TFGe &lt; 30 / IRA / Diálise</td>
-                      <td><strong>Não injetar</strong> se houver diagnóstico prévio de Fibrose Sistêmica Nefrogênica (FSN). Agentes lineares de alto risco (gadodiamida, gadoversetamida, gadopentetato) são <strong>contraindicados</strong> em DRC estágios 4–5 (TFGe &lt; 30), IRA ou diálise. Preferir sempre <strong>agentes macrocíclicos</strong> (gadobutrol, gadoteridol, ácido gadotérico) na menor dose diagnóstica.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Gadolínio — Intervalo &amp; Diálise</strong></td>
-                      <td class="val-mono">Intervalo 2 injeções:<br>4h (TFGe &gt; 30) | 7d (TFGe &lt; 30)</td>
-                      <td>Respeitar intervalo mínimo de 4h entre duas injeções se TFGe &gt; 30, ou <strong>7 dias</strong> se TFGe &lt; 30 ou diálise. Em pacientes em hemodiálise que necessitem de gadolínio, o CBR orienta realizar hemodiálise o quanto antes (até 3h após) se indicado pelo serviço.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Gestação &amp; Lactação (CBR)</strong></td>
-                      <td class="val-mono">Iodo gestação: só se essencial<br>Gd gestação: não recomendado<br>Lactação: manter (macrocíclico/iodo)</td>
-                      <td><strong>Gestação:</strong> Iodo apenas se essencial (checar função tireoidiana do RN na 1ª semana). Gadolínio <strong>não é recomendado</strong> em nenhuma fase da gravidez. <strong>Lactação:</strong> manter amamentação após Iodo ou Gd macrocíclico de baixo risco (suspender por 24h apenas se usado Gd linear de alto/médio risco).</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-            <!-- 2.7 Contraindicações e Segurança para Ressonância Magnética (RM) -->
-            <article class="card span-2 searchable-card" data-keywords="contraindicacao rm ressonancia magnetica seguranca marcapasso cdi implante coclear clipe aneurisma corpo estranho metalico olho gestacao claustrofobia acr mr safety">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3>Contraindicações &amp; Segurança para Ressonância Magnética (RM)</h3>
-                  <div class="card-sub">Triagem de dispositivos, implantes metálicos e situações especiais — ACR Manual on MR Safety</div>
-                </div>
-                <div class="head-right">
-                  <span class="ref-badge">ACR MR Safety</span>
-                </div>
-              </div>
-
-              <div class="table-wrap">
-                <table class="ref-table">
-                  <thead>
-                    <tr>
-                      <th style="width:24%;">Categoria</th>
-                      <th style="width:28%;">Dispositivos / Situações</th>
-                      <th>Conduta / Recomendação</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="searchable-row">
-                      <td><strong style="color:var(--red);">Contraindicações Absolutas (Não realizar)</strong></td>
-                      <td class="val-mono">Marca-passo / CDI não condicional<br>Corpo estranho metálico intraocular<br>Clipes de aneurisma ferromagnéticos<br>Implante coclear não condicional<br>Neuroestimuladores não condicionais</td>
-                      <td>Risco de deslocamento, aquecimento térmico grave, falha do dispositivo ou lesão ocular irreversível. Se houver história de solda/esmerilhadeira sem proteção ocular, realizar <strong>RX de órbitas</strong> antes da RM.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong style="color:var(--amber);">Condicionais (Checar manual/modelo)</strong></td>
-                      <td class="val-mono">Marca-passo / CDI MR-Conditional<br>Válvulas de DVP programáveis<br>Bombas de infusão / Neuroestimuladores<br>Cateteres c/ termistor (Swan-Ganz)</td>
-                      <td>Exigem validação do modelo exato (1,5T vs 3,0T, limite de SAR), programação pré-exame pela cardiologia/neurocirurgia e reprogramação imediatamente após a RM.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong style="color:var(--emerald);">Geralmente Seguros (Após confirmação)</strong></td>
-                      <td class="val-mono">Stents coronarianos / vasculares modernos<br>Próteses ortopédicas / placas / parafusos<br>Clipes cirúrgicos de titânio<br>DIU (cobre / hormonal)<br>Próteses valvares cardíacas modernas</td>
-                      <td>Em geral seguros em 1,5T e 3,0T (podem gerar artefato de suscetibilidade local). Clipes/molas recentes ou modelos antigos devem ter documentação checada.</td>
-                    </tr>
-                    <tr class="searchable-row">
-                      <td><strong>Gestação, Tatuagens &amp; Adesivos</strong></td>
-                      <td class="val-mono">Gestação (qualquer trimestre)<br>Tatuagens extensas / maquiagem definitiva<br>Adesivos transdérmicos metálicos</td>
-                      <td><strong>Gestação:</strong> RM sem contraste pode ser realizada em qualquer trimestre se clinicamente indicada (preferir 1,5T; evitar gadolínio). <strong>Adesivos</strong> (nicotina/fentanil/nitroglicerina) devem ser removidos antes do exame pelo risco de queimadura.</td>
-                    </tr>
-                  </tbody>
-                </table>
               </div>
             </article>
           </div>
@@ -6604,6 +6757,7 @@
   <script src="js/visuals/usg-realistic.js"></script>
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
+  <script src="js/visuals/geral-contraste-realistic.js"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="showLifeHome();setTimeout(()=>document.getElementById('lpFavorites')?.scrollIntoView({behavior:'smooth'}),50)"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
 </body>
 </html>

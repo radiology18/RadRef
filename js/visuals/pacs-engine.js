@@ -837,8 +837,7 @@
     function cleanupAndInjectPacsContainers() {
       // Remove esquemas de baixa utilidade via DOM (nunca quebra HTML)
       const lowUtility = [
-        'rxPreview', 'rxMedPreview', 'extPreview', 'ckdPreview', 'premedPreview',
-        'psadPreview', 'vdtPreview', 'recPreview', 'qanPreview',
+        'rxMedPreview', 'qanPreview',
         'abdRefPreview', 'toraxRefPreview', 'neuroCritPreview', 'niradsPreview',
         'neuroScalesPreview', 'huntSeiosPreview', 'mskRefPreview', 'mskClassPreview',
         'sruTablePreview', 'ginecoRefPreview', 'pedAgeTablePreview',
@@ -2188,6 +2187,7 @@ window.RadRefVisuals = (function() {
     if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
     if (typeof window.renderRealisticPedExams === 'function') window.renderRealisticPedExams();
     if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
+    if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
     renderVisualFallbacks();
   }
 
@@ -2231,10 +2231,12 @@ window.RadRefVisuals = (function() {
         _renderBaseScorePreviews();
         renderRealisticPacsPreviews();
         renderCrossSectionGuides();
+        if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
         break;
       case 'sec-contraste':
         renderContrastPreviews();
         renderTablePreviews();
+        if (typeof window.renderRealisticGeralContraste === 'function') window.renderRealisticGeralContraste();
         break;
       case 'sec-usg':
         _renderBaseScorePreviews();
