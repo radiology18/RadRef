@@ -86,6 +86,7 @@
         : `Nódulo tireoidiano${locStr}, ${compTxt}, ${ecoTxt}, ${formaTxt}, de margens ${margTxt}${focosStr}${diamStr}`;
 
       renderTiradsPreview(compRaw, ecoRaw, formaRaw, margRaw, document.getElementById('trFoco1').checked, document.getElementById('trFoco2').checked, document.getElementById('trFoco3').checked);
+      if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
       document.getElementById('trReport').textContent =
         `${descNod}. Classificação ACR TI-RADS (2017): ${cat} (${pts} pontos — ${label.toLowerCase()}). ${condutaAtual}`;
     }
