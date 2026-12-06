@@ -2617,3 +2617,92 @@
   .plantao-ana-grid, .tpl-filter-grid { grid-template-columns: 1fr; }
   .tpl-cards-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   BARRA DE SUB-ABAS — REFERÊNCIAS & CALCULADORAS (8 ÁREAS CLÍNICAS)
+   ========================================================================== */
+.ref-subbar {
+  display: none;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+.ref-subbar.active {
+  display: block;
+  animation: fadeSlideIn 0.16s ease;
+}
+.ref-subbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ref-subbar-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.ref-subbar-hint {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.ref-subtabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ref-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.ref-subtab:hover {
+  color: var(--text-main);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.ref-subtab.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.14));
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
+}
+.ref-sub-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text-dim);
+}
+[data-theme="light"] .ref-sub-count { background: rgba(15, 23, 42, 0.08); }
+.ref-subtab.active .ref-sub-count {
+  background: var(--accent);
+  color: #030710;
+}
+
+@media (max-width: 720px) {
+  .ref-subtabs-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+}

@@ -73,16 +73,35 @@
     /* ==========================================================================
        NAVEGAÇÃO, TEMA E BUSCA GLOBAL
        ========================================================================== */
+    const REF_SUBSECS = ['geral', 'abdome', 'torax', 'neuro', 'msk', 'usg', 'obstetricia', 'pediatria'];
+    let lastRefSubsec = 'geral';
+
+    function syncRefSubbar(sec) {
+      const subbar = document.getElementById('refCalcSubbar');
+      const isRef = REF_SUBSECS.includes(sec);
+      const homeActive = document.getElementById('lpHome')?.classList.contains('active');
+      if (subbar) subbar.classList.toggle('active', isRef && !homeActive);
+      document.querySelectorAll('.ref-subtab[data-subsec]').forEach(t => {
+        t.classList.toggle('active', t.dataset.subsec === sec);
+      });
+    }
+
     function selectSection(sec) {
+      if (sec === 'referencias') sec = lastRefSubsec || 'geral';
+      if (REF_SUBSECS.includes(sec)) lastRefSubsec = sec;
+
       activeSection = sec;
       clearSearch(false);
+      document.getElementById('lpHome')?.classList.remove('active');
       document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
       const target = document.getElementById('sec-' + sec);
       if (target) target.classList.add('active');
 
+      const navKey = REF_SUBSECS.includes(sec) ? 'referencias' : sec;
       document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.sec === sec);
+        b.classList.toggle('active', b.dataset.sec === navKey);
       });
+      syncRefSubbar(sec);
       if (window.RadRefVisuals) window.RadRefVisuals.renderForSection('sec-' + sec);
       toggleSidebar(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -125,9 +144,11 @@
         });
         document.querySelectorAll('.searchable-card').forEach(c => c.classList.remove('hidden'));
         document.querySelectorAll('.searchable-row').forEach(r => r.classList.remove('hidden'));
+        syncRefSubbar(activeSection);
         return;
       }
 
+      document.getElementById('refCalcSubbar')?.classList.remove('active');
       main.classList.add('search-mode');
       let totalVisibleCards = 0;
 
@@ -188,7 +209,7 @@
     function openCardByQuery(q){ const low=q.toLowerCase(); const card=[...document.querySelectorAll('.searchable-card')].find(c=>((c.dataset.lpTitle||'')+' '+(c.dataset.keywords||'')).toLowerCase().includes(low)); if(card)lpOpenCard(card.id); else { const inp=document.getElementById('globalSearch');inp.value=q;handleGlobalSearch();focusGlobalSearch(); } }
     function renderLifeHome(){ if(typeof window.refreshHomeFavsAndRecents==='function') window.refreshHomeFavsAndRecents(); }
     function escapeLife(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-    function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active')); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
+    function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.getElementById('refCalcSubbar')?.classList.remove('active'); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active', x.dataset.sec==='home')); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
     function focusGlobalSearch(){ const i=document.getElementById('globalSearch'); if(i){i.focus();i.select();} }
     document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusGlobalSearch()} if(e.key==='Escape'&&document.activeElement===document.getElementById('globalSearch')){clearSearch(false);document.activeElement.blur();} });
     window.addEventListener('online',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Online · cache offline ativo'}); window.addEventListener('offline',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Offline'});
@@ -201,7 +222,19 @@
 
 
     function enhanceMenuAndJumpPills() {
-      // Atualiza contadores automaticos na sidebar
+      // Atualiza contadores automaticos na sidebar e nas sub-abas de Referências & Calculadoras
+      let refTotal = 0;
+      document.querySelectorAll('.ref-subtab[data-subsec]').forEach(tab => {
+        const subId = tab.dataset.subsec;
+        const secEl = document.getElementById('sec-' + subId);
+        const cntEl = tab.querySelector('.ref-sub-count');
+        const n = secEl ? secEl.querySelectorAll('.searchable-card').length : 0;
+        if (cntEl && n > 0) cntEl.textContent = n;
+        refTotal += n;
+      });
+      const refNavCnt = document.getElementById('refCalcNavCount');
+      if (refNavCnt && refTotal > 0) refNavCnt.textContent = refTotal;
+
       document.querySelectorAll('.nav-btn[data-sec]').forEach(btn => {
         const secId = btn.dataset.sec;
         const secEl = document.getElementById('sec-' + secId);
@@ -258,6 +291,7 @@
     function openLpHome() {
       clearSearch(false);
       document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
+      document.getElementById('refCalcSubbar')?.classList.remove('active');
       const home = document.getElementById('lpHome');
       if (home) home.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === 'home'));
