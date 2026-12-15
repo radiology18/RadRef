@@ -894,6 +894,132 @@
     return true;
   }
 
+  /* ---------- Repetição Espaçada / Modo Estudo SRS (Firestore + Local) ---------- */
+  const LOCAL_SRS_KEY = 'radref_study_srs_v1';
+
+  function defaultSrsState() {
+    return {
+      cards: {},
+      stats: {
+        totalReviews: 0,
+        totalHits: 0,
+        streakDays: 0,
+        lastStudyDate: '',
+        dailyReviewed: 0,
+        examDate: ''
+      }
+    };
+  }
+
+  function sanitizeSrsState(raw) {
+    const base = defaultSrsState();
+    if (!raw || typeof raw !== 'object') return base;
+    if (raw.cards && typeof raw.cards === 'object') {
+      Object.keys(raw.cards).forEach((k) => {
+        const c = raw.cards[k];
+        if (!c || typeof c !== 'object') return;
+        base.cards[k] = {
+          reps: Math.max(0, Number(c.reps) || 0),
+          intervalDays: Math.max(0, Number(c.intervalDays) || 0),
+          ease: Math.min(3.0, Math.max(1.3, Number(c.ease) || 2.5)),
+          dueAt: String(c.dueAt || ''),
+          lastReviewAt: String(c.lastReviewAt || ''),
+          lapses: Math.max(0, Number(c.lapses) || 0),
+          totalReviews: Math.max(0, Number(c.totalReviews) || 0),
+          hits: Math.max(0, Number(c.hits) || 0)
+        };
+      });
+    }
+    if (raw.stats && typeof raw.stats === 'object') {
+      base.stats = {
+        totalReviews: Math.max(0, Number(raw.stats.totalReviews) || 0),
+        totalHits: Math.max(0, Number(raw.stats.totalHits) || 0),
+        streakDays: Math.max(0, Number(raw.stats.streakDays) || 0),
+        lastStudyDate: String(raw.stats.lastStudyDate || ''),
+        dailyReviewed: Math.max(0, Number(raw.stats.dailyReviewed) || 0),
+        examDate: String(raw.stats.examDate || '')
+      };
+    }
+    return base;
+  }
+
+  function readLocalSrs(key = LOCAL_SRS_KEY) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? sanitizeSrsState(JSON.parse(raw)) : defaultSrsState();
+    } catch (_) {
+      return defaultSrsState();
+    }
+  }
+
+  function writeLocalSrs(state, key = LOCAL_SRS_KEY) {
+    try { localStorage.setItem(key, JSON.stringify(sanitizeSrsState(state))); } catch (_) {}
+  }
+
+  async function loadStudySrs() {
+    const sess = getSession();
+    if (!sess) {
+      return { state: readLocalSrs(LOCAL_SRS_KEY), synced: false };
+    }
+    const userKey = `radref_study_srs_user_${sess.userId}`;
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        const doc = await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/study_srs`, { method: 'GET' });
+        if (doc) {
+          const parsed = fromFsDoc(doc);
+          let stateObj = null;
+          if (typeof parsed.payload === 'string' && parsed.payload) {
+            try { stateObj = JSON.parse(parsed.payload); } catch (_) {}
+          } else if (parsed.cards || parsed.stats) {
+            stateObj = parsed;
+          }
+          const clean = sanitizeSrsState(stateObj);
+          writeLocalSrs(clean, userKey);
+          return { state: clean, synced: true };
+        }
+        const guest = readLocalSrs(LOCAL_SRS_KEY);
+        if (Object.keys(guest.cards).length > 0 || guest.stats.totalReviews > 0) {
+          await saveStudySrs(guest);
+          return { state: guest, synced: true };
+        }
+        return { state: readLocalSrs(userKey), synced: true };
+      } catch (err) {
+        console.warn('[RadRefStore] erro ao carregar SRS da nuvem:', err);
+        return { state: readLocalSrs(userKey), synced: false };
+      }
+    }
+    return { state: readLocalSrs(userKey), synced: false };
+  }
+
+  async function saveStudySrs(state) {
+    const clean = sanitizeSrsState(state);
+    const sess = getSession();
+    if (!sess) {
+      writeLocalSrs(clean, LOCAL_SRS_KEY);
+      return { state: clean, synced: false };
+    }
+    const userKey = `radref_study_srs_user_${sess.userId}`;
+    writeLocalSrs(clean, userKey);
+    if (sess.mode === 'cloud' && getCloudConfig().enabled) {
+      try {
+        await fsRequest(`/users/${encodeURIComponent(sess.userId)}/prefs/study_srs`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            fields: {
+              payload: toFsVal(JSON.stringify(clean)),
+              updatedAt: toFsVal(new Date().toISOString())
+            }
+          })
+        });
+        return { state: clean, synced: true };
+      } catch (err) {
+        console.warn('[RadRefStore] erro ao salvar SRS na nuvem:', err);
+        return { state: clean, synced: false };
+      }
+    }
+    return { state: clean, synced: false };
+  }
+
   window.RadRefStore = {
     getSession,
     getCloudConfig,
@@ -911,6 +1037,8 @@
     listCustomTemplates,
     saveCustomTemplate,
     deleteCustomTemplate,
+    loadStudySrs,
+    saveStudySrs,
     optimizeImageFile,
     exportBackupJson,
     importBackupJson,

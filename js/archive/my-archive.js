@@ -92,7 +92,9 @@
     if (window.RadRefTemplates && typeof window.RadRefTemplates.syncFromAccount === 'function') {
       window.RadRefTemplates.syncFromAccount();
     }
-    if (window.RadRefStudy && typeof window.RadRefStudy.refresh === 'function') {
+    if (window.RadRefStudy && typeof window.RadRefStudy.syncFromAccount === 'function') {
+      window.RadRefStudy.syncFromAccount();
+    } else if (window.RadRefStudy && typeof window.RadRefStudy.refresh === 'function') {
       window.RadRefStudy.refresh();
     }
   }
