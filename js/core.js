@@ -76,6 +76,24 @@
     const REF_SUBSECS = ['geral', 'abdome', 'torax', 'neuro', 'msk', 'usg', 'obstetricia', 'pediatria'];
     let lastRefSubsec = 'geral';
 
+    const THEME_ICO_SUN = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const THEME_ICO_MOON = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function syncMobileNav(activeKey) {
+      document.querySelectorAll('.lp-mobile-nav button[data-mnav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mnav === activeKey);
+      });
+    }
+
+    function applyThemeChrome(theme) {
+      const icon = document.getElementById('themeIcon');
+      const lbl = document.getElementById('themeLabel');
+      if (icon) icon.innerHTML = theme === 'dark' ? THEME_ICO_SUN : THEME_ICO_MOON;
+      if (lbl) lbl.textContent = theme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0f1a' : '#f1f5f9');
+    }
+
     function syncRefSubbar(sec) {
       const subbar = document.getElementById('refCalcSubbar');
       const isRef = REF_SUBSECS.includes(sec);
@@ -101,6 +119,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.sec === navKey);
       });
+      syncMobileNav(sec === 'plantao' || sec === 'favoritos' ? sec : 'menu');
       syncRefSubbar(sec);
       if (window.RadRefVisuals) window.RadRefVisuals.renderForSection('sec-' + sec);
       toggleSidebar(false);
@@ -117,8 +136,7 @@
       const isDark = html.getAttribute('data-theme') === 'dark';
       const next = isDark ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
-      document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
-      document.getElementById('themeLabel').textContent = next === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+      applyThemeChrome(next);
       try { localStorage.setItem('radref_theme', next); } catch (e) {}
     }
 
@@ -209,7 +227,7 @@
     function openCardByQuery(q){ const low=q.toLowerCase(); const card=[...document.querySelectorAll('.searchable-card')].find(c=>((c.dataset.lpTitle||'')+' '+(c.dataset.keywords||'')).toLowerCase().includes(low)); if(card)lpOpenCard(card.id); else { const inp=document.getElementById('globalSearch');inp.value=q;handleGlobalSearch();focusGlobalSearch(); } }
     function renderLifeHome(){ if(typeof window.refreshHomeFavsAndRecents==='function') window.refreshHomeFavsAndRecents(); }
     function escapeLife(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-    function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.getElementById('refCalcSubbar')?.classList.remove('active'); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active', x.dataset.sec==='home')); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
+    function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.getElementById('refCalcSubbar')?.classList.remove('active'); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active', x.dataset.sec==='home')); syncMobileNav('home'); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
     function focusGlobalSearch(){ const i=document.getElementById('globalSearch'); if(i){i.focus();i.select();} }
     document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusGlobalSearch()} if(e.key==='Escape'&&document.activeElement===document.getElementById('globalSearch')){clearSearch(false);document.activeElement.blur();} });
     window.addEventListener('online',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Online · cache offline ativo'}); window.addEventListener('offline',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Offline'});
@@ -872,16 +890,16 @@
         const statusBar = sess
           ? `<div class="fav-sync-bar card">
                <div class="fav-sync-left">
-                 <span class="arch-mode-pill ${favSyncedCloud ? 'cloud' : 'local'}">${favSyncedCloud ? '☁️ Sincronizado na conta' : '💾 Conta local'}</span>
+                 <span class="arch-mode-pill ${favSyncedCloud ? 'cloud' : 'local'}">${favSyncedCloud ? 'Nuvem · Sincronizado' : 'Conta local'}</span>
                  <span><strong>${esc(sess.name)}</strong> · ${currentFavs.length} ${currentFavs.length === 1 ? 'card favoritado' : 'cards favoritados'}</span>
                </div>
                <div class="fav-sync-right">
-                 <button type="button" class="arch-btn-ghost" onclick="selectSection('arquivo')">📁 Meu Arquivo</button>
+                 <button type="button" class="arch-btn-ghost" onclick="selectSection('arquivo')">Meu Arquivo</button>
                </div>
              </div>`
           : `<div class="fav-sync-bar card">
                <div class="fav-sync-left">
-                 <span class="arch-mode-pill local">💾 Salvo neste dispositivo</span>
+                 <span class="arch-mode-pill local">Salvo neste dispositivo</span>
                  <span>${currentFavs.length} ${currentFavs.length === 1 ? 'card favoritado' : 'cards favoritados'} · Entre na sua conta para sincronizar no PC e no celular.</span>
                </div>
                <div class="fav-sync-right">
@@ -1069,6 +1087,7 @@
   if (typeof baseOpenLpHome === 'function') {
     window.openLpHome = function() {
       baseOpenLpHome();
+      syncMobileNav('home');
       if (typeof window.refreshHomeFavsAndRecents === 'function') {
         window.refreshHomeFavsAndRecents();
       }
@@ -1085,10 +1104,9 @@ function initRadRefApp() {
     const saved = localStorage.getItem('radref_theme');
     if (saved === 'light') {
       document.documentElement.setAttribute('data-theme', 'light');
-      const icon = document.getElementById('themeIcon');
-      const lbl = document.getElementById('themeLabel');
-      if (icon) icon.textContent = '🌙';
-      if (lbl) lbl.textContent = 'Modo Escuro';
+      applyThemeChrome('light');
+    } else {
+      applyThemeChrome('dark');
     }
   } catch (e) {}
 

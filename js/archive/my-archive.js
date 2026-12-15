@@ -99,7 +99,7 @@
 
   function updateNavBadge() {
     const sess = window.RadRefStore?.getSession();
-    const txt = sess ? String(cachedCases.length) : '🔒';
+    const txt = sess ? String(cachedCases.length) : 'Login';
     const badge = document.getElementById('archiveNavCount');
     if (badge) badge.textContent = txt;
     const homeArch = document.getElementById('homeArchiveCount');
@@ -114,12 +114,15 @@
     const cfg = store?.getCloudConfig();
     if (sess) {
       const firstName = getShortDisplayName(sess.name, sess.email);
-      const modeIcon = (sess.mode === 'cloud' && cfg?.enabled) ? '☁️' : '💾';
+      const isCloud = sess.mode === 'cloud' && cfg?.enabled;
+      const modeIcon = isCloud
+        ? '<svg class="ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>'
+        : '<svg class="ui-ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="7.01" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>';
       btn.classList.add('logged-in');
       btn.innerHTML = `
         <span class="acct-avatar">${escHtml(getInitials(sess.name))}</span>
         <span class="acct-name">${escHtml(firstName)}</span>
-        <span class="acct-mode" title="${sess.mode === 'cloud' ? 'Sincronizado na nuvem' : 'Armazenamento local'}">${modeIcon}</span>
+        <span class="acct-mode" style="display:inline-flex;align-items:center;" title="${isCloud ? 'Sincronizado na nuvem' : 'Armazenamento local'}">${modeIcon}</span>
       `;
       btn.title = `${sess.name} (${sess.email}) — Abrir Meu Arquivo`;
     } else {

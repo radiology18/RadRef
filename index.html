@@ -76,7 +76,7 @@
         <button class="nav-btn" data-sec="arquivo" onclick="selectSection('arquivo')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><circle cx="10" cy="13" r="1.5"/><path d="M21 17l-4.5-4.5L12 17"/></svg>
           <span>Meu Arquivo</span>
-          <span class="nav-count" id="archiveNavCount">🔒</span>
+          <span class="nav-count" id="archiveNavCount">Login</span>
         </button>
 
         <button class="nav-btn" data-sec="mascaras" onclick="selectSection('mascaras')">
@@ -112,7 +112,7 @@
 
         <div class="topbar-actions">
           <button class="plantao-top-btn" onclick="selectSection('plantao')" title="Modo Plantão / Urgência — acesso imediato a emergência e anafilaxia">
-            <span>🚨</span>
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span class="theme-label">Plantão</span>
           </button>
           <div class="topbar-status" title="Base atualizada com diretrizes ACR, ESUR, CBR e Fleischner">
@@ -120,11 +120,11 @@
             <span class="theme-label">ACR · ESUR · CBR</span>
           </div>
           <button id="accountTopBtn" class="acct-top-btn" onclick="window.RadRefArchive && window.RadRefArchive.handleTopAccountClick()" title="Entrar ou criar conta para acessar Meu Arquivo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span class="acct-name">Entrar</span>
           </button>
           <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro">
-            <span id="themeIcon">☀️</span>
+            <span id="themeIcon" style="display:inline-flex;align-items:center;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
             <span class="theme-label" id="themeLabel">Modo Claro</span>
           </button>
         </div>
@@ -143,14 +143,13 @@
           <div class="lp-hero-v2">
             <div class="lp-hero-top">
               <div>
-                <div class="lp-eyebrow">LIFE PACS · RADREF</div>
                 <h2>Consulta Rápida em Radiologia</h2>
                 <p>Calculadoras, critérios RADS, protocolos, glossário com busca reversa e sua casoteca sincronizada.</p>
               </div>
               <div class="lp-cmd-bar">
-                <button type="button" class="lp-cmd-primary" onclick="focusGlobalSearch()">⌕ Buscar <span style="font-family:var(--font-mono);font-size:11px;opacity:0.85;">Ctrl+K</span></button>
-                <button type="button" class="lp-cmd-btn" onclick="selectSection('favoritos')"><span style="color:#fbbf24;">★</span> Favoritos <span class="lp-pill-num" id="homeFavCount">0</span></button>
-                <button type="button" class="lp-cmd-btn" onclick="selectSection('arquivo')"><span>📁</span> Meu Arquivo <span class="lp-pill-num" id="homeArchiveCount">Entrar</span></button>
+                <button type="button" class="lp-cmd-primary" onclick="focusGlobalSearch()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Buscar <span class="mono" style="font-size:11px;opacity:0.85;">Ctrl+K</span></button>
+                <button type="button" class="lp-cmd-btn" onclick="selectSection('favoritos')"><svg class="ui-ico" style="color:var(--amber);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Favoritos <span class="lp-pill-num" id="homeFavCount">0</span></button>
+                <button type="button" class="lp-cmd-btn" onclick="selectSection('arquivo')"><svg class="ui-ico" style="color:var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Meu Arquivo <span class="lp-pill-num" id="homeArchiveCount">Entrar</span></button>
                 <span class="lp-cmd-btn" style="cursor:default;"><span class="lp-offline-dot"></span><span id="lpOfflineText">Offline pronto</span></span>
               </div>
             </div>
@@ -170,7 +169,7 @@
           <div class="lp-home-grid lp-home-grid-v3">
             <div class="lp-panel-v2">
               <div class="lp-panel-head">
-                <h3><span style="color:var(--accent);">↻</span> Recentes</h3>
+                <h3><svg class="ui-ico" style="color:var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Recentes</h3>
                 <div style="display:flex;align-items:center;gap:8px;">
                   <span class="lp-panel-hint">Últimos módulos acessados</span>
                   <button type="button" class="btn-mini" id="lpClearRecentsBtn" onclick="window.RadRefFavorites && window.RadRefFavorites.clearRecents()" style="display:none;">Limpar</button>
@@ -181,7 +180,7 @@
 
             <div class="lp-panel-v2">
               <div class="lp-panel-head">
-                <h3><span style="color:#10b981;">⚡</span> Áreas Clínicas &amp; Recursos</h3>
+                <h3><svg class="ui-ico" style="color:var(--emerald);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> Áreas Clínicas &amp; Recursos</h3>
                 <span class="lp-panel-hint">Navegação direta</span>
               </div>
               <div class="lp-areas-grid">
@@ -204,10 +203,7 @@
 
         <!-- Barra de Sub-abas da Área: Referências & Calculadoras -->
         <nav id="refCalcSubbar" class="ref-subbar" aria-label="Sub-abas de Referências e Calculadoras">
-          <div class="ref-subbar-head">
-            <span class="ref-subbar-eyebrow">REFERÊNCIAS &amp; CALCULADORAS</span>
-            <span class="ref-subbar-hint">Selecione a área clínica</span>
-          </div>
+          <span class="ref-subbar-label">Áreas</span>
           <div class="ref-subtabs-row">
             <button type="button" class="ref-subtab" data-subsec="geral" onclick="selectSection('geral')"><span>Geral</span><span class="ref-sub-count">7</span></button>
             <button type="button" class="ref-subtab" data-subsec="abdome" onclick="selectSection('abdome')"><span>Abdome &amp; Pelve</span><span class="ref-sub-count">11</span></button>
@@ -6836,7 +6832,7 @@
              =================================================================== -->
         <section id="sec-favoritos" class="section-block" data-section-name="Favoritos">
           <div class="section-header">
-            <h2>★ Favoritos</h2>
+            <h2><svg class="sec-ico sec-ico-fav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Favoritos</h2>
             <p>Seus cards, calculadoras e tabelas fixados para acesso imediato — sincronizados automaticamente na sua conta</p>
           </div>
           <div id="favoritesAppRoot"></div>
@@ -6847,13 +6843,13 @@
              =================================================================== -->
         <section id="sec-plantao" class="section-block" data-section-name="Plantão e Urgência">
           <div class="section-header">
-            <h2>🚨 Modo Plantão &amp; Urgência</h2>
+            <h2><svg class="sec-ico sec-ico-urgent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Modo Plantão &amp; Urgência</h2>
             <p>Acesso em 1 clique aos módulos críticos de emergência, trauma, AVC, abdome agudo e reações ao contraste</p>
           </div>
 
           <div class="plantao-anaphylaxis-banner">
             <div class="plantao-ana-head">
-              <strong>⚠️ ANAFILAXIA / EDEMA DE GLOTE / BRONCOESPASMO GRAVE — CONDUTA IMEDIATA (ACR / ESUR)</strong>
+              <strong style="display:inline-flex;align-items:center;gap:7px;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ANAFILAXIA / EDEMA DE GLOTE / BRONCOESPASMO GRAVE — CONDUTA IMEDIATA (ACR / ESUR)</strong>
               <button type="button" class="arch-btn-danger" onclick="openCardByQuery('Reações Adversas')">Abrir Calculadora Completa ↗</button>
             </div>
             <div class="plantao-ana-grid">
@@ -6931,7 +6927,7 @@
              =================================================================== -->
         <section id="sec-mascaras" class="section-block" data-section-name="Máscaras de Laudo">
           <div class="section-header">
-            <h2>📝 Máscaras de Laudo Estruturado</h2>
+            <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Máscaras de Laudo Estruturado</h2>
             <p>Modelos prontos editáveis em 1 clique + suas próprias máscaras e frases-padrão sincronizadas na sua conta</p>
           </div>
           <div id="templatesAppRoot"></div>
@@ -6942,7 +6938,7 @@
              =================================================================== -->
         <section id="sec-estudo" class="section-block" data-section-name="Modo Estudo">
           <div class="section-header">
-            <h2>🧠 Modo Estudo &amp; Flashcards</h2>
+            <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Modo Estudo &amp; Flashcards</h2>
             <p>Treine diagnóstico ativo com as imagens da sua Casoteca Pessoal e com as 287 patologias e variações do Glossário</p>
           </div>
           <div id="studyAppRoot"></div>
@@ -6978,7 +6974,13 @@
   <script src="js/archive/my-archive.js?v=34"></script>
   <script src="js/archive/report-templates.js?v=34"></script>
   <script src="js/archive/study-mode.js?v=34"></script>
-  <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS"><button onclick="showLifeHome()"><span>⌂</span>Início</button><button onclick="focusGlobalSearch()"><span>⌕</span>Buscar</button><button onclick="selectSection('favoritos')"><span>★</span>Favoritos</button><button onclick="toggleSidebar(true)"><span>☰</span>Áreas</button></nav>
+  <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS">
+    <button type="button" data-mnav="home" class="active" onclick="showLifeHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>Início</button>
+    <button type="button" data-mnav="plantao" class="mnav-urgent" onclick="selectSection('plantao')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Plantão</button>
+    <button type="button" data-mnav="search" onclick="focusGlobalSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Buscar</button>
+    <button type="button" data-mnav="favoritos" onclick="selectSection('favoritos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Favoritos</button>
+    <button type="button" data-mnav="menu" onclick="toggleSidebar(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>Áreas</button>
+  </nav>
 </body>
 </html>
 
