@@ -72,7 +72,7 @@
         <button class="nav-btn" data-sec="glossario" onclick="selectSection('glossario')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="10" r="2.5"/><path d="M14 12l2.5 2.5"/></svg>
           <span>Glossário &amp; Busca Reversa</span>
-          <span class="nav-count" id="glossNavCount">287</span>
+          <span class="nav-count" id="glossNavCount">340</span>
         </button>
 
         <button class="nav-btn" data-sec="arquivo" onclick="selectSection('arquivo')">
@@ -197,7 +197,7 @@
                 <button type="button" class="lp-area-tile" onclick="selectSection('contraste')"><strong>Contraste &amp; Segurança</strong><span>Reações · Pré-med · Dose · eGFR · RM</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('mascaras')"><strong>Máscaras de Laudo</strong><span>16 modelos estruturados + frases-padrão</span></button>
                 <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('protocolos')"><strong>Protocolos &amp; Critérios</strong><span>30 protocolos de TC, RM e USG</span></button>
-                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>287 patologias, variantes + busca por achados</span></button>
+                <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>340 patologias, variantes e gamuts + busca por achados</span></button>
               </div>
             </div>
           </div>
@@ -6775,12 +6775,12 @@
           <div class="rev-panel">
             <div class="form-grid-3">
               <div class="field">
-                <label for="glossQuery">Buscar Patologia ou Achado Livre</label>
+                <label for="glossQuery">Buscar Patologia, Sinal ou Achado</label>
                 <input id="glossQuery" class="input" type="text" placeholder="ex: hemangioma, alvo, vidro fosco, restrição, gordura..." oninput="filterGlossary()" />
               </div>
               <div class="field">
-                <label for="glossSysFilter">Filtrar por Sistema / Área</label>
-                <select id="glossSysFilter" class="select" onchange="filterGlossary()">
+                <label for="glossSysFilter">Sistema / Área</label>
+                <select id="glossSysFilter" class="select" onchange="onGlossSysChange()">
                   <option value="all" selected>Todos os sistemas</option>
                   <option value="Abdome & Pelve">Abdome &amp; Pelve</option>
                   <option value="Gamuts & DDx">Gamuts &amp; Diagnósticos Diferenciais</option>
@@ -6793,24 +6793,38 @@
                 </select>
               </div>
               <div class="field">
-                <label>Modo de Combinação dos Achados</label>
+                <label>Modalidade &amp; Combinação</label>
                 <div class="seg-group">
-                  <button type="button" class="seg-btn active" id="glossModeAnd" onclick="setGlossMode('AND')">Todos (E)</button>
-                  <button type="button" class="seg-btn" id="glossModeOr" onclick="setGlossMode('OR')">Qualquer (OU)</button>
+                  <select id="glossModFilter" class="select" aria-label="Filtrar por modalidade principal" onchange="setGlossMod(this.value)" style="width:auto;min-width:96px;padding:6px 8px;font-size:12.5px;">
+                    <option value="all" selected>Todas mod.</option>
+                    <option value="rx">RX</option>
+                    <option value="usg">USG</option>
+                    <option value="tc">TC</option>
+                    <option value="rm">RM</option>
+                  </select>
+                  <button type="button" class="seg-btn active" id="glossModeAnd" onclick="setGlossMode('AND')" title="Mostrar apenas entidades com TODOS os achados marcados">E</button>
+                  <button type="button" class="seg-btn" id="glossModeOr" onclick="setGlossMode('OR')" title="Mostrar entidades com QUALQUER um dos achados marcados">OU</button>
                   <button type="button" class="btn-clear" onclick="resetGlossary()" style="margin-left:auto;">Limpar</button>
                 </div>
               </div>
             </div>
 
             <div class="field">
-              <label>Busca Reversa — Selecione um ou mais achados de imagem observados:</label>
+              <div class="gloss-chips-head">
+                <label for="findingChipSearch">Busca Reversa — Selecione achados de imagem (ou clique nas tags dos cards):</label>
+                <div class="gloss-chips-tools">
+                  <input id="findingChipSearch" class="input gloss-chip-search" type="text" placeholder="Filtrar achados..." oninput="renderFindingChips()" />
+                  <button type="button" id="toggleAllChipsBtn" class="btn-mini" onclick="toggleAllFindingChips()">Ver todos (75)</button>
+                </div>
+              </div>
               <div id="findingChipsWrap" class="finding-chips-wrap"></div>
             </div>
 
             <div id="glossStatus" class="result-box status-ok" style="padding:9px 12px;">
               <div class="result-metrics">
-                <span class="metric-main" id="glossCountVal" style="font-size:16px;">287 patologias</span>
+                <span class="metric-main" id="glossCountVal" style="font-size:16px;">340 patologias</span>
                 <span class="metric-pill" id="glossFilterTag">Base revisada e expandida</span>
+                <button type="button" id="glossStudyFilterBtn" class="btn-mini gloss-study-cta" onclick="studyCurrentGlossaryFilter()" title="Enviar exatamente os itens filtrados para uma sessão focada no Modo Estudo">Treinar no Modo Estudo ↗</button>
               </div>
             </div>
           </div>
@@ -6941,7 +6955,7 @@
         <section id="sec-estudo" class="section-block" data-section-name="Modo Estudo">
           <div class="section-header">
             <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Modo Estudo · Repetição Espaçada (SRS)</h2>
-            <p>Prática de recuperação ativa e repetição espaçada sincronizada na sua conta com os casos da Casoteca e as 287 patologias do Glossário</p>
+            <p>Prática de recuperação ativa, modo inverso (prova oral), simulado rápido e repetição espaçada sincronizada na sua conta com a Casoteca e as 340 entidades do Glossário</p>
           </div>
           <div id="studyAppRoot"></div>
         </section>
@@ -6955,7 +6969,7 @@
   <!-- Módulos JavaScript do RadRef (sem dependências externas) -->
   <script src="js/core.js"></script>
   <script src="js/data/glossary.js"></script>
-  <script src="js/data/glossary-extra.js?v=33"></script>
+  <script src="js/data/glossary-extra.js?v=35"></script>
   <script src="js/data/protocols.js"></script>
   <script src="js/data/references.js"></script>
   <script src="js/calculators/geral-contraste.js"></script>
@@ -6972,11 +6986,11 @@
   <script src="js/visuals/ped-realistic.js"></script>
   <script src="js/visuals/obs-realistic.js"></script>
   <script src="js/visuals/geral-contraste-realistic.js"></script>
-  <script src="js/archive/auth-store.js?v=34"></script>
+  <script src="js/archive/auth-store.js?v=35"></script>
   <script src="js/archive/image-editor.js?v=34"></script>
   <script src="js/archive/my-archive.js?v=34"></script>
   <script src="js/archive/report-templates.js?v=34"></script>
-  <script src="js/archive/study-mode.js?v=34"></script>
+  <script src="js/archive/study-mode.js?v=35"></script>
   <nav class="lp-mobile-nav" aria-label="Navegação móvel LIFE PACS">
     <button type="button" data-mnav="home" class="active" onclick="showLifeHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>Início</button>
     <button type="button" data-mnav="plantao" class="mnav-urgent" onclick="selectSection('plantao')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Plantão</button>

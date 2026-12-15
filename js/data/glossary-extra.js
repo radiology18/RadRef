@@ -893,13 +893,920 @@
       tc: 'Avalia matriz condroide (condroblastoma) e integridade da placa subcondral (TCG).',
       rm: 'Condroblastoma causa edema medular desproporcional ("flare"); TCG mostra áreas císticas/níveis líquido-líquido (COA secundário).',
       ddx: 'Idade + estado da fise resolvem quase toda lesão epifisária!'
+    },
+
+    // =========================================================================
+    // 4. EXPANSÃO V6 — GAMUTS & DDx (+14)
+    // =========================================================================
+    {
+      name: 'DDx: Nódulos Pulmonares na TCAR (Centrolobular vs. Perilinfático vs. Aleatório)',
+      sys: 'Gamuts & DDx',
+      findings: ['Árvore em brotamento', 'Espessamento septal interlobular', 'Linfonodomegalia hilar/mediastinal'],
+      rx: 'Baixa sensibilidade para definir distribuição no lóbulo secundário.',
+      usg: 'Não aplicável.',
+      tc: '1) PERILINFÁTICO (toca fissuras/pleura/septos): Sarcoidose, Silicose, Linfangite carcinomatosa; 2) ALEATÓRIO (uniforme tocando pleura): Metástases hematogênicas, TB miliar, micoses disseminadas; 3) CENTROLOBULAR (POUPA a pleura em ~5–10 mm): com árvore em brotamento = infecção endobrônquica (TB/bronquiolite/NTM); em vidro fosco mal definido = Pneumonite de hipersensibilidade (PH) ou bronquiolite respiratória (RB-ILD).',
+      rm: 'Não aplicável.',
+      ddx: 'Passo 1 obrigatório na TCAR: checar se há nódulos NA FISSURA/PLEURA (se NÃO toca a pleura = centrolobular!).',
+      report: 'Achado: Múltiplos micronódulos pulmonares de distribuição [centrolobular / perilinfática / aleatória] na TCAR.\nImpressão: Padrão micronodular favorecendo [processo inflamatório/infeccioso de pequenas vias aéreas / sarcoidose ou linfangite / disseminação hematogênica (miliar ou metastática)], correlacionar clinicamente.'
+    },
+    {
+      name: 'DDx: Massas do Mediastino Médio e Posterior (ITMIG)',
+      sys: 'Gamuts & DDx',
+      findings: ['Linfonodomegalia hilar/mediastinal', 'T2 muito hiperintenso'],
+      rx: 'Sinal da sobreposição hilar, sinal cervicotorácico e deslocamento das linhas paravertebrais/paraesofágicas.',
+      usg: 'Ecoendoscopia avalia lesões paraesofágicas e subcarinais.',
+      tc: 'VISCERAL (Médio): linfonodomegalias (linfoma, metástase, sarcoidose, TB), cistos de duplicação (broncogênico — carina, líquido/hiperdenso sem realce; esofágico), lesões esofágicas e aneurismas aórticos. PARAVERTEBRAL (Posterior): 70–80% são TUMORES NEUROGÊNICOS (criança = neuroblastoma/ganglioneuroblastoma; adulto = schwannoma/neurofibroma com alargamento foraminal!), hematopoiese extramedular (anemia hemolítica crônica), meningocele lateral e abscesso paravertebral.',
+      rm: 'Padrão-ouro para tumores neurogênicos (extensão intraespinal em "ampulheta") e cistos de duplicação (T2 muito alto sem realce).',
+      ddx: 'Mediastino médio = linfonodo/cisto/vaso/esôfago; posterior = tumor neurogênico / hematopoiese extramedular.',
+      report: 'Impressão: Lesão expansiva no compartimento mediastinal [visceral (médio) / paravertebral (posterior)]; considerar entre os principais diferenciais [linfonodomegalia ou cisto de duplicação / lesão de origem neurogênica].'
+    },
+    {
+      name: 'DDx: Lesões do Corpo Caloso (Esplênio / Boomerang & Corpo)',
+      sys: 'Gamuts & DDx',
+      findings: ['Restrição à difusão (DWI)', 'Desvio da linha média / Efeito de massa'],
+      rx: 'Não aplicável.',
+      usg: 'USTF avalia agenesia/disgenesia calosa em neonatos.',
+      tc: 'Massa em "asa de borboleta" (GBM/linfoma) ou hipodensidade no esplênio.',
+      rm: '1) MASSA CRUZANDO O CORPO CALOSO ("borboleta"): Glioblastoma (necrose + realce anelar) vs. Linfoma primário (DWI restrita + realce homogêneo) vs. Desmielinização tumefativa; 2) LESÃO FOCAL NO ESPLÊNIO COM RESTRIÇÃO REVERSÍVEL (CLOCC / "Sinal do Boomerang"): retirada de anticonvulsivantes, infecção viral, hipoglicemia, epilepsia; 3) OUTRAS: Esclerose Múltipla (dedos de Dawson na interface calososeptal), Síndrome de Susac ("bolas de neve" centrais no corpo caloso), LAD (trauma no esplênio com micro-hemorragia SWI) e Marchiafava-Bignami (alcoolismo).',
+      ddx: 'Diferenciar lesão expansiva (GBM/linfoma) de lesão citotóxica transitória do esplênio (CLOCC — sem realce e regressão em semanas!).',
+      report: 'Achado: Alteração de sinal envolvendo o [joelho/corpo/esplênio] do corpo caloso, [com/sem] restrição à difusão e efeito expansivo.\nImpressão: Correlacionar com quadro clínico para diferenciar [lesão citotóxica do esplênio (CLOCC) / doença desmielinizante / lesão axonal difusa / processo neoplásico infiltrativo].'
+    },
+    {
+      name: 'DDx: Lesões Bilaterais dos Núcleos da Base (T1/T2/DWI)',
+      sys: 'Gamuts & DDx',
+      findings: ['Hipersinal T2/FLAIR em núcleos da base', 'Hipersinal T1 (sem contraste)', 'Restrição à difusão (DWI)'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Hipodensidade simétrica (intoxicação CO/metanol/hipóxia) ou hiperdensidade simétrica (calcificação de Fahr/hipoparatireoidismo).',
+      rm: '1) HIPERSINAL T1 BILATERAL: Encefalopatia hepática (manganês nos globos pálidos!), nutrição parenteral, hiperglicemia não cetótica (estriado unilateral/bilateral); 2) HIPERSINAL T2/DWI SIMÉTRICO AGUDO: Encefalopatia hipóxico-isquêmica, hipoglicemia grave, intoxicação por CO (globos pálidos!), metanol (putâmens com hemorragia!), trombose venosa cerebral profunda (tálamos bilaterais!), encefalite viral (flavivírus) e Doença de Creutzfeldt-Jakob (estriado + tálamo); 3) CRÔNICAS/METABÓLICAS: Doença de Wilson ("face do panda gigante" no mesencéfalo) e Leigh.',
+      ddx: 'Checar glicemia, função hepática, história de hipóxia/intoxicação e venografia cerebral profunda.',
+      report: 'Achado: Alteração de sinal simétrica comprometendo [globos pálidos / estriado / tálamos] bilateralmente em [T1 / T2-FLAIR / DWI].\nImpressão: Padrão inespecífico sugerindo etiologia tóxico-metabólica, hipóxico-isquêmica ou vascular venosa profunda; correlacionar com exames laboratoriais e história clínica.'
+    },
+    {
+      name: 'DDx: Lesões Císticas Renais & Massas Renais Sólidas (Bosniak / ccLS)',
+      sys: 'Gamuts & DDx',
+      findings: ['Massa cística multiloculada', 'Gordura macroscópica', 'Washout'],
+      rx: 'Não aplicável.',
+      usg: 'Diferencia cisto simples anecoico (Bosniak I) de lesão complexa/sólida.',
+      tc: 'CÍSTICAS: aplicar Bosniak 2019 (I/II benigno; IIF acompanhar; III/IV alto risco). SÓLIDAS: 1) GORDURA MACROSCÓPICA = Angiomiolipoma (AML clássico); 2) HIPERVASCULAR COM WASHOUT = CCR de células claras (mais comum ~75%) vs. Oncocitoma (cicatriz central/SEI); 3) HIPOVASCULAR HOMOGÊNEO = CCR papilar (T2 escuro!) vs. Linfoma / Metástase; 4) INFILTRATIVO SEM DISTORCER CONTORNO = Carcinoma urotelial / Pielonefrite / Linfoma.',
+      rm: 'ccLS v2.0 estratifica probabilidade de CCR células claras (T2 alto + realce intenso + gordura microscópica = ccLS 5; T2 escuro + realce leve = papilar, ccLS 1; T2 escuro + realce intenso + DWI restrita = AML pobre em gordura, ccLS 2).',
+      ddx: 'Sempre checar gordura macroscópica antes de chamar qualquer massa renal sólida de CCR!',
+      report: 'Achado: Lesão renal [cística / sólida] no [polo/terço] do rim [direito/esquerdo], medindo [ ] cm, com comportamento de realce [ ].\nImpressão: Correlacionar com classificação [Bosniak 2019 / ccLS v2.0] para definição de conduta urológica.'
+    },
+    {
+      name: 'DDx: Lesões Esplênicas Focais (Císticas vs. Sólidas)',
+      sys: 'Gamuts & DDx',
+      findings: ['T2 muito hiperintenso', 'Realce tardio / progressivo'],
+      rx: 'Não aplicável.',
+      usg: 'Cisto simples anecoico vs. hemangioma hiperecoico vs. lesões hipoecoicas múltiplas (linfoma/metástase/abscesso).',
+      tc: 'CÍSTICAS: Cisto epitelial verdadeiro vs. Pseudocisto pós-traumático (parede calcificada) vs. Abscesso/Hidático vs. Linfangioma. SÓLIDAS BENIGNAS: Hemangioma (mais comum; realce progressivo), Hamartoma (isoatenuante com realce tardio), SANT ("roda de raios" hipointensa em T2!). MALIGNAS: Linfoma (mais comum maligna: esplenomegalia + nódulos hipovasculares + linfonodomegalias), Metástases (melanoma/mama/pulmão/ovário) e Angiossarcoma (raro, hemorrágico).',
+      rm: 'Cisto (T2 brilhante sem realce); Hemangioma (T2 alto + realce centrípeto); SANT (hipossinal T2 + realce radial em "raios").',
+      ddx: 'Em paciente sem neoplasia/imunossupressão com lesão incidental < 1 cm bem definida, maioria é benigna (cisto/hemangioma).',
+      report: 'Achado: Lesão esplênica focal medindo [ ] cm, de aspecto [cístico simples / sólido com realce progressivo / hipovascular].\nImpressão: Aspecto favorecendo [cisto esplênico benigno / hemangioma / lesão indeterminada — correlacionar com contexto oncológico ou infeccioso].'
+    },
+    {
+      name: 'DDx: Massas Adrenais Bilaterais',
+      sys: 'Gamuts & DDx',
+      findings: ['Queda de sinal out-of-phase', 'Hemorragia / Hiperatenuação aguda', 'Washout'],
+      rx: 'Calcificações adrenais bilaterais sugerem TB/histoplasmose ou hemorragia prévia.',
+      usg: 'Útil em neonatos (hemorragia adrenal bilateral).',
+      tc: 'Principais causas bilaterais: 1) METÁSTASES (pulmão, mama, melanoma, rim — causa maligna mais comum!); 2) ADENOMAS BILATERAIS / Hiperplasia macronodular (≤ 10 UH pré ou washout positivo); 3) LINFOMA (massas volumosas homogêneas preservando formato adreniforme); 4) HEMORRAGIA ADRENAL BILATERAL (sepse/Waterhouse-Friderichsen, anticoagulação, SAF — hiperdensa 50–90 UH sem realce!); 5) INFECÇÕES GRANULOMATOSAS (TB, histoplasmose, paracoccidioidomicose — necrose + calcificação); 6) FEOCROMOCITOMA BILATERAL (NEM 2, VHL, NF1).',
+      rm: 'Chemical shift confirma adenoma (queda Out-of-Phase); T1 brilhante sem realce na subtração confirma hemorragia; T2 muito alto ("lâmpada") alerta para feocromocitoma.',
+      ddx: 'Metástases, adenomas, linfoma, hemorragia, infecção granulomatosa (TB/fungos) e feocromocitoma sindrômico.',
+      report: 'Achado: Aumento/massas adrenais bilaterais medindo [ ] cm à direita e [ ] cm à esquerda, com atenuação pré-contraste de [ ] UH.\nImpressão: Considerar entre os diagnósticos diferenciais [adenomas bilaterais / implantes secundários / processo granulomatoso / linfoma / hemorragia adrenal], conforme contexto clínico.'
+    },
+    {
+      name: 'DDx: Tumores da Fossa Posterior na Infância (Meduloblastoma, Pilocítico, Ependimoma)',
+      sys: 'Gamuts & DDx',
+      findings: ['Cisto com nódulo mural', 'Restrição à difusão (DWI)', 'Dilatação ventricular / hidrocefalia'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável após fechamento das fontanelas.',
+      tc: 'Hiperdensidade pré-contraste = Meduloblastoma (alta celularidade!); Cisto + nódulo = Astrocitoma pilocítico; Calcificações (50%) no IV ventrículo = Ependimoma.',
+      rm: 'Tríade clássica pediátrica: 1) ASTROCITOMA PILOCÍTICO: hemisfério cerebelar/verme, cisto + nódulo mural com intenso realce, SEM restrição na DWI (ADC ALTO!); 2) MEDULOBLASTOMA: linha média/teto do IV ventrículo, hiperdenso na TC, RESTRIÇÃO MARCADA na DWI (ADC MUITO BAIXO!) — pesquisar disseminação liquórica ("drop mets" na coluna!); 3) EPENDIMOMA: assoalho do IV ventrículo, tumor "plástico" que se espreme pelos forames de Luschka e Magendie, calcificações/hemorragia; 4) GLIOMA DIFUSO DE PONTE (DIPG): alarga a ponte englobando a artéria basilar.',
+      ddx: 'Chave rápida na DWI/ADC: ADC baixo + linha média = Meduloblastoma; ADC alto + cisto/nódulo = Pilocítico; Espreme pelos forames = Ependimoma.',
+      report: 'Impressão: Lesão expansiva na fossa posterior determinando hidrocefalia obstrutiva; pela localização e comportamento na difusão, considerar principalmente [astrocitoma pilocítico / meduloblastoma / ependimoma], recomendando-se complemento com RM de neuroeixo completo.'
+    },
+    {
+      name: 'DDx: Lesões Ósseas Escleróticas / Blásticas (Múltiplas vs. Solitárias)',
+      sys: 'Gamuts & DDx',
+      findings: ['Espessamento cortical / hiperostose'],
+      rx: 'SOLITÁRIA: Ilha óssea / Enostose (margens espiculadas em "pincel" acompanhando trabéculas, < 2 cm, sem dor/captura cintilográfica!), Osteoma, Osteoma osteoide (nidus central!), Osteossarcoma, Infarto ósseo. MÚLTIPLAS: 1) METÁSTASES BLÁSTICAS (próstata, mama, carcinoide, linfoma, meduloblastoma); 2) OSTEOPOIQUILOSE (múltiplas ilhas ósseas simétricas periarticulares — benigna "don\'t touch"!); 3) ESCLEROSE TUBEROSA; 4) MASTOCITOSE / MIELOFIBROSE / DOENÇA DE PAGET (osso expandido + cortical espessa!).',
+      usg: 'Não aplicável.',
+      tc: 'Atenuação média ≥ 885 UH (ou máx ≥ 1.060 UH) na TC favorece fortemente Enostose benigna sobre metástase blástica!',
+      rm: 'Enostose = hipossinal acentuado em T1 e T2 sem halo de edema; metástase blástica frequentemente exibe halo hiperintenso em T2/STIR ("halo sign") e realce.',
+      ddx: 'Ilha óssea (enostose) vs. Metástase blástica (próstata/mama) vs. Osteopoiquilose vs. Doença de Paget.',
+      report: 'Achado: Lesão(ões) óssea(s) esclerótica(s) [bem delimitada(s) com margens em pincel e alta atenuação / heterogênea(s)] localizada(s) em [ ].\nImpressão: Aspecto favorecendo [enostose (ilha óssea) / implante(s) osteoblástico(s) — correlacionar com neoplasia primária e cintilografia/RM].'
+    },
+    {
+      name: 'DDx: Reação Periosteal (Benigna Contínua vs. Agressiva Interrompida)',
+      sys: 'Gamuts & DDx',
+      findings: ['Reação periosteal agressiva', 'Espessamento cortical / hiperostose'],
+      rx: 'NÃO AGRESSIVA (crescimento lento): Sólida espessa e ondulada contínua (osteoma osteoide, calo de fratura, osteomielite crônica, osteoartropatia hipertrófica). AGRESSIVA (crescimento rápido): 1) LAMELADA ("casca de cebola"): Sarcoma de Ewing, osteomielite aguda, histiocitose (LCH); 2) ESPICULADA ("raios de sol" / "cabelos em pé"): Osteossarcoma, Ewing, metástase; 3) TRIÂNGULO DE CODMAN (elevação focal interrompida): Osteossarcoma, osteomielite agressiva, hematoma subperiosteal.',
+      usg: 'Pode identificar elevação periosteal e coleção subperiosteal em crianças.',
+      tc: 'Melhor definição de calcificação da matriz e interrupção cortical.',
+      rm: 'Avalia extensão intramedular ("skip lesions") e invasão do compartimento neurovascular.',
+      ddx: 'Lembrar: reação periosteal agressiva significa VELOCIDADE de crescimento (não apenas malignidade — osteomielite aguda e LCH também simulam tumor!).',
+      report: 'Achado: Reação periosteal de padrão [sólido contínuo (não agressivo) / lamelado em casca de cebola / espiculado em raios de sol / triângulo de Codman] no [osso].\nImpressão: Achado indicando processo de [evolução lenta / comportamento agressivo], recomendando-se complemento com RM.'
+    },
+    {
+      name: 'DDx: Massas Retroperitoneais Primárias (Sinal do Bico / Órgão Fantasma)',
+      sys: 'Gamuts & DDx',
+      findings: ['Gordura macroscópica', 'Pseudocápsula / efeito de massa sem invasão'],
+      rx: 'Apagamento da linha do psoas.',
+      usg: 'Detecta massa profunda, mas TC/RM definem compartimento e órgão de origem.',
+      tc: 'Regra para definir origem: "Sinal do bico/garra" = nasce NO órgão; "Órgão embutido" = nasce NO órgão; "Órgão deslocado" = massa retroperitoneal primária! Principais: 1) LIPOSSARCOMA (massa volumosa com gordura + septos espessos/componentes sólidos — mais comum sarcoma retroperitoneal!); 2) LEIOMIOSSARCOMA (necrótico, frequentemente nasce da VCI!); 3) LINFOMA (engloba aorta/VCI deslocando-os da coluna — "floating aorta"); 4) SCHWANNOMA / PARAGANGLIOMA (hipervascular na bifurcação/órgão de Zuckerkandl); 5) FIBROSE RETROPERITONEAL (placa periaórtica que puxa ureteres medialmente).',
+      rm: 'Identifica gordura macroscópica/microscópica (lipossarcoma), invasão da parede da VCI e relação com raízes nervosas.',
+      ddx: 'Lipossarcoma, leiomiossarcoma, linfoma, schwannoma, paraganglioma e metástase linfonodal (testículo!).',
+      report: 'Achado: Volumosa massa retroperitoneal medindo [ ] cm, deslocando [órgãos adjacentes], apresentando [componente adiposo / necrose central / englobamento vascular].\nImpressão: Achados sugestivos de neoplasia retroperitoneal primária (considerar [lipossarcoma / leiomiossarcoma / doença linfoproliferativa / tumor neurogênico]).'
+    },
+    {
+      name: 'DDx: Espessamento Parietal Intestinal (Benigno Estratificado vs. Neoplásico)',
+      sys: 'Gamuts & DDx',
+      findings: ['Espessamento parietal intestinal', 'Sinal do alvo / halo'],
+      rx: 'Sinal das impressões digitais ("thumbprinting") na colite isquêmica/infecciosa.',
+      usg: 'Avalia estratificação das camadas parietais e hiperemia ao Doppler.',
+      tc: 'BENIGNO (inflamatório / infeccioso / isquêmico): segmento LONGO (> 10 cm), espessamento SIMÉTRICO circunferencial (< 1,5 cm), realce ESTRATIFICADO em "alvo/duplo halo" (mucosa realçando + submucosa edematosa escura!), ingurgitamento dos vasos retos ("sinal do pente"). NEOPLÁSICO (adenocarcinoma): segmento CURTO (< 5 cm), espessamento ASSIMÉTRICO/excêntrico (> 2 cm), perda da estratificação (realce heterogêneo), "ombros" abruptos ("maçã mordida") e linfonodos regionais. EXCEÇÃO: Linfoma intestinal pode ser longo, espesso e gerar dilatação aneurismática SEM obstruir!',
+      rm: 'Entero-RM diferencia inflamação ativa (DWI↑ + realce mucoso) de fibrose crônica.',
+      ddx: 'Doença inflamatória intestinal (Crohn/RCU), colite infecciosa/pseudomembranosa, colite isquêmica, adenocarcinoma e linfoma.',
+      report: 'Achado: Espessamento parietal [simétrico estratificado de longo segmento / assimétrico focal de segmento curto] envolvendo [segmento intestinal], associado a [densificação adiposa / linfonodomegalias].\nImpressão: Padrão favorecendo processo [inflamatório/infeccioso ou isquêmico / neoplásico primário — indicar correlação endoscópica].'
+    },
+    {
+      name: 'DDx: Realce Leptomeníngeo vs. Paquimeníngeo (Dural)',
+      sys: 'Gamuts & DDx',
+      findings: ['Realce leptomeníngeo / paquimeníngeo', 'Cauda dural'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Sensibilidade baixa; pode mostrar realce cisternal basal na meningite tuberculosa.',
+      rm: '1) PAQUIMENÍNGEO (Dural — segue tábua interna, foice e tentório, NÃO entra nos sulcos!): Hipotensão liquórica espontânea (difuso liso + "sagging"!), pós-craniotomia/punção lombar, metástases durais (mama/próstata), meningioma em placa, neurosarcoidose, doença relacionada a IgG4 e paquimeningite hipertrófica; 2) LEPTOMENÍNGEO (Pial/Aracnoide — INSINUA-SE NO FUNDO DOS SULCOS E CISTERNAS!): Meningite infecciosa (bacteriana = convexidades; TB/fúngica = cisternas da base!), carcinomatose meníngea ("sugar coating"), linfoma/leucemia e neurosarcoidose.',
+      ddx: 'Diferenciar pela anatomia: entra no fundo dos sulcos = Leptomeníngeo; contorna a calota/foice sem entrar nos sulcos = Paquimeníngeo.',
+      report: 'Achado: Espessamento e realce [paquimeníngeo difuso liso / leptomeníngeo sulcal e cisternal] após administração de gadolínio.\nImpressão: Considerar entre os diagnósticos diferenciais [hipotensão liquórica / metástase dural / meningite infecciosa ou carcinomatose leptomeníngea], correlacionar com clínica e análise liquórica.'
+    },
+    {
+      name: 'DDx: Causas de Pneumoperitônio Benigno vs. Cirúrgico',
+      sys: 'Gamuts & DDx',
+      findings: ['Pneumoperitônio / Gás livre', 'Gás intralesional / Pneumatose'],
+      rx: 'Crescente aéreo subdiafragmático em ortostase; em decúbito dorsal buscar sinal de Rigler (ambas as faces da parede da alça visíveis) e sinal do ligamento falciforme.',
+      usg: 'Reverberação gasosa anterior ao fígado que se move com decúbito.',
+      tc: 'Padrão-ouro (detecta até 1–2 mL de gás na janela de pulmão!). CIRÚRGICO (~90%): úlcera péptica perfurada (gás supramesocólico + líquido), diverticulite perfurada (QIE), apendicite/neoplasia perfurada, isquemia/trauma. NÃO CIRÚRGICO (~10% — "pneumoperitônio benigno"): pós-operatório abdominal recente (normal até ~5–7 dias, devendo REDUZIR em controles!), pós-colonoscopia/PEG, diálise peritoneal, ventilação mecânica/barotrauma (pneumomediastino dissecando) e pneumatose cistoide benigna.',
+      rm: 'Não aplicável na urgência.',
+      ddx: 'Pseudopneumoperitônio: Sinal de Chilaiditi (interposição do cólon entre fígado e diafragma!), gordura subdiafragmática e atelectasia linear basal.',
+      report: 'Achado: Presença de [pequena/moderada/volumosa] quantidade de gás livre na cavidade peritoneal (pneumoperitônio), predominando em [topografia], [associado/não associado] a líquido livre e foco de perfuração.\nImpressão: Pneumoperitônio — correlacionar imediatamente com quadro clínico e antecedente cirúrgico/procedimento recente para afastar perfuração de víscera oca.'
+    },
+
+    // =========================================================================
+    // 5. EXPANSÃO V6 — MAMA & GINECO (+12)
+    // =========================================================================
+    {
+      name: 'Cicatriz Radial / Lesão Esclerosante Complexa',
+      sys: 'Mama & Gineco',
+      findings: ['Retração / redução volumétrica'],
+      rx: 'Mamografia / DBT: distorção arquitetural com centro radiolucente ("estrela negra") e longas espículas finas, frequentemente visível em apenas uma incidência e sem massa densa central proporcional (BI-RADS 4 — requer biópsia!).',
+      usg: 'Área hipoecoica mal definida com distorção arquitetural e sombra acústica posterior (frequentemente sutil).',
+      tc: 'Sem papel diagnóstico.',
+      rm: 'Aparência variável: desde ausência de realce (alto valor preditivo negativo para malignidade associada) até realce focal/não-massa simulando carcinoma.',
+      ddx: 'Carcinoma ductal invasivo (espiculado com centro denso — "estrela branca"), carcinoma tubular, cicatriz pós-cirúrgica.',
+      report: 'Achado: Área de distorção arquitetural na mama [ ], [quadrante], medindo [ ] cm, com centro relativamente radiolucente.\nImpressão: Achado suspeito (BI-RADS 4) — entre os diferenciais incluem-se cicatriz radial/lesão esclerosante complexa e neoplasia mamária invasiva; indicada avaliação histopatológica.'
+    },
+    {
+      name: 'Adenose Esclerosante & Calcificações Mamárias Suspeitas (CDIS)',
+      sys: 'Mama & Gineco',
+      findings: ['Calcificação distrófica / vascular'],
+      rx: 'Mamografia (padrão-ouro): CDIS manifesta-se em ~75–85% por microcalcificações pleomórficas finas, lineares finas ou lineares ramificadas em distribuição SEGMENTAR ou LINEAR (BI-RADS 4B–4C/5); adenose esclerosante produz microcalcificações amorfas agrupadas ou distorção simulando neoplasia.',
+      usg: 'Pode mostrar realce ductal, microcalcificações em fundo hipoecoico ou lesão não-massa (descritor BI-RADS v2025!).',
+      tc: 'Sem papel diagnóstico.',
+      rm: 'CDIS apresenta classicamente realce não-massa (NME) de distribuição SEGMENTAR ou LINEAR com padrão interno em "pedras de calçamento" (clustered ring / clumped).',
+      ddx: 'Hiperplasia ductal atípica, alterações fibrocísticas (leite de cálcio em xícara de chá), carcinoma ductal invasivo.',
+      report: 'Achado: Agrupamento de microcalcificações [amorfas / pleomórficas finas / lineares ramificadas] com distribuição [agrupada / linear / segmentar] na mama [ ], [quadrante].\nImpressão: Achado suspeito (BI-RADS [4A/4B/4C]) — indicada biópsia percutânea estereotáxica (mamotomia) para afastar carcinoma ductal in situ (CDIS).'
+    },
+    {
+      name: 'Linfonodo Intramamário (Benigno vs. Suspeito)',
+      sys: 'Mama & Gineco',
+      findings: ['Gordura macroscópica'],
+      rx: 'Mamografia: nódulo ovalado/reniforme circunscrito (< 1 cm), típico no quadrante superolateral (QSL), contendo hilo adiposo central radiolucente ("aspecto em feijão" — BI-RADS 2 quando típico!).',
+      usg: 'Nódulo ovalado circunscrito com córtex fino hipoecoico uniforme (< 3 mm) e hilo gorduroso central hiperecogênico com vascularização hilar ao Doppler.',
+      tc: 'Pequeno linfonodo oval com centro gorduroso no QSL/prolongamento axilar.',
+      rm: 'Sinal de gordura no hilo em T1 sem saturação, T2 hiperintenso, realce precoce intenso com washout (cuidado: linfonodo normal tem curva tipo III — avaliar morfologia!).',
+      ddx: 'Fibroadenoma, cisto complicado, metástase linfonodal (córtex espessado ≥ 3 mm, abaulamento focal ou perda do hilo gorduroso!).',
+      report: 'Achado: Imagem nodular ovalada circunscrita no quadrante superolateral da mama [ ], medindo [ ] mm, com hilo adiposo central preservado.\nImpressão: Aspecto típico de linfonodo intramamário benigno (BI-RADS 2).'
+    },
+    {
+      name: 'Cistoadenoma Seroso vs. Mucinoso Ovariano ("Vitral")',
+      sys: 'Mama & Gineco',
+      findings: ['Massa cística multiloculada', 'T2 muito hiperintenso', 'Hipersinal T1 (sem contraste)'],
+      rx: 'Não aplicável.',
+      usg: 'SEROSO: cisto unilocular simples de paredes finas (geralmente < 10 cm, frequentemente bilateral). MUCINOSO: grande massa multiloculada (> 10 cm, geralmente unilateral) com dezenas de lóculos de ecogenicidades diferentes e ecos finos móveis ("vidro moído" variável), sem projeções papilares sólidas.',
+      tc: 'Múltiplos lóculos com atenuações diferentes ("efeito vitral" no mucinoso), sem nódulos murais sólidos.',
+      rm: 'CISTOADENOMA MUCINOSO clássico: "aspecto em vitral" (stained-glass appearance) — múltiplos lóculos com diferentes intensidades de sinal em T1 e T2 pela variação de mucina/proteína, com septos finos lisos e SEM tecido sólido com realce (O-RADS MRI 3).',
+      ddx: 'Tumor borderline / Cistoadenocarcinoma (projeções papilares sólidas com realce / curva tipo 2–3!), endometrioma, cisto funcional.',
+      report: 'Achado: Formação cística anexial [unilocular simples / multiloculada de paredes e septos finos com sinal heterogêneo nos lóculos em aspecto em vitral], medindo [ ] cm, sem componentes sólidos com realce.\nImpressão: Aspecto favorecendo cistoadenoma [seroso / mucinoso] ovariano (classificar segundo O-RADS).'
+    },
+    {
+      name: 'Cistoadenocarcinoma Ovariano & Carcinomatose Peritoneal',
+      sys: 'Mama & Gineco',
+      findings: ['Massa cística multiloculada', 'Restrição à difusão (DWI)', 'Realce tardio / progressivo'],
+      rx: 'Pode mostrar ascite volumosa ou calcificações psamomatosas.',
+      usg: 'Massa cístico-sólida complexa com projeções papilares (≥ 4), paredes/septos espessos irregulares com intenso fluxo ao Doppler (CS 3–4) e ascite (O-RADS 5).',
+      tc: 'Estadiamento cirúrgico (FIGO): massa anexial sólido-cística + ascite + espessamento/nódulos no omento ("omental cake") + implantes peritoneais subdiafragmáticos/goteiras e linfonodomegalias para-aórticas.',
+      rm: 'Tecido sólido com restrição à difusão e curva DCE tipo 3 (ascensão mais rápida que o miométrio = O-RADS MRI 5) + implantes peritoneais brilhantes na DWI.',
+      ddx: 'Tumor ovariano borderline, metástase ovariana (Krukenberg), abscesso tubo-ovariano, tuberculose peritoneal.',
+      report: 'Achado: Volumosa lesão expansiva anexial sólido-cística com projeções papilares/componentes sólidos de realce precoce intenso, associada a ascite e espessamento nodular omental ("omental cake").\nImpressão: Achados altamente suspeitos para neoplasia epitelial ovariana maligna com sinais de carcinomatose peritoneal (O-RADS 5).'
+    },
+    {
+      name: 'Fibroma & Tecoma Ovariano ("Dark T2 / Dark DWI")',
+      sys: 'Mama & Gineco',
+      findings: ['Pseudocápsula / efeito de massa sem invasão'],
+      rx: 'Derrame pleural direito + ascite + massa pélvica = Síndrome de Meigs (benigna!).',
+      usg: 'Massa sólida anexial hipoecoica bem circunscrita com marcante sombra acústica posterior em faixas ("aspecto em persiana") e vascularização discreta (CS 1–2 — O-RADS 3).',
+      tc: 'Massa sólida anexial homogênea com realce tardio discreto e eventuais calcificações.',
+      rm: 'Patognomônico (O-RADS MRI 2 — quase certamente benigno!): massa sólida anexial bem delimitada com MARCADO HIPOSSINAL EM T2 e BAIXO SINAL EM DWI alto b ("dark T2 / dark DWI") devido ao denso estroma fibroso, com realce lento e tardio.',
+      ddx: 'Leiomioma uterino subseroso pediculado ("sinal dos vasos em ponte" vindos do útero!), tumor de Brenner, metástase fibrosa.',
+      report: 'Achado: Lesão sólida anexial [direita/esquerda] bem delimitada, medindo [ ] cm, exibindo marcado hipossinal em T2 e baixo sinal na DWI ("dark T2 / dark DWI"), com realce tardio discreto.\nImpressão: Aspecto característico de fibroma/fibrotecoma ovariano (ACR O-RADS MRI 2).'
+    },
+    {
+      name: 'Tumor de Krukenberg (Metástase Ovariana Bilateral)',
+      sys: 'Mama & Gineco',
+      findings: ['Restrição à difusão (DWI)', 'Massa cística multiloculada'],
+      rx: 'Sem papel diagnóstico.',
+      usg: 'Massas ovarianas sólidas ou sólido-císticas BILATERAIS, lobuladas, geralmente hipervasculares ao Doppler ("sinal do vaso condutor" — lead vessel).',
+      tc: 'Massas anexiais bilaterais sólido-císticas com realce heterogêneo + ascite — pesquisar ativamente tumor primário no estômago (células em anel de sinete), cólon, apêndice, mama ou via biliar!',
+      rm: 'Massas bilaterais com áreas hipointensas em T2 (estroma desmoplásico/mucina) alternadas com áreas císticas hiperintensas em T2, intenso realce sólido e restrição na DWI.',
+      ddx: 'Cistoadenocarcinoma ovariano primário bilateral, fibromas bilaterais, linfoma ovariano.',
+      report: 'Achado: Volumosas massas anexiais bilaterais sólido-císticas heterogêneas com restrição à difusão e realce intenso, associadas a ascite.\nImpressão: Achados altamente suspeitos para implantes secundários ovarianos (tumor de Krukenberg) — recomendada pesquisa de neoplasia primária gastrointestinal/mamária.'
+    },
+    {
+      name: 'Pólipo Endometrial vs. Hiperplasia Endometrial',
+      sys: 'Mama & Gineco',
+      findings: ['Hiperemia / anel de fogo ao Doppler'],
+      rx: 'Sem papel diagnóstico.',
+      usg: 'USTV: PÓLIPO = lesão focal hiperecogênica intracavitária bem delimitada com "sinal do pedículo vascular único" (artéria nutridora) ao Doppler (melhor visto na histerossonografia); HIPERPLASIA = espessamento endometrial DIFUSO (> 4–5 mm na pós-menopausa com sangramento) frequentemente com microcistos.',
+      tc: 'Espessamento endometrial inespecífico.',
+      rm: 'Pólipo: massa intracavitária com eixo fibroso hipointenso em T2, cistos intralesionais e realce precoce do pedículo, SEM invasão da zona juncional (diferencia do câncer endometrial!).',
+      ddx: 'Carcinoma de endométrio (restrição marcada na DWI e invasão miometrial!), mioma submucoso (hipossinal T2), retenção de coágulo.',
+      report: 'Achado: Formação focal hiperecogênica na cavidade endometrial medindo [ ] mm, demonstrando pedículo vascular único ao Doppler colorido.\nImpressão: Aspecto sugestivo de pólipo endometrial (correlacionar com histeroscopia).'
+    },
+    {
+      name: 'Doença Trofoblástica Gestacional (Mola Hidatiforme — "Tempestade de Neve")',
+      sys: 'Mama & Gineco',
+      findings: ['Massa cística multiloculada', 'Hiperemia / anel de fogo ao Doppler'],
+      rx: 'RX de tórax obrigatório no estadiamento para rastrear metástases pulmonares ("em bola de canhão")!',
+      usg: 'Exame de escolha (com beta-hCG muito elevado!): massa intrauterina ecogênica complexa repleta de inúmeros microcistos anecoicos ("aspecto em tempestade de neve" / "cachos de uva"), sem embrião na mola completa, frequentemente associada a cistos tecaluteínicos ovarianos bilaterais volumosos ("roda de carroça").',
+      tc: 'Estadiamento toracoabdominal na neoplasia trofoblástica gestacional (mola invasora / coriocarcinoma).',
+      rm: 'Massa heterogênea hiperintensa em T2 com múltiplos cistos e "flow-voids" hipervasculares — avalia invasão miometrial (mola invasora).',
+      ddx: 'Abortamento retido com degeneração hidrópica, gestação gemelar com mola, coriocarcinoma.',
+      report: 'Achado: Cavidade uterina distendida por material heterogêneo hiperecogênico contendo múltiplos pequenos cistos anecoicos ("aspecto em tempestade de neve"), sem embrião caracterizado, associado a cistos ovarianos multiloculados bilaterais.\nImpressão: Achados altamente sugestivos de doença trofoblástica gestacional (mola hidatiforme) — correlacionar com dosagem sérica de beta-hCG.'
+    },
+    {
+      name: 'Síndrome de Congestão Pélvica (Varizes Pélvicas)',
+      sys: 'Mama & Gineco',
+      findings: ['Compressão vascular (Nutcracker / May-Thurner)', 'Flow-voids vasculares / nidus'],
+      rx: 'Flebólitos pélvicos ocasionais.',
+      usg: 'USTV com Doppler + Valsalva: múltiplas estruturas tubulares anecoicas tortuosas parauterinas/peri-ovarianas com calibre ≥ 5–6 mm, fluxo venoso lento e REFLUXO venoso à manobra de Valsalva (e veias arqueadas dilatadas cruzando o miométrio).',
+      tc: 'Veia gonadal esquerda dilatada (> 6–8 mm) com opacificação precoce retrógrada na fase arterial/portal e varizes parauterinas — pesquisar sempre síndrome de Nutcracker ou May-Thurner associadas!',
+      rm: 'Angio-RM dinâmica (TRICKS/TWIST) demonstra refluxo na veia ovariana esquerda e varizes pélvicas sem radiação.',
+      ddx: 'Hidrossalpinge (sem fluxo ao Doppler!), endometriose, doença inflamatória pélvica.',
+      report: 'Achado: Múltiplas estruturas vasculares venosas tortuosas e dilatadas na região anexial/parauterina (calibre até [ ] mm), apresentando fluxo venoso de baixa velocidade com refluxo à manobra de Valsalva.\nImpressão: Varizes pélvicas — correlacionar clinicamente para síndrome de congestão pélvica (avaliar veia renal esquerda / Nutcracker).'
+    },
+    {
+      name: 'Cisto de Bartholin & Cisto de Gartner',
+      sys: 'Mama & Gineco',
+      findings: ['T2 muito hiperintenso', 'Hipersinal T1 (sem contraste)'],
+      rx: 'Não aplicável.',
+      usg: 'Formação cística bem delimitada; localização anatômica define o diagnóstico.',
+      tc: 'Cisto de paredes finas na topografia vaginal/vulvar.',
+      rm: 'Regra anatômica clássica na RM pélvica: 1) CISTO DE GARTNER (remanescente ducto mesonéfrico): parede ANTEROLATERAL da vagina SUPERIOR (acima do nível da sínfise púbica — associado a anomalias renais/müllerianas!); 2) CISTO DE BARTHOLIN: parede POSTEROLATERAL do vestíbulo/vagina INFERIOR (no nível ou abaixo da sínfise púbica; parede espessa com realce = abscesso de Bartholin).',
+      ddx: 'Divertículo uretral (envolve a uretra média em "ferradura/sela"!), cisto da glândula de Skene (parauretral distal), cisto de inclusão epitelial.',
+      report: 'Achado: Formação cística bem delimitada de paredes finas localizada na parede [anterolateral superior / posterolateral inferior] da vagina, medindo [ ] cm, sem realce sólido.\nImpressão: Aspecto compatível com cisto de [ducto de Gartner / glândula de Bartholin].'
+    },
+    {
+      name: 'Hematocolpo / Hímen Imperfurado & Cisto de Naboth',
+      sys: 'Mama & Gineco',
+      findings: ['Hipersinal T1 (sem contraste)', 'T2 muito hiperintenso'],
+      rx: 'Massa pélvica de partes moles na linha média em adolescente.',
+      usg: 'HEMATOCOLPO: canal vaginal (e eventualmente cavidade uterina = hematometrocolpo) acentuadamente distendido por conteúdo hipoecoico espesso com ecos finos móveis (sangue retido) em adolescente com amenorreia primária e dor cíclica. CISTO DE NABOTH: cistos anecoicos simples (< 2 cm) no estroma do colo uterino (achado benigno rotineiro).',
+      tc: 'Distensão vaginal com conteúdo hiperatenuante.',
+      rm: 'Hematocolpo: conteúdo vaginal marcadamente hiperintenso em T1 (sangue subagudo) com T2 shading; define com precisão o nível da obstrução (hímen imperfurado vs. septo vaginal transverso vs. síndrome OHVIRA/Herlyn-Werner-Wunderlich com agenesia renal ipsilateral!).',
+      ddx: 'Septo vaginal transverso, síndrome OHVIRA (útero didelfo + hemivagina obstruída + agenesia renal ipsilateral!), adenoma maligno (cistos cervicais profundos com componente sólido).',
+      report: 'Achado: Acentuada distensão da cavidade vaginal por conteúdo hemático (hipersinal T1 / ecos espessos ao USG), medindo [ ] cm, com [preservação/distensão] da cavidade uterina.\nImpressão: Hematocolpo [hematometrocolpo] — correlacionar clinicamente para hímen imperfurado ou septo vaginal (avaliar rins e anatomia mülleriana).'
+    },
+
+    // =========================================================================
+    // 6. EXPANSÃO V6 — PEDIATRIA (+14)
+    // =========================================================================
+    {
+      name: 'Meduloblastoma (Tumor Embrionário da Fossa Posterior)',
+      sys: 'Pediatria',
+      findings: ['Restrição à difusão (DWI)', 'Dilatação ventricular / hidrocefalia', 'Realce leptomeníngeo / paquimeníngeo'],
+      rx: 'Sinais indiretos de hipertensão intracraniana (diástase de suturas).',
+      usg: 'Sem papel após fechamento da fontanela.',
+      tc: 'Massa sólida bem delimitada na linha média cerebelar (teto do IV ventrículo), tipicamente HIPERDENSA pré-contraste (alta relação núcleo/citoplasma), com realce intenso e hidrocefalia obstrutiva.',
+      rm: 'Iso/hipointensa em T2, realce heterogêneo/intenso e MARCANTE RESTRIÇÃO À DIFUSÃO (ADC muito baixo — principal diferencial com astrocitoma pilocítico!). Obrigatório realizar RM de coluna total com contraste para rastrear disseminação liquórica ("drop metastases" em ~30%).',
+      ddx: 'Astrocitoma pilocítico (ADC alto!), ependimoma (plástico pelos forames), tumor teratoide rabdoide atípico (ATRT em < 2 anos).',
+      report: 'Achado: Lesão expansiva sólida na linha média da fossa posterior ocupando o IV ventrículo, com marcada restrição à difusão e hidrocefalia supratentorial obstrutiva.\nImpressão: Aspecto altamente sugestivo de meduloblastoma — obrigatória complementação com RM de todo o neuroeixo com contraste para estadiamento liquórico.'
+    },
+    {
+      name: 'Astrocitoma Pilocítico (Cisto com Nódulo Mural Cerebelar)',
+      sys: 'Pediatria',
+      findings: ['Cisto com nódulo mural', 'Dilatação ventricular / hidrocefalia', 'T2 muito hiperintenso'],
+      rx: 'Sem papel diagnóstico.',
+      usg: 'Não aplicável.',
+      tc: 'Volumosa lesão cística no hemisfério cerebelar/verme com nódulo mural sólido hipo/isodenso que realça intensamente e provoca hidrocefalia.',
+      rm: 'Clássico tumor grau 1 da OMS (melhor prognóstico!): grande componente cístico hiperintenso em T2 + nódulo mural sólido com realce ávido, SEM restrição à difusão (ADC ALTO!) e mínimo edema perilesional (na NF1 acomete classicamente vias ópticas!).',
+      ddx: 'Hemangioblastoma (adultos / VHL — apresenta flow-voids proeminentes!), meduloblastoma (ADC baixo!), ganglioglioma.',
+      report: 'Achado: Lesão expansiva cística no hemisfério cerebelar [ ] apresentando nódulo mural sólido com intenso realce pós-contraste e difusão facilitada (ADC elevado), determinando hidrocefalia obstrutiva.\nImpressão: Aspecto característico de astrocitoma pilocítico.'
+    },
+    {
+      name: 'Ependimoma do Quarto Ventrículo ("Plástico" pelos Forames)',
+      sys: 'Pediatria',
+      findings: ['Dilatação ventricular / hidrocefalia', 'Calcificações periventriculares / parenquimatosas'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Massa heterogênea no assoalho do IV ventrículo contendo CALCIFICAÇÕES em ~50% dos casos, áreas císticas e hemorrágicas.',
+      rm: 'Tumor "plástico" que molda o IV ventrículo e se insinua pelos forames de Luschka (ângulo pontocerebelar) e Magendie (cisterna magna/canal cervical superior), com sinal heterogêneo T2, realce variável e difusão intermediária (menos restrita que meduloblastoma).',
+      ddx: 'Meduloblastoma (origina-se do teto, hiperdenso e ADC muito baixo), papiloma do plexo coroide, astrocitoma pilocítico.',
+      report: 'Achado: Lesão expansiva heterogênea centrada no IV ventrículo com focos de calcificação e extensão plástica através dos forames de [Luschka / Magendie], causando hidrocefalia.\nImpressão: Achados altamente sugestivos de ependimoma infratentorial — complementar com RM de neuroeixo.'
+    },
+    {
+      name: 'Hemorragia da Matriz Germinativa / HPIV Neonatal (Papile I–IV)',
+      sys: 'Pediatria',
+      findings: ['Hemorragia / Hiperatenuação aguda', 'Dilatação ventricular / hidrocefalia'],
+      rx: 'Não aplicável.',
+      usg: 'USTF (padrão-ouro em prematuros < 32 sem / < 1.500 g): Grau I = foco hiperecogênico restrito ao sulco caudotalâmico (matriz germinativa); Grau II = sangue intraventricular sem dilatação; Grau III = HIV ocupando > 50% com dilatação ventricular aguda; Grau IV = área hiperecogênica em leque na substância branca periventricular (infarto hemorrágico venoso periventricular — Volpe).',
+      tc: 'Evitada pela radiação (substituída por USTF/RM).',
+      rm: 'Define extensão parenquimatosa, micro-hemorragias cerebelares (SWI) e prognóstico neurológico na idade equivalente ao termo.',
+      ddx: 'Plexo coroide normal (termina posteriormente ao sulco caudotalâmico e não se estende anteriormente ao forame de Monro!), cisto germinolítico.',
+      report: 'Achado: Ultrassonografia transfontanelar evidenciando foco hiperecogênico no sulco caudotalâmico [ ] [com extensão intraventricular e dilatação / extensão parenquimatosa periventricular].\nImpressão: Hemorragia da matriz germinativa / intraventricular grau [I/II/III/IV] de Papile-Volpe.'
+    },
+    {
+      name: 'Leucomalácia Periventricular (LPV) Neonatal',
+      sys: 'Pediatria',
+      findings: ['Dilatação ventricular / hidrocefalia', 'Retração / redução volumétrica'],
+      rx: 'Não aplicável.',
+      usg: 'USTF em prematuros: inicialmente hiperecogenicidade periventricular persistente (> 7–14 dias, mais brilhante que o plexo coroide) nos trígonos/centros semiovais, evoluindo em 2–4 semanas para cistos periventriculares (LPV cística).',
+      tc: 'Baixa sensibilidade na fase precoce.',
+      rm: 'Padrão-ouro (especialmente na LPV não cística e sequela tardia): focos hiperintensos puntiformes em T1 na fase subaguda; na fase crônica, redução da substância branca periventricular posterior, afilamento do corpo caloso, gliose hiperintensa em FLAIR e contornos ventriculares irregulares/angulados ("ex-vacuo").',
+      ddx: 'Halo hiperecogênico periventricular fisiológico transitório (< 7 dias, menos brilhante que o plexo coroide), infarto hemorrágico venoso (Papile IV — assimétrico).',
+      report: 'Achado: Redução volumétrica da substância branca periventricular com hipersinal em T2/FLAIR (gliose), afilamento posterior do corpo caloso e dilatação ventricular de contornos irregulares.\nImpressão: Achados compatíveis com sequela de leucomalácia periventricular (LPV).'
+    },
+    {
+      name: 'Esclerose Tuberosa (Complexo de Bourneville)',
+      sys: 'Pediatria',
+      findings: ['Calcificações periventriculares / parenquimatosas', 'Gordura macroscópica'],
+      rx: 'Cistos ósseos falangeanos ou ilhas escleróticas na calota/coluna.',
+      usg: 'Rastreia angiomiolipomas renais bilaterais múltiplos e rabdomiomas cardíacos fetais/neonatais.',
+      tc: 'Nódulos subependimários CALCIFICADOS margeando os ventrículos laterais ("pingos de vela").',
+      rm: 'Tríade intracraniana: 1) Túberes corticais/subcorticais (hiperintensos em T2/FLAIR, alargando o giro) + bandas de migração radial na substância branca; 2) Nódulos subependimários; 3) SEGA (astrocitoma subependimário de células gigantes) no FORAME DE MONRO (> 1 cm, crescimento progressivo e realce intenso → causa hidrocefalia!). No corpo: AMLs renais bilaterais + LAM pulmonar!',
+      ddx: 'Infecção congênita por CMV (calcificações periventriculares sem túberes/AMLs!), heterotopia nodular subependimária (mesmo sinal do córtex e não calcifica).',
+      report: 'Achado: Múltiplos túberes córtico-subcorticais hiperintensos em T2/FLAIR, bandas de migração radial e nódulos subependimários calcificados [com/sem lesão expansiva no forame de Monro sugestiva de SEGA].\nImpressão: Achados característicos do complexo esclerose tuberosa.'
+    },
+    {
+      name: 'Síndrome de Sturge-Weber (Angiomatose Encefalotrigeminal)',
+      sys: 'Pediatria',
+      findings: ['Realce leptomeníngeo / paquimeníngeo', 'Calcificações periventriculares / parenquimatosas', 'Retração / redução volumétrica'],
+      rx: 'Clássicas calcificações corticais giriformes paralelas em "trilho de trem" (tram-track) em crianças maiores.',
+      usg: 'Sem papel diagnóstico.',
+      tc: 'Atrofia hemisférica ipsilateral (tipicamente parieto-occipital), calcificações corticais/subcorticais em "trilho de trem" e hiperostose compensatória da calota craniana (síndrome de Dyke-Davidoff-Masson).',
+      rm: 'Padrão-ouro precoce (mesmo antes das calcificações!): intenso REALCE LEPTOMENÍNGEO (angioma pial) no hemisfério acometido + atrofia cortical progressiva + hipertrofia e realce intenso do PLEXO COROIDE ipsilateral + veias medulares profundas proeminentes.',
+      ddx: 'Meningite/carcinomatose (agudas, sem atrofia/plexo hipertrofiado), doença celíaca (calcificações occipitais bilaterais).',
+      report: 'Achado: Atrofia do hemisfério cerebral [ ] associada a calcificações corticais giriformes, realce leptomeníngeo pial acentuado e hipertrofia do plexo coroide ipsilateral.\nImpressão: Achados característicos de síndrome de Sturge-Weber (angiomatose encefalotrigeminal).'
+    },
+    {
+      name: 'Refluxo Vesicoureteral (RVU — Uretrocistografia Miccional)',
+      sys: 'Pediatria',
+      findings: ['Dilatação de vias biliares / ureter'],
+      rx: 'UCM (padrão-ouro — Classificação Internacional I–V): Grau I = apenas ureter não dilatado; Grau II = ureter + pelve/cálices sem dilatação; Grau III = dilatação leve/moderada com apagamento mínimo dos fórnices; Grau IV = dilatação moderada com apagamento dos ângulos caliciais (papilas ainda visíveis); Grau V = dilatação grosseira + tortuosidade ureteral + perda das impressões papilares.',
+      usg: 'USG renal pode ser normal em RVU de baixo grau; pesquisa hidronefrose (UTD), espessamento urotelial, cicatrizes corticais e duplicidade ureteral (regra de Weigert-Meyer: polo inferior reflui!).',
+      tc: 'Não indicado.',
+      rm: 'Uro-RM avalia cicatrizes renais e anatomia complexa (substitui cintilografia DMSA em centros especializados).',
+      ddx: 'Estenose de JUP (sem refluxo na UCM), megaureter primário obstrutivo, válvula de uretra posterior (RVU secundário em meninos!).',
+      report: 'Achado: À uretrocistografia miccional observa-se refluxo vesicoureteral à [direita/esquerda/bilateral] atingindo [ureter / sistema pielocalicial com/sem dilatação e tortuosidade].\nImpressão: Refluxo vesicoureteral grau [I–V] à [ ].'
+    },
+    {
+      name: 'Atresia de Vias Biliares Neonatal (Sinal do Cordão Triangular)',
+      sys: 'Pediatria',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'Não aplicável.',
+      usg: 'Exame inicial obrigatório na icterícia colestática neonatal (> 2 semanas!): 1) "Sinal do Cordão Triangular" (tecido fibroso hiperecogênico espesso ≥ 4 mm anterior à bifurcação portal = altíssima especificidade!); 2) Vesícula biliar ausente, atrófica (< 1,5–1,9 cm), irregular ou sem contração pós-mamada; 3) Hipertrofia da artéria hepática (> 1,5 mm) e fluxo subcapsular hepático ao Doppler (NÃO esperar dilatação biliar — raramente há dilatação!).',
+      tc: 'Não indicado.',
+      rm: 'CPRM complementar (baixa visualização de ductos extra-hepáticos; diagnóstico definitivo frequentemente requer colangiografia intraoperatória / cirurgia de Kasai precoce < 60 dias!).',
+      ddx: 'Hepatite neonatal (vesícula normal que contrai e sem cordão triangular), cisto de colédoco, síndrome de Alagille.',
+      report: 'Achado: Vesícula biliar de dimensões reduzidas e contornos irregulares (sem contração pós-prandial) associada a imagem hiperecogênica espessa anterior à bifurcação da veia porta ("sinal do cordão triangular" medindo [ ] mm).\nImpressão: Achados ultrassonográficos altamente sugestivos de atresia de vias biliares — recomendada avaliação cirúrgica pediátrica urgente.'
+    },
+    {
+      name: 'Trauma Não Acidental (Síndrome da Criança Espancada — Fratura em Alça de Balde)',
+      sys: 'Pediatria',
+      findings: ['Avulsão óssea / fragmento cortical', 'Hemorragia / Hiperatenuação aguda'],
+      rx: 'Inventário esquelético (skeletal survey) — FRATURAS DE ALTA ESPECIFICIDADE: 1) Lesão metafisária clássica ("alça de balde" ou "canto metafisário" — quase patognomônica!); 2) Fraturas de ARCOS COSTAIS POSTERIORES (compressão torácica); 3) Fraturas de escápula, esterno ou processos espinhosos; 4) Fraturas em DIFERENTES ESTÁGIOS DE CONSOLIDAÇÃO em criança < 2 anos que não deambula.',
+      usg: 'Sem papel primário ósseo.',
+      tc: 'TC de crânio obrigatória em < 2 anos: hematomas subdurais bilaterais/inter-hemisféricos de diferentes idades, encefalopatia hipóxico-isquêmica e fraturas cranianas complexas/diastasadas.',
+      rm: 'RM de encéfalo + coluna cervical: detecta hematomas subdurais laminares, lesão axonal difusa, hemorragia retiniana e lesão ligamentar cervical.',
+      ddx: 'Osteogênese imperfeita (ossos osteopênicos + ossos wormianos), raquitismo (alargamento/taça metafisária), doença de Menkes, trauma acidental compatível.',
+      report: 'Achado: Fratura [metafisária clássica em alça de balde / de arcos costais posteriores / em múltiplos estágios evolutivos] acometendo [ ].\nImpressão: Achados de alta especificidade para trauma não acidental — recomendada correlação clínica imediata, inventário esquelético completo e notificação conforme protocolo institucional.'
+    },
+    {
+      name: 'Teratoma Sacrococcígeo (Classificação de Altman)',
+      sys: 'Pediatria',
+      findings: ['Gordura macroscópica', 'Calcificação distrófica / vascular', 'Massa cística multiloculada'],
+      rx: 'Massa pré-sacral/glútea com calcificações amorfas/dentárias.',
+      usg: 'Pré-natal/neonatal: massa heterogênea cístico-sólida na região sacrococcígea; Doppler avalia hipervascularização (risco de insuficiência cardíaca fetal de alto débito / hidropisia!).',
+      tc: 'Define calcificações, gordura macroscópica e extensão pélvica.',
+      rm: 'Padrão-ouro (fetal e pós-natal) — Classificação de Altman: Tipo I = predominantemente externo (mais comum, menor risco maligno); Tipo II = externo + intrapélvico significativo; Tipo III = predominantemente intrapélvico/abdominal com pequena porção externa; Tipo IV = totalmente interno pré-sacral (diagnóstico tardio, MAIOR risco de malignidade!).',
+      ddx: 'Meningocele anterior (comunica com saco tecal, sinal liquórico puro), linfangioma, rabdomiossarcoma, cordoma (adultos).',
+      report: 'Achado: Volumosa lesão expansiva heterogênea sacrococcígea contendo componentes císticos, sólidos, adiposos e calcificações, apresentando distribuição [predominantemente externa / externa e intrapélvica / predominantemente intrapélvica] (Altman tipo [I–IV]).\nImpressão: Aspecto compatível com teratoma sacrococcígeo.'
+    },
+    {
+      name: 'Sarcoma de Ewing (Reação em "Casca de Cebola")',
+      sys: 'Pediatria',
+      findings: ['Reação periosteal agressiva', 'Lesão lítica / destruição cortical', 'Edema da medula óssea'],
+      rx: 'Criança/adolescente (5–20 anos): lesão lítica permeativa/"roída por traças" na DIÁFISE ou metadiáfise de ossos longos (fêmur/tíbia) ou pelve, com reação periosteal agressiva LAMELADA ("casca de cebola") ou espiculada e grande massa de partes moles (SEM matriz osteoide!).',
+      usg: 'Massa de partes moles hipervascular ao redor da cortical.',
+      tc: 'Define destruição cortical permeativa e estadiamento pulmonar obrigatório.',
+      rm: 'Padrão-ouro local: extensa substituição medular (T1 baixo, T2 alto), volumosa massa circunferencial de partes moles desproporcional à destruição cortical e pesquisa de "skip lesions" em todo o osso.',
+      ddx: 'Osteomielite aguda (principal simulador clínico e radiológico!), osteossarcoma (matriz osteoide!), linfoma ósseo, granuloma eosinofílico.',
+      report: 'Achado: Lesão óssea permeativa de limites mal definidos na [diáfise/pelve], associada a reação periosteal agressiva lamelada ("casca de cebola") e volumosa massa de partes moles circunferencial.\nImpressão: Aspecto altamente suspeito para lesão neoplásica agressiva de pequenas células redondas (considerar sarcoma de Ewing; correlacionar com osteomielite).'
+    },
+    {
+      name: 'Histiocitose de Células de Langerhans Óssea (Granuloma Eosinofílico — Vértebra Plana)',
+      sys: 'Pediatria',
+      findings: ['Lesão lítica / destruição cortical', 'Edema da medula óssea', 'Reação periosteal agressiva'],
+      rx: 'O grande "camaleão" ósseo pediátrico: 1) Calota craniana = lesão lítica em "saca-bocado" com "borda biselada" (tábua externa mais destruída que interna) e "sequestro em botão"; 2) Coluna = colapso extremo simétrico do corpo vertebral preservando discos ("VÉRTEBRA PLANA" de Calvé!); 3) Osso longo = lesão lítica diafisária com reação periosteal lamelada simulando Ewing/osteomielite.',
+      usg: 'Avalia partes moles do couro cabeludo.',
+      tc: 'Demonstra borda biselada craniana e integridade dos elementos posteriores na vértebra plana.',
+      rm: 'Extenso edema medular e de partes moles na fase ativa (que regride na fase de cicatrização); na neuro-hipófise, pesquisar espessamento da haste hipofisária + ausência do ponto brilhante posterior (diabetes insípido!).',
+      ddx: 'Sarcoma de Ewing, osteomielite, leucemia/linfoma, metástase de neuroblastoma.',
+      report: 'Achado: [Lesão lítica bem delimitada de bordas biseladas na calota craniana / Colapso acentuado simétrico do corpo vertebral de [ ] ("vértebra plana") com preservação dos discos adjacentes].\nImpressão: Aspecto altamente sugestivo de histiocitose de células de Langerhans (granuloma eosinofílico).'
+    },
+    {
+      name: 'Laringotraqueíte Aguda (Crupe — "Sinal da Torre") & Epiglotite ("Sinal do Polegar")',
+      sys: 'Pediatria',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'CRUPE (viral, 6m–3a, tosse ladrante): no RX AP cervical observa-se estreitamento simétrico subglótico com perda dos "ombros" subglóticos normais = clássico "Sinal da Torre / Ponta de Lápis" (steeple sign), com epiglote normal no perfil. EPIGLOTITE AGUDA (emergência via aérea!): no RX Perfil cervical há espessamento acentuado da epiglote ("Sinal do Polegar" — thumbprint sign) e pregas ariepiglóticas espessadas (NUNCA forçar decúbito se suspeita clínica!).',
+      usg: 'Sem papel na urgência.',
+      tc: 'Não indicada na suspeita de obstrução aguda de via aérea.',
+      rm: 'Não indicada.',
+      ddx: 'Traqueíte bacteriana (membranas endotraqueais irregulares), corpo estranho radiopaco/radiolucente, abscesso retrofaríngeo (espaço pré-vertebral > espessura do corpo vertebral em C2!).',
+      report: 'Achado: [Estreitamento simétrico da coluna aérea subglótica na incidência AP ("sinal da torre") com epiglote preservada / Espessamento acentuado da epiglote ("sinal do polegar") e pregas ariepiglóticas].\nImpressão: Achados compatíveis com [laringotraqueíte aguda (crupe) / epiglotite aguda — correlação clínica imediata para segurança de via aérea].'
+    },
+
+    // =========================================================================
+    // 7. EXPANSÃO V6 — ABDOME & PELVE (+10)
+    // =========================================================================
+    {
+      name: 'Colangite Aguda Ascendente (Tríade de Charcot)',
+      sys: 'Abdome & Pelve',
+      findings: ['Dilatação de vias biliares / ureter', 'Realce em anel', 'Restrição à difusão (DWI)'],
+      rx: 'Aerobilia se fístula/papilotomia prévia.',
+      usg: 'Dilatação de vias biliares intra e extra-hepáticas + identificação do fator obstrutivo (coledocolitíase, estenose, massa), espessamento parietal ductal e debris biliares.',
+      tc: 'Dilatação biliar com espessamento e REALCE PARIETAL das paredes biliares + realce parenquimatoso hepático transitório heterogêneo (THAD) na fase arterial + pesquisa de microabscessos colangiolíticos agrupados e causa obstrutiva.',
+      rm: 'CPRM identifica com máxima acurácia cálculo impactado/estenose + realce peribiliar arterial e restrição na DWI em abscessos hepáticos associados.',
+      ddx: 'Colangite esclerosante primária, colangiocarcinoma, hepatite aguda, síndrome de Mirizzi.',
+      report: 'Achado: Dilatação das vias biliares intra e extra-hepáticas associada a espessamento/hiperrealce parietal ductal, alterações perfusionais transitórias hepáticas na fase arterial e [cálculo obstrutivo / estenose] no colédoco distal.\nImpressão: Achados compatíveis com colangite aguda ascendente secundária à obstrução biliar.'
+    },
+    {
+      name: 'Colecistite Enfisematosa & Colecistite Xantogranulomatosa',
+      sys: 'Abdome & Pelve',
+      findings: ['Gás intralesional / Pneumatose', 'Espessamento parietal intestinal'],
+      rx: 'Na enfisematosa: halo radiolucente de gás delineando a parede da vesícula biliar ou nível hidroaéreo no QSD.',
+      usg: 'ENFISEMATOSA: artefato de reverberação ("anel sujo" / "sinal do champanhe" de bolhas subindo) na parede/luz vesicular sem sombra limpa! XANTOGRANULOMATOSA: espessamento parietal difuso acentuado com nódulos intramurais hipoecoicos e cálculos.',
+      tc: 'ENFISEMATOSA (idoso diabético — emergência cirúrgica!): GÁS NA PAREDE e/ou luz da vesícula (sem fístula/CPRE prévia!), alto risco de gangrena/perfuração. XANTOGRANULOMATOSA: espessamento parietal difuso com NÓDULOS INTRAMURAIS HIPOATENUANTES (abscessos/xantomas) e MUCOSA CONTÍNUA preservada (simula carcinoma de vesícula!).',
+      rm: 'Na xantogranulomatosa, nódulos intramurais mostram queda de sinal em Out-of-Phase (macrófagos carregados de lipídios!) e preservação da mucosa.',
+      ddx: 'Carcinoma de vesícula biliar (infiltra fígado e rompe a mucosa!), íleo biliar / aerobilia pós-CPRE, adenomiomatose.',
+      report: 'Achado: [Distensão vesicular associada a focos gasosos na parede e luz da vesícula biliar, sem histórico de manipulação biliar / Espessamento parietal vesicular difuso contendo nódulos intramurais hipoatenuantes com preservação do realce mucoso contínuo].\nImpressão: Achados sugestivos de [colecistite enfisematosa — emergência cirúrgica / colecistite xantogranulomatosa (diagnóstico diferencial com neoplasia vesicular)].'
+    },
+    {
+      name: 'Cistoadenoma Mucinoso Pancreático ("Mãe" — Corpo/Cauda)',
+      sys: 'Abdome & Pelve',
+      findings: ['Massa cística multiloculada', 'Calcificação periférica / casca de ovo'],
+      rx: 'Calcificação curvilínea periférica no quadrante superior esquerdo (raro).',
+      usg: 'Lesão cística bem delimitada no corpo/cauda pancreáticos com septos espessos e conteúdo espesso.',
+      tc: 'Mulher de meia-idade (~40–55 anos — "tumor da mãe"): lesão cística unilocular ou oligolocular de paredes espessas no CORPO ou CAUDA do pâncreas, frequentemente com CALCIFICAÇÃO PERIFÉRICA em "casca de ovo" (20–25%), SEM comunicação com o ducto de Wirsung (potencial maligno → ressecção cirúrgica!).',
+      rm: 'CPRM confirma ausência de comunicação com o ducto pancreático principal; sinal variável em T1/T2 (mucina); pesquisar nódulos murais com realce (indicam degeneração para cistoadenocarcinoma!).',
+      ddx: 'IPMN de ramo secundário (COMUNICA com o Wirsung!), cistoadenoma seroso (microcistos + cicatriz central!), pseudocisto pancreático (história de pancreatite).',
+      report: 'Achado: Formação cística [unilocular/oligolocular] de paredes espessas localizada no [corpo/cauda] do pâncreas, medindo [ ] cm, [com calcificações periféricas], sem comunicação evidente com o ducto pancreático principal.\nImpressão: Aspecto compatível com neoplasia cística mucinosa pancreática — recomendada avaliação cirúrgica.'
+    },
+    {
+      name: 'Hérnia Interna (Pós-Bypass Gástrico — Espaço de Petersen)',
+      sys: 'Abdome & Pelve',
+      findings: ['Sinal do redemoinho', 'Espessamento parietal intestinal'],
+      rx: 'Aglomerado de alças dilatadas em topografia atípica (baixa sensibilidade).',
+      usg: 'Limitado para diagnóstico definitivo.',
+      tc: 'Principal causa de dor abdominal aguda grave pós-bypass em Y-de-Roux (emergência cirúrgica!): 1) "SINAL DO REDEMOINHO MESENTÉRICO" (whirlpool sign — giro > 90–180° dos vasos mesentéricos superiores = sinal mais sensível e específico!); 2) "Sinal do cogumelo" (mesentério herniado entre a AMS e a alça alimentar); 3) Aglomerado de alças de delgado no QSE/flanco esquerdo sem gordura omental anterior; 4) Deslocamento da enteroanastomose para a direita e ingurgitamento venoso mesentérico ("sinal do furacão").',
+      rm: 'Alternativa em gestantes pós-bariátrica (evitar atraso diagnóstico!).',
+      ddx: 'Brida/aderência, intussuscepção jejunojejunal pós-bypass, estenose de enteroanastomose.',
+      report: 'Achado: Rotação dos vasos mesentéricos superiores ("sinal do redemoinho mesentérico") associada a aglomerado de alças de delgado no quadrante superior esquerdo, ingurgitamento venoso e distensão de alças a montante.\nImpressão: Achados altamente sugestivos de hérnia interna pós-bypass gástrico (emergência cirúrgica — avaliar sofrimento de alças).'
+    },
+    {
+      name: 'Torção Testicular Aguda vs. Orquiepididimite (Doppler Escrotal)',
+      sys: 'Abdome & Pelve',
+      findings: ['Sinal do redemoinho', 'Hiperemia / anel de fogo ao Doppler'],
+      rx: 'Não aplicável.',
+      usg: 'Exame de escolha ("buddy view" comparativo bilateral): TORÇÃO TESTICULAR (emergência < 6h!): ausência ou redução acentuada do fluxo intratesticular ao Doppler colorido/espectral + "sinal do redemoinho" (whirlpool sign) no cordão espermático + testículo aumentado/heterogêneo (isquemia/infarto tardio). ORQUIEPIDIDIMITE: epidídimo espessado e hipoecoico + HIPEREMIA DIFUSA ao Doppler + espessamento cutâneo escrotal e hidrocele reacional.',
+      tc: 'Não indicado.',
+      rm: 'Uso excepcional em casos subagudos equívocos (ausência de realce testicular pós-contraste).',
+      ddx: 'Torção de apêndice testicular (nódulo avascular no polo superior com fluxo testicular preservado!), hérnia inguinoescrotal estrangulada, trauma testicular.',
+      report: 'Achado: [Ausência de fluxo vascular intratesticular ao Doppler colorido/espectral no testículo [ ] associada a sinal do redemoinho no cordão espermático / Espessamento do epidídimo [ ] com hiperemia difusa ao Doppler e fluxo intratesticular preservado].\nImpressão: Achados compatíveis com [torção testicular aguda — EMERGÊNCIA CIRÚRGICA / orquiepididimite aguda].'
+    },
+    {
+      name: 'Carcinoma Colorretal (RM Reto: CRM, EMVI & "Maçã Mordida")',
+      sys: 'Abdome & Pelve',
+      findings: ['Espessamento parietal intestinal', 'Invasão vascular / trombo tumoral', 'Restrição à difusão (DWI)'],
+      rx: 'Enema opaco clássico: estenose anular com "ombros" abruptos ("sinal da maçã mordida").',
+      usg: 'Ultrassom endorretal útil para estadiamento T1 vs. T2 precoce.',
+      tc: 'Estadiamento sistêmico (tórax/abdome) e detecção de obstrução/perfuração ou espessamento concêntrico curto colônico.',
+      rm: 'Padrão-ouro no câncer de reto (T2 alta resolução oblíquo-axial perpendicular ao tumor!): 1) Altura em relação à borda anal e invasão esfincteriana; 2) Estadiamento T (T3a–T3d pela extensão extramural na gordura mesorretal); 3) MARGEM DE RESSECÇÃO CIRCUNFERENCIAL (CRM ameaçada/positiva se ≤ 1 mm da fáscia mesorretal!); 4) INVASÃO VASCULAR EXTRAMURAL (EMVI+ = vaso mesorretal expandido preenchido por sinal tumoral intermediário!); 5) Linfonodos mesorretais (critérios ESGAR) e depósitos tumorais (N1c).',
+      ddx: 'Diverticulite aguda (segmento longo com preservação da mucosa), endometriose retal (hipossinal T2 + focos T1), linfoma retal.',
+      report: 'Achado: Lesão expansiva infiltrativa retal distando [ ] cm da borda anal, com extensão extramural de [ ] mm (T[ ]), distando [ ] mm da fáscia mesorretal (CRM [livre/ameaçada]), EMVI [negativo/positivo] e [ ] linfonodos mesorretais suspeitos.\nImpressão: Estadiamento local por RM compatível com neoplasia retal cT[ ] N[ ] CRM[−/+] EMVI[−/+].'
+    },
+    {
+      name: 'Infarto Omental',
+      sys: 'Abdome & Pelve',
+      findings: ['Gordura macroscópica'],
+      rx: 'Normal.',
+      usg: 'Massa de gordura hiperecogênica ovalada, não compressível, dolorosa sob o transdutor, localizada no QSD/flanco direito entre a parede abdominal anterior e o cólon ascendente.',
+      tc: 'Diagnóstico definitivo (manejo CONSERVADOR — evita cirurgia desnecessária!): massa adiposa bem ou mal delimitada (> 3–5 cm, geralmente MAIOR que na apendagite epiploica!) com estriações densas ("redemoinho adiposo") no omento maior à DIREITA (anterior ao cólon ascendente/transverso), sem espessamento significativo do cólon ou apêndice normal.',
+      rm: 'Alternativa em gestantes: massa adiposa edemaciada no omento direito com hipersinal em T2 Fat-Sat.',
+      ddx: 'Apendagite epiploica (< 3 cm, anel hiperatenuante + ponto central, geralmente à esquerda!), apendicite aguda, colecistite aguda, diverticulite.',
+      report: 'Achado: Área focal de densificação e heterogeneidade da gordura do omento maior no quadrante superior/flanco direito, medindo [ ] cm, anterior ao cólon, sem alteração inflamatória primária do apêndice ou vesícula biliar.\nImpressão: Achados compatíveis com infarto omental (manejo clínico conservador).'
+    },
+    {
+      name: 'Pielonefrite Enfisematosa & Pielonefrite Xantogranulomatosa ("Pata de Urso")',
+      sys: 'Abdome & Pelve',
+      findings: ['Gás intralesional / Pneumatose', 'Dilatação de vias biliares / ureter'],
+      rx: 'Enfisematosa: gás desenhando o parênquima renal; Xantogranulomatosa: cálculo coraliforme grande + aumento renal.',
+      usg: 'Enfisematosa: focos ecogênicos com sombra suja/reverberação; Xantogranulomatosa: rim aumentado com cálculo coraliforme e múltiplas áreas hipoecoicas.',
+      tc: 'ENFISEMATOSA (diabético descompensado — urgência!): GÁS NO PARÊNQUIMA RENAL (e eventualmente espaço perirrenal — Huang-Tseng classes 1–4) com necrose parenquimatosa. XANTOGRANULOMATOSA (infecção crônica destrutiva): tríade clássica = 1) CÁLCULO CORALIFORME central obstrutivo; 2) Rim aumentado e excluso/não funcionante; 3) Múltiplas coleções/cálices dilatados substituindo o parênquima ("SINAL DA PATA DE URSO" — bear paw sign) com extensão perirrenal.',
+      rm: 'Raramente necessária; TC é o padrão-ouro.',
+      ddx: 'Pielite enfisematosa (gás restrito ao sistema coletor — melhor prognóstico!), carcinoma de células renais (simulado pela xantogranulomatosa focal), pionefrose.',
+      report: 'Achado: [Presença de gás dissecando o parênquima renal [ ] com extensão perirrenal / Rim [ ] aumentado, com cálculo coraliforme central e substituição do parênquima por múltiplas cavidades hipoatenuantes em aspecto de "pata de urso"].\nImpressão: Achados compatíveis com [pielonefrite enfisematosa — urgência urológica / pielonefrite xantogranulomatosa].'
+    },
+    {
+      name: 'Oncocitoma Renal (Cicatriz Central & Inversão Segmentar de Realce)',
+      sys: 'Abdome & Pelve',
+      findings: ['Cicatriz central', 'Realce tardio / progressivo'],
+      rx: 'Não aplicável.',
+      usg: 'Massa renal sólida homogênea bem delimitada (indistinguível de CCR ao USG).',
+      tc: 'Massa cortical renal sólida bem circunscrita, hipervascular na fase corticomedular, com CICATRIZ CENTRAL ESTRELADA hipoatenuante (presente em ~30%) e possível "Inversão Segmentar de Realce" (SEI — áreas que realçam menos na corticomedular passam a realçar mais na excretora!).',
+      rm: 'Sinal intermediário/alto em T2, cicatriz central hiperintensa em T2 com realce tardio, sem gordura microscópica e SEI — porém sobrepõe-se ao CCR de células claras (ccLS 3–4; frequentemente exige biópsia ou vigilância!).',
+      ddx: 'Carcinoma de células renais de células claras (principal diferencial — necrose central simula cicatriz!), CCR cromófobo.',
+      report: 'Achado: Nódulo renal sólido cortical bem delimitado no rim [ ], medindo [ ] cm, com realce corticomedular intenso, área central estrelada de realce tardio e inversão segmentar de realce.\nImpressão: Lesão renal sólida hipervascular — considerar oncocitoma renal e carcinoma de células renais entre os diagnósticos diferenciais.'
+    },
+    {
+      name: 'Trauma Vesical (Ruptura Extraperitoneal "Dente Molar" vs. Intraperitoneal)',
+      sys: 'Abdome & Pelve',
+      findings: ['Hemorragia / Hiperatenuação aguda'],
+      rx: 'Cistografia convencional: contraste livre entre alças (intraperitoneal) vs. "chama" pré-vesical (extraperitoneal).',
+      usg: 'Líquido livre intraperitoneal e coágulo intravesical (não descarta ruptura!).',
+      tc: 'Cisto-TC retrógrada (300–350 mL contraste diluído — padrão-ouro no trauma pélvico + hematúria macroscópica!): 1) EXTRAPERITONEAL (~85%, associada a fratura pélvica; manejo CONSERVADOR com sonda Foley!): contraste extravasa para o espaço de Retzius moldando a bexiga em "SINAL DO DENTE MOLAR" (molar tooth sign); 2) INTRAPERITONEAL (~15%, cúpula vesical cheia; CIRÚRGICA!): contraste delineia alças intestinais e goteiras paracólicas!',
+      rm: 'Não indicado no trauma agudo.',
+      ddx: 'Lesão combinada (extra + intraperitoneal — sempre checar cúpula!), lesão uretral (fazer uretrografia retrógrada ANTES da sonda se sangue no meato!).',
+      report: 'Achado: À cistotomografia retrógrada observa-se extravasamento de contraste [confinado ao espaço perivesical/Retzius em aspecto de "dente molar" / para a cavidade peritoneal delineando alças intestinais e goteiras paracólicas].\nImpressão: Ruptura vesical traumática [extraperitoneal / intraperitoneal].'
+    },
+
+    // =========================================================================
+    // 8. EXPANSÃO V6 — TÓRAX (+8)
+    // =========================================================================
+    {
+      name: 'Carcinoma de Pequenas Células (CPPC) & Síndrome da Veia Cava Superior',
+      sys: 'Tórax',
+      findings: ['Linfonodomegalia hilar/mediastinal', 'Invasão vascular / trombo tumoral'],
+      rx: 'Volumosa massa hilar/perihilar central com alargamento mediastinal ipsilateral.',
+      usg: 'Pesquisa trombose venosa jugular/subclávia associada.',
+      tc: 'Volumosa massa hilar/mediastinal central infiltrativa (tabagista pesado!) com linfonodomegalias coalescentes que comprimem/invadem brônquios centrais e a VEIA CAVA SUPERIOR (síndrome da VCS: falha de enchimento/estenose grave da VCS + exuberante circulação colateral venosa torácica, ázigos e mamária interna + "hot quadrate" no segmento IV hepático!).',
+      rm: 'Auxilia na avaliação de invasão cardíaca/pericárdica ou metástases cerebrais (muito frequentes!).',
+      ddx: 'Linfoma mediastinal (geralmente desloca em vez de obstruir completamente vasos/brônquios!), carcinoma escamoso central, mediastinite fibrosante.',
+      report: 'Achado: Volumosa massa infiltrativa hilar/mediastinal [ ] coalescente com linfonodomegalias mediastinais, determinando compressão/obliteracão acentuada da veia cava superior e exuberante circulação colateral venosa.\nImpressão: Achados altamente sugestivos de neoplasia pulmonar central agressiva (considerar CPPC) cursando com síndrome da veia cava superior.'
+    },
+    {
+      name: 'Tumor Carcinoide Brônquico ("Iceberg" Hipervascular)',
+      sys: 'Tórax',
+      findings: ['Calcificação distrófica / vascular', 'Retração / redução volumétrica'],
+      rx: 'Atelectasia lobar/segmentar recorrente ou nódulo hilar bem delimitado em adulto jovem não tabagista.',
+      usg: 'Sem papel diagnóstico.',
+      tc: 'Nódulo ou massa endobrônquica bem delimitada com componente extraluminal maior ("aspecto em ponta de iceberg"), REALCE ARTERIAL INTENSO e homogêneo (neoplasia neuroendócrina!), frequentemente com calcificações excêntricas (~30%), causando atelectasia distal, impactação mucoide ("dedo de luva") ou pneumonia pós-obstrutiva recorrente.',
+      rm: 'T2 hiperintenso com realce arterial precoce intenso (PET-TC com 68Ga-DOTATATE é altamente sensível para estadiamento!).',
+      ddx: 'Hamartoma endobrônquico (gordura!), carcinoma mucoepidermoide, carcinoma adenoide cístico, metástase endobrônquica (CCR/melanoma).',
+      report: 'Achado: Lesão nodular bem delimitada de componente endobrônquico e extraluminal ("aspecto em iceberg") no brônquio [ ], apresentando intenso realce pós-contraste [e focos de calcificação], associada a atelectasia distal.\nImpressão: Aspecto altamente sugestivo de tumor carcinoide brônquico.'
+    },
+    {
+      name: 'Histiocitose Pulmonar de Células de Langerhans (PLCH — Cistos Bizarros)',
+      sys: 'Tórax',
+      findings: ['Cistos pulmonares de paredes finas'],
+      rx: 'Opacidades reticulonodulares nos campos superiores/médios com volumes pulmonares preservados ou aumentados.',
+      usg: 'Sem papel diagnóstico.',
+      tc: 'Adulto jovem TABAGISTA: coexistência de nódulos centrolobulares (alguns escavados) + CISTOS PULMONARES DE FORMATOS BIZARROS/IRREGULARES (bilobulados, em "trevo", confluentes) predominando nos LOBOS SUPERIORES e MÉDIOS e POUPANDO OS SEIOS COSTOFRÊNICOS E BASES! Alto risco de pneumotórax espontâneo recorrente.',
+      rm: 'Não aplicável.',
+      ddx: 'LAM (mulher, cistos redondos uniformes que acometem ATÉ AS BASES!), enfisema centrolobular (sem parede definida + vaso central), síndrome de Birt-Hogg-Dubé (bases!).',
+      report: 'Achado: Múltiplos cistos pulmonares de paredes finas e morfologias irregulares/bizarros associados a micronódulos centrolobulares, com franco predomínio nos campos superiores e médios e preservação relativa dos seios costofrênicos.\nImpressão: Achados característicos de histiocitose pulmonar de células de Langerhans (correlacionar com tabagismo).'
+    },
+    {
+      name: 'Síndrome de Birt-Hogg-Dubé (Cistos Basais Lentiformes)',
+      sys: 'Tórax',
+      findings: ['Cistos pulmonares de paredes finas'],
+      rx: 'Frequentemente normal ou pneumotórax espontâneo recorrente.',
+      usg: 'Avalia rins (associação com tumores renais cromófobos/oncocitomas!).',
+      tc: 'Múltiplos cistos pulmonares de paredes finas, de formato OVALADO / LENTIFORME / POLIGONAL, frequentemente margeando septos interlobulares e vasos, com predomínio nas BASES PULMONARES, regiões SUBPLEURAIS e PARAMEDIASTINAIS (parênquima adjacente normal — pesquisar tumores renais bilaterais e fibrofoliculomas cutâneos!).',
+      rm: 'RM abdominal recomendada para rastreamento de neoplasias renais (risco ~15–30%).',
+      ddx: 'LAM (cistos redondos uniformes difusos), PLCH (lobos superiores poupando bases), LIP (vidro fosco + doença autoimune).',
+      report: 'Achado: Cistos pulmonares de paredes finas e morfologia ovalada/lentiforme distribuídos predominantemente nas regiões basais, subpleurais e paramediastinais, com parênquima adjacente preservado.\nImpressão: Padrão cístico sugestivo de síndrome de Birt-Hogg-Dubé — recomendada correlação clínica/genética e rastreamento renal.'
+    },
+    {
+      name: 'Sinal da Silhueta & Sinais Clássicos no RX de Tórax (Golden S, Luftsichel)',
+      sys: 'Tórax',
+      findings: ['Retração / redução volumétrica', 'Consolidação com broncograma aéreo'],
+      rx: '1) SINAL DA SILHUETA (Felson): apaga borda cardíaca D = Lobo Médio; apaga borda cardíaca E = Língula; apaga botão aórtico = LSE; apaga hemicúpula diafragmática = Lobo Inferior; 2) SINAL DO "S" DE GOLDEN: fissura menor elevada formando "S" invertido por massa hilar central causando atelectasia do LSD (alta suspeita de câncer broncogênico!); 3) SINAL DE LUFTSICHEL ("foice aérea"): crescente aéreo paramediastinal ao redor do arco aórtico na atelectasia do LSE (hiperinsuflação compensatória do segmento superior do LIE).',
+      usg: 'Não aplicável.',
+      tc: 'TC de tórax com contraste obrigatória diante de sinal do S de Golden ou Luftsichel para excluir massa obstrutiva central.',
+      rm: 'Sem papel rotineiro.',
+      ddx: 'Atelectasia lobar obstrutiva por neoplasia central vs. rolha mucosa / corpo estranho.',
+      report: 'Achado: Perda volumétrica e opacidade em [lobo], determinando [sinal da silhueta / elevação fissural em "S" de Golden / crescente aéreo para-aórtico (sinal de Luftsichel)].\nImpressão: Atelectasia do lobo [ ] — recomendada TC de tórax com contraste para exclusão de lesão endobrônquica obstrutiva.'
+    },
+    {
+      name: 'Bronquiolite Obliterante / Síndrome de Swyer-James-MacLeod',
+      sys: 'Tórax',
+      findings: ['Atenuação em mosaico / aprisionamento aéreo', 'Faveolamento / Bronquiectasia'],
+      rx: 'Pulmão hipertransparente unilateral (Swyer-James-MacLeod) com volume normal ou reduzido, hilo/vasos pulmonares hipoplásicos e aprisionamento aéreo na expiração.',
+      usg: 'Não aplicável.',
+      tc: 'TCAR em inspiração + EXPIRAÇÃO: padrão de ATENUAÇÃO EM MOSAICO com áreas hipoatenuantes (vasos reduzidos de calibre) que ACENTUAM NA EXPIRAÇÃO (aprisionamento aéreo!), frequentemente com bronquiectasias e espessamento brônquico (pós-infecciosa viral na infância, pós-transplante pulmonar/TMO ou artrite reumatoide).',
+      rm: 'Sem papel rotineiro.',
+      ddx: 'Hipertensão pulmonar tromboembólica crônica — TEPC (mosaico vascular sem aprisionamento aéreo na expiração e artérias centrais dilatadas!), síndrome de Poland, pneumotórax.',
+      report: 'Achado: Áreas geográficas de atenuação em mosaico com redução do calibre vascular que se acentuam nas aquisições em expiração (aprisionamento aéreo), associadas a [bronquiectasias / pulmão unilateral hipertransparente].\nImpressão: Achados compatíveis com bronquiolite constritiva/obliterante [síndrome de Swyer-James-MacLeod].'
+    },
+    {
+      name: 'Pericardite Constritiva (Calcificação Pericárdica & "Septal Bounce")',
+      sys: 'Tórax',
+      findings: ['Calcificação distrófica / vascular', 'Derrame pleural / pericárdico'],
+      rx: 'Calcificação pericárdica linear densa (melhor vista no perfil sobre o sulco atrioventricular / face anterior do VD!).',
+      usg: 'Ecocardiografia: movimento paradoxal septal ("septal bounce"), variação respiratória transmitral > 25% e VCI dilatada sem colapso.',
+      tc: 'Espessamento pericárdico (> 4 mm) e/ou CALCIFICAÇÃO PERICÁRDICA (50%), ventrículos tubulares/cônicos, átrios dilatados, VCI/veias hepáticas dilatadas com refluxo de contraste e ascite/derrame pleural (atenção: até 20% têm espessura pericárdica normal!).',
+      rm: 'Padrão-ouro funcional: cine em tempo real durante inspiração profunda demonstra achatamento/abaulamento septal para o VE ("septal bounce" / interdependência ventricular) e realce tardio pericárdico identifica inflamação ativa reversível!',
+      ddx: 'Cardiomiopatia restritiva (pericárdio normal e sem interdependência ventricular à inspiração!), tamponamento cardíaco.',
+      report: 'Achado: Espessamento e calcificação pericárdica medindo até [ ] mm, associados a dilatação biatrial, ectasia da veia cava inferior e [abaulamento septal inspiratório / derrame pleural].\nImpressão: Achados compatíveis com pericardite constritiva — correlacionar com ecocardiografia / RM cardíaca.'
+    },
+    {
+      name: 'Asbestose & Placas Pleurais Calcificadas',
+      sys: 'Tórax',
+      findings: ['Calcificação periférica / casca de ovo', 'Faveolamento / Bronquiectasia', 'Espessamento pleural / sinal da pleura dividida'],
+      rx: 'Placas pleurais calcificadas em "folha de azevinho" (holly-leaf) na pleura parietal lateral e cúpulas diafragmáticas.',
+      usg: 'Espessamento pleural focal hipoecoico com sombra acústica se calcificado.',
+      tc: '1) PLACAS PLEURAIS (marcador de exposição ao asbesto, benignas!): espessamento focal bem delimitado em platô na pleura PARIETAL bilateral (6ª–9ª costelas e cúpulas diafragmáticas, poupando ápices e seios costofrênicos!), frequentemente calcificadas; 2) ASBESTOSE (fibrose pulmonar): linhas curvilíneas subpleurais, bandas parenquimatosas, reticulação basal posterior e faveolamento (padrão PIU-like) + risco aumentado de atelectasia redonda, carcinoma broncogênico e mesotelioma!',
+      rm: 'Sem papel rotineiro.',
+      ddx: 'Mesotelioma pleural (espessamento circunferencial nodular acometendo pleura mediastinal!), fibrotórax pós-empiema/hemotórax (unilateral), FPI (sem placas pleurais).',
+      report: 'Achado: Placas pleurais focais [parcialmente calcificadas] na pleura parietal bilateral e cúpulas diafragmáticas, [associadas/não associadas] a reticulado subpleural basal e bandas parenquimatosas.\nImpressão: Achados compatíveis com exposição prévia ao asbesto [com sinais de asbestose pulmonar].'
+    },
+
+    // =========================================================================
+    // 9. EXPANSÃO V6 — NEURO & C/P (+8)
+    // =========================================================================
+    {
+      name: 'Meningioma do Sulco Olfatório vs. Estesioneuroblastoma',
+      sys: 'Neuro & C/P',
+      findings: ['Cauda dural', 'Espessamento cortical / hiperostose', 'Lesão lítica / destruição cortical'],
+      rx: 'Sem papel diagnóstico.',
+      usg: 'Não aplicável.',
+      tc: 'MENINGIOMA: massa hiperdensa na fossa anterior com HIPEROSTOSE da lâmina crivosa e calcificações (sem destruição nasal). ESTESIONEUROBLASTOMA (neuroblastoma olfatório): massa centrada no teto da fossa nasal que DESTRÓI a lâmina crivosa e invade a fossa craniana anterior ("em ampulheta").',
+      rm: 'Estesioneuroblastoma clássico: massa em "ampulheta" cruzando a lâmina crivosa com CISTOS PERITUMORAIS NA INTERFACE TUMOR-CÉREBRO (sinal altamente específico!) e realce intenso. Meningioma: base dural larga, cauda dural e fenda liquórica preservada.',
+      ddx: 'Carcinoma nasossinusal indiferenciado (SNUC), linfoma nasossinusal, papiloma invertido, encefalocele.',
+      report: 'Achado: Lesão expansiva na região do [sulco olfatório / teto etmoidal-fossa anterior em ampulheta], apresentando [cauda dural e hiperostose / erosão da lâmina crivosa e cistos marginais na interface encefálica].\nImpressão: Achados sugestivos de [meningioma do sulco olfatório / estesioneuroblastoma].'
+    },
+    {
+      name: 'Oligodendroglioma (Calcificações Corticais-Subcorticais Frontais)',
+      sys: 'Neuro & C/P',
+      findings: ['Calcificações periventriculares / parenquimatosas'],
+      rx: 'Calcificações intracranianas grosseiras (raramente vistas no RX).',
+      usg: 'Não aplicável.',
+      tc: 'Exame-chave para calcificação: massa córtico-subcortical no LOBO FRONTAL (mais comum!) contendo CALCIFICAÇÕES GROSSEIRAS GIRIFORMES (~70–90% — tumor supratentorial que mais calcifica em adultos!) e eventual remodelamento/afilamento da tábua interna adjacente.',
+      rm: 'Lesão expansiva córtico-subcortical heterogênea hiperintensa em T2/FLAIR (sem "T2-FLAIR mismatch", ao contrário do astrocitoma IDH-mutado!), focos de queda de sinal no SWI (calcificação), mínimo edema e realce ausente ou discreto (realce/rCBV elevado sugerem grau 3 — definição molecular OMS exige IDH-mutado + codeleção 1p/19q).',
+      ddx: 'Astrocitoma difuso IDH-mutado (sinal do T2-FLAIR mismatch!), ganglioglioma (temporal/jovens), DNET (bolhas corticais), glioblastoma.',
+      report: 'Achado: Lesão expansiva córtico-subcortical no lobo [frontal], contendo calcificações grosseiras giriformes e discreto/ausente realce pós-contraste.\nImpressão: Aspecto sugestivo de glioma difuso de baixo grau — considerar oligodendroglioma (IDH-mutado, 1p/19q codeletado) como principal hipótese.'
+    },
+    {
+      name: 'Esclerose Mesial Temporal (Epilepsia do Lobo Temporal)',
+      sys: 'Neuro & C/P',
+      findings: ['Retração / redução volumétrica'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Insensível para diagnóstico.',
+      rm: 'Protocolo epilepsia (CORONAL T2 e FLAIR de alta resolução perpendicular ao eixo longo do hipocampo!): sinais primários = 1) ATROFIA HIPOCAMPAL (redução volumétrica + perda das digitações da cabeça hipocampal); 2) HIPERSINAL EM T2/FLAIR do hipocampo; 3) Perda da arquitetura laminar interna. Sinais secundários: alargamento do corno temporal, atrofia do fórnix e corpo mamilar ipsilaterais (checar sempre "patologia dual" — ex.: displasia cortical focal!).',
+      ddx: 'Encefalite límbica/herpética (hipocampo AUMENTADO e agudo!), tumor glial temporal de baixo grau, status epiléptico transitório.',
+      report: 'Achado: Redução volumétrica e perda da arquitetura interna do hipocampo [direito/esquerdo] associadas a hipersinal em T2/FLAIR e discreto alargamento compensatório do corno temporal ipsilateral.\nImpressão: Achados compatíveis com esclerose mesial temporal à [ ].'
+    },
+    {
+      name: 'Doença de Creutzfeldt-Jakob ("Cortical Ribboning" & Pulvinar na DWI)',
+      sys: 'Neuro & C/P',
+      findings: ['Restrição à difusão (DWI)', 'Hipersinal T2/FLAIR em núcleos da base'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Habitualmente normal ou atrofia rapidamente progressiva.',
+      rm: 'DWI é a sequência MAIS SENSÍVEL (> 90%) na demência rapidamente progressiva + mioclonias: 1) HIPERSINAL CORTICAL EM FITA ("cortical ribboning" — DWI > FLAIR, geralmente assimétrico nos córtices frontal/parietal/ínsula, poupando giro pré-central!); 2) Hipersinal/restrição nos núcleos da base (caudado e putâmen anterior) e tálamos dorsomediais ("sinal do taco de hóquei" / pulvinar na variante vDCJ), SEM realce ou efeito de massa!',
+      ddx: 'Status epiléptico (correlacionar EEG — geralmente reverte!), encefalite autoimune, hipoglicemia/hiperamonemia grave, encefalopatia hipóxico-isquêmica.',
+      report: 'Achado: Hipersinal cortical assimétrico em faixa ("cortical ribboning") e acometimento do estriado/tálamo medial muito mais evidente na sequência DWI (com queda no ADC) do que no FLAIR, sem realce pós-contraste.\nImpressão: Achados altamente sugestivos de doença priônica (doença de Creutzfeldt-Jakob) no contexto de demência rapidamente progressiva.'
+    },
+    {
+      name: 'Síndrome de Guillain-Barré & Síndrome da Cauda Equina (RM Lombar)',
+      sys: 'Neuro & C/P',
+      findings: ['Compressão / espessamento neural', 'Realce leptomeníngeo / paquimeníngeo'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Pode mostrar hérnia discal volumosa ou fratura comprimindo o canal, mas não avalia raízes da cauda equina.',
+      rm: '1) SÍNDROME DA CAUDA EQUINA (emergência neurocirúrgica!): volumosa extrusão discal central (L4–L5 / L5–S1), hematoma ou tumor obliterando o saco tecal e comprimindo gravemente as raízes da cauda equina (anestesia em sela + retenção urinária!); 2) GUILLAIN-BARRÉ (polirradiculoneuropatia aguda): espessamento liso e REALCE INTENSO DAS RAÍZES DA CAUDA EQUINA (predominando nas raízes ANTERIORES/motoras!) sem lesão expansiva ou compressão.',
+      ddx: 'Carcinomatose/linfomatose leptomeníngea (realce NODULAR "em contas de rosário"!), aracnoidite adesiva (raízes coladas à periferia — "saco tecal vazio"!), CIDP, CMV/polirradiculite.',
+      report: 'Achado: [Volumosa extrusão discal central em [ ] obliterando o canal vertebral e comprimindo severamente as raízes da cauda equina / Realce liso e simétrico das raízes da cauda equina (predominando nas raízes anteriores) sem lesão compressiva].\nImpressão: Achados compatíveis com [compressão grave da cauda equina — correlação urgente / polirradiculopatia inflamatória (síndrome de Guillain-Barré)].'
+    },
+    {
+      name: 'Fístula Arteriovenosa Dural Espinal (FAVd)',
+      sys: 'Neuro & C/P',
+      findings: ['Flow-voids vasculares / nidus', 'Edema da medula óssea'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'Angio-TC espinal pode auxiliar na localização do nível do shunt.',
+      rm: 'Homem > 50 anos com paraparesia progressiva (mielopatia congestiva — diagnóstico muito esquecido!): 1) Edema centromedular extenso hiperintenso em T2 envolvendo o CONE MEDULAR e medula torácica baixa (frequentemente com realce medular focal); 2) Múltiplos "FLOW-VOIDS" SERPIGINOSOS PERIMEDULARES na superfície dorsal da medula em T2 (veias perimedulares arterializadas e dilatadas!) que realçam intensamente pós-contraste (confirmar nível por angiografia medular!).',
+      ddx: 'Mielite transversa (NÃO tem flow-voids perimedulares — cuidado: corticoide piora a FAVd!), ependimoma/astrocitoma medular, infarto medular.',
+      report: 'Achado: Extensa área de hipersinal centromedular em T2 envolvendo a medula torácica inferior e cone medular, associada a múltiplos flow-voids serpiginosos perimedulares dorsais com intenso realce pós-contraste.\nImpressão: Achados altamente sugestivos de fístula arteriovenosa dural espinal (FAVd) com mielopatia congestiva — indicada angiografia espinal.'
+    },
+    {
+      name: 'Celulite Pré-septal vs. Pós-septal (Orbitária) & Trombose do Seio Cavernoso',
+      sys: 'Neuro & C/P',
+      findings: ['Realce em anel', 'Sinal do cordão / trombo intraluminal'],
+      rx: 'Velamento de seios paranasais (não diferencia celulite pré de pós-septal!).',
+      usg: 'Pode identificar dilatação da veia oftálmica superior.',
+      tc: 'TC de órbitas/seios com contraste (emergência oftalmológica!): PRÉ-SEPTAL = edema e borramento restrito às pálpebras, anterior ao septo orbitário (gordura pós-septal preservada!). PÓS-SEPTAL (ORBITÁRIA) = densificação da gordura retrobulbar/extraconal frequentemente secundária à etmoidite + pesquisa de ABSCESSO SUBPERIOSTEAL (coleção biconvexa com realce periférico junto à lâmina papirácea!), proptose e TROMBOSE DO SEIO CAVERNOSO (abaulamento lateral + falhas de enchimento no seio cavernoso + dilatação da veia oftálmica superior!).',
+      rm: 'Padrão-ouro para avaliar extensão intracraniana, nervo óptico e trombose de seio cavernoso.',
+      ddx: 'Pseudotumor orbitário (mialgia/miosite sem sinusite), rabdomiossarcoma (crianças), linfoma orbitário.',
+      report: 'Achado: [Espessamento e densificação de partes moles palpebrais restritos ao compartimento pré-septal / Densificação da gordura orbitária pós-septal secundária à sinusopatia etmoidal, associada a coleção subperiosteal junto à lâmina papirácea medindo [ ] mm].\nImpressão: Achados compatíveis com [celulite pré-septal / celulite orbitária pós-septal complicada com abscesso subperiosteal].'
+    },
+    {
+      name: 'Otomastoidite Aguda Coalescente & Petrosite',
+      sys: 'Neuro & C/P',
+      findings: ['Lesão lítica / destruição cortical', 'Realce em anel', 'Sinal do cordão / trombo intraluminal'],
+      rx: 'Insensível — não utilizar para complicações.',
+      usg: 'Avalia apenas abscesso subperiosteal retroauricular superficial.',
+      tc: 'TC de ossos temporais com contraste (emergência!): diferencia otomastoidite simples (apenas líquido nas células mastóideas) de MASTOIDITE COALESCENTE (EROSÃO/DESTRUIÇÃO DOS SEPTOS ÓSSEOS INTERCELULARES e da cortical mastóidea!), permitindo rastrear complicações: abscesso subperiosteal/de Bezold (pescoço!), empiema epidural/subdural, abscesso temporal/cerebelar e TROMBOSE DO SEIO SIGMOIDE! Extensão ao ápice petroso = petrosite (síndrome de Gradenigo).',
+      rm: 'Padrão-ouro para complicações intracranianas (DWI detecta empiema/abscesso e venografia confirma trombose de seio sigmoide).',
+      ddx: 'Colesteatoma (sem febre aguda, erosão do esporão de Chaussé), rabdomiossarcoma, histiocitose de células de Langerhans.',
+      report: 'Achado: Velamento completo das células da mastoide [ ] associado à erosão dos septos ósseos intercelulares e deiscência cortical [com coleção subperiosteal / sem sinais de trombose do seio sigmoide].\nImpressão: Achados compatíveis com otomastoidite aguda coalescente.'
+    },
+
+    // =========================================================================
+    // 10. EXPANSÃO V6 — MSK (+7)
+    // =========================================================================
+    {
+      name: 'Sinovite Vilonodular Pigmentada / Tumor Tenossinovial de Células Gigantes (PVNS)',
+      sys: 'MSK',
+      findings: ['Derrame articular / Sinovite', 'Micro-hemorragias (SWI / T2*)', 'Erosão articular / sinal da gaivota'],
+      rx: 'Derrame articular denso, erosões marginais bem delimitadas com esclerose fina em ambos os lados da articulação ("erosões em espelho"), com espaço articular e mineralização preservados (SEM calcificações!).',
+      usg: 'Espessamento sinovial nodular hipoecoico hipervascular + derrame articular.',
+      tc: 'Define erosões subcondrais/cistos e ausência de calcificações (diferencia da condromatose sinovial!).',
+      rm: 'Patognomônico: proliferação sinovial nodular/difusa com MARCADO HIPOSSINAL EM T1 E T2 (depósito de hemossiderina!), apresentando o clássico ARTEFATO DE "BLOOMING" (expansão do hipossinal) nas sequências gradiente-eco (T2* / GRE), associado a derrame articular e erosões ósseas.',
+      ddx: 'Artropatia hemofílica (história clínica, crianças), condromatose sinovial (corpos calcificados e SEM blooming!), amiloidose, gota.',
+      report: 'Achado: Proliferação sinovial [focal/difusa] na articulação [ ] exibindo marcado hipossinal em T1 e T2 com efeito "blooming" na sequência gradiente-eco (T2*), associada a derrame articular e erosões ósseas marginais.\nImpressão: Achados característicos de tumor tenossinovial de células gigantes / sinovite vilonodular pigmentada (PVNS).'
+    },
+    {
+      name: 'Condromatose Sinovial Primária',
+      sys: 'MSK',
+      findings: ['Derrame articular / Sinovite', 'Matriz condroide (arcos e anéis)'],
+      rx: 'Múltiplos corpos livres intra-articulares calcificados (70–95%) de TAMANHO SEMELHANTE ("em anel e arco" / "pipoca") distribuídos por toda a articulação (joelho/quadril/cotovelo), com espaço articular inicialmente preservado e erosões por pressão.',
+      usg: 'Múltiplos corpos hiperecogênicos intra-articulares móveis com sombra acústica posterior + derrame.',
+      tc: 'Excelente para quantificar corpos calcificados intra-articulares e planejar remoção artroscópica.',
+      rm: 'Indispensável nos ~20% NÃO calcificados: múltiplos nódulos intra-articulares lobulados isointensos em T1 e hiperintensos em T2 (cartilagem hialina) com realce periférico e SEM artefato blooming.',
+      ddx: 'Condromatose sinovial secundária (poucos corpos de tamanhos DIFERENTES + osteoartrite avançada!), PVNS (sem calcificação + blooming!), osteocondrite dissecante.',
+      report: 'Achado: Múltiplos corpos intra-articulares [calcificados/cartilaginosos] de dimensões uniformes distribuídos nos recessos da articulação [ ], associados a derrame articular e erosões extrínsecas.\nImpressão: Achados compatíveis com condromatose sinovial primária.'
+    },
+    {
+      name: 'Artropatia por Cristais de Pirofosfato de Cálcio (CPPD / Pseudogota)',
+      sys: 'MSK',
+      findings: ['Calcificação distrófica / vascular', 'Cisto subcondral / geodo & osteófito'],
+      rx: '1) CONDROCALCINOSE: calcificação linear fina da fibrocartilagem (meniscos do joelho, complexo da fibrocartilagem triangular do punho — CFCT!, sínfise púbica) e cartilagem hialina; 2) ARTROPATIA POR CPPD: aspecto "OA-like" (osteófitos em gancho, esclerose, grandes cistos subcondrais), porém em LOCALIZAÇÕES ATÍPICAS para artrose primária: articulação radiocarpal (SLAC wrist!), 2ª e 3ª MCFs (osteófitos em gancho!), patelofemoral isolada e glenoumeral!',
+      usg: 'Depósitos hiperecogênicos lineares DENTRO da camada de cartilagem hialina (diferente da gota, onde o duplo contorno fica na SUPERFÍCIE da cartilagem!).',
+      tc: 'Sensível para calcificação do ligamento transverso do atlas ("síndrome do dente coroado" — crowned dens syndrome!).',
+      rm: 'Focos de hipossinal em T1/T2 nos meniscos/CFCT (cuidado para não confundir condrocalcinose com rotura meniscal!).',
+      ddx: 'Hemocromatose (osteófitos em gancho nas 2ª–5ª MCFs — idêntica!), osteoartrite primária, gota (duplo contorno superficial!).',
+      report: 'Achado: Calcificações lineares na fibrocartilagem/cartilagem hialina (condrocalcinose) em [ ], associadas a alterações degenerativas [radiocarpais / 2ª–3ª MCFs / patelofemorais] com cistos subcondrais e osteófitos.\nImpressão: Achados compatíveis com artropatia por deposição de cristais de pirofosfato de cálcio (CPPD).'
+    },
+    {
+      name: 'Artropatia Neuropática (Articulação de Charcot — 6 Ds)',
+      sys: 'MSK',
+      findings: ['Lesão lítica / destruição cortical', 'Edema da medula óssea', 'Derrame articular / Sinovite'],
+      rx: 'Mnemônico dos "6 Ds" (pé diabético no mediopé/Lisfranc, ombro na siringomielia!): 1) Densidade óssea preservada/esclerótica; 2) Destruição articular grave; 3) Debris ósseos intra-articulares; 4) Distensão articular (derrame volumoso); 5) Desorganização; 6) Deslocamento/luxação (pé em "mata-borrão" — rocker-bottom!).',
+      usg: 'Derrame e fragmentação superficial.',
+      tc: 'Mapeia colapso do mediopé, subluxações e fragmentação para planejamento ortopédico.',
+      rm: 'Desafio clássico — CHARCOT AGUDO vs. OSTEOMIELITE: Charcot = acomete articulações do MEDIOPÉ (Lisfranc/Chopart), edema poliarticular subcondral simétrico, cistos subcondrais, corpos livres e SEM úlcera/trajeto fistuloso contíguo! Osteomielite = acomete pontos de pressão (calcâneo, cabeças metatarsais, dedos), úlcera cutânea + trajeto fistuloso levando direto ao osso + "ghost sign" (ossos desaparecem no T1 e reaparecem no T2/pós-contraste).',
+      ddx: 'Osteomielite (frequentemente coexistem — procurar úlcera/fístula e abscesso!), osteoartrite grave, artrite séptica.',
+      report: 'Achado: Acentuada desorganização, fragmentação óssea, subluxação e esclerose comprometendo as articulações do [mediopé/Lisfranc], com preservação relativa da mineralização e [sem/com] trajeto fistuloso cutâneo adjacente.\nImpressão: Achados compatíveis com neuroartropatia de Charcot.'
+    },
+    {
+      name: 'Osteocondrite Dissecante (Joelho / Tálus / Capítulo)',
+      sys: 'MSK',
+      findings: ['Edema da medula óssea', 'Avulsão óssea / fragmento cortical'],
+      rx: 'Lesão osteocondral subcondral bem delimitada com halo radiolucente — topografias clássicas: face LATERAL DO CÔNDILO FEMORAL MEDIAL (75%!), cúpula medial/lateral do tálus e capítulo umeral (adolescentes esportistas).',
+      usg: 'Limitado para estabilidade profunda.',
+      tc: 'Define tamanho do fragmento ósseo, esclerose da base e corpos livres.',
+      rm: 'Padrão-ouro para definir ESTABILIDADE (critérios de De Smet — determinam cirurgia!): lesão INSTÁVEL apresenta: 1) Linha de HIPERSINAL EM T2 (líquido articular) dissecando completamente a interface entre o fragmento e o osso hospedeiro; 2) Cisto subcondral > 5 mm sob o fragmento; 3) Descontinuidade focal da cartilagem articular sobrejacente; 4) Fragmento deslocado (corpo livre intra-articular).',
+      ddx: 'Variação normal da ossificação epifisária (crianças < 10 anos, posterior, sem edema!), fratura subcondral por insuficiência (SIFK — adultos mais velhos), osteonecrose espontânea.',
+      report: 'Achado: Lesão osteocondral na [face lateral do côndilo femoral medial / cúpula talar], medindo [ ] mm, [sem/com] linha de hipersinal em T2 na interface osteocondral, cistos subcondrais ou descontinuidade da cartilagem.\nImpressão: Osteocondrite dissecante com sinais de [estabilidade / instabilidade].'
+    },
+    {
+      name: 'Capsulite Adesiva do Ombro (Ombro Congelado)',
+      sys: 'MSK',
+      findings: ['Espessamento tendíneo / fascial', 'Derrame articular / Sinovite'],
+      rx: 'Normal ou osteopenia por desuso (exclui artrose e tendinite calcária).',
+      usg: 'Espessamento do ligamento coracoumeral (> 2–3 mm), hiperemia no intervalo rotador e restrição dinâmica do deslizamento do subescapular.',
+      tc: 'Sem papel diagnóstico.',
+      rm: 'Critérios diagnósticos na RM sem/com contraste: 1) Espessamento (≥ 4 mm) e hipersinal em T2/realce da cápsula no RECESSO AXILAR; 2) Espessamento do LIGAMENTO CORACOUMERAL (> 3–4 mm); 3) Obliteração da gordura normal do triângulo subcoracoide / INTERVALO DOS ROTADORES com realce inflamatório (sempre correlacionar com restrição clínica ativa e passiva da rotação externa!).',
+      ddx: 'Sinovite inflamatória / artrite, rotura do manguito rotador, osteoartrite glenoumeral.',
+      report: 'Achado: Espessamento (medindo [ ] mm) e edema/realce da cápsula articular no recesso axilar, associados a espessamento do ligamento coracoumeral e borramento da gordura do intervalo dos rotadores.\nImpressão: Achados de RM compatíveis com capsulite adesiva do ombro (correlacionar clinicamente).'
+    },
+    {
+      name: 'Tendinopatia / Rotura do Tendão Tibial Posterior & Lesão de Lisfranc',
+      sys: 'MSK',
+      findings: ['Espessamento tendíneo / fascial', 'Avulsão óssea / fragmento cortical', 'Edema da medula óssea'],
+      rx: 'TIBIAL POSTERIOR: pé plano adquirido no RX com carga (Meary < −4°, pitch < 20°). LISFRANC (RX AP/Oblíqua com carga!): perda do alinhamento entre a borda medial da base do 2º metatarso e o cuneiforme medial (diástase > 2 mm entre 1º e 2º metatarsos!) + "SINAL DA MANCHA" (fleck sign = pequeno fragmento de avulsão óssea no espaço C1–M2 = patognomônico!).',
+      usg: 'Avalia tendinopatia, tenossinovite e rotura longitudinal/completa do tibial posterior atrás do maléolo medial.',
+      tc: 'Padrão-ouro ósseo na lesão de Lisfranc (detecta avulsão plantar do ligamento de Lisfranc e subluxação sutil).',
+      rm: 'TIBIAL POSTERIOR: hipertrofia (> 2× o diâmetro do flexor longo dos dedos — tipo I), afinamento (tipo II) ou rotura completa com retração (tipo III) + avaliar lesão associada do ligamento mola (spring ligament!). LISFRANC: descontinuidade e edema do ligamento de Lisfranc (cuneiforme medial → base plantar do 2º metatarso).',
+      ddx: 'Entorse simples do mediopé (nunca liberar sem descartar Lisfranc em trauma axial!), coalizão tarsal, artropatia de Charcot.',
+      report: 'Achado: [Espessamento/afinamento e rotura [parcial/completa] do tendão tibial posterior no trajeto retromaleolar/inframaleolar / Descontinuidade do ligamento de Lisfranc com diástase C1–M2 e fragmento de avulsão ("fleck sign")].\nImpressão: Achados compatíveis com [disfunção do tendão tibial posterior / lesão do complexo ligamentar de Lisfranc].'
+    },
+
+    // =========================================================================
+    // 11. EXPANSÃO V6 — VARIAÇÕES ANATÔMICAS (+6)
+    // =========================================================================
+    {
+      name: 'Veia Cava Superior Esquerda Persistente (VCSEP)',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'Alargamento paramediastinal esquerdo sutil ou cateter venoso central descendo pela borda esquerda do mediastino (não confundir com posicionamento arterial ou extravascular!).',
+      usg: 'Ecocardiografia mostra seio coronário dilatado (confirmado por teste de bolhas em membro superior esquerdo).',
+      tc: 'Anomalia venosa torácica mais comum (~0,3–0,5%): vaso vertical descendo à esquerda do arco aórtico (anterior ao hilo esquerdo) drenando no SEIO CORONÁRIO DILATADO (~90%) — geralmente associada à VCS direita normal (dupla VCS), podendo haver ausência da veia braquiocefálica esquerda.',
+      rm: 'Mesmo trajeto anatômico sem radiação (avaliar drenagem anômala no átrio esquerdo nos ~10% com shunt D→E!).',
+      ddx: 'Cateter mal posicionado em aorta/pleura/mediastino, drenagem venosa pulmonar anômala parcial (veia vertical sobe para braquiocefálica!), linfonodomegalia mediastinal.',
+      report: 'Achado: Identifica-se veia cava superior esquerda persistente descendo lateralmente ao arco aórtico e drenando no seio coronário (discretamente ectasiado), coexistindo com veia cava superior direita habitual.\nImpressão: Variação anatômica vascular (veia cava superior esquerda persistente).'
+    },
+    {
+      name: 'Divertículo de Kommerell & Arco Aórtico à Direita',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão', 'Compressão vascular (Nutcracker / May-Thurner)'],
+      rx: 'Botão aórtico à direita da traqueia com indentação traqueal direita e ausência do botão aórtico esquerdo.',
+      usg: 'Ecocardiografia fetal/pediátrica avalia associação com cardiopatias congênitas (tetralogia de Fallot/truncus no tipo imagem em espelho!).',
+      tc: 'Arco aórtico cruzando sobre o brônquio principal DIREITO: 1) Com artéria subclávia esquerda aberrante (mais comum em adultos, raro cardiopatia): a origem dilatada aneurismática da subclávia retroesofágica constitui o DIVERTÍCULO DE KOMMERELL (pode formar anel vascular com ligamento arterioso causando disfagia/dispneia!); 2) Tipo "imagem em espelho" (sem vaso retroesofágico — > 90% associado a cardiopatia congênita cianótica!).',
+      rm: 'Angio-RM define o anel vascular e o grau de compressão traqueoesofágica sem radiação.',
+      ddx: 'Duplo arco aórtico (anel vascular completo sintomático em lactentes), massa mediastinal direita, aneurisma sacular aórtico.',
+      report: 'Achado: Arco aórtico situado à direita da traqueia associado a artéria subclávia esquerda aberrante de trajeto retroesofágico, com dilatação focal em sua origem compatível com divertículo de Kommerell (medindo [ ] mm).\nImpressão: Variação anatômica do arco aórtico (avaliar compressão traqueoesofágica).'
+    },
+    {
+      name: 'Cisto de Tornwaldt (Nasofaringe — Linha Média)',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão', 'T2 muito hiperintenso', 'Hipersinal T1 (sem contraste)'],
+      rx: 'Sem papel diagnóstico.',
+      usg: 'Não aplicável.',
+      tc: 'Pequena lesão hipoatenuante bem delimitada na linha média da parede posterior da nasofaringe (entre os músculos longos da cabeça), sem erosão óssea do clivo.',
+      rm: 'Achado incidental benigno clássico (~2–4% das RMs de crânio): formação ovalada bem circunscrita exatamente na LINHA MÉDIA da parede posterior da nasofaringe (bursa faríngea / remanescente notocordal), hiperintensa em T2 e frequentemente hiperintensa em T1 (conteúdo proteico!), SEM realce sólido interno e sem invasão dos músculos pré-vertebrais ou clivo.',
+      ddx: 'Cisto de retenção mucoso (geralmente fora da linha média!), hipertrofia adenoideana (estrias com realce), carcinoma nasofaríngeo (realce sólido, invasivo e linfonodomegalias!).',
+      report: 'Achado: Pequena formação cística bem delimitada na linha média da parede posterior da nasofaringe, medindo [ ] mm, com hipersinal em T2 [e T1] e sem realce interno ou erosão óssea.\nImpressão: Achado incidental benigno compatível com cisto de Tornwaldt.'
+    },
+    {
+      name: 'Artéria Carótida Interna Aberrante & Bulbo Jugular Alto / Deiscente',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'Não aplicável.',
+      usg: 'Não aplicável.',
+      tc: 'TC de ossos temporais (armadilhas "DON\'T BIOPSY!" em pacientes com massa pulsátil retrotimpânica!): 1) ACI ABERRANTE: ausência do segmento vertical do canal carotídeo com vaso entrando na cavidade timpânica pela parede posterior/inferior (sobre o promontório coclear); 2) BULBO JUGULAR ALTO / DEISCENTE: teto do bulbo jugular ultrapassando o nível do assoalho do CAI / janela redonda, com ausência da lâmina óssea (deiscência) projetando-se na orelha média (risco de hemorragia catastrófica em miringotomia/biópsia!).',
+      rm: 'Angio-RM confirma continuidade vascular com a ACI ou veia jugular interna.',
+      ddx: 'Paraganglioma timpânico / jugulotimpânico (glomus — massa sólida com erosão permeativa "em roído de traça"!), artéria estapediana persistente.',
+      report: 'Achado: [Trajeto aberrante da artéria carótida interna intratimpânica com deiscência da placa carotídea / Bulbo jugular [direito/esquerdo] alto com deiscência focal de sua placa óssea projetando-se na cavidade timpânica].\nImpressão: Variação anatômica vascular crítica ("não biopsiar") — correlacionar com otoscopia.'
+    },
+    {
+      name: 'Músculo Sóleo Acessório & Ossículo Supratroclear / Supracondilar',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'SÓLEO ACESSÓRIO: obliteração da gordura do triângulo de Kager (anterior ao tendão de Aquiles) simulando massa de partes moles no perfil do tornozelo! PROCESSO SUPRACONDILAR DO ÚMERO: esporão ósseo na face anteromedial do úmero distal apontando PARA O COTOVELO (diferente de osteocondroma, que aponta LONGE da articulação!).',
+      usg: 'Sóleo acessório mostra ecotextura muscular fibrilar típica idêntica ao músculo adjacente.',
+      tc: 'Processo supracondilar não apresenta continuidade medular de osteocondroma.',
+      rm: 'Músculo sóleo acessório: massa no triângulo de Kager com sinal idêntico ao músculo esquelético normal em TODAS as sequências, sem realce anômalo (pode causar dor/síndrome compartimental ao esforço!).',
+      ddx: 'Sarcoma de partes moles (sinal diferente do músculo e realce!), lipoma, rotura/hematoma do Aquiles, osteocondroma (no cotovelo).',
+      report: 'Achado: Estrutura de partes moles localizada no triângulo de Kager exibindo sinal idêntico ao parênquima muscular adjacente em todas as sequências.\nImpressão: Variação anatômica benigna compatível com músculo sóleo acessório.'
+    },
+    {
+      name: 'Situs Inversus Totalis & Heterotaxia (Poliesplenia vs. Asplenia)',
+      sys: 'Variações Anatômicas',
+      findings: ['Variação anatômica / pseudolesão'],
+      rx: 'Situs inversus totalis: imagem completa em espelho (dextrocardia + botão aórtico à direita + bolha gástrica à direita + fígado à esquerda — atenção: 20–25% têm Síndrome de Kartagener com bronquiectasias e sinusite!).',
+      usg: 'Define posição cardíaca, hepática, esplênica e relação aorta/VCI.',
+      tc: 'HETEROTAXIA (situs ambiguus): 1) POLIESPLENIA (isomerismo esquerdo): múltiplos pequenos baços à direita/esquerda, fígado na linha média, INTERRUPÇÃO DA VCI com continuação pela veia ázigos/hemiázigos, ambos pulmões bilobados (brônquios hiparteriais) e má rotação intestinal; 2) ASPLENIA (isomerismo direito): ausência de baço, ambos pulmões trilobados (brônquios eparteriais), aorta e VCI justapostas do mesmo lado e cardiopatia congênita complexa grave!',
+      rm: 'RM cardíaca define drenagem venosa sistêmica/pulmonar e conexões atrioventriculares.',
+      ddx: 'Dextrocardia isolada com situs solitus (alto risco de cardiopatia congênita!), baço acessório/esplenose pós-trauma.',
+      report: 'Achado: [Inversão completa em espelho das vísceras torácicas e abdominais (dextrocardia, fígado à esquerda, baço e estômago à direita) / Achados de heterotaxia com múltiplos baços, fígado mediano e interrupção da VCI com continuação pela ázigos].\nImpressão: [Situs inversus totalis / Síndrome de heterotaxia (poliesplenia)].'
     }
   ];
 
-  // Evita qualquer duplicata por nome normalizado
+  // Evita qualquer duplicata por nome normalizado e garante template de laudo em 100% dos itens
   const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const existingNames = new Set(glossaryData.map(g => norm(g.name)));
   extraEntries.forEach(entry => {
+    if (!entry.report) {
+      const bestMod = (entry.tc && !/^não|^sem papel/i.test(entry.tc))
+        ? entry.tc
+        : ((entry.rm && !/^não|^sem papel/i.test(entry.rm)) ? entry.rm : (entry.usg || entry.rx || ''));
+      entry.report = `Achado: ${bestMod}\nImpressão: Aspecto de imagem compatível com ${entry.name} (correlacionar com dados clínicos e exames prévios).`;
+    }
     if (!existingNames.has(norm(entry.name))) {
       glossaryData.push(entry);
       existingNames.add(norm(entry.name));

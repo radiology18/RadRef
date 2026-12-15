@@ -906,7 +906,8 @@
         streakDays: 0,
         lastStudyDate: '',
         dailyReviewed: 0,
-        examDate: ''
+        examDate: '',
+        dailyGoal: 20
       }
     };
   }
@@ -937,7 +938,8 @@
         streakDays: Math.max(0, Number(raw.stats.streakDays) || 0),
         lastStudyDate: String(raw.stats.lastStudyDate || ''),
         dailyReviewed: Math.max(0, Number(raw.stats.dailyReviewed) || 0),
-        examDate: String(raw.stats.examDate || '')
+        examDate: String(raw.stats.examDate || ''),
+        dailyGoal: [10, 20, 30, 50].includes(Number(raw.stats.dailyGoal)) ? Number(raw.stats.dailyGoal) : 20
       };
     }
     return base;

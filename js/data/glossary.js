@@ -8,7 +8,10 @@
        GLOSSÁRIO DE PATOLOGIAS, BUSCA REVERSA & OTIMIZAÇÕES DE MENU
        ========================================================================== */
     let glossMode = 'AND';
+    let glossModFilter = 'all';
+    let showAllFindingChips = false;
     let selectedFindings = new Set();
+    let lastGlossFiltered = [];
 
         const commonFindingsList = [
       'Realce globular periférico',
@@ -623,39 +626,76 @@
         rm: 'Avalia nefroblastomatose associada e acometimento renal bilateral (5–10%) sem radiação.',
         ddx: 'Neuroblastoma, nefroma mesoblástico congênito, sarcoma de células claras.'
       },
-      {name:'Abscesso Hepático',sys:'Abdome & Pelve',findings:['Realce periférico','Restrição à difusão (DWI)','Conteúdo líquido'],rx:'Geralmente inespecífico; pode haver nível hidroaéreo.',usg:'Coleção hipoecoica ou complexa, com debris e hiperemia periférica.',tc:'Coleção hipoatenuante com realce periférico; gás intralesional favorece o diagnóstico.',rm:'Centro com hipersinal T2 e restrição à difusão, com realce capsular.',ddx:'Metástase necrótica, cisto complicado, hematoma.'},
-      {name:'Diverticulite Aguda',sys:'Abdome & Pelve',findings:['Espessamento parietal','Estriações da gordura','Abscesso'],rx:'Pode haver íleo ou pneumoperitônio em complicações.',usg:'Divertículo inflamado não compressível com gordura hiperecogênica adjacente.',tc:'Espessamento segmentar e densificação pericólica desproporcional; avalia abscesso e perfuração.',rm:'Espessamento e edema pericólico, alternativa selecionada sem radiação.',ddx:'Carcinoma colorretal, colite, apendicite.'},
-      {name:'Embolia Pulmonar',sys:'Tórax',findings:['Falha de enchimento','Sinal do halo','Derrame pleural'],rx:'Pode ser normal; atelectasia ou derrame são inespecíficos.',usg:'Ecocardiografia pode mostrar sobrecarga direita; Doppler pesquisa TVP.',tc:'Falha de enchimento intraluminal em angio-TC, com avaliação de repercussão ventricular direita.',rm:'Angio-RM é alternativa selecionada, com menor disponibilidade.',ddx:'Artefato de fluxo, linfonodo hilar, vasculite.'},
-      {name:'Pneumonia Organizada',sys:'Tórax',findings:['Consolidação','Vidro fosco','Halo invertido'],rx:'Opacidades periféricas ou peribrônquicas, por vezes migratórias.',usg:'Consolidação subpleural com broncograma aéreo, quando periférica.',tc:'Consolidações perilobulares, vidro fosco e possível sinal do halo invertido.',rm:'Uso limitado; consolidações podem mostrar hipersinal T2 e realce.',ddx:'Infecção, infarto pulmonar, adenocarcinoma.'},
-      {name:'Esclerose Múltipla',sys:'Neuro & C/P',findings:['Hipersinal T2/FLAIR','Realce','Restrição à difusão (DWI)'],rx:'Sem papel diagnóstico habitual.',usg:'Sem papel diagnóstico.',tc:'Baixa sensibilidade para placas; útil para diagnósticos alternativos.',rm:'Lesões periventriculares, justacorticais/corticais, infratentoriais e medulares; realce indica atividade.',ddx:'Doença de pequenos vasos, neuromielite óptica, MOGAD, vasculite.'},
-      {name:'Encefalite Herpética',sys:'Neuro & C/P',findings:['Hipersinal T2/FLAIR','Restrição à difusão (DWI)','Hemorragia'],rx:'Sem achados específicos.',usg:'Sem papel diagnóstico.',tc:'Hipodensidade e edema temporal, podendo ser inicialmente normal.',rm:'Acometimento temporal mesial/ínsula com FLAIR e DWI alterados; focos hemorrágicos podem ocorrer.',ddx:'Infarto, encefalite autoimune, status epiléptico.'},
-      {name:'Schwannoma Vestibular',sys:'Neuro & C/P',findings:['Realce','Alargamento do meato acústico'],rx:'Pode alargar o meato acústico interno.',usg:'Sem papel diagnóstico.',tc:'Massa no ângulo pontocerebelar com alargamento do meato; melhor para osso.',rm:'Lesão com realce intenso no meato acústico interno/ângulo pontocerebelar; protocolo de alta resolução.',ddx:'Meningioma, cisto epidermoide.'},
-      {name:'Osteomielite',sys:'MSK',findings:['Edema medular','Realce','Coleção'],rx:'Erosão cortical, periostite e esclerose, geralmente tardias.',usg:'Avalia coleções superficiais e derrames; guia punção.',tc:'Excelente para sequestro, gás, cortical e planejamento cirúrgico.',rm:'Edema medular em T1/T2-STIR, realce e avaliação de abscesso/partes moles.',ddx:'Artropatia neuropática, fratura, tumor.'},
-      {name:'Lesão do Manguito Rotador',sys:'MSK',findings:['Descontinuidade tendínea','Edema','Atrofia muscular'],rx:'Pode mostrar redução do espaço acromioumeral e entesopatia.',usg:'Avaliação dinâmica de roturas, retração e bursite.',tc:'Artro-TC é alternativa quando RM é contraindicada.',rm:'Demonstra rotura parcial/total, retração, atrofia e infiltração gordurosa.',ddx:'Tendinose, bursite, capsulite adesiva.'},
-      {name:'Endometriose Profunda',sys:'Mama & Gineco',findings:['Hipersinal T1 (sem contraste)','Fibrose','Aderências'],rx:'Sem papel diagnóstico habitual.',usg:'Nódulos hipoecoicos, aderências e avaliação dinâmica por compartimentos.',tc:'Baixa especificidade; pode mostrar espessamentos e complicações.',rm:'Focos hemorrágicos hiperintensos em T1 e placas/nódulos fibrosos hipointensos em T2.',ddx:'Neoplasia, doença inflamatória pélvica, leiomioma.'},
-      {name:'Torção Ovariana',sys:'Mama & Gineco',findings:['Edema','Ausência/redução de fluxo','Folículos periféricos'],rx:'Sem papel diagnóstico.',usg:'Ovário aumentado, folículos periféricos e pedículo torcido; fluxo arterial ou venoso presente não exclui torção.',tc:'Ovário aumentado, desvio uterino e edema; pode sugerir pedículo torcido.',rm:'Edema em T2, hemorragia em T1 e redução do realce auxiliam o diagnóstico.',ddx:'Cisto hemorrágico, doença inflamatória pélvica.'},
-      {name:'Invaginação Intestinal',sys:'Pediatria',findings:['Sinal do alvo','Obstrução'],rx:'Pode mostrar massa de partes moles e sinais de obstrução.',usg:'Sinal do alvo/donut em transversal e pseudorrim em longitudinal; método de escolha.',tc:'Massa em alvo com gordura e vasos mesentéricos invaginados; pesquisa ponto guia.',rm:'Raramente necessária.',ddx:'Apendicite, gastroenterite, vólvulo.'},
-      {name:'Displasia do Desenvolvimento do Quadril',sys:'Pediatria',findings:['Desalinhamento','Cobertura acetabular reduzida'],rx:'Avalia índice acetabular e posição após ossificação adequada.',usg:'Método de escolha nos primeiros meses, com avaliação morfológica e dinâmica.',tc:'Uso seletivo para planejamento ou avaliação pós-redução.',rm:'Avalia redução, interposição de partes moles e núcleo cartilaginoso sem radiação.',ddx:'Imaturidade fisiológica, deformidades neuromusculares.'},
-      {name:'Colecistite Aguda',sys:'Abdome & Pelve',findings:['Espessamento parietal','Cálculo','Líquido perivesicular'],rx:'Cálculos radiopacos em minoria; pode haver íleo localizado.',usg:'Cálculo impactado, Murphy ultrassonográfico, parede espessada e líquido perivesicular.',tc:'Distensão, espessamento/realce parietal e inflamação adjacente; avalia complicações.',rm:'CPRM avalia via biliar; edema parietal e líquido em T2.',ddx:'Hepatite, congestão, hipoalbuminemia, pancreatite.'},
-      {name:'Metástases Hepáticas',sys:'Abdome & Pelve',findings:['Sinal do alvo','Restrição à difusão (DWI)','Realce periférico'],rx:'Geralmente sem achados específicos.',usg:'Lesões hipo, hiper ou em alvo; contraste ultrassonográfico pode aumentar a detecção.',tc:'Frequentemente hipovasculares na fase portal; tumores hipervasculares podem ser melhores na fase arterial.',rm:'DWI aumenta a conspicuidade; padrão T1 baixo/T2 alto e realce dependem do tumor primário.',ddx:'Hemangioma, abscesso, CHC, colangiocarcinoma.'},
-      {name:'Carcinoma de Células Renais',sys:'Abdome & Pelve',findings:['Realce','Necrose','Invasão venosa'],rx:'Pode alterar o contorno renal; calcificação ocasional.',usg:'Massa sólida heterogênea com vascularização variável.',tc:'Massa renal com realce; protocolo multifásico avalia subtipo, extensão e trombo venoso.',rm:'T1/T2 e padrão de realce variáveis; útil para trombo, gordura microscópica e caracterização.',ddx:'Oncocitoma, angiomiolipoma pobre em gordura, metástase.'},
-      {name:'Pielonefrite Aguda',sys:'Abdome & Pelve',findings:['Nefrograma estriado','Edema','Estriações da gordura'],rx:'Geralmente normal.',usg:'Pode ser normal; aumento renal, alteração de ecogenicidade ou complicações.',tc:'Áreas cuneiformes hipoatenuantes e nefrograma estriado; avalia abscesso, gás e obstrução.',rm:'DWI pode demonstrar focos inflamatórios e abscessos, especialmente quando se evita radiação.',ddx:'Infarto renal, neoplasia, nefrite intersticial.'},
-      {name:'Urolitíase',sys:'Abdome & Pelve',findings:['Cálculo','Hidronefrose','Estriações da gordura'],rx:'Cálculos radiopacos podem ser vistos; sensibilidade limitada.',usg:'Foco ecogênico com sombra e artefato twinkle; avalia hidronefrose.',tc:'TC sem contraste é altamente sensível; mede tamanho, localização, densidade e sinais de obstrução.',rm:'Baixa sensibilidade para cálculos; uro-RM avalia dilatação e obstrução.',ddx:'Flebólito, calcificação vascular, papila calcificada.'},
-      {name:'Doença de Crohn',sys:'Abdome & Pelve',findings:['Espessamento parietal','Realce estratificado','Restrição à difusão (DWI)'],rx:'Pode mostrar obstrução ou complicações, mas baixa sensibilidade mucosa.',usg:'Espessamento transmural, hiperemia e alterações da gordura mesentérica.',tc:'Enterografia mostra hiperrealce, estratificação, sinal do pente, estenoses, fístulas e abscessos.',rm:'Enterografia demonstra atividade mural e complicações sem radiação; DWI é complementar.',ddx:'Tuberculose, ileíte infecciosa, colite ulcerativa, neoplasia.'},
-      {name:'Aneurisma de Aorta Abdominal',sys:'Abdome & Pelve',findings:['Dilatação vascular','Trombo mural','Hematoma'],rx:'Calcificação mural e massa podem ser vistas.',usg:'Mede diâmetro anteroposterior e avalia fluxo; método de rastreamento.',tc:'Angio-TC define diâmetros, extensão, ramos, ruptura e planejamento endovascular.',rm:'Angio-RM é alternativa selecionada para avaliação anatômica e seguimento.',ddx:'Ectasia, pseudoaneurisma, massa retroperitoneal.'},
-      {name:'Dissecção de Aorta',sys:'Tórax',findings:['Flap intimal','Duplo lúmen','Hematoma'],rx:'Pode mostrar alargamento mediastinal, mas exame normal não exclui.',usg:'Ecocardiografia, especialmente transesofágica, avalia aorta proximal e complicações.',tc:'Angio-TC demonstra flap, lúmens verdadeiro/falso, extensão e malperfusão.',rm:'Angio-RM caracteriza a dissecção e fluxo, útil em pacientes estáveis e seguimento.',ddx:'Hematoma intramural, úlcera penetrante, artefato pulsátil.'},
-      {name:'Fibrose Pulmonar Idiopática / PIU',sys:'Tórax',findings:['Faveolamento','Bronquiectasias de tração','Predomínio basal e subpleural'],rx:'Reticulação basal periférica e perda volumétrica em doença avançada.',usg:'Linhas B são inespecíficas.',tc:'TCAR com reticulação basal/subpleural, bronquiectasias de tração e faveolamento; ausência de achados incompatíveis favorece padrão PIU.',rm:'Uso clínico limitado para caracterização do interstício.',ddx:'Pneumonite por hipersensibilidade fibrosante, doença do tecido conjuntivo, asbestose.'},
-      {name:'Adenocarcinoma Pulmonar',sys:'Tórax',findings:['Nódulo pulmonar','Vidro fosco','Espiculação'],rx:'Nódulo ou massa, por vezes com componente pneumônico.',usg:'Uso limitado a lesões periféricas e procedimentos.',tc:'Nódulo sólido, subsólido ou em vidro fosco; espiculação, broncograma e retração pleural podem ocorrer.',rm:'Uso complementar em invasão de parede, sulco superior ou mediastino.',ddx:'Granuloma, pneumonia organizada, metástase.'},
-      {name:'Derrame Pleural',sys:'Tórax',findings:['Líquido pleural','Loculação','Espessamento pleural'],rx:'Velamento do seio costofrênico e menisco; decúbito avalia mobilidade.',usg:'Detecta pequenos volumes, septações e guia drenagem.',tc:'Define extensão, loculações, espessamento/realce pleural e doença associada.',rm:'Uso selecionado para caracterização pleural e conteúdo complicado.',ddx:'Espessamento pleural, atelectasia, hemotórax.'},
-      {name:'Glioblastoma',sys:'Neuro & C/P',findings:['Realce anelar','Necrose','Edema vasogênico'],rx:'Sem papel diagnóstico.',usg:'Ultrassom intraoperatório pode auxiliar.',tc:'Massa infiltrativa heterogênea com necrose, realce irregular e efeito de massa.',rm:'T2/FLAIR infiltrativo, realce espesso/irregular, necrose e perfusão elevada; pode cruzar o corpo caloso.',ddx:'Metástase, abscesso, linfoma, tumefactive demyelination.'},
-      {name:'Linfoma Primário do SNC',sys:'Neuro & C/P',findings:['Restrição à difusão (DWI)','Realce homogêneo','Localização periventricular'],rx:'Sem papel diagnóstico.',usg:'Sem papel diagnóstico.',tc:'Lesão frequentemente hiperdensa e com realce intenso.',rm:'Restrição marcada, realce homogêneo em imunocompetentes e localização periventricular frequente.',ddx:'Glioblastoma, toxoplasmose, metástase.'},
-      {name:'Trombose Venosa Cerebral',sys:'Neuro & C/P',findings:['Defeito de enchimento','Hemorragia','Edema vasogênico'],rx:'Sem papel diagnóstico.',usg:'Sem papel diagnóstico habitual.',tc:'TC pode mostrar seio hiperdenso; venografia evidencia defeito de enchimento e sinal do delta vazio.',rm:'RM/venografia demonstra ausência de fluxo e sinal variável do trombo conforme a idade.',ddx:'Hipoplasia de seio, granulação aracnoide, artefato de fluxo.'},
-      {name:'Fratura Oculta / por Estresse',sys:'MSK',findings:['Edema medular','Linha de fratura','Reação periosteal'],rx:'Pode ser inicialmente normal; esclerose ou reação periosteal surgem tardiamente.',usg:'Uso limitado; pode mostrar alteração cortical/periosteal superficial.',tc:'Demonstra linha de fratura e cortical, útil em anatomia complexa.',rm:'Método sensível para edema medular e linha de fratura antes da radiografia.',ddx:'Osteomielite, tumor, osteonecrose.'},
-      {name:'Osteonecrose da Cabeça Femoral',sys:'MSK',findings:['Sinal da dupla linha','Edema medular','Colapso subcondral'],rx:'Esclerose, crescente subcondral e colapso em fases avançadas.',usg:'Sem papel diagnóstico principal.',tc:'Demonstra colapso e arquitetura óssea, mas é menos sensível no início.',rm:'Linha serpiginosa e sinal da dupla linha em T2; avalia extensão e bilateralidade.',ddx:'Edema transitório, fratura subcondral, artrose.'},
-      {name:'Artrite Séptica',sys:'MSK',findings:['Derrame articular','Sinovite','Edema medular'],rx:'Derrame e perda articular são tardios e inespecíficos.',usg:'Detecta derrame/sinovite e guia aspiração.',tc:'Avalia gás, erosões e coleções profundas.',rm:'Derrame, realce sinovial, edema periarticular e possível osteomielite associada.',ddx:'Artrite inflamatória, gota, artropatia neuropática.'},
-      {name:'Carcinoma de Mama',sys:'Mama & Gineco',findings:['Massa espiculada','Realce','Distorção arquitetural'],rx:'Mamografia pode mostrar massa, distorção e microcalcificações suspeitas.',usg:'Massa hipoecoica irregular, não paralela, com margens anguladas/espiculadas e sombra.',tc:'Não é método primário; pode mostrar massa, linfonodos e doença metastática.',rm:'Realce de massa ou não massa, avaliação cinética e extensão multifocal/multicêntrica.',ddx:'Cicatriz radial, adenose esclerosante, necrose gordurosa.'},
-      {name:'Placenta Acreta Spectrum',sys:'Mama & Gineco',findings:['Lacunas placentárias','Perda da zona de interface','Bandas hipointensas T2'],rx:'Sem papel diagnóstico.',usg:'Lacunas, perda da zona clara, vasos em ponte e hipervascularização ao Doppler.',tc:'Não é exame de rotina para diagnóstico antenatal.',rm:'Bandas hipointensas em T2, abaulamento uterino e interface miometrial alterada; complementar ao US.',ddx:'Placenta prévia sem invasão, contrações uterinas.'},
-      {name:'Enterocolite Necrosante',sys:'Pediatria',findings:['Pneumatose intestinal','Gás portal','Pneumoperitônio'],rx:'Distensão, pneumatose, gás portal e pneumoperitônio; exames seriados podem ser necessários.',usg:'Avalia espessura/perfusão da parede, gás portal, líquido complexo e peristalse.',tc:'Geralmente evitada; uso excepcional em casos selecionados.',rm:'Sem papel na urgência habitual.',ddx:'Íleo, sepse, perfuração espontânea intestinal.'}
+      {
+        name: 'Osteomielite Aguda / Crônica',
+        sys: 'MSK',
+        findings: ['Edema da medula óssea', 'Reação periosteal agressiva', 'Lesão lítica / destruição cortical'],
+        rx: 'Normal nos primeiros 7–14 dias; depois osteopenia focal, erosão cortical, reação periosteal lamelada e, na fase crônica, sequestro (osso necrótico denso), invólucro e cloaca.',
+        usg: 'Detecta precocemente coleção subperiosteal, edema de partes moles e derrame articular adjacente; guia punção.',
+        tc: 'Padrão-ouro para identificar sequestro ósseo, cloaca, gás intraósseo e planejar desbridamento cirúrgico.',
+        rm: 'Exame mais sensível (> 95%): hipossinal geográfico em T1 confluente na medula óssea (sinal fundamental), hipersinal em T2/STIR, realce medular, abscesso subperiosteal/intraósseo ("sinal da penumbra") e fístulas.',
+        ddx: 'Artropatia neuropática (Charcot), fratura por estresse, sarcoma de Ewing / osteossarcoma.'
+      },
+      {
+        name: 'Endometriose Profunda Pélvica',
+        sys: 'Mama & Gineco',
+        findings: ['Hipersinal T1 (sem contraste)', 'Espessamento parietal intestinal'],
+        rx: 'Sem papel diagnóstico.',
+        usg: 'USTV com preparo intestinal: nódulos hipoecoicos retráteis nos ligamentos uterossacros, septo retovaginal, parede retossigmoide ("sinal do chapéu de índio") e perda do deslizamento (sliding sign negativo).',
+        tc: 'Baixa especificidade; pode identificar obstrução intestinal ou ureteral secundária.',
+        rm: 'Padrão-ouro de mapeamento cirúrgico: placas/nódulos fibróticos espiculados com hipossinal em T2 (músculo liso/fibrose) nos compartimentos posterior/anterior contendo microfocos hiperintensos em T1 Fat-Sat (glândulas hemorrágicas) e obliteração do fundo de saco de Douglas.',
+        ddx: 'Adenomiose, neoplasia retossigmoide/vesical, doença inflamatória pélvica crônica.'
+      },
+      {
+        name: 'Displasia do Desenvolvimento do Quadril (DDQ)',
+        sys: 'Pediatria',
+        findings: ['Variação anatômica / pseudolesão'],
+        rx: 'A partir de 4–6 meses (após ossificação do núcleo): aumento do índice acetabular (> 30°), quebra do arco de Shenton e deslocamento superolateral da metáfise/epífise fora do quadrante inferomedial de Perkins.',
+        usg: 'Exame de escolha em < 4–6 meses (método de Graf): ângulo alfa < 60° (teto ósseo deficiente), cobertura da cabeça femoral < 50% e instabilidade à manobra dinâmica de Barlow.',
+        tc: 'Uso seletivo para confirmar redução concêntrica após gesso pelvipodálico.',
+        rm: 'Avalia interposição de partes moles (lábio invertido, pulvinar, tendão do iliopsoas) sem radiação.',
+        ddx: 'Imaturidade acetabular fisiológica (Graf IIa < 3 meses), luxação teratológica / neuromuscular.'
+      },
+      {
+        name: 'Pielonefrite Aguda',
+        sys: 'Abdome & Pelve',
+        findings: ['Restrição à difusão (DWI)', 'Realce em anel'],
+        rx: 'Habitualmente normal.',
+        usg: 'Frequentemente normal; pode mostrar nefromegalia focal/difusa, perda da diferenciação corticomedular, redução focal do fluxo ao Doppler de potência ou abscesso renal.',
+        tc: 'Nefrograma estriado (áreas cuneiformes hipoatenuantes radiais na fase nefrográfica/tardia), espessamento urotelial, densificação da gordura perirrenal e pesquisa de abscesso, obstrução ou gás (pielonefrite enfisematosa).',
+        rm: 'DWI altamente sensível para focos inflamatórios cuneiformes e microabscessos sem radiação/contraste (ideal na gestação e pediatria).',
+        ddx: 'Infarto renal (sinal do anel cortical), nefrite bacteriana focal aguda, linfoma renal.'
+      },
+      {
+        name: 'Adenocarcinoma Pulmonar',
+        sys: 'Tórax',
+        findings: ['Vidro fosco', 'Retração / redução volumétrica'],
+        rx: 'Nódulo ou massa periférica, por vezes com aspecto pneumônico persistente.',
+        usg: 'Uso restrito a lesões periféricas junto à pleura para guiar biópsia.',
+        tc: 'Espectro contínuo: nódulo em vidro fosco puro (AIS/MIA) → nódulo semissólido (componente sólido indica invasão) → massa sólida periférica espiculada com retração pleural, pseudocavitação e broncograma aéreo (variação mucinosa pode simular consolidação pneumônica).',
+        rm: 'Complementar na avaliação de invasão de parede torácica, plexo braquial (Pancoast) ou mediastino.',
+        ddx: 'Pneumonia em organização, granuloma tuberculoso/fúngico, metástase pulmonar.'
+      },
+      {
+        name: 'Artrite Séptica',
+        sys: 'MSK',
+        findings: ['Derrame articular / Sinovite', 'Edema da medula óssea'],
+        rx: 'Inicialmente normal ou derrame; rapidamente evolui com redução concêntrica do espaço articular, osteopenia justa-articular e erosões subcondrais.',
+        usg: 'Altamente sensível para detectar derrame articular (frequentemente com ecos internos/debris), espessamento sinovial hipervascular ao Doppler e guiar artrocentese imediata.',
+        tc: 'Demonstra erosões precoces, gás intra-articular e coleções periarticulares.',
+        rm: 'Derrame articular + espessamento/realce sinovial intenso + edema periarticular extenso + edema medular subcondral reacional/osteomielite associada (sempre correlacionar com artrocentese — RM isolada não exclui infecção).',
+        ddx: 'Sinovite transitória (criança), gota/CPPD aguda, artrite reativa ou reumatoide.'
+      },
+      {
+        name: 'Espectro da Placenta Acreta (PAS)',
+        sys: 'Mama & Gineco',
+        findings: ['Hiperemia / anel de fogo ao Doppler'],
+        rx: 'Sem papel diagnóstico.',
+        usg: 'Exame de triagem (principalmente em placenta prévia + cesárea anterior): múltiplas lacunas vasculares placentárias irregulares ("queijo suíço") com fluxo turbulento, perda da zona hipoecoica retroplacentária, afinamento miometrial < 1 mm, abaulamento placentário e vasos em ponte vesicouterinos ao Doppler.',
+        tc: 'Não indicado no pré-natal.',
+        rm: 'Complementar (especialmente em placenta posterior ou dúvida na percreta): bandas hipointensas espessas intraplacentárias em T2, heterogeneidade placentária, abaulamento uterino focal ("bulging"), interrupção miometrial e invasão da parede vesical.',
+        ddx: 'Placenta prévia sem acretismo, lago venoso placentário fisiológico (sem fluxo turbulento), contração miometrial.'
+      }
 
     ];
 
@@ -663,15 +703,124 @@
       document.body.classList.toggle('sidebar-collapsed');
     }
 
-    function initGlossaryUI() {
+    function renderFindingChips() {
       const wrap = document.getElementById('findingChipsWrap');
       if (!wrap) return;
-      const sortedFindings = [...commonFindingsList].sort((a, b) =>
-        a.localeCompare(b, 'pt-BR', { sensitivity: 'base', numeric: true })
-      );
-      wrap.innerHTML = sortedFindings.map(f =>
-        `<button type="button" class="finding-chip${selectedFindings.has(f) ? ' selected' : ''}" data-finding="${f}" onclick="toggleFindingChip(this)">${f}</button>`
-      ).join('');
+      const sysEl = document.getElementById('glossSysFilter');
+      const sys = sysEl ? sysEl.value : 'all';
+      const searchEl = document.getElementById('findingChipSearch');
+      const chipQ = typeof normText === 'function' ? normText(searchEl ? searchEl.value.trim() : '') : '';
+
+      // Conta quantas entidades possuem cada achado (respeitando filtro de sistema se ativo)
+      const counts = {};
+      glossaryData.forEach(item => {
+        if (sys !== 'all' && item.sys !== sys) return;
+        (item.findings || []).forEach(f => {
+          counts[f] = (counts[f] || 0) + 1;
+        });
+      });
+
+      let list = commonFindingsList.filter(f => {
+        if (chipQ && !(typeof normText === 'function' ? normText(f) : f.toLowerCase()).includes(chipQ)) return false;
+        if (sys !== 'all' && !counts[f] && !selectedFindings.has(f)) return false;
+        return true;
+      });
+
+      if (chipQ || showAllFindingChips) {
+        list.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base', numeric: true }));
+      } else {
+        // Modo compacto: selecionados primeiro, depois os mais frequentes (top 18)
+        list.sort((a, b) => {
+          const sa = selectedFindings.has(a) ? 1 : 0;
+          const sb = selectedFindings.has(b) ? 1 : 0;
+          if (sb !== sa) return sb - sa;
+          return ((counts[b] || 0) - (counts[a] || 0)) || a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
+        });
+      }
+
+      const COMPACT_LIMIT = 18;
+      const visibleList = (chipQ || showAllFindingChips) ? list : list.slice(0, COMPACT_LIMIT);
+      const toggleBtn = document.getElementById('toggleAllChipsBtn');
+      if (toggleBtn) {
+        if (chipQ || list.length <= COMPACT_LIMIT) {
+          toggleBtn.style.display = 'none';
+        } else {
+          toggleBtn.style.display = '';
+          toggleBtn.textContent = showAllFindingChips ? 'Recolher achados' : `Ver todos (${list.length})`;
+        }
+      }
+
+      if (!visibleList.length) {
+        wrap.innerHTML = `<span style="font-size:12px;color:var(--text-dim);">Nenhum achado corresponde a "${searchEl ? searchEl.value.trim() : ''}".</span>`;
+        return;
+      }
+
+      wrap.innerHTML = visibleList.map(f => {
+        const cnt = counts[f] || 0;
+        const safeF = f.replace(/"/g, '&quot;');
+        return `<button type="button" class="finding-chip${selectedFindings.has(f) ? ' selected' : ''}" data-finding="${safeF}" onclick="toggleFindingChip(this)"><span>${f}</span><span class="chip-cnt">${cnt}</span></button>`;
+      }).join('');
+    }
+
+    function toggleAllFindingChips() {
+      showAllFindingChips = !showAllFindingChips;
+      renderFindingChips();
+    }
+
+    function onGlossSysChange() {
+      renderFindingChips();
+      filterGlossary();
+    }
+
+    function setGlossMod(mod) {
+      glossModFilter = mod || 'all';
+      filterGlossary();
+    }
+
+    function toggleFindingByName(f, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (!f) return;
+      if (selectedFindings.has(f)) selectedFindings.delete(f);
+      else selectedFindings.add(f);
+      renderFindingChips();
+      filterGlossary();
+    }
+
+    function studyCurrentGlossaryFilter() {
+      if (!window.RadRefStudy || typeof window.RadRefStudy.startCustomDeck !== 'function') {
+        if (typeof selectSection === 'function') selectSection('estudo');
+        return;
+      }
+      if (!lastGlossFiltered.length) {
+        if (typeof showToast === 'function') showToast('Nenhuma entidade filtrada para estudar.');
+        return;
+      }
+      const sys = document.getElementById('glossSysFilter')?.value || 'all';
+      const q = document.getElementById('glossQuery')?.value.trim() || '';
+      const selArr = Array.from(selectedFindings);
+      const parts = [];
+      if (sys !== 'all') parts.push(sys);
+      if (glossModFilter !== 'all') parts.push(glossModFilter.toUpperCase());
+      if (selArr.length) parts.push(selArr.slice(0, 2).join(' + ') + (selArr.length > 2 ? ` (+${selArr.length - 2})` : ''));
+      if (q) parts.push(`"${q}"`);
+      const label = parts.length ? `Glossário: ${parts.join(' · ')}` : `Glossário completo (${lastGlossFiltered.length})`;
+      window.RadRefStudy.startCustomDeck(lastGlossFiltered.map(x => x.item), label);
+      if (typeof selectSection === 'function') selectSection('estudo');
+    }
+
+    function studySingleGlossaryItem(idx, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const item = glossaryData[idx];
+      if (!item) return;
+      if (window.RadRefStudy && typeof window.RadRefStudy.startCustomDeck === 'function') {
+        const sameSys = glossaryData.filter(g => g.sys === item.sys && g.name !== item.name).slice(0, 14);
+        window.RadRefStudy.startCustomDeck([item, ...sameSys], `Foco: ${item.name}`);
+      }
+      if (typeof selectSection === 'function') selectSection('estudo');
+    }
+
+    function initGlossaryUI() {
+      renderFindingChips();
       filterGlossary();
     }
 
@@ -684,6 +833,7 @@
         selectedFindings.add(f);
         btn.classList.add('selected');
       }
+      renderFindingChips();
       filterGlossary();
     }
 
@@ -696,9 +846,15 @@
 
     function resetGlossary() {
       selectedFindings.clear();
-      document.querySelectorAll('.finding-chip').forEach(c => c.classList.remove('selected'));
+      glossModFilter = 'all';
+      showAllFindingChips = false;
+      const chipSearch = document.getElementById('findingChipSearch');
+      if (chipSearch) chipSearch.value = '';
+      const modSel = document.getElementById('glossModFilter');
+      if (modSel) modSel.value = 'all';
       document.getElementById('glossQuery').value = '';
       document.getElementById('glossSysFilter').value = 'all';
+      renderFindingChips();
       setGlossMode('AND');
     }
 
@@ -1323,7 +1479,12 @@
         } catch (e) {}
       };
 
-      // Atualiza renderizacao dos cards do glossario incluindo caixa de laudo pronto
+      // Atualiza renderizacao dos cards do glossario incluindo caixa de laudo pronto, filtro por modalidade e status SRS
+      const isModRelevant = (txt) => {
+        if (!txt) return false;
+        return !/^(não aplic|nao aplic|sem papel|não indicad|nao indicad|não visualiz|habitualmente normal|normal\.|sem achados específicos|sem alterações específicas|baixa sensibilidade|não caracteriza|insensível)/i.test(txt.trim());
+      };
+
       window.filterGlossary = function() {
         const grid = document.getElementById('glossGrid');
         if (!grid) return;
@@ -1333,11 +1494,12 @@
 
         const filtered = glossaryData.map((item, idx) => ({ item, idx })).filter(({ item }) => {
           if (sys !== 'all' && item.sys !== sys) return false;
+          if (glossModFilter !== 'all' && !isModRelevant(item[glossModFilter])) return false;
           if (selArr.length > 0) {
             if (glossMode === 'AND') {
-              if (!selArr.every(f => item.findings.includes(f))) return false;
+              if (!selArr.every(f => (item.findings || []).includes(f))) return false;
             } else {
-              if (!selArr.some(f => item.findings.includes(f))) return false;
+              if (!selArr.some(f => (item.findings || []).includes(f))) return false;
             }
           }
           if (q) {
@@ -1347,39 +1509,67 @@
           return true;
         }).sort((a, b) => (a.item.name || '').localeCompare(b.item.name || '', 'pt-BR', { sensitivity: 'base', numeric: true }));
 
-        document.getElementById('glossCountVal').textContent = `${filtered.length} ${filtered.length === 1 ? 'patologia encontrada' : 'patologias encontradas'}`;
-        document.getElementById('glossFilterTag').textContent = selArr.length > 0
-          ? `Busca reversa: ${selArr.length} achado(s) (${glossMode === 'AND' ? 'E' : 'OU'})`
-          : (q || sys !== 'all' ? 'Filtro ativo' : `Base completa (${glossaryData.length} patologias)`);
+        lastGlossFiltered = filtered;
+
+        document.getElementById('glossCountVal').textContent = `${filtered.length} ${filtered.length === 1 ? 'entidade encontrada' : 'entidades encontradas'}`;
+        const tagParts = [];
+        if (selArr.length > 0) tagParts.push(`Busca reversa: ${selArr.length} achado(s) (${glossMode === 'AND' ? 'E' : 'OU'})`);
+        if (glossModFilter !== 'all') tagParts.push(`Modalidade: ${glossModFilter.toUpperCase()}`);
+        document.getElementById('glossFilterTag').textContent = tagParts.length
+          ? tagParts.join(' · ')
+          : (q || sys !== 'all' ? 'Filtro ativo' : `Base completa (${glossaryData.length} entidades)`);
         setBoxStatus('glossStatus', filtered.length > 0 ? 'ok' : 'warn');
+
+        const studyBtn = document.getElementById('glossStudyFilterBtn');
+        if (studyBtn) {
+          studyBtn.disabled = filtered.length === 0;
+          studyBtn.textContent = filtered.length > 0
+            ? `Treinar ${filtered.length} no Modo Estudo ↗`
+            : 'Treinar no Modo Estudo ↗';
+        }
 
         const navCount = document.getElementById('glossNavCount');
         if (navCount) navCount.textContent = glossaryData.length;
 
         if (filtered.length === 0) {
-          grid.innerHTML = `<div class="empty-search visible" style="grid-column:1/-1;"><strong>Nenhuma patologia combina com todos esses achados simultaneamente.</strong><p style="margin:6px 0 0;font-size:13px;">Tente alternar o modo para <strong>Qualquer (OU)</strong> ou remover um dos chips selecionados.</p></div>`;
+          grid.innerHTML = `<div class="empty-search visible" style="grid-column:1/-1;"><strong>Nenhuma entidade combina com todos esses filtros simultaneamente.</strong><p style="margin:6px 0 0;font-size:13px;">Tente alternar o modo para <strong>OU</strong>, mudar a modalidade para <strong>Todas</strong> ou remover um dos achados selecionados.</p></div>`;
           return;
         }
 
-        grid.innerHTML = filtered.map(({ item, idx }) => `
+        grid.innerHTML = filtered.map(({ item, idx }) => {
+          const repText = item.report || `Achado: ${isModRelevant(item.tc) ? item.tc : (isModRelevant(item.rm) ? item.rm : (item.usg || item.rx || ''))}\nImpressão: Aspecto de imagem compatível com ${item.name}.`;
+          const srsBadge = (window.RadRefStudy && typeof window.RadRefStudy.getCardBadge === 'function')
+            ? window.RadRefStudy.getCardBadge(item.name) : null;
+          const srsHtml = srsBadge
+            ? `<span class="gloss-srs-pill ${srsBadge.cls}" title="Progresso no Modo Estudo (SRS)">${srsBadge.label}</span>` : '';
+          return `
           <article class="gloss-card">
             <div class="gloss-top">
               <div>
                 <h3>${item.name}</h3>
                 <div class="gloss-tags" style="margin-top:6px;">
-                  ${(item.findings || []).map(f => `<span class="gloss-tag ${selectedFindings.has(f) ? 'hit' : ''}">${f}</span>`).join('')}
+                  ${(item.findings || []).map(f => {
+                    const safeJs = f.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return `<button type="button" class="gloss-tag ${selectedFindings.has(f) ? 'hit' : ''}" onclick="toggleFindingByName('${safeJs}', event)" title="Filtrar busca reversa por: ${f.replace(/"/g, '&quot;')}">${f}</button>`;
+                  }).join('')}
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-                <span class="gloss-sys">${item.sys}</span>
-                <button type="button" class="btn-mini" onclick="copyGlossaryItem(${idx})" title="Copiar resumo por modalidade">Resumo</button>
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+                  ${srsHtml}
+                  <span class="gloss-sys">${item.sys}</span>
+                </div>
+                <div class="gloss-actions-row">
+                  <button type="button" class="btn-mini" onclick="studySingleGlossaryItem(${idx}, event)" title="Praticar esta entidade no Modo Estudo">Estudar</button>
+                  <button type="button" class="btn-mini" onclick="copyGlossaryItem(${idx})" title="Copiar resumo por modalidade">Resumo</button>
+                </div>
               </div>
             </div>
             <div class="mod-list">
-              <div class="mod-row"><span class="mod-tag">RX</span>${item.rx}</div>
-              <div class="mod-row"><span class="mod-tag">USG</span>${item.usg}</div>
-              <div class="mod-row"><span class="mod-tag">TC</span>${item.tc}</div>
-              <div class="mod-row"><span class="mod-tag">RM</span>${item.rm}</div>
+              <div class="mod-row${glossModFilter === 'rx' ? ' is-mod-hl' : ''}"><span class="mod-tag">RX</span>${item.rx}</div>
+              <div class="mod-row${glossModFilter === 'usg' ? ' is-mod-hl' : ''}"><span class="mod-tag">USG</span>${item.usg}</div>
+              <div class="mod-row${glossModFilter === 'tc' ? ' is-mod-hl' : ''}"><span class="mod-tag">TC</span>${item.tc}</div>
+              <div class="mod-row${glossModFilter === 'rm' ? ' is-mod-hl' : ''}"><span class="mod-tag">RM</span>${item.rm}</div>
             </div>
             <div style="font-size:11.5px;color:var(--text-muted);"><strong>DDx principais:</strong> ${item.ddx}</div>
             <div class="gloss-report-box">
@@ -1387,10 +1577,11 @@
                 <span class="gloss-report-label">Texto para Laudo</span>
                 <button type="button" class="btn-copy" onclick="copyGlossaryReport(${idx})">Copiar Laudo</button>
               </div>
-              <div class="gloss-report-text">${item.report}</div>
+              <div class="gloss-report-text">${repText}</div>
             </div>
           </article>
-        `).join('');
+        `;
+        }).join('');
       };
 
     })();
@@ -2572,15 +2763,20 @@
           link.textContent = 'Radiopaedia ↗';
           link.addEventListener('click', (e) => e.stopPropagation());
 
-          const resumoBtn = rightCol.querySelector('.btn-mini');
-          if (resumoBtn && resumoBtn.parentNode === rightCol) {
-            const row = document.createElement('div');
-            row.className = 'gloss-actions-row';
-            rightCol.insertBefore(row, resumoBtn);
-            row.appendChild(link);
-            row.appendChild(resumoBtn);
+          const actionsRow = rightCol.querySelector('.gloss-actions-row');
+          if (actionsRow) {
+            actionsRow.insertBefore(link, actionsRow.firstChild);
           } else {
-            rightCol.appendChild(link);
+            const resumoBtn = rightCol.querySelector('.btn-mini');
+            if (resumoBtn && resumoBtn.parentNode === rightCol) {
+              const row = document.createElement('div');
+              row.className = 'gloss-actions-row';
+              rightCol.insertBefore(row, resumoBtn);
+              row.appendChild(link);
+              row.appendChild(resumoBtn);
+            } else {
+              rightCol.appendChild(link);
+            }
           }
         });
       }
