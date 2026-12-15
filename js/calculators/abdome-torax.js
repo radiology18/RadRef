@@ -9,6 +9,10 @@
        ========================================================================== */
     function calcLirads() {
       const tiv = document.getElementById('lrTiv').value === 'yes';
+      ['lrAphe', 'lrSize', 'lrWash', 'lrCap', 'lrGrow'].forEach(id => {
+        if (typeof setControlDisabled === 'function') setControlDisabled(id, tiv);
+        else { const el = document.getElementById(id); if (el) el.disabled = tiv; }
+      });
       const aphe = document.getElementById('lrAphe').value === 'yes';
       const size = document.getElementById('lrSize').value;
       const wash = document.getElementById('lrWash').checked;
@@ -87,6 +91,15 @@
       const t2 = parseInt(document.getElementById('piT2').value, 10);
       const dwi = parseInt(document.getElementById('piDwi').value, 10);
       const dce = document.getElementById('piDce').value;
+      const isTz = zone === 'tz';
+      if (typeof setControlDisabled === 'function') setControlDisabled('piDce', isTz);
+      else { const dceEl = document.getElementById('piDce'); if (dceEl) dceEl.disabled = isTz; }
+      const dceLbl = document.querySelector('label[for="piDce"]');
+      if (dceLbl) {
+        dceLbl.innerHTML = isTz
+          ? 'Estudo Dinâmico (DCE) <span class="unit-hint">não pontua na ZT</span>'
+          : 'Estudo Dinâmico (DCE)';
+      }
 
       let finalScore = 3, domTxt = '';
       if (zone === 'pz') {
@@ -114,8 +127,9 @@
       setBoxStatus('piRes', status);
 
       const zoneName = zone === 'pz' ? 'zona periférica' : 'zona de transição';
+      const seqDetail = isTz ? `T2W: ${t2}; DWI: ${dwi}` : `T2W: ${t2}; DWI: ${dwi}; DCE: ${dce === 'pos' ? 'positivo' : 'negativo'}`;
       document.getElementById('piReport').textContent =
-        `Lesão focal na ${zoneName} (T2W: ${t2}; DWI: ${dwi}; DCE: ${dce === 'pos' ? 'positivo' : 'negativo'}) — categoria ACR PI-RADS v2.1: PI-RADS ${finalScore} (${label.toLowerCase()}).`;
+        `Lesão focal na ${zoneName} (${seqDetail}) — categoria ACR PI-RADS v2.1: PI-RADS ${finalScore} (${label.toLowerCase()}).`;
       renderAllScorePreviews();
     }
 
@@ -170,7 +184,7 @@
           cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
           cond = 'Lesão típica ≥ 10 cm: avaliação ginecológica especializada / RM.';
         }
-      } else if (type === 'uniloc_naosimples_liso' || type === 'uniloc_solido_liso') {
+      } else if (type === 'uniloc_naosimples_liso') {
         if (!hasD || d < 10) {
           cat = 'O-RADS 2'; tag = 'Quase certamente benigno (< 1%)'; st = 'ok';
           if (meno === 'pre') {
@@ -432,6 +446,15 @@
       const tipo = document.getElementById('flTipo').value;
       const diam = document.getElementById('flDiam').value;
       const risco = document.getElementById('flRisco').value;
+      const isSubsolid = tipo === 'ggn' || tipo === 'part_solid' || tipo === 'subsolido_mult';
+      if (typeof setControlDisabled === 'function') setControlDisabled('flRisco', isSubsolid);
+      else { const rEl = document.getElementById('flRisco'); if (rEl) rEl.disabled = isSubsolid; }
+      const flRiscoLbl = document.querySelector('label[for="flRisco"]');
+      if (flRiscoLbl) {
+        flRiscoLbl.innerHTML = isSubsolid
+          ? 'Risco do Paciente <span class="unit-hint">N/A em subsólidos</span>'
+          : 'Risco do Paciente';
+      }
       const solidPartEl = document.getElementById('flSolidPart');
       const solidPartWrap = document.getElementById('flSolidPartWrap');
       if (solidPartWrap) solidPartWrap.classList.toggle('hidden', !(tipo === 'part_solid' && diam !== 'lt6'));
@@ -508,12 +531,13 @@
       const riscoLabel = document.getElementById('flRisco').selectedOptions[0].text;
 
       document.getElementById('flVal').textContent = conduta;
-      document.getElementById('flTag').textContent = riscoLabel;
+      document.getElementById('flTag').textContent = isSubsolid ? 'Subsólido (risco não estratifica)' : riscoLabel;
       document.getElementById('flDesc').textContent = detalhe;
       document.getElementById('flNote').textContent = nota;
       setBoxStatus('flRes', status);
+      const riscoRep = isSubsolid ? '' : `, em paciente de ${riscoLabel.toLowerCase()}`;
       document.getElementById('flReport').textContent =
-        `Nódulo pulmonar incidental (${tipoLabel.toLowerCase()}, ${diamLabel}), em paciente de ${riscoLabel.toLowerCase()}: segundo as diretrizes da Fleischner Society (2017), recomenda-se ${conduta.toLowerCase()}.`;
+        `Nódulo pulmonar incidental (${tipoLabel.toLowerCase()}, ${diamLabel})${riscoRep}: segundo as diretrizes da Fleischner Society (2017), recomenda-se ${conduta.toLowerCase()}.`;
       renderAllScorePreviews();
     }
 
@@ -535,6 +559,18 @@
       // Lung-RADS v2026: arredondamento para milímetros inteiros
       const size = Number.isFinite(rawSize) && rawSize > 0 ? Math.round(rawSize) : NaN;
       const solidPart = Number.isFinite(rawSolid) && rawSolid >= 0 ? Math.round(rawSolid) : NaN;
+
+      const isNone = type === 'none';
+      ['lrPulmStatus', 'lrPulmSize', 'lrPulm4X'].forEach(id => {
+        if (typeof setControlDisabled === 'function') setControlDisabled(id, isNone);
+        else { const el = document.getElementById(id); if (el) el.disabled = isNone; }
+      });
+      const sizeLbl = document.querySelector('label[for="lrPulmSize"]');
+      if (sizeLbl) {
+        sizeLbl.innerHTML = type === 'atypical_cyst'
+          ? 'Espessura da Parede do Cisto <span class="unit-hint">mm inteiros</span>'
+          : 'Diâmetro Médio do Nódulo <span class="unit-hint">mm inteiros</span>';
+      }
 
       const spWrap = document.getElementById('lrPulmSolidPartWrap');
       if (spWrap) spWrap.classList.toggle('hidden', type !== 'part_solid');
@@ -779,8 +815,42 @@
         5: ['Laceração/transecção da artéria ou veia renal principal com sangramento ativo, infarto renal completo com sangramento ativo ou rim multifragmentado com sangramento ativo.', 'danger']
       }
     };
+    const aastGradeLabels = {
+      figado: [
+        ['1', 'Grau I — Hematoma subcapsular < 10% ou laceração < 1 cm'],
+        ['2', 'Grau II — Hematoma 10–50% (< 10 cm parenq.) ou laceração 1–3 cm'],
+        ['3', 'Grau III — Hematoma > 50% / roto, laceração > 3 cm ou lesão vascular/sangramento contido'],
+        ['4', 'Grau IV — Ruptura de 25–75% do lobo (1–3 seg.) ou sangramento ativo intraperitoneal'],
+        ['5', 'Grau V — Ruptura > 75% do lobo ou lesão venosa justa-hepática (VCI / veias hepáticas)']
+      ],
+      baco: [
+        ['1', 'Grau I — Hematoma subcapsular < 10% ou laceração < 1 cm'],
+        ['2', 'Grau II — Hematoma 10–50% (< 5 cm parenq.) ou laceração 1–3 cm'],
+        ['3', 'Grau III — Hematoma > 50% / roto ou laceração > 3 cm (sem lesão vascular)'],
+        ['4', 'Grau IV — Desvascularização > 25% ou lesão vascular / sangramento contido à cápsula'],
+        ['5', 'Grau V — Baço estilhaçado, lesão hilar completa ou sangramento livre intraperitoneal']
+      ],
+      rim: [
+        ['1', 'Grau I — Contusão renal ou hematoma subcapsular sem laceração'],
+        ['2', 'Grau II — Hematoma perirrenal (HRD < 3,5 cm) ou laceração < 2,5 cm sem coletor/sangramento'],
+        ['3', 'Grau III — Laceração ≥ 2,5 cm, HRD ≥ 3,5 cm, infarto parcial ou extrav. urinário (2025)'],
+        ['4', 'Grau IV — Sangramento ativo renal, hematoma pararrenal, rim multifragmentado ou ruptura JUP'],
+        ['5', 'Grau V — Lesão artéria/veia renal principal, infarto completo ou estilhaçamento c/ sangramento ativo']
+      ]
+    };
+    let _lastAastOrg = null;
+    function syncAastGradeOptions(org) {
+      const sel = document.getElementById('aastGrade');
+      if (!sel || _lastAastOrg === org) return;
+      const cur = sel.value || '2';
+      const opts = aastGradeLabels[org] || aastGradeLabels.figado;
+      sel.innerHTML = opts.map(([v, txt]) => `<option value="${v}">${txt}</option>`).join('');
+      sel.value = cur;
+      _lastAastOrg = org;
+    }
     function calcAast() {
       const org = document.getElementById('aastOrg').value;
+      syncAastGradeOptions(org);
       const g = document.getElementById('aastGrade').value;
       const ext = document.getElementById('aastExtra').value.trim();
       const info = aastData[org];
@@ -792,8 +862,9 @@
       document.getElementById('aastDesc').textContent = desc;
       setBoxStatus('aastRes', st);
       const extTxt = ext ? `, associado a ${ext}` : '';
+      const descInline = desc.charAt(0).toLowerCase() + desc.slice(1).replace(/\.$/, '');
       document.getElementById('aastReport').textContent =
-        `Lesão traumática em ${orgShort} caracterizada por ${desc.toLowerCase().replace(/\.$/, '')}${extTxt} — compatível com grau ${rom} da classificação ${info.ver}.`;
+        `Lesão traumática em ${orgShort} caracterizada por ${descInline}${extTxt} — compatível com grau ${rom} da classificação ${info.ver}.`;
       renderAllScorePreviews();
     }
     function resetAast() { document.getElementById('aastOrg').value = 'figado'; document.getElementById('aastGrade').value = '2'; document.getElementById('aastExtra').value = ''; calcAast(); }
@@ -896,6 +967,12 @@
       if (!typeEl) return;
       const tp = typeEl.value;
       const curveEl = document.getElementById('ormCurve');
+      const needsCurve = tp === 'solido';
+      if (curveEl) {
+        if (!needsCurve) curveEl.value = 'na';
+        if (typeof setControlDisabled === 'function') setControlDisabled('ormCurve', !needsCurve);
+        else curveEl.disabled = !needsCurve;
+      }
       const curve = curveEl.value;
       const loc = (document.getElementById('ormLoc')?.value || '').trim();
 
@@ -1037,7 +1114,10 @@
 
       const isRv = rvChk.checked;
       const isT = tChk.checked;
-      const isE = prox === 'E_only' || eChk.checked;
+      const isEOnly = prox === 'E_only';
+      if (typeof setControlDisabled === 'function') setControlDisabled('peEMod', isEOnly);
+      else if (eChk) eChk.disabled = isEOnly;
+      const isE = isEOnly || eChk.checked;
       document.getElementById('peETypeWrap').classList.toggle('hidden', !isE);
       const eType = document.getElementById('peEType').value;
 

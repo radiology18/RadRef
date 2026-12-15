@@ -297,7 +297,7 @@
       rx: 'Não aplicável.',
       usg: 'Espessamento parietal de ductos biliares e dilatação biliar segmentar.',
       tc: 'Estenoses multifocais intercaladas por pequenas dilatações biliares, atrofia periférica com hipertrofia central/caudado e pesquisa obrigatória de colangiocarcinoma complicador.',
-      rm: 'CPRM (padrão-ouro): estenoses curtas multifocais intra e extra-hepáticas alternando com dilatações saculares ("aspecto em contas de rosário" / *beaded appearance*) e aspecto em "árvore podada" na fase avançada.',
+      rm: 'CPRM (padrão-ouro): estenoses curtas multifocais intra e extra-hepáticas alternando com dilatações saculares ("aspecto em contas de rosário" / "beaded appearance") e aspecto em "árvore podada" na fase avançada.',
       ddx: 'Colangite secundária (IgG4, isquêmica, recorrente), colangiocarcinoma hilar (Klatskin).'
     },
     {
@@ -306,7 +306,7 @@
       findings: ['Dilatação de vias biliares / ureter', 'T2 muito hiperintenso'],
       rx: 'Não aplicável.',
       usg: 'Múltiplas formações císticas intra-hepáticas comunicantes com a árvore biliar e eventuais cálculos intraluminais.',
-      tc: 'Dilatações saculares/fusiformes dos ductos biliares intra-hepáticos contendo no centro um pequeno foco com realce vascular — o clássico "Sinal do Ponto Central" (*central dot sign* = ramo portal envolvido pelo ducto dilatado!).',
+      tc: 'Dilatações saculares/fusiformes dos ductos biliares intra-hepáticos contendo no centro um pequeno foco com realce vascular — o clássico "Sinal do Ponto Central" ("central dot sign" = ramo portal envolvido pelo ducto dilatado!).',
       rm: 'CPRM + contraste hepatoespecífico (ácido gadoxético) confirmam comunicação direta das dilatações císticas com a árvore biliar.',
       ddx: 'Doença hepática policística (não comunica com vias biliares), colangite piogênica recorrente, múltiplos abscessos.'
     },
@@ -400,7 +400,7 @@
       findings: ['Pavimentação em mosaico (Crazy-paving)', 'Vidro fosco', 'Espessamento septal interlobular'],
       rx: 'Opacidades alveolares bilaterais simétricas peri-hilares ("asas de morcego"), geralmente sem cardiomegalia ou derrame pleural.',
       usg: 'Linhas B confluentes.',
-      tc: 'Protótipo clássico do padrão de PAVIMENTAÇÃO EM MOSAICO (*crazy-paving*): áreas geográficas bem delimitadas de vidro fosco com superposição de espessamento septal interlobular e linhas intralobulares, poupando frequentemente ângulos costofrênicos (dissociação clínico-radiológica: TC muito alterada com paciente relativamente pouco dispneico!).',
+      tc: 'Protótipo clássico do padrão de PAVIMENTAÇÃO EM MOSAICO ("crazy-paving"): áreas geográficas bem delimitadas de vidro fosco com superposição de espessamento septal interlobular e linhas intralobulares, poupando frequentemente ângulos costofrênicos (dissociação clínico-radiológica: TC muito alterada com paciente relativamente pouco dispneico!).',
       rm: 'Sem papel rotineiro.',
       ddx: 'Edema agudo pulmonar, hemorragia alveolar difusa, pneumonia por PJP/COVID-19, adenocarcinoma mucinoso invasivo.'
     },
@@ -440,7 +440,7 @@
       findings: ['Sinal do alvo / halo', 'Sinal do vaso hiperdenso / falha enchimento'],
       rx: 'Múltiplos nódulos periféricos mal definidos, alguns escavados.',
       usg: 'Pesquisar vegetação valvar tricúspide (eco) ou tromboflebite séptica jugular (síndrome de Lemierre).',
-      tc: 'Múltiplos nódulos periféricos e subpleurais em diferentes estágios evolutivos (sólidos + escavados de paredes variáveis), consolidações triangulares subpleurais (infartos) e o clássico "Sinal do Vaso Nutridor" (*feeding vessel sign* = ramo arterial levando direto ao nódulo).',
+      tc: 'Múltiplos nódulos periféricos e subpleurais em diferentes estágios evolutivos (sólidos + escavados de paredes variáveis), consolidações triangulares subpleurais (infartos) e o clássico "Sinal do Vaso Nutridor" ("feeding vessel sign" = ramo arterial levando direto ao nódulo).',
       rm: 'Sem papel.',
       ddx: 'Metástases pulmonares escavadas, granulomatose com poliangiíte (GPA), aspergilose angioinvasiva.'
     },
@@ -555,7 +555,7 @@
       rx: 'Não aplicável.',
       usg: 'Não aplicável.',
       tc: 'Múltiplas lesões hipoatenuantes com realce anelar e edema vasogênico acentuado nos núcleos da base, tálamos e transição córtico-subcortical em imunossuprimidos (HIV CD4 < 100).',
-      rm: 'Sinal do "Alvo Excêntrico" (*eccentric target sign* — anel com pequeno nódulo excêntrico realçado na parede, altamente específico!) e sinal do alvo concêntrico em T2; perfusão rCBV BAIXA (diferente de linfoma/GBM) e geralmente SEM restrição intensa central na DWI (diferente de abscesso bacteriano!).',
+      rm: 'Sinal do "Alvo Excêntrico" ("eccentric target sign" — anel com pequeno nódulo excêntrico realçado na parede, altamente específico!) e sinal do alvo concêntrico em T2; perfusão rCBV BAIXA (diferente de linfoma/GBM) e geralmente SEM restrição intensa central na DWI (diferente de abscesso bacteriano!).',
       ddx: 'Linfoma primário do SNC (periventricular/subependimário, restrição DWI e rCBV mais alta), abscesso piogênico, tuberculoma.'
     },
     {
@@ -585,7 +585,7 @@
       rx: 'Não aplicável.',
       usg: 'Doppler transcraniano detecta estenose carotídea distal.',
       tc: 'Angio-TC: estenose progressiva/oclusão das artérias carótidas internas supraclinoideas e ACM/ACA proximais com rica rede de colaterais lenticuloestriadas.',
-      rm: 'Múltiplos *flow-voids* proeminentes nos núcleos da base ("nuvem de fumaça de cigarro" na angiografia) + "Sinal da Hera" (*ivy sign* = hipersinal/realce leptomeníngeo difuso nos sulcos no FLAIR por fluxo lento colateral pial) + infartos em zonas de fronteira (*watershed*).',
+      rm: 'Múltiplos "flow-voids" proeminentes nos núcleos da base ("nuvem de fumaça de cigarro" na angiografia) + "Sinal da Hera" ("ivy sign" = hipersinal/realce leptomeníngeo difuso nos sulcos no FLAIR por fluxo lento colateral pial) + infartos em zonas de fronteira ("watershed").',
       ddx: 'Vasculite do SNC, aterosclerose intracraniana severa, anemia falciforme (síndrome de moyamoya).'
     },
     {
@@ -615,7 +615,7 @@
       rx: 'Não aplicável.',
       usg: 'Massa sólida intensamente hipervascular ao Doppler colorido na bifurcação carotídea abrindo os ramos.',
       tc: 'Angio-TC: massa hipervascular de intenso realce arterial precoce abrindo a bifurcação carotídea ("sinal da lira" — afasta ACI e ACE!).',
-      rm: 'Clássico aspecto em "SAL E PIMENTA" (*salt-and-pepper*): pimenta = múltiplos *flow-voids* vasculares serpiginosos; sal = pequenos focos de hipersinal T1 (hemorragia subaguda/fluxo lento).',
+      rm: 'Clássico aspecto em "SAL E PIMENTA" ("salt-and-pepper"): pimenta = múltiplos "flow-voids" vasculares serpiginosos; sal = pequenos focos de hipersinal T1 (hemorragia subaguda/fluxo lento).',
       ddx: 'Schwannoma vagal (desloca ACI e ACE juntos anteriormente sem abrir a bifurcação!), linfonodo hipervascular.'
     },
 
@@ -639,7 +639,7 @@
       rx: 'Normal ou derrame articular (bloqueio mecânico em flexão do joelho).',
       usg: 'Sensibilidade limitada.',
       tc: 'Artro-TC evidencia fragmento meniscal deslocado na fossa intercondilar.',
-      rm: 'Rotura longitudinal extensa com fragmento meniscal deslocado para o intercôndilo: "Sinal do Duplo LCP" (no sagital, fragmento do menisco medial paralelo e inferior ao LCP!), "Sinal do Duplo Corno Anterior" (*flipped meniscus*), ausência do sinal da gravata-borboleta (< 2 cortes) e fragmento visível no intercôndilo no coronal.',
+      rm: 'Rotura longitudinal extensa com fragmento meniscal deslocado para o intercôndilo: "Sinal do Duplo LCP" (no sagital, fragmento do menisco medial paralelo e inferior ao LCP!), "Sinal do Duplo Corno Anterior" ("flipped meniscus"), ausência do sinal da gravata-borboleta (< 2 cortes) e fragmento visível no intercôndilo no coronal.',
       ddx: 'Ligamento de Humphry/Wrisberg proeminente, corpo livre intra-articular.'
     },
     {
@@ -696,7 +696,7 @@
       name: 'Artrite Reumatoide vs. Osteoartrite Erosiva (Sinal da Gaivota)',
       sys: 'MSK',
       findings: ['Erosão articular / sinal da gaivota', 'Cisto subcondral / geodo & osteófito', 'Derrame articular / Sinovite'],
-      rx: 'ARTRITE REUMATOIDE: acometimento simétrico proximal (MCFs, IFPs, punhos — poupa IFDs!), osteopenia periarticular, estreitamento articular uniforme e EROSÕES MARGINAIS (sem osteófitos!). OSTEOARTRITE EROSIVA: acomete IFDs/IFPs em mulheres pós-menopausa com erosões CENTRAIS + osteófitos marginais = clássico "Sinal da Asa de Gaivota" (*gull-wing sign*)!',
+      rx: 'ARTRITE REUMATOIDE: acometimento simétrico proximal (MCFs, IFPs, punhos — poupa IFDs!), osteopenia periarticular, estreitamento articular uniforme e EROSÕES MARGINAIS (sem osteófitos!). OSTEOARTRITE EROSIVA: acomete IFDs/IFPs em mulheres pós-menopausa com erosões CENTRAIS + osteófitos marginais = clássico "Sinal da Asa de Gaivota" ("gull-wing sign")!',
       usg: 'Doppler de potência detecta sinovite ativa (pannus hipervascular) e erosões precoces.',
       tc: 'Define erosões e subluxações cárpicas/atlantoaxiais.',
       rm: 'Detecta precocemente sinovite com realce, tenossinovite e osteíte (edema medular — preditor de erosão!).',
@@ -706,7 +706,7 @@
       name: 'Gota Tofácea (Erosão em Saca-Bocado com Borda Pendente)',
       sys: 'MSK',
       findings: ['Erosão articular / sinal da gaivota', 'Calcificação distrófica / vascular'],
-      rx: 'Acometimento assimétrico (clássico na 1ª MTF — podagra): erosões justarticulares bem delimitadas "em saca-bocado" com BORDA CORTICAL PENDENTE (*overhanging edge*), espaço articular e densidade óssea PRESERVADOS até fases tardias e nódulos densos de partes moles (tofos).',
+      rx: 'Acometimento assimétrico (clássico na 1ª MTF — podagra): erosões justarticulares bem delimitadas "em saca-bocado" com BORDA CORTICAL PENDENTE ("overhanging edge"), espaço articular e densidade óssea PRESERVADOS até fases tardias e nódulos densos de partes moles (tofos).',
       usg: 'SINAL DO DUPLO CONTORNO hiperecogênico na superfície da cartilagem hialina (depósito de urato monossódico) + tofos heterogêneos ("tempestade de neve").',
       tc: 'TC de Dupla Energia (DECT) colore especificamente os cristais de ácido úrico (verde) confirmando o diagnóstico sem punção!',
       rm: 'Tofos hipointensos T1, sinal variável T2 (frequentemente intermediário/baixo) com realce periférico.',
@@ -751,7 +751,7 @@
       sys: 'Mama & Gineco',
       findings: ['Massa cística multiloculada', 'Hipersinal T1 (sem contraste)'],
       rx: 'Histerossalpingografia mostra tuba dilatada sem passagem de contraste para a cavidade peritoneal.',
-      usg: 'Estrutura cística TUBULAR e tortuosa extraovariana (ovário normal identificado separado!) com septos INCOMPLETOS ("sinal da cintura") e dobras mucosas espessadas em corte axial ("sinal da roda dentada" / *cogwheel* na aguda; "colar de contas" na crônica).',
+      usg: 'Estrutura cística TUBULAR e tortuosa extraovariana (ovário normal identificado separado!) com septos INCOMPLETOS ("sinal da cintura") e dobras mucosas espessadas em corte axial ("sinal da roda dentada" / "cogwheel" na aguda; "colar de contas" na crônica).',
       tc: 'Estrutura tubular líquida pélvica anexial.',
       rm: 'Tuba dilatada em formato de "C" ou "S" com septos incompletos; na HEMATOSSALPINGE (endometriose/ectópica), conteúdo apresenta HIPERSINAL EM T1 Fat-Sat!',
       ddx: 'Cistoadenoma ovariano (septo completo dentro do ovário), abscesso tubo-ovariano, cisto paraovariano.'
@@ -771,7 +771,7 @@
       sys: 'Mama & Gineco',
       findings: ['Sinal do duplo contorno / duplo LCP'],
       rx: 'Mamografia detecta apenas rotura EXTRACAPSULAR (silicone livre denso nos tecidos/linfonodos axilares); baixa sensibilidade para intracapsular.',
-      usg: 'Intracapsular: sinal da "escada" (*stepladder sign*). Extracapsular: clássico artefato em "TEMPESTADE DE NEVE" (*snowstorm*) no parênquima mamário ou linfonodos axilares!',
+      usg: 'Intracapsular: sinal da "escada" ("stepladder sign"). Extracapsular: clássico artefato em "TEMPESTADE DE NEVE" ("snowstorm") no parênquima mamário ou linfonodos axilares!',
       tc: 'Menor sensibilidade que a RM.',
       rm: 'Padrão-ouro (sequências específicas silicone-only / silicone-suppressed): ROTURA INTRACAPSULAR = "Sinal do Linguine" (linhas hipointensas onduladas da membrana colabada flutuando no silicone — mais específico!), "Sinal da Lágrima / Buraco de Fechadura" (rotura precoce). EXTRACAPSULAR = silicone livre fora da cápsula fibrosa.',
       ddx: 'Dobras radiais fisiológicas do implante (estendem-se até a periferia sem cruzar todo o implante — normais!).'
@@ -787,7 +787,7 @@
       rx: 'Incidência AP e rã (Lauenstein) em adolescente (10–15 anos, obeso): alargamento/borramento da fise, deslizamento posteromedial da epífise femoral ("sorvete caindo da casquinha") e SINAL DE TRETHOWAN (Linha de Klein tangente à borda superior do colo femoral NÃO intercepta a epífise lateral!).',
       usg: 'Detecta derrame articular e degrau metafisário-epifisário anterior.',
       tc: 'Quantifica ângulo de deslizamento e planejamento cirúrgico.',
-      rm: 'Detecta forma pré-deslizamento (*pre-slip*): edema medular perifizário e alargamento da fise antes de qualquer alteração radiográfica!',
+      rm: 'Detecta forma pré-deslizamento ("pre-slip"): edema medular perifizário e alargamento da fise antes de qualquer alteração radiográfica!',
       ddx: 'Doença de Legg-Calvé-Perthes (criança mais nova 4–8 anos), sinovite transitória, artrite séptica.'
     },
     {

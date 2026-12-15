@@ -32,6 +32,10 @@
       const isSpongiform = compRaw === '0s';
       const isCystic = compRaw === '0';
       const isAutoTr1 = isSpongiform || isCystic;
+      ['trEco', 'trForma', 'trMarg', 'trFoco0', 'trFoco1', 'trFoco2', 'trFoco3'].forEach(id => {
+        if (typeof setControlDisabled === 'function') setControlDisabled(id, isAutoTr1);
+        else { const el = document.getElementById(id); if (el) el.disabled = isAutoTr1; }
+      });
       let pts = 0;
       const focosTxt = [];
 

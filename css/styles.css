@@ -426,6 +426,17 @@
     }
     .input[type="number"], .input[type="date"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .input:disabled, .select:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: var(--bg-subtle);
+    }
+    .field.is-disabled > label { opacity: 0.62; }
+    .check-item.is-disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
 
     /* Segmented */
     .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }

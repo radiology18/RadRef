@@ -95,7 +95,7 @@
       </nav>
 
       <div class="sidebar-footer">
-        Fontes principais: ACR, ESUR, CBR, Radiopaedia, The Radiology Assistant, RECIST Working Group, Fleischner, Bosniak 2019, ASPECTS, NASCET, SRU e Graf. Revisão técnica desta versão: 27/11/2026. Confirmar sempre a versão oficial vigente.
+        Fontes principais: ACR, ESUR, CBR, Radiopaedia, The Radiology Assistant, RECIST Working Group, Fleischner, Bosniak 2019, ASPECTS, NASCET, SRU e Graf. Revisão técnica desta versão: 15/12/2026. Confirmar sempre a versão oficial vigente.
       </div>
     </aside>
 
@@ -190,10 +190,12 @@
                 <button type="button" class="lp-area-tile" onclick="selectSection('torax')"><strong>Tórax &amp; Mama</strong><span>Fleischner · Lung-RADS · BI-RADS</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('neuro')"><strong>Neuro &amp; C/P</strong><span>ASPECTS · NI-RADS · Fazekas · MTA</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('msk')"><strong>Musculoesquelético</strong><span>Glenoid Track · Goutallier · Coluna · Joelho</span></button>
-                <button type="button" class="lp-area-tile" onclick="selectSection('usg')"><strong>USG &amp; Doppler</strong><span>TI-RADS · O-RADS · NASCET · Renal</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('usg')"><strong>USG &amp; Doppler</strong><span>TI-RADS · O-RADS USG · SRU Carótida · Renal</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('obstetricia')"><strong>Obstetrícia</strong><span>IG · Hadlock PFE · Doppler · 1º Trim.</span></button>
                 <button type="button" class="lp-area-tile" onclick="selectSection('pediatria')"><strong>Pediatria</strong><span>Graf · Piloro · UTD · Papile · Urgências</span></button>
-                <button type="button" class="lp-area-tile" onclick="selectSection('contraste')"><strong>Contraste &amp; Geral</strong><span>Reações · Pré-med · eGFR · RECIST · TNM</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('geral')"><strong>Geral &amp; Oncologia</strong><span>Elipsoide · PSAD · VDT · RECIST · TNM</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('contraste')"><strong>Contraste &amp; Segurança</strong><span>Reações · Pré-med · Dose · eGFR · RM</span></button>
+                <button type="button" class="lp-area-tile" onclick="selectSection('mascaras')"><strong>Máscaras de Laudo</strong><span>16 modelos estruturados + frases-padrão</span></button>
                 <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('protocolos')"><strong>Protocolos &amp; Critérios</strong><span>30 protocolos de TC, RM e USG</span></button>
                 <button type="button" class="lp-area-tile lp-area-accent" onclick="selectSection('glossario')"><strong>Glossário &amp; Busca Reversa</strong><span>287 patologias, variantes + busca por achados</span></button>
               </div>
@@ -799,8 +801,8 @@
                       </tr>
                       <tr class="searchable-row">
                         <td><strong>Iodo — Função Renal &amp; Diálise</strong></td>
-                        <td class="val-mono">TFGe &lt; 30 ou IRA<br>Intervalo 2 injeções</td>
-                        <td>Risco aumentado de LRA pós-contraste se TFGe &lt; 30 mL/min/1,73m² ou IRA (hidratar e usar menor dose). Diálise não protege contra LRA pós-contraste. <strong>Intervalo entre 2 injeções de iodo:</strong> ≥ 4h (TFGe &gt; 30) ou ≥ 48h (TFGe &lt; 30 / diálise com função residual).</td>
+                        <td class="val-mono">TFGe ≤ 30 ou IRA<br>Intervalo 2 injeções</td>
+                        <td>Risco aumentado de LRA pós-contraste se TFGe ≤ 30 mL/min/1,73m² ou IRA (hidratar e usar menor dose). Diálise não protege contra LRA pós-contraste. <strong>Intervalo entre 2 injeções de iodo:</strong> ≥ 4h (TFGe &gt; 30) ou ≥ 48h (TFGe ≤ 30 / diálise com função residual).</td>
                       </tr>
                       <tr class="searchable-row">
                         <td><strong>Iodo — Medicina Nuclear</strong></td>
@@ -809,13 +811,13 @@
                       </tr>
                       <tr class="searchable-row">
                         <td><strong>Gadolínio — Contraindicações (FSN)</strong></td>
-                        <td class="val-mono">FSN prévia (absoluta)<br>Lineares se TFGe &lt; 30 / IRA / Diálise</td>
-                        <td><strong>Não injetar</strong> se houver diagnóstico prévio de FSN. Agentes lineares de alto risco são <strong>contraindicados</strong> em DRC 4–5 (TFGe &lt; 30), IRA ou diálise. Preferir sempre <strong>agentes macrocíclicos (Grupo II ACR)</strong> na menor dose diagnóstica.</td>
+                        <td class="val-mono">FSN prévia (absoluta)<br>Lineares se TFGe ≤ 30 / IRA / Diálise</td>
+                        <td><strong>Não injetar</strong> se houver diagnóstico prévio de FSN. Agentes lineares de alto risco são <strong>contraindicados</strong> em DRC 4–5 (TFGe ≤ 30), IRA ou diálise. Preferir sempre <strong>agentes macrocíclicos (Grupo II ACR)</strong> na menor dose diagnóstica.</td>
                       </tr>
                       <tr class="searchable-row">
                         <td><strong>Gadolínio — Intervalo &amp; Diálise</strong></td>
-                        <td class="val-mono">Intervalo 2 injeções:<br>4h (&gt; 30) | 7d (&lt; 30)</td>
-                        <td>Respeitar intervalo mínimo de 4h entre duas injeções se TFGe &gt; 30, ou <strong>7 dias</strong> se TFGe &lt; 30 ou diálise. Em hemodiálise, orientar sessão o quanto antes (até 3h após) conforme protocolo local.</td>
+                        <td class="val-mono">Intervalo 2 injeções:<br>4h (&gt; 30) | 7d (≤ 30)</td>
+                        <td>Respeitar intervalo mínimo de 4h entre duas injeções se TFGe &gt; 30, ou <strong>7 dias</strong> se TFGe ≤ 30 ou diálise. Em hemodiálise, orientar sessão o quanto antes (até 3h após) conforme protocolo local.</td>
                       </tr>
                       <tr class="searchable-row">
                         <td><strong>Gestação &amp; Lactação (CBR)</strong></td>
@@ -1128,8 +1130,8 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="rxWeight">Peso do Paciente <span class="unit-hint">kg (obrigatório em pediatria)</span></label>
-                  <input id="rxWeight" class="input" type="number" step="any" min="1" max="250" placeholder="ex: 70 (ou 18 na criança)" oninput="calcReacao()" />
+                  <label for="rxWeight">Peso do Paciente <span class="unit-hint">kg (usado em pediatria)</span></label>
+                  <input id="rxWeight" class="input" type="number" step="any" min="1" max="250" placeholder="Dose fixa no adulto" oninput="calcReacao()" />
                 </div>
               </div>
 
@@ -1315,7 +1317,7 @@
                 <div class="field">
                   <label for="ormType">Padrão Morfológico / Conteúdo</label>
                   <select id="ormType" class="select" onchange="calcOradsMri()">
-                    <option value="fisiologico">O-RADS 1 — Achado fisiológico (folículo / corpo lúteo ≤ 3 cm pré-meno)</option>
+                    <option value="fisiologico">Achado fisiológico (folículo / corpo lúteo ≤ 3 cm pré-meno)</option>
                     <option value="simples" selected>Cisto unilocular simples / endometrioma / teratoma clássico (sem tecido sólido)</option>
                     <option value="dark_t2_dwi">Lesão sólida homogênea T2 hipointenso + DWI hipointenso ("dark T2/dark DWI")</option>
                     <option value="multiloc_sem_solido">Cisto multilocular liso ou unilocular proteico/hemorrágico (sem tecido sólido)</option>
@@ -2532,7 +2534,7 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="lrPulmSize">Diâmetro Médio (ou Parede Cisto) <span class="unit-hint">mm inteiros</span></label>
+                  <label for="lrPulmSize">Diâmetro Médio do Nódulo <span class="unit-hint">mm inteiros</span></label>
                   <input id="lrPulmSize" class="input" type="number" step="1" min="0" placeholder="ex: 7" oninput="calcLungrads()" />
                 </div>
               </div>
@@ -3271,7 +3273,7 @@
                 <div class="field">
                   <label for="fisHiv">Hemorragia Intraventricular (HIV) Bilateral</label>
                   <select id="fisHiv" class="select" onchange="calcFisher()">
-                    <option value="no" selected>Ausente (ou unilateral/ausente)</option>
+                    <option value="no" selected>Ausente (ou unilateral)</option>
                     <option value="yes">Presente (em ambos os ventrículos laterais)</option>
                   </select>
                 </div>
@@ -3968,10 +3970,10 @@
                         <input id="cdAp" class="input" type="number" step="any" min="0" placeholder="ex: 32" oninput="calcMskPatHeight()" onfocus="setMskSchemeTab('patHeight','cd')" />
                       </div>
                     </div>
-                    <div id="cdRes" class="result-box" style="padding:8px 10px;">
+                    <div id="catonRes" class="result-box" style="padding:8px 10px;">
                       <div class="result-metrics">
-                        <span class="metric-main" id="cdVal" style="font-size:16px;">—</span>
-                        <span class="metric-pill" id="cdTag">Normal: 0,6 – 1,2</span>
+                        <span class="metric-main" id="catonVal" style="font-size:16px;">—</span>
+                        <span class="metric-pill" id="catonTag">Normal: 0,6 – 1,2</span>
                       </div>
                     </div>
                   </div>
@@ -6807,7 +6809,7 @@
 
             <div id="glossStatus" class="result-box status-ok" style="padding:9px 12px;">
               <div class="result-metrics">
-                <span class="metric-main" id="glossCountVal" style="font-size:16px;">24 patologias</span>
+                <span class="metric-main" id="glossCountVal" style="font-size:16px;">287 patologias</span>
                 <span class="metric-pill" id="glossFilterTag">Base revisada e expandida</span>
               </div>
             </div>

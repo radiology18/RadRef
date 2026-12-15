@@ -33,6 +33,19 @@
       if (status) box.classList.add('status-' + status);
     }
 
+    function setControlDisabled(id, disabled) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.disabled = !!disabled;
+      const checkItem = el.closest('.check-item');
+      if (checkItem) {
+        checkItem.classList.toggle('is-disabled', !!disabled);
+        return;
+      }
+      const field = el.closest('.field');
+      if (field) field.classList.toggle('is-disabled', !!disabled);
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1216,7 +1229,7 @@ function initRadRefApp() {
     }
   });
   const initialCalcs = [
-    'calcHaller', 'calcMeyerding', 'calcPremed', 'calcAast', 'initOrtClass',
+    'calcElipsoide', 'calcHaller', 'calcMeyerding', 'calcPremed', 'calcAast', 'initOrtClass',
     'calcPapile', 'calcUtd', 'calcPedInvag', 'calcPedScrotum', 'calcPedHipUrg',
     'calcReacao', 'calcExtrav', 'calcContrastDose', 'calcRadDose',
     'calcBosniak', 'calcCtsi', 'calcFleischner', 'calcLungrads',

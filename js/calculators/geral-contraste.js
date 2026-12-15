@@ -13,6 +13,12 @@
       const w = num('rxWeight');
       const isPed = group === 'ped';
       const hasW = Number.isFinite(w) && w > 0;
+      const rxWeightEl = document.getElementById('rxWeight');
+      if (rxWeightEl) {
+        if (typeof setControlDisabled === 'function') setControlDisabled('rxWeight', !isPed);
+        else rxWeightEl.disabled = !isPed;
+        rxWeightEl.placeholder = isPed ? 'ex: 18 kg (obrigatório)' : 'Dose fixa no adulto';
+      }
 
       let title = '', pill = '', status = 'warn', desc = '', note = '', report = '';
 
@@ -187,6 +193,8 @@
 
     function calcElipsoide() {
       const orgao = document.getElementById('elipOrgao').value;
+      const sendPsadBtn = document.getElementById('btnSendPsad');
+      if (sendPsadBtn) sendPsadBtn.classList.toggle('hidden', orgao !== 'Próstata');
       const L = num('elipL'), A = num('elipA'), P = num('elipP');
       const factor = elipUnit === 'mm' ? 0.1 : 1;
 
@@ -239,7 +247,7 @@
         status = vol <= 10 ? 'ok' : 'warn';
       } else if (orgao === 'Útero') {
         refTxt = 'Ref: 30–90 cm³ (nulíp.) / até 150 cm³ (multíp.)';
-      } else if (orgao.includes('Tireoide')) {
+      } else if (orgao.includes('Tireoid')) {
         refTxt = 'Volume total normal (2 lobos): 6–15 mL';
       }
 
@@ -846,9 +854,9 @@
         const alerts = [];
         if (Number.isFinite(egfr) && egfr > 0) {
           const giRatio = gI / egfr;
-          if (egfr < 30) {
+          if (egfr <= 30) {
             st = 'danger';
-            alerts.push(`ALERTA RENAL (TFGe ${fmt(egfr, 0)}): usar a menor dose diagnóstica possível, hidratar e respeitar intervalo ≥ 48h entre injeções.`);
+            alerts.push(`ALERTA RENAL (TFGe ${fmt(egfr, 0)} ≤ 30): usar a menor dose diagnóstica possível, hidratar e respeitar intervalo ≥ 48h entre injeções.`);
           } else if (giRatio > 1.0) {
             st = 'warn';
             alerts.push(`Atenção: relação gI/TFGe = ${fmt(giRatio, 2)} (> 1,0). Considerar reduzir o volume ou otimizar kVp para diminuir carga de iodo.`);
@@ -856,7 +864,7 @@
             alerts.push(`Relação gI/TFGe = ${fmt(giRatio, 2)} (≤ 1,0 — faixa de menor risco renal). Intervalo mínimo entre 2 injeções: ≥ 4h.`);
           }
         } else {
-          alerts.push('Intervalo CBR/ESUR entre 2 injeções de iodo: ≥ 4h (se TFGe > 30) ou ≥ 48h (se TFGe < 30).');
+          alerts.push('Intervalo CBR/ESUR entre 2 injeções de iodo: ≥ 4h (se TFGe > 30) ou ≥ 48h (se TFGe ≤ 30).');
         }
         note = alerts.join(' ');
       } else {

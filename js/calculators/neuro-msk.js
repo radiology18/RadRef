@@ -156,6 +156,7 @@
       document.getElementById('niLoc').value = '';
       document.getElementById('niPrim').value = '1';
       document.getElementById('niNode').value = '1';
+      calcNirads();
     }
 
     function calcFazekas() {
@@ -184,6 +185,7 @@
     function resetFazekas() {
       document.getElementById('fazPeri').value = '1';
       document.getElementById('fazDeep').value = '1';
+      calcFazekas();
     }
 
     function calcMta() {
@@ -218,6 +220,7 @@
       document.getElementById('mtaGrade').value = '1';
       document.getElementById('mtaAge').value = 'lt75';
       document.getElementById('mtaSide').selectedIndex = 0;
+      calcMta();
     }
 
     function calcFisher() {
@@ -255,6 +258,7 @@
     function resetFisher() {
       document.getElementById('fisHsa').value = 'thin';
       document.getElementById('fisHiv').value = 'no';
+      calcFisher();
     }
 
     /* ==========================================================================
@@ -281,14 +285,14 @@
       if (Number.isFinite(at) && Number.isFinite(ap) && at > 0 && ap > 0) {
         const idx = at / ap;
         const cls = idx > 1.2 ? 'Patela alta (> 1,2)' : (idx < 0.6 ? 'Patela baixa (< 0,6)' : 'Normal (0,6–1,2)');
-        document.getElementById('cdVal').textContent = fmt(idx, 2);
-        document.getElementById('cdTag').textContent = cls;
-        setBoxStatus('cdRes', (idx >= 0.6 && idx <= 1.2) ? 'ok' : 'warn');
+        document.getElementById('catonVal').textContent = fmt(idx, 2);
+        document.getElementById('catonTag').textContent = cls;
+        setBoxStatus('catonRes', (idx >= 0.6 && idx <= 1.2) ? 'ok' : 'warn');
         phrases.push(`Índice de Caton-Deschamps de ${fmt(idx, 2)} (${cls.toLowerCase()}).`);
       } else {
-        document.getElementById('cdVal').textContent = '—';
-        document.getElementById('cdTag').textContent = 'Normal: 0,6 – 1,2';
-        setBoxStatus('cdRes', null);
+        document.getElementById('catonVal').textContent = '—';
+        document.getElementById('catonTag').textContent = 'Normal: 0,6 – 1,2';
+        setBoxStatus('catonRes', null);
       }
 
       const tttg = num('mskTttg');
@@ -471,7 +475,7 @@
         `Achados${locTxt} compatíveis com ${sObj.name}: ${gLbl} (${gSub.toLowerCase()}) — ${desc.toLowerCase()}`;
       renderAllScorePreviews();
     }
-    function resetOrt() { document.getElementById('ortSys').selectedIndex = 0; document.getElementById('ortLoc').value = ''; }
+    function resetOrt() { document.getElementById('ortSys').selectedIndex = 0; document.getElementById('ortLoc').value = ''; initOrtClass(); }
 
     function calcMeyerding(){
       const d=num('meySlip'), p=num('meyPlate');
@@ -612,14 +616,14 @@
       if (Number.isFinite(at) && Number.isFinite(ap) && at > 0 && ap > 0) {
         const idx = at / ap;
         const cls = idx > 1.2 ? 'Patela alta (> 1,2)' : (idx < 0.6 ? 'Patela baixa (< 0,6)' : 'Normal (0,6–1,2)');
-        document.getElementById('cdVal').textContent = fmt(idx, 2);
-        document.getElementById('cdTag').textContent = cls;
-        setBoxStatus('cdRes', (idx >= 0.6 && idx <= 1.2) ? 'ok' : 'warn');
+        document.getElementById('catonVal').textContent = fmt(idx, 2);
+        document.getElementById('catonTag').textContent = cls;
+        setBoxStatus('catonRes', (idx >= 0.6 && idx <= 1.2) ? 'ok' : 'warn');
         parts.push(`Índice de Caton-Deschamps de ${fmt(idx, 2)} (AT ${fmt(at, 1)} mm / AP ${fmt(ap, 1)} mm — ${cls.toLowerCase()}).`);
       } else {
-        document.getElementById('cdVal').textContent = '—';
-        document.getElementById('cdTag').textContent = 'Normal: 0,6 – 1,2';
-        setBoxStatus('cdRes', null);
+        document.getElementById('catonVal').textContent = '—';
+        document.getElementById('catonTag').textContent = 'Normal: 0,6 – 1,2';
+        setBoxStatus('catonRes', null);
       }
       document.getElementById('patHeightReport').textContent = parts.length ? parts.join(' ') : 'Preencha Insall-Salvati e/ou Caton-Deschamps para gerar o texto.';
       renderAllMskGuides();
