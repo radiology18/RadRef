@@ -491,11 +491,9 @@
       const ag = document.getElementById('pmAgent').value;
       const map = {
         eletiva:  ['Protocolo Eletivo (13h)', 'ACR / ESUR 2025 / CBR', 'warn', 'Priorizar a TROCA do agente culpado por outro contraste de cadeia lateral diferente (medida isolada mais eficaz). Pré-medicação ACR: Prednisona 50 mg VO 13h, 7h e 1h antes + Difenidramina 50 mg VO/IV 1h antes.', `Indicado preparo antialérgico eletivo para administração de ${ag}: priorizar troca do agente de contraste, associado a prednisona 50 mg VO (13h, 7h e 1h antes) e difenidramina 50 mg VO/IV (1h antes).`],
-        urgencia: ['Protocolo Urgência (4–5h)', 'ACR / ESUR 2025', 'danger', 'Trocar o agente culpado se conhecido. Esquema ACR IV: Hidrocortisona 200 mg IV imediatamente e a cada 4h até o exame (ou 5h e 1h antes; alternativa Metilprednisolona 40 mg IV) + Difenidramina 50 mg IV 1h antes. Manter suporte de emergência.', `Para exame de urgência com ${ag}: troca do agente culpado (se conhecido), hidrocortisona 200 mg IV (imediatamente e q4h / 5h e 1h antes) associada a difenidramina 50 mg IV (1h antes), sob monitorização.`],
-        met_ok:   ['Manter Metformina', 'ESUR 2025 — TFGe > 30', 'ok', 'Com TFGe > 30 mL/min/1,73m² e sem injúria renal aguda (IRA), manter metformina normalmente sem necessidade de suspensão ou coleta pós-exame.', 'Paciente com TFGe > 30 mL/min/1,73m² e sem IRA: não há necessidade de suspender a metformina para contraste iodado intravenoso (ESUR 2025 / ACR).'],
-        met_low:  ['Suspender Metformina (48h)', 'ESUR 2025 — TFGe ≤ 30 / IRA', 'danger', 'Suspender metformina no momento do exame (ou antes) e reavaliar função renal (creatinina/TFGe) após 48h antes de reintroduzir.', 'Paciente com TFGe ≤ 30 mL/min/1,73m², IRA ou exposição intra-arterial com 1ª passagem renal: recomendada suspensão da metformina no exame e reavaliação renal em 48h antes do retorno (ESUR 2025).']
+        urgencia: ['Protocolo Urgência (4–5h)', 'ACR / ESUR 2025', 'danger', 'Trocar o agente culpado se conhecido. Esquema ACR IV: Hidrocortisona 200 mg IV imediatamente e a cada 4h até o exame (ou 5h e 1h antes; alternativa Metilprednisolona 40 mg IV) + Difenidramina 50 mg IV 1h antes. Manter suporte de emergência.', `Para exame de urgência com ${ag}: troca do agente culpado (se conhecido), hidrocortisona 200 mg IV (imediatamente e q4h / 5h e 1h antes) associada a difenidramina 50 mg IV (1h antes), sob monitorização.`]
       };
-      const [val, tag, st, desc, rep] = map[sc];
+      const [val, tag, st, desc, rep] = map[sc] || map.eletiva;
       document.getElementById('pmVal').textContent = val;
       document.getElementById('pmTag').textContent = tag;
       document.getElementById('pmDesc').textContent = desc;

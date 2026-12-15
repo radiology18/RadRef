@@ -539,39 +539,25 @@
     }
 
     // =========================================================================
-    // CONTRASTE 5: LINHA DO TEMPO DE PRÉ-MEDICAÇÃO & METFORMINA
+    // CONTRASTE 5: LINHA DO TEMPO DE PRÉ-MEDICAÇÃO ANTIALÉRGICA
     // =========================================================================
     if (document.getElementById('premedPreviewSvg')) {
       const sc = document.getElementById('pmScenario')?.value || 'eletiva';
       let nodes = [], col = '#f59e0b', subtitle = '';
-      if (sc === 'eletiva') {
-        col = '#f59e0b'; subtitle = 'Eletivo 13h · Prednisona 50mg + Anti-H1';
-        nodes = [
-          { x: 28,  t: '-13h', l: 'Pred 50mg' },
-          { x: 92,  t: '-7h',  l: 'Pred 50mg' },
-          { x: 156, t: '-1h',  l: 'Pred+Dif.' },
-          { x: 216, t: '0h',   l: 'EXAME' }
-        ];
-      } else if (sc === 'urgencia') {
+      if (sc === 'urgencia') {
         col = '#ef4444'; subtitle = 'Urgência 5h · Hidrocortisona 200mg IV';
         nodes = [
           { x: 42,  t: '-5h', l: 'Hidro 200IV' },
           { x: 122, t: '-1h', l: 'Hidro+Dif.' },
           { x: 204, t: '0h',  l: 'EXAME' }
         ];
-      } else if (sc === 'met_ok') {
-        col = '#10b981'; subtitle = 'TFGe ≥ 30 (sem IRA) · Manter Metformina';
-        nodes = [
-          { x: 48,  t: 'Antes', l: 'Manter' },
-          { x: 122, t: '0h',    l: 'EXAME' },
-          { x: 196, t: 'Após',  l: 'Manter' }
-        ];
       } else {
-        col = '#ef4444'; subtitle = 'TFGe < 30 / IRA · Suspender 48h';
+        col = '#f59e0b'; subtitle = 'Eletivo 13h · Prednisona 50mg + Anti-H1';
         nodes = [
-          { x: 42,  t: '0h',   l: 'Suspender' },
-          { x: 122, t: '+48h', l: 'Checar Cr' },
-          { x: 202, t: 'OK',   l: 'Reintroduzir' }
+          { x: 28,  t: '-13h', l: 'Pred 50mg' },
+          { x: 92,  t: '-7h',  l: 'Pred 50mg' },
+          { x: 156, t: '-1h',  l: 'Pred+Dif.' },
+          { x: 216, t: '0h',   l: 'EXAME' }
         ];
       }
 
@@ -587,11 +573,11 @@
 
       paintCardSvg('premedPreview', 'ACR / ESUR · LINHA DO TEMPO DE PREPARO', body, ov,
         [
-          `Protocolo: <b>${sc === 'eletiva' ? 'Eletivo 13h' : (sc === 'urgencia' ? 'Urgência 5h' : (sc === 'met_ok' ? 'Manter Metformina' : 'Suspender 48h'))}</b>`
+          `Protocolo: <b>${sc === 'urgencia' ? 'Urgência 4–5h' : 'Eletivo 13h'}</b>`
         ],
         [
-          '<strong>Pré-medicação:</strong> não elimina 100% o risco (reações <em>breakthrough</em>) — trocar o agente de contraste é mais eficaz que apenas pré-medicar.',
-          '<strong>Metformina (ESUR v10):</strong> manter se TFGe ≥ 30 sem IRA; suspender por 48h e rechecar função renal se TFGe &lt; 30 ou IRA.'
+          '<strong>Pré-medicação:</strong> não elimina 100% o risco (reações <em>breakthrough</em>) — priorizar sempre a troca do agente culpado por outro de cadeia lateral diferente.',
+          '<strong>Suporte em sala:</strong> manter acesso venoso calibroso e equipe/kit de emergência prontos em pacientes com reação prévia moderada ou grave.'
         ]
       );
     }
