@@ -132,7 +132,7 @@
         criteria: [
           'Critérios de qualidade MLO: músculo peitoral bem incluído até o nível da linha do mamilo (PNL) com borda anterior convexa/reta, ângulo inframamário aberto, mamilo em perfil e sem dobras cutâneas.',
           'Critérios de qualidade CC: mamilo em perfil centralizado, inclusão do tecido medial, gordura retromamária visível e distância PNL com diferença ≤ 1 cm em relação à MLO.',
-          'Checklist do radiologista (BI-RADS): definir densidade mamária (A–D), comparar obrigatoriamente com exames prévios (assimetria em desenvolvimento!), checar zonas cegas (retroareolar, medial profunda, retroglandular e cauda axilar) e correlacionar com USG em mamas densas (C/D).'
+          'Checklist do radiologista (BI-RADS v2025): definir densidade mamária (A–D), comparar obrigatoriamente com exames prévios (assimetria nova/aumentada; termo "em desenvolvimento" removido na v2025), checar zonas cegas (retroareolar, medial profunda, retroglandular e cauda axilar) e correlacionar com DBT/CEM ou USG em mamas densas (C/D).'
         ]
       },
       {
@@ -216,7 +216,7 @@
         ],
         criteria: [
           'Localização padronizada: indicar sempre posição horária (ex: 2h), distância do mamilo (cm) e profundidade (anterior/média/posterior).',
-          'Descritores ACR BI-RADS: forma (oval/redonda/irregular), orientação (paralela vs. não paralela), margens (circunscritas vs. não circunscritas), ecogenicidade, efeito acústico posterior e vascularização.',
+          'Descritores ACR BI-RADS v2025: forma (oval/redonda/lobulada/irregular), orientação (paralela vs. não paralela), margens (circunscritas vs. não circunscritas — "microlobulada" removida na v2025), ecogenicidade, lesão não-massa (NML) e efeito acústico posterior.',
           'Axila: avaliar espessura cortical linfonodal (normal < 3 mm, hilo gorduroso preservado).'
         ]
       },
@@ -395,7 +395,7 @@
         region: 'Tórax',
         contrast: 'variavel',
         duration: '5–10 min',
-        indications: 'Nódulos pulmonares (Fleischner/Lung-RADS), infecções, estadiamento oncológico, doenças intersticiais (PIU/PH) e DPOC.',
+        indications: 'Nódulos pulmonares (Fleischner 2017 / Lung-RADS v2026), infecções, estadiamento oncológico (TNM 9ª Ed.), doenças intersticiais (PIU/PH) e DPOC.',
         technique: [
           'Aquisição volumétrica em inspiração profunda (apneia) dos ápices aos seios costofrênicos; cortes finos ≤ 1,0–1,25 mm com filtro de alta resolução (pulmão) e filtro de partes moles (mediastino).',
           'TCAR intersticial: acrescentar aquisição em EXPIRAÇÃO (pesquisa de aprisionamento aéreo) e em DECÚBITO VENTRAL/PRONA (diferencia atelectasia gravitacional de fibrose subpleural inicial).'
@@ -450,7 +450,7 @@
           'Contraste oral/retal: em geral dispensável no abdome agudo de urgência (acelera o exame e evita mascarar sangramento/apendicolito); reservar para pesquisa de fístulas/deiscências pós-operatórias.'
         ],
         criteria: [
-          'No trauma abdominal: associar fase arterial (detecta blush arterial/pseudoaneurisma) e fase excretora tardia (5–10 min) se houver lesão renal/hematúria ou líquido livre perirrenal.',
+          'No trauma abdominal (AAST 2018 / Rim 2025): associar fase arterial (detecta blush arterial/pseudoaneurisma — grau IV/V esplênico e hepático) e fase excretora tardia (5–10 min) se houver lesão renal/hematúria ou líquido livre perirrenal.',
           'Checklist de plantão: pneumoperitônio (janela pulmonar!), vasos mesentéricos, apêndice, vesícula, pâncreas, retroperitônio, bases pulmonares e janela óssea.'
         ]
       },
@@ -598,7 +598,7 @@
           'Sequências: T2/STIR, T1 pré-contraste, DWI/ADC e T1 3D Fat-Sat dinâmico (pré + 4–5 fases pós-gadolínio a cada 60–90s) com subtrações e MIP. Para próteses: sequências silicone-only e water-only (sem contraste).'
         ],
         criteria: [
-          'Checklist BI-RADS RM: informar composição fibroglandular (A–D), realce parenquimatoso de fundo (BPE: mínimo a acentuado), morfologia (foco, massa ou realce não-massa), cinética (curvas I/II/III) e axilas/cadeia mamária interna.',
+          'Checklist BI-RADS v2025 RM: informar composição fibroglandular (A–D), realce parenquimatoso de fundo (BPE: mínimo a acentuado), morfologia (massa ou realce não-massa — termo "foco" removido na v2025), cinética (fase precoce + curvas I/II/III) e axilas/cadeia mamária interna.',
           'Próteses: pesquisar "sinal do linguine" (rotura intracapsular) e silicone fora da cápsula fibrosa (rotura extracapsular).'
         ]
       },

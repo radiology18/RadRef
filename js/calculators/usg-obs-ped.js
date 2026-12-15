@@ -30,10 +30,12 @@
       const loc = document.getElementById('trLoc').value.trim();
 
       const isSpongiform = compRaw === '0s';
+      const isCystic = compRaw === '0';
+      const isAutoTr1 = isSpongiform || isCystic;
       let pts = 0;
       const focosTxt = [];
 
-      if (!isSpongiform) {
+      if (!isAutoTr1) {
         pts += parseInt(compRaw, 10) + parseInt(ecoRaw, 10) + parseInt(formaRaw, 10) + parseInt(margRaw, 10);
         if (document.getElementById('trFoco1').checked) { pts += 1; focosTxt.push('macrocalcificações'); }
         if (document.getElementById('trFoco2').checked) { pts += 2; focosTxt.push('calcificações periféricas'); }
@@ -41,12 +43,12 @@
       }
 
       let cat, label, status, condutaRegra, condutaAtual;
-      if (isSpongiform || pts === 0) {
+      if (isAutoTr1 || pts <= 1) {
         cat = 'TR1'; label = 'Benigno'; status = 'ok';
-        condutaRegra = 'Sem necessidade de PAAF ou seguimento.'; condutaAtual = condutaRegra;
-      } else if (pts === 1 || pts === 2) {
+        condutaRegra = 'Sem necessidade de PAAF ou seguimento (0 ou 1 ponto = TR1).'; condutaAtual = 'Sem necessidade de PAAF ou seguimento.';
+      } else if (pts === 2) {
         cat = 'TR2'; label = 'Não suspeito'; status = 'ok';
-        condutaRegra = 'Sem necessidade de PAAF ou seguimento.'; condutaAtual = condutaRegra;
+        condutaRegra = 'Sem necessidade de PAAF ou seguimento (2 pontos = TR2).'; condutaAtual = 'Sem necessidade de PAAF ou seguimento.';
       } else if (pts === 3) {
         cat = 'TR3'; label = 'Levemente suspeito'; status = 'warn';
         condutaRegra = 'Seguimento se ≥ 1,5 cm | PAAF se ≥ 2,5 cm.';
@@ -83,13 +85,14 @@
       const focosStr = focosTxt.length ? `, apresentando ${focosTxt.join(' e ')}` : ', sem focos ecogênicos suspeitos';
       const descNod = isSpongiform
         ? `Nódulo tireoidiano${locStr}, de aspecto espongiforme${diamStr}`
-        : `Nódulo tireoidiano${locStr}, ${compTxt}, ${ecoTxt}, ${formaTxt}, de margens ${margTxt}${focosStr}${diamStr}`;
+        : (isCystic
+          ? `Formação nodular tireoidiana${locStr}, cística ou quase completamente cística${diamStr}`
+          : `Nódulo tireoidiano${locStr}, ${compTxt}, ${ecoTxt}, ${formaTxt}, de margens ${margTxt}${focosStr}${diamStr}`);
 
       if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
       else if (typeof renderTiradsPreview === 'function') renderTiradsPreview(compRaw, ecoRaw, formaRaw, margRaw, document.getElementById('trFoco1').checked, document.getElementById('trFoco2').checked, document.getElementById('trFoco3').checked);
-      if (typeof window.renderRealisticUsgExams === 'function') window.renderRealisticUsgExams();
       document.getElementById('trReport').textContent =
-        `${descNod}. Classificação ACR TI-RADS (2017): ${cat} (${pts} pontos — ${label.toLowerCase()}). ${condutaAtual}`;
+        `${descNod}. Classificação ACR TI-RADS (2017): ${cat} (${pts} ${pts === 1 ? 'ponto' : 'pontos'} — ${label.toLowerCase()}). ${condutaAtual}`;
     }
 
     function resetTirads() {
@@ -165,23 +168,44 @@
       }
 
       const ratio = (Number.isFinite(vpsCca) && vpsCca > 0) ? (vpsIca / vpsCca) : NaN;
-      let grau, st;
+      const addHigh = (Number.isFinite(ratio) && ratio > 4.0) || (Number.isFinite(vdfIca) && vdfIca > 100);
+      const addMod = (Number.isFinite(ratio) && ratio >= 2.0) || (Number.isFinite(vdfIca) && vdfIca >= 40);
+      let grau, st, caveat = '';
 
       if (vpsIca === 0) {
         grau = 'Oclusão total (ausência de fluxo detectável)'; st = 'danger';
-      } else if (vpsIca > 230 || (Number.isFinite(ratio) && ratio > 4.0) || (Number.isFinite(vdfIca) && vdfIca > 100)) {
+      } else if (!placa) {
+        if (vpsIca >= 125 || addMod) {
+          grau = 'Sem placa visível — Velocidades/parâmetros discordantes'; st = 'warn';
+          caveat = ' Atenção SRU: sem placa aterosclerótica identificável, velocidades elevadas ou razão alta podem refletir hiperfluxo compensatório (oclusão contralateral), tortuosidade, débito aumentado ou erro de ângulo (não graduar estenose sem placa).';
+        } else {
+          grau = 'Normal (sem placa ou estenose significativa)'; st = 'ok';
+        }
+      } else if (vpsIca > 230) {
         grau = 'Estenose ≥ 70% (não suboclusiva)'; st = 'danger';
-      } else if (vpsIca >= 125 || (Number.isFinite(ratio) && ratio >= 2.0) || (Number.isFinite(vdfIca) && vdfIca >= 40)) {
-        grau = 'Estenose de 50–69%'; st = 'warn';
+        if ((Number.isFinite(ratio) && ratio <= 4.0) || (Number.isFinite(vdfIca) && vdfIca <= 100)) {
+          caveat = ' Parâmetros adicionais (razão ACI/ACC ou VDF) abaixo do corte de 70% — confirmar ângulo Doppler (45°–60°) e avaliar hiperfluxo/oclusão contralateral.';
+        }
+      } else if (vpsIca >= 125) {
+        if (Number.isFinite(ratio) && ratio > 4.0 && Number.isFinite(vdfIca) && vdfIca > 100) {
+          grau = 'Estenose 50–69% (parâmetros adicionais sugerem ≥ 70%)'; st = 'danger';
+          caveat = ' VPS primária na faixa de 50–69%, mas razão > 4,0 e VDF > 100 cm/s elevam suspeita para ≥ 70% (avaliar baixo débito cardíaco / estenose em tandem).';
+        } else {
+          grau = 'Estenose de 50–69%'; st = 'warn';
+        }
       } else {
-        grau = placa ? 'Estenose < 50% (com placa)' : 'Normal (sem estenose significativa)'; st = 'ok';
+        grau = 'Estenose < 50% (com placa)'; st = addHigh || addMod ? 'warn' : 'ok';
+        if (addHigh || addMod) {
+          caveat = ' Atenção: VPS ACI < 125 cm/s (critério primário < 50%), mas razão ACI/ACC e/ou VDF estão elevadas — descartar suboclusão ("string sign"), baixo débito cardíaco ou erro de amostragem na ACC.';
+        }
       }
 
       document.getElementById('carVal').textContent = Number.isFinite(ratio)
         ? `VPS: ${fmt(vpsIca, 0)} cm/s | Razão: ${fmt(ratio, 2)}`
         : `VPS: ${fmt(vpsIca, 0)} cm/s`;
       document.getElementById('carTag').textContent = grau;
-      document.getElementById('carDesc').textContent = 'Critérios SRU 2003: < 125 cm/s (< 50%); 125–230 cm/s (50–69%); > 230 cm/s (≥ 70%).';
+      document.getElementById('carDesc').textContent =
+        `Critérios primários SRU 2003 (VPS ACI + placa): < 125 cm/s (< 50%); 125–230 cm/s (50–69%); > 230 cm/s (≥ 70%). Razão ACI/ACC e VDF são parâmetros adicionais. (Nota IAC 2021: serviços opcionais usam corte de 180 cm/s para 50–69%.)${caveat}`;
       setBoxStatus('carRes', st);
 
       const vdfTxt = Number.isFinite(vdfIca) ? `, VDF de ${fmt(vdfIca, 0)} cm/s` : '';
@@ -750,8 +774,8 @@
       const hasMbv = Number.isFinite(mbv) && mbv >= 0;
       if (!hasIla && !hasMbv) {
         document.getElementById('ilaVal').textContent = '—';
-        document.getElementById('ilaTag').textContent = 'Normal: ILA 5–24 | MBV 2–8 cm';
-        document.getElementById('ilaDesc').textContent = 'Oligoâmnio: ILA < 5,0 cm ou MBV < 2,0 cm | Polidrâmnio: ILA > 24,0 cm ou MBV > 8,0 cm.';
+        document.getElementById('ilaTag').textContent = 'Normal: ILA 5–23,9 | MBV 2–7,9 cm';
+        document.getElementById('ilaDesc').textContent = 'Oligoâmnio: ILA < 5,0 cm ou MBV < 2,0 cm | Polidrâmnio (ACOG/ISUOG): ILA ≥ 24,0 cm ou MBV ≥ 8,0 cm.';
         document.getElementById('ilaReport').textContent = 'Informe os quatro quadrantes (ILA) ou o MBV para gerar o texto.';
         setBoxStatus('ilaRes', null);
         if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
@@ -761,14 +785,14 @@
       let st = 'ok', valParts = [], tag = 'Volume normal';
       if (hasIla) {
         const ila = q1 + q2 + q3 + q4;
-        const cls = ila < 5 ? 'oligoâmnio (< 5,0 cm)' : (ila > 24 ? 'polidrâmnio (> 24,0 cm)' : 'volume normal (5,0–24,0 cm)');
-        if (ila < 5 || ila > 24) { st = 'danger'; tag = ila < 5 ? 'Oligoâmnio' : 'Polidrâmnio'; }
+        const cls = ila < 5 ? 'oligoâmnio (< 5,0 cm)' : (ila >= 24 ? 'polidrâmnio (≥ 24,0 cm)' : 'volume normal (5,0–23,9 cm)');
+        if (ila < 5 || ila >= 24) { st = 'danger'; tag = ila < 5 ? 'Oligoâmnio' : 'Polidrâmnio'; }
         valParts.push(`ILA: ${fmt(ila, 1)} cm`);
         parts.push(`Índice de líquido amniótico (ILA) estimado em ${fmt(ila, 1)} cm (${cls}).`);
       }
       if (hasMbv) {
-        const cls = mbv < 2 ? 'oligoâmnio (< 2,0 cm)' : (mbv > 8 ? 'polidrâmnio (> 8,0 cm)' : 'volume normal (2,0–8,0 cm)');
-        if (mbv < 2 || mbv > 8) { st = 'danger'; tag = mbv < 2 ? 'Oligoâmnio' : 'Polidrâmnio'; }
+        const cls = mbv < 2 ? 'oligoâmnio (< 2,0 cm)' : (mbv >= 8 ? 'polidrâmnio (≥ 8,0 cm)' : 'volume normal (2,0–7,9 cm)');
+        if (mbv < 2 || mbv >= 8) { st = 'danger'; tag = mbv < 2 ? 'Oligoâmnio' : 'Polidrâmnio'; }
         valParts.push(`MBV: ${fmt(mbv, 1)} cm`);
         parts.push(`Maior bolsão vertical (MBV) medindo ${fmt(mbv, 1)} cm (${cls}).`);
       }
@@ -841,8 +865,8 @@
         rcpTxt = `RCP: ${fmt(rcp, 2)}`;
         if (low) {
           severity = 2; rcpStatus = 'danger'; rcpTags.push('Centralização (< 1,0)');
-          consequences.push('RCP < 1,0 (centralização hemodinâmica fetal): vasodilatação cerebral compensatória à hipoxemia crônica — maior risco de desfecho perinatal adverso.');
-        } else { rcpStatus = 'ok'; rcpTags.push('RCP preservada'); }
+          consequences.push('RCP < 1,0 (centralização hemodinâmica fetal; idealmente correlacionar com < p5 para a IG segundo ISUOG/Delphi): vasodilatação cerebral compensatória à hipoxemia crônica — maior risco de desfecho perinatal adverso.');
+        } else { rcpStatus = 'ok'; rcpTags.push('RCP ≥ 1,0 (checar p5 IG)'); }
         phrases.push(`Artéria cerebral média com IP de ${fmt(ipAcm, 2)} e relação cérebro-placentária (RCP) de ${fmt(rcp, 2)} (${low ? 'reduzida, indicando centralização hemodinâmica fetal' : 'preservada'}).`);
       } else if (Number.isFinite(ipAcm) && ipAcm > 0) {
         phrases.push(`Artéria cerebral média com IP de ${fmt(ipAcm, 2)}.`);
@@ -874,9 +898,11 @@
       const hasUtD = Number.isFinite(utD) && utD > 0, hasUtE = Number.isFinite(utE) && utE > 0;
       if (hasUtD || hasUtE || utNotch !== 'ausente') {
         const utMean = (hasUtD && hasUtE) ? (utD + utE) / 2 : NaN;
-        if ((Number.isFinite(utMean) && utMean > 1.45 && (!Number.isFinite(ig) || ig >= 20)) || utNotch === 'bilateral') {
+        const utCut = (Number.isFinite(ig) && ig >= 28) ? 1.20 : 1.45;
+        const utPeriodTxt = (Number.isFinite(ig) && ig >= 28) ? '3º trimestre (ref. aproximada > 1,20)' : '2º trimestre 20–24s (ref. > 1,45)';
+        if ((Number.isFinite(utMean) && utMean > utCut && (!Number.isFinite(ig) || ig >= 20)) || utNotch === 'bilateral') {
           severity = Math.max(severity, 1);
-          consequences.push('Artérias uterinas alteradas (IP médio elevado e/ou incisura bilateral): maior risco de pré-eclâmpsia e RCIU.');
+          consequences.push(`Artérias uterinas alteradas (IP médio elevado para ${utPeriodTxt} e/ou incisura bilateral): maior risco de pré-eclâmpsia e RCIU (confirmar sempre no percentil 95 específico para a IG).`);
         }
         const utParts = [];
         if (hasUtD) utParts.push(`direita ${fmt(utD, 2)}`);
@@ -1115,7 +1141,7 @@
     }
 
     /* ==========================================================================
-       1º TRIMESTRE — VIABILIDADE PRECOCE (SRU 2013) & CORIONICIDADE GEMELAR
+       1º TRIMESTRE — PERDA GESTACIONAL PRECOCE (LÉXICO SRU 2024) & GEMELARIDADE
        ========================================================================== */
     function calcObsSru() {
       const sgEl = document.getElementById('sruSg');
@@ -1130,46 +1156,46 @@
 
       if (!hasSg && !hasCcn && bcf !== 'presente') {
         document.getElementById('sruObsVal').textContent = '—';
-        document.getElementById('sruObsTag').textContent = 'Diagnóstico: CCN ≥ 7 mm s/ BCF ou SG ≥ 25 mm s/ embrião';
-        document.getElementById('sruObsDesc').textContent = 'Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios SRU (Doubilet et al.).';
-        document.getElementById('sruObsReport').textContent = 'Informe SG médio e/ou CCN para gerar a interpretação segundo os critérios SRU.';
+        document.getElementById('sruObsTag').textContent = 'Diagnóstico EPL: CCN ≥ 7 mm s/ atv. cardíaca ou SG ≥ 25 mm s/ embrião';
+        document.getElementById('sruObsDesc').textContent = 'Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios e o léxico SRU 2024 (Rodgers et al.).';
+        document.getElementById('sruObsReport').textContent = 'Informe SG médio e/ou CCN para gerar a interpretação padronizada pelo léxico SRU 2024.';
         setBoxStatus('sruObsRes', null);
         if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
         return;
       }
 
       let val, tag, st, desc, rep;
-      const vvNote = vv === 'aumentada' ? ' Nota: vesícula vitelínica aumentada (> 6 mm) constitui sinal prognóstico desfavorável.' : '';
+      const vvNote = vv === 'aumentada' ? ' Nota: vesícula vitelínica aumentada (> 6 mm) constitui achado preocupante para perda gestacional precoce.' : '';
 
       if (bcf === 'presente') {
-        val = 'Gestação Tópica Viável';
-        tag = vv === 'aumentada' ? 'BCF presente · Atenção VV > 6 mm' : 'Atividade cardíaca presente';
+        val = 'Gestação Intrauterina com Atividade Cardíaca';
+        tag = vv === 'aumentada' ? 'Atividade cardíaca presente · Atenção VV > 6 mm' : 'Atividade cardíaca presente';
         st = vv === 'aumentada' ? 'warn' : 'ok';
-        desc = `Embrião vivo com atividade cardíaca presente.${vvNote}`;
-        rep = `Gestação tópica com embrião vivo (atividade cardíaca presente)${hasCcn ? ', CCN medindo ' + fmt(ccn, 1) + ' mm' : ''}${hasSg ? ' e saco gestacional médio de ' + fmt(sg, 1) + ' mm' : ''}.${vvNote}`;
+        desc = `Embrião intrauterino com atividade cardíaca presente (léxico SRU 2024: preferir "atividade cardíaca presente" em vez de "viável/vivo" no 1º trimestre).${vvNote}`;
+        rep = `Gestação intrauterina com embrião apresentando atividade cardíaca presente${hasCcn ? ', CCN medindo ' + fmt(ccn, 1) + ' mm' : ''}${hasSg ? ' e saco gestacional com diâmetro médio de ' + fmt(sg, 1) + ' mm' : ''}.${vvNote}`;
       } else if (hasCcn && ccn >= 7) {
-        val = 'Diagnóstico de Gestação Inviável (SRU)';
-        tag = `CCN ${fmt(ccn, 1)} mm (≥ 7 mm) sem BCF`;
+        val = 'Perda Gestacional Precoce (EPL — Diagnóstico SRU)';
+        tag = `CCN ${fmt(ccn, 1)} mm (≥ 7 mm) sem atividade cardíaca`;
         st = 'danger';
-        desc = 'Critério diagnóstico definitivo SRU de falha gestacional precoce: embrião com CCN ≥ 7 mm sem atividade cardíaca detectável por via transvaginal.';
-        rep = `Embrião medindo ${fmt(ccn, 1)} mm de CCN sem atividade cardíaca detectável (critério SRU diagnóstico de gestação inviável / óbito embrionário precoce).`;
+        desc = 'Critério diagnóstico definitivo SRU de perda gestacional precoce (EPL): embrião com CCN ≥ 7 mm sem atividade cardíaca detectável por via transvaginal.';
+        rep = `Embrião intrauterino medindo ${fmt(ccn, 1)} mm de CCN sem atividade cardíaca detectável — achado diagnóstico de perda gestacional precoce (critérios e léxico SRU 2024).`;
       } else if (hasSg && sg >= 25 && !hasCcn) {
-        val = 'Diagnóstico de Gestação Inviável (SRU)';
+        val = 'Perda Gestacional Precoce — Anembrionada (SRU)';
         tag = `SG ${fmt(sg, 1)} mm (≥ 25 mm) sem embrião`;
         st = 'danger';
-        desc = 'Critério diagnóstico definitivo SRU de falha gestacional precoce (gestação anembrionada): saco gestacional com diâmetro médio ≥ 25 mm sem embrião.';
-        rep = `Saco gestacional intrauterino com diâmetro médio de ${fmt(sg, 1)} mm sem polo embrionário identificável (critério SRU diagnóstico de gestação inviável / anembrionada).`;
+        desc = 'Critério diagnóstico definitivo SRU de perda gestacional precoce (gestação anembrionada): saco gestacional com diâmetro médio ≥ 25 mm sem embrião.';
+        rep = `Saco gestacional intrauterino com diâmetro médio de ${fmt(sg, 1)} mm sem polo embrionário identificável — achado diagnóstico de perda gestacional precoce / gestação anembrionada (critérios e léxico SRU 2024).`;
       } else if ((hasCcn && ccn < 7) || (hasSg && sg >= 16 && sg < 25)) {
-        val = 'Suspeito — NÃO Diagnóstico (SRU)';
-        tag = 'Repetir USTV em 7–14 dias';
+        val = 'Suspeita de Perda Gestacional Precoce (SRU 2024)';
+        tag = 'NÃO diagnóstico · Repetir USTV em 7–14 dias';
         st = 'warn';
-        desc = `Achado suspeito para falha gestacional, porém ainda não diagnóstico pelos critérios SRU (${hasCcn ? 'CCN < 7 mm sem BCF' : 'SG médio 16–24 mm sem embrião'}). Repetir USTV em 7–14 dias antes de definir inviabilidade.${vvNote}`;
-        rep = `Gestação tópica de viabilidade ainda indeterminada (${hasSg ? 'SG médio ' + fmt(sg, 1) + ' mm' : ''}${hasSg && hasCcn ? ', ' : ''}${hasCcn ? 'CCN ' + fmt(ccn, 1) + ' mm sem BCF' : 'sem embrião caracterizado'}) — não preenche critérios diagnósticos definitivos SRU de inviabilidade; recomenda-se controle evolutivo por USTV em 7–14 dias.${vvNote}`;
+        desc = `Achado preocupante/suspeito para perda gestacional precoce (concerning for EPL), porém ainda não diagnóstico pelos critérios SRU (${hasCcn ? 'CCN < 7 mm sem atividade cardíaca' : 'SG médio 16–24 mm sem embrião'}). Repetir USTV em 7–14 dias antes de definir diagnóstico.${vvNote}`;
+        rep = `Gestação intrauterina de prognóstico incerto / suspeita de perda gestacional precoce (${hasSg ? 'SG médio ' + fmt(sg, 1) + ' mm' : ''}${hasSg && hasCcn ? ', ' : ''}${hasCcn ? 'CCN ' + fmt(ccn, 1) + ' mm sem atividade cardíaca' : 'sem embrião caracterizado'}) — não preenche critérios diagnósticos definitivos SRU; recomenda-se controle evolutivo por USTV em 7–14 dias.${vvNote}`;
       } else {
-        val = 'Gestação Precoce Indeterminada';
+        val = 'Gestação Intrauterina Precoce (Prognóstico Incerto)';
         tag = 'SG < 16 mm · Controle em 11–14 dias';
         st = 'ok';
-        desc = `Saco gestacional pequeno (< 16 mm) compatível com gestação muito inicial. Reavaliar em ≥ 14 dias (se sem VV) ou ≥ 11 dias (se com VV) para documentar embrião com BCF.${vvNote}`;
+        desc = `Saco gestacional pequeno (< 16 mm) compatível com gestação intrauterina muito inicial. Reavaliar em ≥ 14 dias (se sem VV) ou ≥ 11 dias (se com VV) para documentar embrião com atividade cardíaca.${vvNote}`;
         rep = `Saco gestacional intrauterino precoce medindo ${fmt(sg, 1)} mm${vv === 'presente' ? ', contendo vesícula vitelínica' : ''}, ainda sem polo embrionário caracterizado (compatível com gestação muito inicial; sugere-se controle evolutivo por USTV em 11–14 dias).${vvNote}`;
       }
 

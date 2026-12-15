@@ -549,7 +549,7 @@ function calcMskFootHallux() {
     parts.push(`Ângulo de hálux valgo (HVA) de ${fmt(hva, 0)}° (${cls}).`);
   }
   if (Number.isFinite(ima)) {
-    const cls = ima < 9 ? 'normal (< 9°)' : (ima <= 13 ? 'aumentado leve (9°–13°)' : (ima <= 16 ? 'moderado (14°–16°)' : 'acentuado (> 16°)'));
+    const cls = ima < 9 ? 'normal (< 9°)' : (ima <= 13 ? 'aumentado leve (9°–13°)' : (ima <= 16 ? 'moderado (> 13°–16°)' : 'acentuado (> 16°)'));
     if (ima >= 9 && st === 'ok') st = 'warn';
     if (ima > 16) st = 'danger';
     vals.push(`IMA ${fmt(ima, 0)}°`);

@@ -509,9 +509,10 @@
                 </div>
               </div>
 
-              <div class="form-grid-2">
+              <div class="form-grid-3">
                 <label class="check-item"><input id="recNewLesion" type="checkbox" onchange="calcRecist()"><span>Nova lesão inequívoca</span><span class="pts-tag">PD</span></label>
-                <label class="check-item"><input id="recNonTargetPD" type="checkbox" onchange="calcRecist()"><span>Progressão inequívoca de lesão não-alvo</span><span class="pts-tag">PD</span></label>
+                <label class="check-item"><input id="recNonTargetPD" type="checkbox" onchange="calcRecist()"><span>Progressão de não-alvo</span><span class="pts-tag">PD</span></label>
+                <label class="check-item"><input id="recCrNodes" type="checkbox" onchange="calcRecist()"><span>Linfonodos-alvo &lt; 10 mm (sem não-nodais)</span><span class="pts-tag">RC</span></label>
               </div>
 
               <div class="usg-preview-wrap">
@@ -608,7 +609,7 @@
                   <span class="metric-main" id="vdtVal">— dias</span>
                   <span class="metric-pill" id="vdtTag">Aguardando dados</span>
                 </div>
-                <div class="result-desc" id="vdtDesc">&lt; 400 dias: crescimento compatível com malignidade. &gt; 400–600 dias: comportamento mais provável benigno/indolente.</div>
+                <div class="result-desc" id="vdtDesc">&lt; 30 dias: favorece infecção/inflamação | 30–399 dias: suspeito (malignidade) | 400–600 dias: indeterminado | &gt; 600 dias: indolente/benigno.</div>
               </div>
 
               <div class="report-box">
@@ -714,7 +715,7 @@
               <div class="card-head">
                 <div class="card-title-group">
                   <h3>Referência Rápida — Medicações de Emergência, Contraindicações (CBR) &amp; Segurança em RM</h3>
-                  <div class="card-sub">Guias de consulta imediata em sala de exame — ACR Contrast Manual, Diretrizes CBR / ESUR v10 e ACR MR Safety</div>
+                  <div class="card-sub">Guias de consulta imediata em sala de exame — ACR Contrast Manual, Diretrizes CBR / ESUR 2025 e ACR MR Safety</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ACR / CBR / ESUR</span>
@@ -889,6 +890,7 @@
                     <option value="iodo_370">Iodado — 370 mgI/mL (TC)</option>
                     <option value="gd_05">Gadolínio 0,5 mmol/mL (Dotarem / ProHance)</option>
                     <option value="gd_10">Gadolínio 1,0 mmol/mL (Gadobutrol)</option>
+                    <option value="gd_pico">Gadopiclenol 0,5 mmol/mL — Alta Relaxividade (0,05 mmol/kg)</option>
                     <option value="gd_eob">Ác. Gadoxético 0,25 mmol/mL (Primovist)</option>
                   </select>
                 </div>
@@ -955,7 +957,7 @@
                   <div class="card-sub">TFGe sem fator raça + orientação automática para Iodo e Gadolínio</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ESUR v10 / ACR 2024</span>
+                  <span class="ref-badge">ESUR 2025 / ACR</span>
                   <button class="btn-clear" onclick="resetCkd()">Limpar</button>
                 </div>
               </div>
@@ -991,8 +993,8 @@
                   <span class="metric-main" id="ckdVal">— mL/min/1,73m²</span>
                   <span class="metric-pill" id="ckdTag">Aguardando dados</span>
                 </div>
-                <div class="result-desc" id="ckdDesc">ESUR: risco significativo de nefropatia induzida por contraste iodado IV se TFGe &lt; 30 mL/min/1,73m² (ou &lt; 45 se intra-arterial / IRA).</div>
-                <div class="result-note">Gadolínio Grupo II ACR (gadobutrol, gadoterato, gadoteridol): risco extremamente baixo de FNS mesmo com TFGe &lt; 30.</div>
+                <div class="result-desc" id="ckdDesc">ESUR 2025: risco significativo de LRA pós-contraste iodado IV se TFGe ≤ 30 mL/min/1,73m² (ou &lt; 45 se intra-arterial / IRA).</div>
+                <div class="result-note">Gadolínio Grupo II ACR / ESUR 2025 (gadobutrol, gadoterato, gadoteridol, gadopiclenol): menor risco de FSN mesmo com TFGe ≤ 30.</div>
               </div>
 
               <div class="report-box">
@@ -1164,7 +1166,7 @@
               <div class="card-head">
                 <div class="card-title-group">
                   <h3>Pré-medicação Antialérgica &amp; Metformina</h3>
-                  <div class="card-sub">Protocolos preventivos antialérgicos (13h / 5h) e conduta para metformina — ACR / ESUR v10 / CBR</div>
+                  <div class="card-sub">Protocolos preventivos antialérgicos (troca de agente + 13h / 4–5h) e conduta para metformina — ACR / ESUR 2025 / CBR</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ACR / ESUR / CBR</span>
@@ -1175,10 +1177,10 @@
                 <div class="field">
                   <label for="pmScenario">Cenário Clínico</label>
                   <select id="pmScenario" class="select" onchange="calcPremed()">
-                    <option value="eletiva" selected>Pré-medicação Eletiva (13h) — Reação prévia mod./grave</option>
-                    <option value="urgencia">Pré-medicação Urgência (5h) — Exame inadiável</option>
-                    <option value="met_ok">Metformina — TFGe ≥ 30 mL/min (sem IRA)</option>
-                    <option value="met_low">Metformina — TFGe &lt; 30 mL/min, IRA ou Intra-arterial</option>
+                    <option value="eletiva" selected>Pré-medicação Eletiva (13h + troca do agente) — Reação prévia mod./grave</option>
+                    <option value="urgencia">Pré-medicação Urgência (4–5h) — Exame inadiável</option>
+                    <option value="met_ok">Metformina — TFGe &gt; 30 mL/min (sem IRA)</option>
+                    <option value="met_low">Metformina — TFGe ≤ 30 mL/min, IRA ou Intra-arterial</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1339,6 +1341,14 @@
               <div class="field">
                 <label for="ormLoc">Localização / Dimensão <span class="unit-hint">opcional</span></label>
                 <input id="ormLoc" class="input" type="text" placeholder="ex: anexo direito, 5,2 cm" oninput="calcOradsMri()" />
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="ormPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">RM Pélvica Axial T2 &amp; Curva DCE vs. Miométrio (O-RADS MRI)</div>
+                  <div class="usg-chips" id="ormPreviewChips"></div>
+                </div>
               </div>
 
               <div id="ormRes" class="result-box status-ok">
@@ -1670,8 +1680,9 @@
                     <option value="agua">Homogêneo, simples (-9 a 20 UH; RM líquida)</option>
                     <option value="hiper_70">Homogêneo hiperatenuante ≥ 70 UH na TC sem contraste</option>
                     <option value="21_30">Homogêneo 21–30 UH na fase portal (sem realce avaliável)</option>
-                    <option value="31_69_homog">Homogêneo &gt; 20 UH (31–69 UH) sem realce ou heterogêneo s/ realce</option>
-                    <option value="rm_t1_het">RM: heterogêneo hiperintenso em T1 sem realce</option>
+                    <option value="31_69_homog">Homogêneo &gt; 20 UH (31–69 UH) sem realce na TC multifásica</option>
+                    <option value="ct_het_no_enh">TC: heterogêneo sem realce (incompleto — complementar com RM)</option>
+                    <option value="rm_t1_het">RM: heterogêneo hiperintenso em T1 sem realce (Bosniak IIF)</option>
                   </select>
                 </div>
               </div>
@@ -1705,7 +1716,7 @@
               <div class="card-head">
                 <div class="card-title-group">
                   <h3>ccLS v2.0 — Clear Cell Likelihood Score (RM Renal)</h3>
-                  <div class="card-sub">Probabilidade de CCR de células claras em massas renais sólidas cT1a (≤ 4 cm, sem gordura macroscópica)</div>
+                  <div class="card-sub">Probabilidade de CCR de células claras em massas renais sólidas (≥ 25% de componente com realce, sem gordura macroscópica)</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ccLS v2.0 (RM)</span>
@@ -1748,6 +1759,23 @@
                   <input type="checkbox" id="cclsDwi" onchange="calcCcls()" />
                   <span>Restrição acentuada na DWI (favorece AML pobre em gordura / papilar)</span>
                 </label>
+              </div>
+
+              <div id="cclsAderWrap" class="field hidden">
+                <label for="cclsAder">Razão Arterial-Tardia (ADER — ramo T2 hipointenso + realce intenso)</label>
+                <select id="cclsAder" class="select" onchange="calcCcls()">
+                  <option value="na" selected>Não calculada / Não aplicável</option>
+                  <option value="ge15">ADER ≥ 1,5 (washout arterial-tardio acentuado → ccLS 3)</option>
+                  <option value="lt15">ADER &lt; 1,5 (sem washout precoce marcado → ccLS 2)</option>
+                </select>
+              </div>
+
+              <div class="usg-preview-wrap">
+                <div class="usg-screen" id="cclsPreviewSvg"></div>
+                <div class="usg-legend">
+                  <div class="usg-legend-title">RM Renal Axial — Perfil T2, Realce Corticomedular &amp; Gordura Micro (ccLS v2.0)</div>
+                  <div class="usg-chips" id="cclsPreviewChips"></div>
+                </div>
               </div>
 
               <div id="cclsRes" class="result-box status-danger">
@@ -1923,11 +1951,11 @@
                         <article class="card span-2 searchable-card" data-keywords="trauma abdominal aast figado baco rim laceracao hematoma subcapsular parenquimatoso pediculo vascular">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Trauma Abdominal (AAST) — Fígado, Baço e Rim</h3>
-                  <div class="card-sub">Classificação tomográfica interativa de lesões de órgãos sólidos</div>
+                  <h3>Trauma Abdominal (AAST) — Fígado, Baço (2018) &amp; Rim (2025)</h3>
+                  <div class="card-sub">Classificação tomográfica atualizada — AAST 2018 (Fígado/Baço com critérios vasculares) e AAST Rim 2025 (Keihani et al.)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">AAST Trauma</span>
+                  <span class="ref-badge">AAST 2018 / Rim 2025</span>
                   <button class="btn-clear" onclick="resetAast()">Limpar</button>
                 </div>
               </div>
@@ -1935,19 +1963,19 @@
                 <div class="field">
                   <label for="aastOrg">Órgão Acometido</label>
                   <select id="aastOrg" class="select" onchange="calcAast()">
-                    <option value="figado" selected>Fígado</option>
-                    <option value="baco">Baço</option>
-                    <option value="rim">Rim</option>
+                    <option value="figado" selected>Fígado (AAST 2018)</option>
+                    <option value="baco">Baço (AAST 2018)</option>
+                    <option value="rim">Rim (AAST 2025)</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="aastGrade">Grau de Lesão (AAST)</label>
                   <select id="aastGrade" class="select" onchange="calcAast()">
-                    <option value="1">Grau I — Hematoma subcapsular &lt;10% / laceração superficial</option>
-                    <option value="2" selected>Grau II — Hematoma 10–50% / laceração moderada</option>
-                    <option value="3">Grau III — Hematoma &gt;50% ou roto / laceração profunda</option>
-                    <option value="4">Grau IV — Ruptura lobar/segmentar / extrav. urinário</option>
-                    <option value="5">Grau V — Estilhaçamento / avulsão de pedículo</option>
+                    <option value="1">Grau I — Contusão / hematoma subcapsular &lt; 10% / laceração superficial</option>
+                    <option value="2" selected>Grau II — Hematoma 10–50% / laceração moderada (Rim &lt; 2,5 cm)</option>
+                    <option value="3">Grau III — Laceração profunda / Rim ≥ 2,5 cm ou extrav. urinário (2025)</option>
+                    <option value="4">Grau IV — Vascular esplênico / sangramento ativo renal ou hepático livre / JUP</option>
+                    <option value="5">Grau V — Estilhaçamento / avulsão hilar / sangramento ativo grave</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1986,7 +2014,7 @@
         <section id="sec-torax" class="section-block" data-section-name="Tórax e Mama">
           <div class="section-header">
             <h2>Tórax &amp; Mama</h2>
-            <p>Fleischner 2017, ACR Lung-RADS v2022, ACR BI-RADS (Mama), Qanadli (TEP), Haller, índices cardiovasculares e medidas torácicas</p>
+            <p>ACR PE-RADS v2026, ACR BI-RADS v2025 (6ª Ed.), Fleischner 2017, ACR Lung-RADS v2026, Qanadli (TEP), Haller, índices cardiovasculares e medidas torácicas</p>
           </div>
 
           <div class="cards-grid">
@@ -2086,14 +2114,14 @@
               </div>
             </article>
 
-            <article class="card span-2 searchable-card" id="toraxCardBirads" data-keywords="bi-rads birads mama mamografia usg ultrassonografia rm categorias conduta malignidade acr descritores nodulo forma margem espiculada circunscrita microlobulada indistinta microcalcificacoes pleomorficas lineares amorfas pipoca vascular densidade composicao distorcao arquitetural assimetria curva cinetica washout">
+            <article class="card span-2 searchable-card" id="toraxCardBirads" data-keywords="bi-rads birads v2025 6 edicao mama mamografia cem contraste usg ultrassonografia rm categorias conduta malignidade acr descritores nodulo forma lobulada margem espiculada circunscrita indistinta microcalcificacoes pleomorficas lineares amorfas pipoca camadas layering densidade composicao distorcao arquitetural assimetria lesao nao massa halo ecogenico curva cinetica washout">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>ACR BI-RADS (5ª Edição) — Classificação &amp; Atlas de Descritores</h3>
-                  <div class="card-sub">Categorias 0–6 e Atlas Visual Detalhado de Descritores (Nódulos, Microcalcificações, Densidade ACR A–D, Distorção, USG &amp; RM)</div>
+                  <h3>ACR BI-RADS v2025 (6ª Edição) — Classificação &amp; Atlas de Descritores</h3>
+                  <div class="card-sub">Categorias 0–6 e Atlas Visual Atualizado v2025 (MMG/DBT/CEM, USG com lesão não-massa &amp; halo ecogênico, RM sem "foco" e fase precoce)</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ACR BI-RADS 5ª Ed.</span>
+                  <span class="ref-badge">ACR BI-RADS v2025</span>
                 </div>
               </div>
 
@@ -2115,7 +2143,8 @@
                   <div class="field">
                     <label for="biMod">Modalidade do Exame</label>
                     <select id="biMod" class="select" onchange="calcBirads()">
-                      <option value="Mamografia" selected>Mamografia</option>
+                      <option value="Mamografia / Tomossíntese" selected>Mamografia / DBT</option>
+                      <option value="Mamografia com contraste (CEM)">Mamografia com Contraste (CEM — v2025)</option>
                       <option value="Ultrassonografia mamária">Ultrassonografia Mamária</option>
                       <option value="RM das mamas">RM das Mamas</option>
                     </select>
@@ -2132,7 +2161,7 @@
                       <option value="4B|Suspeito (4B — Suspeita moderada)|> 10% a ≤ 50%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4B — Suspeita moderada (&gt; 10% a ≤ 50%)</option>
                       <option value="4C|Suspeito (4C — Alta suspeita)|> 50% a < 95%|Prosseguir investigação histopatológica (biópsia percutânea / core biopsy / mamotomia).">4C — Suspeita alta (&gt; 50% a &lt; 95%)</option>
                       <option value="5|Altamente sugestivo de malignidade|≥ 95%|Prosseguir investigação histopatológica e planejamento terapêutico oncológico.">5 — Altamente sugestivo de malignidade (margens espiculadas / microcalcificações pleomórficas)</option>
-                      <option value="6|Malignidade comprovada por biópsia|100%|Exame realizado antes da terapia definitiva (estadiamento / avaliação de resposta neoadjuvante).">6 — Malignidade comprovada por biópsia</option>
+                      <option value="6|Malignidade comprovada por biópsia|100%|Exame pré-terapia definitiva (cirurgia, neoadjuvância ou terapia local/ablação — v2025).">6 — Malignidade comprovada por biópsia (pré-terapia definitiva)</option>
                     </select>
                   </div>
 
@@ -2178,18 +2207,18 @@
                   <div class="field">
                     <label for="biMassShape">Forma do Nódulo</label>
                     <select id="biMassShape" class="select" onchange="calcBiradsMassDesc()">
-                      <option value="oval">Oval (elíptico ou com até 2–3 ondulações suaves)</option>
+                      <option value="oval">Oval (elíptico)</option>
                       <option value="round">Redonda (esférica / circular)</option>
-                      <option value="irregular" selected>Irregular (nem oval nem redonda — maior VPP)</option>
+                      <option value="lobulated">Lobulada (ondulações suaves — reintroduzida na v2025)</option>
+                      <option value="irregular" selected>Irregular (nem oval, redonda ou lobulada — maior VPP)</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="biMassMargin">Margens do Nódulo</label>
+                    <label for="biMassMargin">Margens do Nódulo (v2025 — "microlobulada" removida)</label>
                     <select id="biMassMargin" class="select" onchange="calcBiradsMassDesc()">
                       <option value="circumscribed">Circunscrita (&gt; 75% nítida — típico benigno/BI-RADS 2–3)</option>
                       <option value="obscured">Obscurecida (&gt; 25% oculta por parênquima adjacente — BI-RADS 0)</option>
-                      <option value="microlobulated">Microlobulada (pequenas ondulações — suspeito 4A/4B)</option>
-                      <option value="indistinct">Indistinta / Mal definida (sem demarcação — suspeito 4B)</option>
+                      <option value="indistinct">Indistinta / Mal definida (sem demarcação — suspeito 4B/4C)</option>
                       <option value="spiculated" selected>Espiculada (linhas radiadas — altíssimo VPP &gt; 80–95%)</option>
                     </select>
                   </div>
@@ -2239,10 +2268,11 @@
                     <select id="biCalcMorph" class="select" onchange="calcBiradsCalcDesc()">
                       <optgroup label="Tipicamente Benignas (BI-RADS 2)">
                         <option value="vascular">Vasculares ("trilho de trem" paralelas)</option>
-                        <option value="popcorn">Grosseiras em "pipoca" (fibroadenoma involuído)</option>
+                        <option value="popcorn">Grosseiras / em "pipoca" (inclui antigas distróficas — v2025)</option>
                         <option value="rim">Anelares / "Casca de ovo" (esteatonecrose / cisto)</option>
                         <option value="rod">Em bastonete / secretórias (ectasia ductal)</option>
-                        <option value="milk">Leite de cálcio (sedimentação em "xícara de chá" no perfil)</option>
+                        <option value="milk">Em camadas / Layering (v2025 — antigo "leite de cálcio")</option>
+                        <option value="round_benign">Redondas (v2025 — inclui antigas "puntiformes")</option>
                       </optgroup>
                       <optgroup label="Morfologia Suspeita (BI-RADS 4B / 4C / 5)">
                         <option value="amorphous">Amorfas (indistintas / "pó de giz" — VPP ~20%, 4B)</option>
@@ -2308,8 +2338,8 @@
                     <select id="biAssoc" class="select" onchange="calcBiradsDensDesc()">
                       <option value="none">Sem distorção ou assimetria</option>
                       <option value="distortion" selected>Distorção arquitetural (raios convergentes sem massa central — 4B/4C)</option>
-                      <option value="focal">Assimetria focal (vista em 2 incidências, &lt; 1 quadrante — BI-RADS 0/3)</option>
-                      <option value="developing">Assimetria em desenvolvimento (nova ou maior que exame prévio — 4A/4B)</option>
+                      <option value="focal">Assimetria focal (vista em 2 incidências, &lt; 1 quadrante — BI-RADS 0/3/4)</option>
+                      <option value="asymmetry_1v">Assimetria (vista em 1 incidência — v2025; "em desenvolvimento" removida)</option>
                       <option value="global">Assimetria global (&gt; 1 quadrante, sem massa/distorção — usualmente variante)</option>
                     </select>
                   </div>
@@ -2349,16 +2379,17 @@
                     <label for="biUsgPattern">Padrão Ultrassonográfico (Modo B)</label>
                     <select id="biUsgPattern" class="select" onchange="calcBiradsUsgMriDesc()">
                       <option value="cyst">Cisto simples — Oval, paralelo, circunscrito, anecoico + reforço posterior (BI-RADS 2)</option>
-                      <option value="fibro">Nódulo sólido benigno provável — Oval, paralelo, circunscrito, hipoecoico homogêneo (BI-RADS 3)</option>
-                      <option value="susp" selected>Nódulo suspeito — Irregular, não paralelo ("mais alto que largo"), margens angulares/espiculadas + sombra posterior (4C/5)</option>
+                      <option value="fibro">Nódulo sólido prov. benigno — Oval/lobulado, paralelo, circunscrito, hipoecoico homogêneo (BI-RADS 3)</option>
+                      <option value="nml">Lesão Não-Massa (NML — novo na v2025): área hipoecoica indistinta sem contorno nodular (BI-RADS 4A–4C)</option>
+                      <option value="susp" selected>Nódulo suspeito — Irregular, não paralelo ("mais alto que largo"), halo ecogênico (echogenic rind) + sombra posterior (4C/5)</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="biMriCurve">RM Mamas (DCE) — Realce &amp; Curva Cinética</label>
+                    <label for="biMriCurve">RM Mamas (DCE v2025 — "Foco" removido; Fase Precoce)</label>
                     <select id="biMriCurve" class="select" onchange="calcBiradsUsgMriDesc()">
-                      <option value="type1">Curva Tipo I (Persistente / ascendente contínua — favorece benignidade ~6% malig.)</option>
-                      <option value="type2">Curva Tipo II (Platô — suspeita intermediária ~64% malig.)</option>
-                      <option value="type3" selected>Curva Tipo III (Washout rápido — alta suspeita ~87% malig. + realce anelar/heterogêneo)</option>
+                      <option value="type1">Curva Tipo I (Fase precoce lenta/média + persistente tardia — favorece benignidade ~6%)</option>
+                      <option value="type2">Curva Tipo II (Fase precoce rápida + platô tardio — suspeita intermediária ~64%)</option>
+                      <option value="type3" selected>Curva Tipo III (Fase precoce rápida + washout tardio — alta suspeita ~87% + realce anelar/heterog.)</option>
                       <option value="nme_seg">Realce Não-Massa (NME) Segmentar / Clumped ("em anéis agrupados" — típico CDIS / 4B–4C)</option>
                     </select>
                   </div>
@@ -2411,8 +2442,9 @@
                   <select id="flTipo" class="select" onchange="calcFleischner()">
                     <option value="solido_unico">Sólido Único</option>
                     <option value="solido_mult">Sólido Múltiplo</option>
-                    <option value="ggn">Vidro Fosco Puro (GGN)</option>
-                    <option value="part_solid">Semissólido (Parte Sólida)</option>
+                    <option value="ggn">Vidro Fosco Puro (GGN — Único)</option>
+                    <option value="part_solid">Semissólido (Parte Sólida — Único)</option>
+                    <option value="subsolido_mult">Subsólidos Múltiplos (GGN / Semissólidos)</option>
                   </select>
                 </div>
 
@@ -2432,6 +2464,14 @@
                     <option value="alto">Alto Risco</option>
                   </select>
                 </div>
+              </div>
+
+              <div id="flSolidPartWrap" class="field hidden">
+                <label for="flSolidPart">Componente Sólido do Nódulo Semissólido (≥ 6 mm)</label>
+                <select id="flSolidPart" class="select" onchange="calcFleischner()">
+                  <option value="lt6" selected>Componente sólido &lt; 6 mm (TC 3–6m → anual por 5 anos)</option>
+                  <option value="ge6">Componente sólido ≥ 6 mm (altamente suspeito → PET-TC / biópsia / ressecção)</option>
+                </select>
               </div>
 
               <div class="usg-preview-wrap">
@@ -2460,48 +2500,56 @@
               </div>
             </article>
 
-            <!-- 4.2 ACR Lung-RADS v2022 -->
-            <article class="card searchable-card" data-keywords="lung-rads lungrads v2022 rastreamento cancer pulmao tc baixa dose nodulo solido vidro fosco">
+            <!-- 4.2 ACR Lung-RADS v2026 -->
+            <article class="card searchable-card" data-keywords="lung-rads lungrads v2026 2026 rastreamento cancer pulmao tc baixa dose nodulo solido vidro fosco semissolido justapleural cisto atipico 4x">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>ACR Lung-RADS v2022 (Rastreamento)</h3>
-                  <div class="card-sub">Estratificação em TC de tórax de baixa dose para rastreamento de câncer de pulmão</div>
+                  <h3>ACR Lung-RADS v2026 (Rastreamento)</h3>
+                  <div class="card-sub">TC de tórax de baixa dose — medidas em mm inteiros, crescimento ≥ 2 mm, categorias por suspeita e Cat. 4X</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">ACR Lung-RADS v2022</span>
+                  <span class="ref-badge">ACR Lung-RADS v2026</span>
                   <button class="btn-clear" onclick="resetLungrads()">Limpar</button>
                 </div>
               </div>
 
-              <div class="clinical-review clinical-caveat"><strong>Revisão clínica</strong><span>Lung-RADS v2022. O módulo cobre nódulos sólidos, semissólidos e não sólidos; cistos atípicos e nódulos de via aérea exigem consulta ao algoritmo completo.</span></div>
+              <div class="clinical-review"><strong>Atualização v2026</strong><span>Medidas arredondadas para mm inteiros (sem volumetria nas tabelas); crescimento = ≥ 2 mm em 12 meses; GGN &lt; 6 mm = Cat. 1; PET-TC removido da conduta padrão da Cat. 4A; Cat. 4X = Suspeita Muito Alta.</span></div>
               <div class="form-grid-3">
                 <div class="field">
-                  <label for="lrPulmType">Tipo de Nódulo</label>
+                  <label for="lrPulmType">Tipo de Nódulo / Achado</label>
                   <select id="lrPulmType" class="select" onchange="calcLungrads()">
                     <option value="none">Sem nódulos / Benigno (calcif./gordura)</option>
                     <option value="solid" selected>Sólido</option>
-                    <option value="part_solid">Semissólido</option>
-                    <option value="ggn">Vidro Fosco Puro (GGN)</option>
+                    <option value="juxtapleural">Justapleural sólido (liso, oval/triangular, s/ retração)</option>
+                    <option value="part_solid">Semissólido (parte sólida)</option>
+                    <option value="ggn">Não sólido / Vidro Fosco Puro (GGN)</option>
+                    <option value="atypical_cyst">Cisto Pulmonar Atípico (parede ≥ 2 mm / multiloc.)</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="lrPulmStatus">Comportamento</label>
                   <select id="lrPulmStatus" class="select" onchange="calcLungrads()">
                     <option value="base" selected>Baseline / Estável</option>
+                    <option value="slow_grow">Crescimento lento (&lt; 2 mm em 12 meses)</option>
                     <option value="new">Novo no seguimento</option>
-                    <option value="grow">Crescimento (&gt; 1,5 mm)</option>
+                    <option value="grow">Crescimento (≥ 2 mm em 12 meses)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="lrPulmSize">Diâmetro Total <span class="unit-hint">mm</span></label>
-                  <input id="lrPulmSize" class="input" type="number" step="any" min="0" placeholder="ex: 7.0" oninput="calcLungrads()" />
+                  <label for="lrPulmSize">Diâmetro Médio (ou Parede Cisto) <span class="unit-hint">mm inteiros</span></label>
+                  <input id="lrPulmSize" class="input" type="number" step="1" min="0" placeholder="ex: 7" oninput="calcLungrads()" />
                 </div>
               </div>
 
               <div id="lrPulmSolidPartWrap" class="field hidden">
-                <label for="lrPulmSolidPart">Diâmetro do Componente Sólido <span class="unit-hint">mm</span></label>
-                <input id="lrPulmSolidPart" class="input" type="number" step="any" min="0" placeholder="ex: 4.0" oninput="calcLungrads()" />
+                <label for="lrPulmSolidPart">Diâmetro do Componente Sólido <span class="unit-hint">mm inteiros</span></label>
+                <input id="lrPulmSolidPart" class="input" type="number" step="1" min="0" placeholder="ex: 4" oninput="calcLungrads()" />
               </div>
+
+              <label class="check-item" style="margin-top:4px;">
+                <input type="checkbox" id="lrPulm4X" onchange="calcLungrads()" />
+                <span><strong>Categoria 4X (Suspeita Muito Alta):</strong> achados adicionais suspeitos (espiculação, linfonodomegalia, retração pleural / distorção)</span>
+              </label>
 
               <div class="usg-preview-wrap">
                 <div class="usg-screen" id="lrPulmPreviewSvg"></div>
@@ -3572,10 +3620,10 @@
                   <div class="field">
                     <label for="spLee">Estenose Foraminal — Lee (Sagital T1)</label>
                     <select id="spLee" class="select" onchange="setMskSchemeTab('spineSten','lee'); calcMskSpine()">
-                      <option value="0|Sem estenose foraminal (gordura preservada)">Grau 0 — Normal (gordura perineural preservada)</option>
-                      <option value="1|Estenose leve (obliteração gordura em 2 direções opostas)" selected>Grau 1 — Leve (perda gordura 2 direções, sem deformar raiz)</option>
-                      <option value="2|Estenose moderada (obliteração em 4 direções, sem colapso morfológico)">Grau 2 — Moderada (perda 4 direções, sem colapso raiz)</option>
-                      <option value="3|Estenose grave (colapso ou alteração morfológica da raiz nervosa)">Grau 3 — Grave (compressão / colapso morfológico da raiz)</option>
+                      <option value="0|Sem estenose foraminal (gordura preservada)|ok">Grau 0 — Normal (gordura perineural preservada)</option>
+                      <option value="1|Estenose leve (obliteração gordura em 2 direções opostas)|ok" selected>Grau 1 — Leve (perda gordura 2 direções, sem deformar raiz)</option>
+                      <option value="2|Estenose moderada (obliteração em 4 direções, sem colapso morfológico)|warn">Grau 2 — Moderada (perda 4 direções, sem colapso raiz)</option>
+                      <option value="3|Estenose grave (colapso ou alteração morfológica da raiz nervosa)|danger">Grau 3 — Grave (compressão / colapso morfológico da raiz)</option>
                     </select>
                   </div>
                 </div>
@@ -4623,7 +4671,7 @@
                 </div>
                 <div class="form-grid-2">
                   <div class="field">
-                    <label for="hipAlfa">Ângulo Alfa (CAM) <span class="unit-hint">° (Normal &lt; 55°)</span></label>
+                    <label for="hipAlfa">Ângulo Alfa (CAM) <span class="unit-hint">° (&lt;55° norm. | 55–60° lim. | &gt;60° CAM)</span></label>
                     <input id="hipAlfa" class="input" type="number" step="any" placeholder="ex: 62" oninput="calcMskHipOnly()" onfocus="setMskSchemeTab('hip','alfa')" />
                   </div>
                   <div class="field">
@@ -4648,7 +4696,7 @@
                     <span class="metric-main" id="hipOnlyVal">—</span>
                     <span class="metric-pill" id="hipOnlyTag">Aguardando medidas</span>
                   </div>
-                  <div class="result-desc" id="hipOnlyDesc">Alfa ≥ 55°–60° = CAM | Wiberg &lt; 20° = displasia, 20°–25° = limítrofe, &gt; 40° = sobrecobertura (Pincer).</div>
+                  <div class="result-desc" id="hipOnlyDesc">Consenso de Lisboa: Alfa &lt; 55° normal · 55°–60° limítrofe · &gt; 60° morfologia CAM | Wiberg &lt; 20° displasia · 20°–25° limítrofe · &gt; 40° Pincer.</div>
                 </div>
                 <div class="report-box">
                   <div class="report-head">
@@ -4971,14 +5019,17 @@
                 <div class="field">
                   <label for="orType">Morfologia da Lesão</label>
                   <select id="orType" class="select" onchange="calcOrads()">
-                    <option value="fisiologico">Folículo / Corpo lúteo (≤ 3 cm, pré-menopausa)</option>
+                    <option value="fisiologico">Folículo / Corpo lúteo (≤ 3 cm, pré-menopausa — O-RADS 1)</option>
                     <option value="simples" selected>Cisto unilocular simples (parede lisa, anecoico)</option>
-                    <option value="tipico">Lesão benigna clássica (teratoma, endometrioma, cisto hemorrágico &lt; 10 cm)</option>
-                    <option value="uniloc_solido_liso">Cisto unilocular não-simples (parede lisa, sem proj. papilar)</option>
-                    <option value="multiloc_liso">Cisto multilocular liso (sem componente sólido, CS 1–3)</option>
-                    <option value="papilar_1_3">Cisto unilocular com 1–3 projeções papilares</option>
-                    <option value="solido_liso">Lesão sólida de contorno liso (CS 2–3)</option>
-                    <option value="alto_risco">Cisto com ≥ 4 proj. papilares / sólido irregular / CS 4 / ascite</option>
+                    <option value="tipico">Lesão benigna clássica (teratoma, endometrioma ≤ 3 lóculos, cisto hemorrágico)</option>
+                    <option value="uniloc_naosimples_liso">Cisto unilocular não-simples liso (ecos internos, sem sólido — O-RADS 2 se &lt; 10 cm)</option>
+                    <option value="biloc_liso">Cisto bilocular liso (2 lóculos, sem componente sólido — v2022: O-RADS 2 se &lt; 10 cm)</option>
+                    <option value="uniloc_irreg">Cisto unilocular de parede interna irregular (sem sólido — O-RADS 3)</option>
+                    <option value="multiloc_liso">Cisto multilocular (≥ 3 lóculos) liso (sem componente sólido, CS 1–3)</option>
+                    <option value="solido_liso_cs1">Lesão sólida lisa CS 1 (ou com sombra acústica CS 2–3 — O-RADS 3)</option>
+                    <option value="papilar_1_3">Cisto unilocular com 1–3 projeções papilares (O-RADS 4)</option>
+                    <option value="solido_liso">Lesão sólida de contorno liso sem sombra (CS 2–3 — O-RADS 4)</option>
+                    <option value="alto_risco">≥ 4 proj. papilares / sólido irregular / sólido liso CS 4 / ascite ou implantes (O-RADS 5)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -5025,14 +5076,16 @@
                 </div>
               </div>
 
+              <div class="clinical-review"><strong>Pontuação oficial ACR TI-RADS</strong><span><strong>0 ou 1 pt = TR1</strong> (Benigno) · <strong>2 pts = TR2</strong> (Não suspeito) · <strong>3 pts = TR3</strong> · <strong>4–6 pts = TR4</strong> · <strong>≥ 7 pts = TR5</strong>. Cístico e espongiforme = 0 pts (TR1 automático).</span></div>
               <div class="form-grid-3">
                 <div class="field">
                   <label for="trComp">1. Composição</label>
                   <select id="trComp" class="select" onchange="calcTirads()">
-                    <option value="0|cístico ou quase completamente cístico">Cístico ou quase cístico (0 pts)</option>
+                    <option value="0|cístico ou quase completamente cístico">Cístico ou quase cístico (0 pts — TR1 automático)</option>
                     <option value="0s|espongiforme">Espongiforme (0 pts — TR1 automático)</option>
                     <option value="1|misto cístico e sólido">Misto cístico-sólido (1 pt)</option>
                     <option value="2|sólido ou quase completamente sólido" selected>Sólido ou quase sólido (2 pts)</option>
+                    <option value="2c|com composição indeterminada por calcificação">Indeterminada por calcificação (2 pts)</option>
                   </select>
                 </div>
 
@@ -5041,6 +5094,7 @@
                   <select id="trEco" class="select" onchange="calcTirads()">
                     <option value="0|anecoico">Anecoico (0 pts)</option>
                     <option value="1|hiperecoico ou isoecoico" selected>Hiperecoico ou isoecoico (1 pt)</option>
+                    <option value="1u|com ecogenicidade indeterminada">Indeterminada (1 pt)</option>
                     <option value="2|hipoecoico">Hipoecoico (2 pts)</option>
                     <option value="3|muito hipoecoico">Muito hipoecoico (3 pts)</option>
                   </select>
@@ -5059,6 +5113,7 @@
                   <select id="trMarg" class="select" onchange="calcTirads()">
                     <option value="0|lisas" selected>Lisas (0 pts)</option>
                     <option value="0|mal definidas">Mal definidas (0 pts)</option>
+                    <option value="0u|indeterminadas">Indeterminadas (0 pts)</option>
                     <option value="2|lobuladas ou irregulares">Lobuladas ou irregulares (2 pts)</option>
                     <option value="3|com extensão extratireoidiana">Extensão extratireoidiana (3 pts)</option>
                   </select>
@@ -5420,8 +5475,8 @@
                     </tr>
                     <tr class="searchable-row">
                       <td><strong>Pólipos de Vesícula Biliar (SRU 2022)</strong></td>
-                      <td class="val-mono">&lt; 6 mm: sem seguimento<br>6–9 mm: controle USG<br>≥ 10 mm: avaliar cirurgia</td>
-                      <td>Critérios para pólipos de risco extremamente baixo (pediculados ou com haste fina, sem espessamento parietal focal).</td>
+                      <td class="val-mono">Extr. baixo: ≤ 9 mm s/ seg. | 10–14 mm USG | ≥ 15 mm cir.<br>Baixo (séssil): ≤ 6 mm s/ seg. | 7–9 mm USG 12m | ≥ 15 mm cir.<br>Indet. (parede ≥ 4 mm): ≥ 7 mm cir.</td>
+                      <td>Consenso SRU 2022 (Kamaya et al.): risco extremamente baixo = pediculado / haste fina; risco baixo = séssil/base larga sem espessamento focal; indeterminado = espessamento parietal focal ≥ 4 mm.</td>
                     </tr>
                     <tr class="searchable-row">
                       <td><strong>Veia Porta (Doppler Hepático)</strong></td>
@@ -5809,7 +5864,7 @@
               <div class="card-head">
                 <div class="card-title-group">
                   <h3>Líquido Amniótico — ILA &amp; Maior Bolsão Vertical (MBV)</h3>
-                  <div class="card-sub">ILA normal: 5,0 – 24,0 cm | MBV normal: 2,0 – 8,0 cm</div>
+                  <div class="card-sub">Normal: ILA 5,0–23,9 cm | MBV 2,0–7,9 cm · Polidrâmnio: ILA ≥ 24,0 ou MBV ≥ 8,0 cm</div>
                 </div>
                 <div class="head-right">
                   <span class="ref-badge">ACOG / ISUOG</span>
@@ -5852,9 +5907,9 @@
               <div id="ilaRes" class="result-box">
                 <div class="result-metrics">
                   <span class="metric-main" id="ilaVal">—</span>
-                  <span class="metric-pill" id="ilaTag">Normal: ILA 5–24 | MBV 2–8 cm</span>
+                  <span class="metric-pill" id="ilaTag">Normal: ILA 5–23,9 | MBV 2–7,9 cm</span>
                 </div>
-                <div class="result-desc" id="ilaDesc">Oligoâmnio: ILA &lt; 5,0 cm ou MBV &lt; 2,0 cm | Polidrâmnio: ILA &gt; 24,0 cm ou MBV &gt; 8,0 cm.</div>
+                <div class="result-desc" id="ilaDesc">Oligoâmnio: ILA &lt; 5,0 cm ou MBV &lt; 2,0 cm | Polidrâmnio (ACOG/ISUOG): ILA ≥ 24,0 cm ou MBV ≥ 8,0 cm.</div>
               </div>
 
               <div class="report-box">
@@ -5931,23 +5986,23 @@
             <article class="card span-2 searchable-card" id="obsCardFirstTrim" data-keywords="primeiro trimestre sru viabilidade gestacao inviavel abortamento saco gestacional sg ccn bcf vesicula vitelinica gemelar corionicidade dicorionica monocorionica lambda twin peak sinal t stff">
               <div class="card-head">
                 <div class="card-title-group">
-                  <h3>Primeiro Trimestre — Viabilidade (SRU) &amp; Corionicidade Gemelar</h3>
-                  <div class="card-sub">Critérios SRU para falha gestacional precoce e classificação gemelar (Sinal do Lambda vs. Sinal do T)</div>
+                  <h3>Primeiro Trimestre — Perda Gestacional Precoce (SRU 2024) &amp; Gemelaridade</h3>
+                  <div class="card-sub">Critérios e léxico atualizado SRU 2024 (Rodgers et al.) para perda gestacional precoce (EPL) e corionicidade gemelar</div>
                 </div>
                 <div class="head-right">
-                  <span class="ref-badge">SRU / ISUOG</span>
+                  <span class="ref-badge">SRU 2024 / ISUOG</span>
                 </div>
               </div>
 
               <div class="joint-subtabs" role="tablist">
-                <button type="button" class="joint-subtab active" data-panel="obs-sru" onclick="switchJointSubtab('obsCardFirstTrim','obs-sru',this)">Viabilidade Precoce (SRU)</button>
+                <button type="button" class="joint-subtab active" data-panel="obs-sru" onclick="switchJointSubtab('obsCardFirstTrim','obs-sru',this)">1º Trimestre (SRU 2024)</button>
                 <button type="button" class="joint-subtab" data-panel="obs-twins" onclick="switchJointSubtab('obsCardFirstTrim','obs-twins',this)">Corionicidade Gemelar (λ vs. T)</button>
               </div>
 
-              <!-- Sub-aba 6.1: Viabilidade Precoce (SRU 2013) -->
+              <!-- Sub-aba 6.1: Perda Gestacional Precoce (Léxico SRU 2024) -->
               <div class="joint-panel active" data-panel-id="obs-sru">
                 <div class="joint-panel-head">
-                  <h4>Critérios SRU — Diagnóstico vs. Suspeita de Falha Gestacional Precoce</h4>
+                  <h4>Critérios &amp; Léxico SRU 2024 — Perda Gestacional Precoce (EPL)</h4>
                   <button type="button" class="btn-clear" onclick="resetObsSru()">Limpar</button>
                 </div>
                 <div class="form-grid-4">
@@ -5960,10 +6015,10 @@
                     <input id="sruCcn" class="input" type="number" step="any" min="0" max="40" placeholder="ex: 6" oninput="calcObsSru()" />
                   </div>
                   <div class="field">
-                    <label for="sruBcf">Atividade Cardíaca (BCF)</label>
+                    <label for="sruBcf">Atividade Cardíaca</label>
                     <select id="sruBcf" class="select" onchange="calcObsSru()">
                       <option value="ausente" selected>Ausente</option>
-                      <option value="presente">Presente (viável)</option>
+                      <option value="presente">Presente</option>
                     </select>
                   </div>
                   <div class="field">
@@ -5987,9 +6042,9 @@
                 <div id="sruObsRes" class="result-box">
                   <div class="result-metrics">
                     <span class="metric-main" id="sruObsVal">—</span>
-                    <span class="metric-pill" id="sruObsTag">Diagnóstico: CCN ≥ 7 mm s/ BCF ou SG ≥ 25 mm s/ embrião</span>
+                    <span class="metric-pill" id="sruObsTag">Diagnóstico EPL: CCN ≥ 7 mm s/ atv. cardíaca ou SG ≥ 25 mm s/ embrião</span>
                   </div>
-                  <div class="result-desc" id="sruObsDesc">Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios SRU (Doubilet et al.).</div>
+                  <div class="result-desc" id="sruObsDesc">Informe o diâmetro médio do saco gestacional (SG) e/ou o CCN do embrião para aplicar os critérios e o léxico SRU 2024 (Rodgers et al.).</div>
                 </div>
 
                 <div class="report-box">
@@ -6103,9 +6158,9 @@
                       <td>Prematuros até 0,90; &lt; 0,55 sugere hiperemia pós-hipóxia; &gt; 0,85–0,90 sugere edema cerebral / PCA.</td>
                     </tr>
                     <tr class="searchable-row">
-                      <td>Corno Frontal (Índice de Levene)</td>
-                      <td class="val-mono">&lt; 3 – 4 mm (oblíquo)</td>
-                      <td>Medido no plano coronal ao nível do forame de Monro (útil no seguimento de ventriculomegalia pós-HPIV).</td>
+                      <td>Corno Anterior (Davies) &amp; Índice de Levene</td>
+                      <td class="val-mono">AHW (Davies): &lt; 3–4 mm (oblíquo)<br>Levene (VI): p97 ≈ 10–13 mm (28–36s)</td>
+                      <td>Plano coronal no forame de Monro: <strong>AHW</strong> mede a largura diagonal do corno frontal (&gt; 6 mm = grave); <strong>Índice de Levene</strong> mede da foice (linha média) à parede lateral do ventrículo conforme IG.</td>
                     </tr>
                     <tr class="searchable-row">
                       <td>Espaço Subaracnoideo (Sinocortical)</td>
@@ -6211,7 +6266,7 @@
                   <span class="metric-pill" id="pedBioTag">Faixa Etária</span>
                 </div>
                 <div class="result-desc" id="pedBioDesc"></div>
-                <div class="result-note">Fórmula prática aproximada para comprimento renal (&gt; 1 ano): Comprimento (cm) ≈ 4,98 + 0,155 × Idade (anos) [ou ~6 + 0,5 × idade].</div>
+                <div class="result-note">Fórmulas de Rosenbaum (1984) para comprimento renal: <strong>&lt; 1 ano:</strong> 4,98 + 0,155 × Idade (<strong>meses</strong>) | <strong>&gt; 1 ano:</strong> 6,79 + 0,22 × Idade (<strong>anos</strong>).</div>
               </div>
 
               <div class="report-box">

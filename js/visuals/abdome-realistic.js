@@ -204,12 +204,17 @@
       const sc = parseInt(document.getElementById('viSc')?.value || '2', 10);
       const dwi = parseInt(document.getElementById('viDwi')?.value || '2', 10);
       const dce = parseInt(document.getElementById('viDce')?.value || '2', 10);
-      const maxV = Math.max(sc, dwi, dce);
-      const col = maxV <= 2 ? '#10b981' : (maxV === 3 ? '#f59e0b' : '#ef4444');
+      let viFinal = 2;
+      if (dwi === 5 || dce === 5) viFinal = 5;
+      else if (dwi === 4 || dce === 4) viFinal = 4;
+      else if (sc === 1 && dwi === 1 && dce === 1) viFinal = 1;
+      else if (sc <= 3 && dwi <= 2 && dce <= 3) viFinal = 2;
+      else viFinal = 3;
+      const col = viFinal <= 2 ? '#10b981' : (viFinal === 3 ? '#f59e0b' : '#ef4444');
       // Na placa real bladder_t2_mri.jpg, a lesao intraluminal vesical esta em cx=102, cy=114, parede muscular inferior em y=124..128
       const imgMarkup = `
         <image href="${ABD_IMG.bladder}" x="10" y="0" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>
-        ${maxV >= 4 ? `<ellipse cx="105" cy="${maxV >= 5 ? 128 : 124}" rx="${maxV >= 5 ? 14 : 10}" ry="${maxV >= 5 ? 7 : 4.5}" fill="#64748b" opacity="0.72" filter="url(#abSoft_viPreview)"/>` : ''}
+        ${viFinal >= 4 ? `<ellipse cx="105" cy="${viFinal >= 5 ? 128 : 124}" rx="${viFinal >= 5 ? 14 : 10}" ry="${viFinal >= 5 ? 7 : 4.5}" fill="#64748b" opacity="0.72" filter="url(#abSoft_viPreview)"/>` : ''}
       `;
       const ov = `
         <path d="M182,116 L112,116" stroke="#38bdf8" stroke-width="0.9" fill="none"/>
@@ -220,16 +225,16 @@
         <path d="M182,134 L108,125" stroke="${col}" stroke-width="0.95" fill="none"/>
         <circle cx="106" cy="125" r="1.5" fill="${col}"/>
         <rect x="164" y="130" width="72" height="11" rx="2" fill="rgba(2,6,14,0.86)"/>
-        <text x="200" y="137.5" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">${maxV <= 2 ? 'Muscular íntegra' : (maxV === 3 ? 'Equívoca' : (maxV === 4 ? 'Invasão muscular' : 'Extravesical'))}</text>
+        <text x="200" y="137.5" text-anchor="middle" fill="${col}" font-size="5.8" font-family="monospace" font-weight="700">${viFinal <= 2 ? 'Muscular íntegra' : (viFinal === 3 ? 'Equívoca' : (viFinal === 4 ? 'Invasão muscular' : 'Extravesical'))}</text>
 
-        <rect x="44" y="151" width="156" height="13" rx="3" fill="rgba(2,6,14,0.86)"/>
+        <rect x="38" y="151" width="168" height="13" rx="3" fill="rgba(2,6,14,0.86)"/>
         <text x="122" y="160" text-anchor="middle" fill="${col}" font-size="6.9" font-family="monospace" font-weight="700">
-          VI-RADS · SC:${sc} · DWI:${dwi} · DCE:${dce}
+          VI-RADS ${viFinal} · SC:${sc} · DWI:${dwi} · DCE:${dce}
         </text>
       `;
-      paintSingle('viPreview', imgMarkup, 'RM SAGITAL T2 · BEXIGA (VI-RADS)', ov,
-        [`SC (T2): <b>${sc}</b>`, `DWI: <b>${dwi}</b>`, `DCE: <b>${dce}</b>`],
-        ['<strong>Camada muscular (detrusor):</strong> linha hipointensa contínua em T2 na base da lesão (íntegra nos escores 1–2; interrompida nos escores 4–5).']
+      paintSingle('viPreview', imgMarkup, `RM SAGITAL T2 · VI-RADS ${viFinal}`, ov,
+        [`Final: <b>VI-RADS ${viFinal}</b>`, `SC: <b>${sc}</b>`, `DWI: <b>${dwi}</b>`, `DCE: <b>${dce}</b>`],
+        ['<strong>Hierarquia VI-RADS (Panebianco):</strong> DWI é a sequência dominante primária (se qualidade ótima); DWI ≤ 2 prevalece sobre SC 3 / DCE 3 equívocos.']
       );
     }
 
@@ -245,7 +250,7 @@
       const curvePath = curve === 'tipo3'
         ? 'M184,52 Q192,28 206,27 L228,28'
         : (curve === 'tipo2' ? 'M184,52 Q200,38 228,36' : 'M184,52 Q208,47 228,43');
-      const curveLbl = curve === 'tipo3' ? 'TIPO 3 (ALTO RISCO)' : (curve === 'tipo2' ? 'TIPO 2 (INTERM.)' : (curve === 'tipo1' ? 'TIPO 1 (BAIXO RISCO)' : 'SEM TECIDO SÓLIDO'));
+      const curveLbl = (type === 'solido' && curve === 'na') ? 'SELECIONE CURVA DCE' : (curve === 'tipo3' ? 'TIPO 3 (ALTO RISCO)' : (curve === 'tipo2' ? 'TIPO 2 (INTERM.)' : (curve === 'tipo1' ? 'TIPO 1 (BAIXO RISCO)' : 'SEM TECIDO SÓLIDO')));
       const imgMarkup = `<image href="${ABD_IMG.pelvisF}" x="10" y="0" width="224" height="168" preserveAspectRatio="xMidYMid meet"/>`;
       const ov = `
         <path d="M40,124 L84,112" stroke="${col}" stroke-width="0.95" fill="none"/>
@@ -371,9 +376,10 @@
       const isIV = prot === 'agudo_4';
       const isIII = !isIV && (prot === 'obtuso_3' || wall === 'espessa');
       const isIIF = !isIV && !isIII && (wall === 'minimamente' || sept === '4_plus' || aten === 'rm_t1_het');
-      const isII = !isIV && !isIII && !isIIF && (sept === '1_3' || aten !== 'agua');
-      const cls = isIV ? 'IV' : (isIII ? 'III' : (isIIF ? 'IIF' : (isII ? 'II' : 'I')));
-      const col = (cls === 'I' || cls === 'II') ? '#10b981' : (cls === 'IIF' ? '#f59e0b' : '#ef4444');
+      const isInc = !isIV && !isIII && !isIIF && aten === 'ct_het_no_enh';
+      const isII = !isIV && !isIII && !isIIF && !isInc && (sept === '1_3' || aten !== 'agua');
+      const cls = isIV ? 'IV' : (isIII ? 'III' : (isIIF ? 'IIF' : (isInc ? 'INCOMPLETO' : (isII ? 'II' : 'I'))));
+      const col = (cls === 'I' || cls === 'II') ? '#10b981' : ((cls === 'IIF' || cls === 'INCOMPLETO') ? '#f59e0b' : '#ef4444');
 
       const fluidFill = (aten === 'hiper_70' || aten === '31_69_homog') ? '#8c99a8' : (aten === 'rm_t1_het' ? '#64748b' : '#1b2430');
       const wallW = wall === 'espessa' ? 2.8 : (wall === 'minimamente' ? 1.8 : 0.9);
@@ -436,7 +442,7 @@
       `;
       paintSingle('cclsPreview', imgMarkup, 'RM RENAL · ccLS v2.0', ov,
         [`T2: <b>${t2}</b>`, `Corticomedular: <b>${enh}</b>`, `Gordura micro: <b>${micro ? 'Sim' : 'Não'}</b>`],
-        ['<strong>Perfil clássico de ccRCC (ccLS 4–5):</strong> massa sólida T2 hiper/isointensa com <strong>realce corticomedular intenso</strong> e queda de sinal fora de fase (gordura microscópica).']
+        ['<strong>Elegibilidade ccLS v2.0:</strong> massa renal sólida com <strong>≥ 25% de realce</strong> e sem gordura macroscópica (se &lt; 25% realce → Bosniak). No ramo T2 hipointenso + realce intenso, avaliar DWI e <strong>ADER (≥ 1,5 vs. &lt; 1,5)</strong>.']
       );
     }
 
@@ -528,9 +534,15 @@
           TRAUMA ${org.toUpperCase()} · GRAU ${rom} (AAST)
         </text>
       `;
-      paintSingle('aastPreview', imgMarkup, `TC TRAUMA · AAST ${rom}`, ov,
-        [`Órgão: <b>${org === 'figado' ? 'Fígado' : (org === 'baco' ? 'Baço' : 'Rim')}</b>`, `Grau: <b>AAST ${rom}</b>`],
-        ['<strong>Atenção vascular (AAST 2018):</strong> extravasamento ativo de contraste (blush) ou pseudoaneurisma elevam automaticamente a graduação.']
+      const verLbl = org === 'rim' ? 'AAST 2025' : 'AAST 2018';
+      const tipTxt = org === 'rim'
+        ? '<strong>AAST Rim 2025 (Keihani et al.):</strong> laceração ≥ 2,5 cm ou extravasamento urinário = <strong>Grau III</strong>; sangramento ativo = <strong>Grau IV</strong> (ou <strong>V</strong> se artéria/veia principal, infarto completo ou rim multifragmentado).'
+        : (org === 'baco'
+          ? '<strong>AAST Baço 2018:</strong> pseudoaneurisma/FAV ou sangramento ativo confinado à cápsula = <strong>Grau IV</strong>; sangramento ativo livre para o peritônio = <strong>Grau V</strong>.'
+          : '<strong>AAST Fígado 2018:</strong> sangramento ativo confinado ao parênquima = <strong>Grau III</strong>; rompendo para o peritônio = <strong>Grau IV</strong>; lesão venosa justa-hepática/VCI = <strong>Grau V</strong>.');
+      paintSingle('aastPreview', imgMarkup, `TC TRAUMA · ${verLbl} GRAU ${rom}`, ov,
+        [`Órgão: <b>${org === 'figado' ? 'Fígado' : (org === 'baco' ? 'Baço' : 'Rim')}</b>`, `Grau: <b>${verLbl} ${rom}</b>`],
+        [tipTxt]
       );
     }
 

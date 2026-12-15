@@ -144,11 +144,14 @@
           cond = 'Na pós-menopausa ou > 3 cm, tratar como cisto simples (avaliar diâmetro).';
         }
       } else if (type === 'simples') {
-        if (!hasD || d < 10) {
+        if (meno === 'pre' && hasD && d <= 3) {
+          cat = 'O-RADS 1'; tag = 'Folículo fisiológico (0%)'; st = 'ok';
+          cond = 'Pré-menopausa, cisto simples ≤ 3 cm = folículo fisiológico (O-RADS 1). Não requer seguimento.';
+        } else if (!hasD || d < 10) {
           cat = 'O-RADS 2'; tag = 'Quase certamente benigno (< 1%)'; st = 'ok';
           if (meno === 'pre') {
             cond = (!hasD || d <= 5)
-              ? 'Pré-menopausa ≤ 5 cm: nenhum seguimento necessário. Se > 5 a < 10 cm: USG de controle em 8–12 semanas.'
+              ? 'Pré-menopausa (> 3 a ≤ 5 cm): nenhum seguimento necessário. Se > 5 a < 10 cm: USG de controle em 8–12 semanas.'
               : 'Pré-menopausa (> 5 a < 10 cm): controle ultrassonográfico em 8–12 semanas.';
           } else {
             cond = (!hasD || d <= 3)
@@ -162,33 +165,53 @@
       } else if (type === 'tipico') {
         if (!hasD || d < 10) {
           cat = 'O-RADS 2'; tag = 'Quase certamente benigno (< 1%)'; st = 'ok';
-          cond = 'Lesão benigna clássica < 10 cm: controle em 8–12 semanas (cisto hemorrágico) ou acompanhamento anual / ginecológico.';
+          cond = 'Lesão benigna clássica < 10 cm (teratoma, endometrioma ≤ 3 lóculos, cisto hemorrágico): seguimento conforme lesão (cisto hemorrágico > 5 cm pré-meno em 8–12 sem; demais controle anual / ginecologista).';
         } else {
           cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
-          cond = 'Lesão típica ≥ 10 cm: avaliação ginecológica especializada.';
+          cond = 'Lesão típica ≥ 10 cm: avaliação ginecológica especializada / RM.';
         }
-      } else if (type === 'uniloc_solido_liso') {
+      } else if (type === 'uniloc_naosimples_liso' || type === 'uniloc_solido_liso') {
         if (!hasD || d < 10) {
-          cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
-          cond = 'Cisto unilocular não-simples liso < 10 cm: avaliação ginecológica (considerar RM pélvica para caracterização).';
+          cat = 'O-RADS 2'; tag = 'Quase certamente benigno (< 1%)'; st = 'ok';
+          if (meno === 'pre') {
+            cond = (!hasD || d <= 3)
+              ? 'Cisto unilocular não-simples de parede lisa ≤ 3 cm na pré-menopausa: nenhum seguimento necessário (O-RADS 2).'
+              : 'Cisto unilocular não-simples de parede lisa (> 3 a < 10 cm) na pré-menopausa: USG de controle em 8–12 semanas (O-RADS 2).';
+          } else {
+            cond = 'Cisto unilocular não-simples de parede lisa < 10 cm na pós-menopausa: USG em 6–12 meses ou avaliação especializada / RM (O-RADS 2).';
+          }
         } else {
-          cat = 'O-RADS 4'; tag = 'Risco intermediário (10% a < 50%)'; st = 'danger';
-          cond = 'Cisto unilocular não-simples ≥ 10 cm: encaminhar para ginecologista oncológico / RM complementar.';
+          cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
+          cond = 'Cisto unilocular não-simples liso ≥ 10 cm: manejo por ginecologista (considerar especialista em USG ou RM pélvica).';
         }
+      } else if (type === 'biloc_liso') {
+        if (!hasD || d < 10) {
+          cat = 'O-RADS 2'; tag = 'Quase certamente benigno (< 1%)'; st = 'ok';
+          cond = 'Cisto bilocular de parede lisa sem componente sólido < 10 cm (reclassificado para O-RADS 2 na v2022): controle em 6 meses (pós-meno) ou 8–12 semanas/anual conforme status menopausal.';
+        } else {
+          cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
+          cond = 'Cisto bilocular liso ≥ 10 cm: manejo por ginecologista / RM pélvica.';
+        }
+      } else if (type === 'uniloc_irreg') {
+        cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
+        cond = 'Cisto unilocular de parede interna irregular (qualquer tamanho, sem componente sólido): manejo por ginecologista (considerar especialista em USG ou RM).';
       } else if (type === 'multiloc_liso') {
         if (!hasD || d < 10) {
           cat = 'O-RADS 3'; tag = 'Baixo risco (1% a < 10%)'; st = 'warn';
-          cond = 'Cisto multilocular liso < 10 cm (CS 1–3): avaliação ginecológica / RM.';
+          cond = 'Cisto multilocular (≥ 3 lóculos) liso < 10 cm (CS 1–3): avaliação ginecológica / especialista em USG ou RM.';
         } else {
           cat = 'O-RADS 4'; tag = 'Risco intermediário (10% a < 50%)'; st = 'danger';
-          cond = 'Cisto multilocular liso ≥ 10 cm: avaliação com ginecologista oncológico.';
+          cond = 'Cisto multilocular (≥ 3 lóculos) liso ≥ 10 cm: encaminhar para ginecologista com consultoria oncológica / RM.';
         }
+      } else if (type === 'solido_liso_cs1') {
+        cat = 'O-RADS 3'; tag = 'Baixo risco de malignidade (1% a < 10%)'; st = 'warn';
+        cond = 'Lesão sólida de contorno liso avascular (CS 1) ou com sombra acústica (CS 2–3): manejo por ginecologista (considerar RM pélvica para caracterizar fibroma/tecoma).';
       } else if (type === 'papilar_1_3') {
         cat = 'O-RADS 4'; tag = 'Risco intermediário (10% a < 50%)'; st = 'danger';
-        cond = 'Cisto unilocular com 1–3 projeções papilares: encaminhamento ao ginecologista oncológico / RM.';
+        cond = 'Cisto unilocular com 1–3 projeções papilares (qualquer CS): encaminhamento ao ginecologista oncológico / RM.';
       } else if (type === 'solido_liso') {
         cat = 'O-RADS 4'; tag = 'Risco intermediário (10% a < 50%)'; st = 'danger';
-        cond = 'Lesão sólida de contorno liso (CS 2–3): avaliação com ginecologista oncológico / RM.';
+        cond = 'Lesão sólida de contorno liso sem sombra acústica (CS 2–3): avaliação com ginecologista oncológico / RM.';
       } else {
         cat = 'O-RADS 5'; tag = 'Alto risco de malignidade (≥ 50%)'; st = 'danger';
         cond = 'Encaminhamento direto para ginecologista oncológico (estadiamento / conduta cirúrgica especializada).';
@@ -311,8 +334,12 @@
         conduta = 'Lesão indeterminada com risco substancial de malignidade; considerar ressecção cirúrgica ou vigilância ativa.';
       } else if (par === 'minimamente' || sep === '4_plus' || aten === 'rm_t1_het') {
         classe = 'IIF'; risk = '~5–10%'; status = 'warn';
-        desc = 'Parede/septos minimamente espessados (3 mm) lisos com realce, ou múltiplos septos finos (≥ 4), ou massa heterogênea hiperintensa em T1 sem realce.';
+        desc = 'Parede/septos minimamente espessados (3 mm) lisos com realce, ou múltiplos septos finos (≥ 4), ou massa heterogênea hiperintensa em T1 sem realce na RM.';
         conduta = 'Recomendado seguimento por imagem (6 e 12 meses e depois anualmente por até 5 anos).';
+      } else if (aten === 'ct_het_no_enh') {
+        classe = 'Incompleto (Complementar RM)'; risk = 'Indeterminado na TC'; status = 'warn';
+        desc = 'Massa renal heterogênea sem realce evidente na TC não preenche critério de Bosniak II (Bosniak 2019 — risco de carcinoma papilar hipovascular).';
+        conduta = 'Complementar com RM renal com contraste e subtração para caracterização definitiva.';
       } else if (sep === '1_3' || aten === 'hiper_70' || aten === '21_30' || aten === '31_69_homog') {
         classe = 'II'; risk = '~0% (benigno)'; status = 'ok';
         desc = 'Cisto minimamente complexo benigno (1–3 septos finos ≤ 2 mm, ou hiperatenuante homogêneo ≥ 70 UH pré-contraste, ou homogêneo sem realce).';
@@ -323,12 +350,13 @@
         conduta = 'Lesão benigna. Não requer seguimento ou intervenção.';
       }
 
-      document.getElementById('bosVal').textContent = `Bosniak ${classe}`;
-      document.getElementById('bosRisk').textContent = `Malignidade: ${risk}`;
+      document.getElementById('bosVal').textContent = classe.startsWith('Incompleto') ? 'Bosniak Incompleto' : `Bosniak ${classe}`;
+      document.getElementById('bosRisk').textContent = classe.startsWith('Incompleto') ? 'Avaliar com RM' : `Malignidade: ${risk}`;
       document.getElementById('bosDesc').textContent = `${desc} ${conduta}`;
       setBoxStatus('bosRes', status);
-      document.getElementById('bosReport').textContent =
-        `Lesão cística renal classificada como Bosniak ${classe} (versão 2019). ${desc} ${conduta}`;
+      document.getElementById('bosReport').textContent = classe.startsWith('Incompleto')
+        ? `Lesão renal heterogênea sem realce definido na TC (não classificável como Bosniak II na versão 2019). ${conduta}`
+        : `Lesão cística renal classificada como Bosniak ${classe} (versão 2019). ${desc} ${conduta}`;
       renderAllScorePreviews();
     }
 
@@ -385,7 +413,7 @@
 
       const locStr = loc ? ` (${loc})` : '';
       document.getElementById('biReport').textContent =
-        `${modTxt}${locStr}: achado classificado como ACR BI-RADS ${cat} — ${label.toLowerCase()} (VPP: ${vpp}). Conduta: ${cond}`;
+        `${modTxt}${locStr}: achado classificado como ACR BI-RADS v2025 (6ª Ed.) — Categoria ${cat} (${label.toLowerCase()}; VPP: ${vpp}). Conduta: ${cond}`;
       renderAllScorePreviews();
     }
 
@@ -404,6 +432,10 @@
       const tipo = document.getElementById('flTipo').value;
       const diam = document.getElementById('flDiam').value;
       const risco = document.getElementById('flRisco').value;
+      const solidPartEl = document.getElementById('flSolidPart');
+      const solidPartWrap = document.getElementById('flSolidPartWrap');
+      if (solidPartWrap) solidPartWrap.classList.toggle('hidden', !(tipo === 'part_solid' && diam !== 'lt6'));
+      const solidPart = solidPartEl ? solidPartEl.value : 'lt6';
 
       let conduta = '', detalhe = '', nota = '', status = 'ok';
 
@@ -443,16 +475,31 @@
           detalhe = conduta;
           status = 'warn';
         }
+      } else if (tipo === 'subsolido_mult') {
+        nota = 'Em nódulos subsólidos múltiplos, o seguimento subsequente após 3–6 meses é guiado pelo nódulo mais suspeito.';
+        if (diam === 'lt6') {
+          conduta = 'TC em 3–6 meses; se estáveis, considerar TC em 2 e 4 anos';
+          detalhe = 'Mesmo < 6 mm, múltiplos nódulos subsólidos requerem TC precoce (3–6m) para excluir causa infecciosa/inflamatória.';
+          status = 'warn';
+        } else {
+          conduta = 'TC em 3–6 meses; seguimento posterior guiado pelo nódulo mais suspeito';
+          detalhe = 'Se persistentes aos 3–6 meses, orientar conduta (vigilância vs. PET-TC/biópsia/ressecção) pelo nódulo dominante/mais suspeito.';
+          status = 'danger';
+        }
       } else {
         nota = 'Nódulos semissólidos persistentes com componente sólido ≥ 6 mm são altamente suspeitos.';
         if (diam === 'lt6') {
           conduta = 'Sem seguimento rotineiro';
           detalhe = 'Nódulo semissólido < 6 mm não requer seguimento rotineiro.';
           status = 'ok';
+        } else if (solidPart === 'ge6') {
+          conduta = 'TC em 3–6 meses para confirmar persistência; se persistente (parte sólida ≥ 6 mm), PET-TC, biópsia ou ressecção';
+          detalhe = 'Componente sólido ≥ 6 mm após confirmação de persistência indica alta suspeita de adenocarcinoma invasivo.';
+          status = 'danger';
         } else {
           conduta = 'TC em 3–6 meses para confirmar persistência; se estável e parte sólida < 6 mm, TC anual por 5 anos';
-          detalhe = 'Se componente sólido ≥ 6 mm após persistência, prosseguir com PET-TC, biópsia ou ressecção.';
-          status = 'danger';
+          detalhe = 'Se houver crescimento ou surgimento de componente sólido ≥ 6 mm, prosseguir com PET-TC, biópsia ou ressecção.';
+          status = 'warn';
         }
       }
 
@@ -474,64 +521,128 @@
       document.getElementById('flTipo').value = 'solido_unico';
       document.getElementById('flDiam').value = 'lt6';
       document.getElementById('flRisco').value = 'baixo';
+      const sp = document.getElementById('flSolidPart'); if (sp) sp.value = 'lt6';
       calcFleischner();
     }
 
     function calcLungrads() {
       const type = document.getElementById('lrPulmType').value;
       const status = document.getElementById('lrPulmStatus').value;
-      const size = num('lrPulmSize');
-      const solidPart = num('lrPulmSolidPart');
+      const rawSize = num('lrPulmSize');
+      const rawSolid = num('lrPulmSolidPart');
+      const is4X = !!document.getElementById('lrPulm4X')?.checked;
 
-      document.getElementById('lrPulmSolidPartWrap').classList.toggle('hidden', type !== 'part_solid');
+      // Lung-RADS v2026: arredondamento para milímetros inteiros
+      const size = Number.isFinite(rawSize) && rawSize > 0 ? Math.round(rawSize) : NaN;
+      const solidPart = Number.isFinite(rawSolid) && rawSolid >= 0 ? Math.round(rawSolid) : NaN;
 
-      let cat = '2', tag = 'Benigno / Baixa suspeita', boxSt = 'ok', cond = 'Continuar rastreamento anual com TC de baixa dose (12 meses).';
+      const spWrap = document.getElementById('lrPulmSolidPartWrap');
+      if (spWrap) spWrap.classList.toggle('hidden', type !== 'part_solid');
+
+      let cat = '2', tag = 'Provavelmente benigno / Indolente', boxSt = 'ok', cond = 'Continuar rastreamento anual com TC de baixa dose (12 meses).';
 
       if (type === 'none') {
-        cat = '1'; tag = 'Negativo'; cond = 'Sem nódulos pulmonares ou nódulo com padrão benigno definitivo. Rastreamento anual (12 meses).';
+        cat = '1'; tag = 'Negativo'; boxSt = 'ok';
+        cond = 'Sem nódulos pulmonares ou nódulo com padrão benigno definitivo (calcificação benigna / gordura). Rastreamento anual (12 meses).';
+      } else if (type === 'atypical_cyst') {
+        if (status === 'grow' || status === 'new') {
+          cat = '4B'; tag = 'Alta suspeita (cisto atípico em progressão)'; boxSt = 'danger';
+          cond = 'Investigação diagnóstica (TC diagnóstica, PET-TC se parte sólida ≥ 8 mm, amostragem tecidual e/ou discussão multidisciplinar).';
+        } else if (Number.isFinite(size) && size < 2) {
+          cat = '2'; tag = 'Provavelmente benigno / Indolente (parede < 2 mm)'; boxSt = 'ok';
+          cond = 'Cisto pulmonar de parede fina (< 2 mm) é tratado como benigno na Lung-RADS v2026. Rastreamento anual (12 meses).';
+        } else {
+          cat = '4A'; tag = 'Suspeita moderada (cisto atípico parede ≥ 2 mm / multilocular)'; boxSt = 'danger';
+          cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica especializada (PET-TC removido da conduta padrão da Cat. 4A na v2026).';
+        }
       } else if (!Number.isFinite(size) || size <= 0) {
-        cat = '—'; tag = 'Informe o diâmetro'; cond = 'Insira o diâmetro médio do nódulo em mm.'; boxSt = null;
+        cat = '—'; tag = 'Informe o diâmetro (mm inteiros)'; cond = 'Insira o diâmetro médio axial arredondado para o milímetro inteiro mais próximo (padrão Lung-RADS v2026).'; boxSt = null;
+      } else if (type === 'juxtapleural') {
+        if (size < 10 && status !== 'grow') {
+          cat = '2'; tag = `Provavelmente benigno / Indolente (justapleural ${size} mm < 10 mm)`; boxSt = 'ok';
+          cond = 'Nódulo justapleural sólido, liso, oval/triangular < 10 mm sem retração pleural (linfonodo intrapulmonar típico). Rastreamento anual (12 meses).';
+        } else if (status === 'grow') {
+          if (size < 8) { cat = '4A'; tag = `Suspeita moderada (crescimento ≥ 2 mm · ${size} mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica (sem PET-TC rotineiro na 4A).'; }
+          else { cat = '4B'; tag = `Alta suspeita (crescimento ≥ 2 mm · ${size} mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC (se sólido ≥ 8 mm), amostragem tecidual e/ou discussão multidisciplinar.'; }
+        } else if (size < 15) {
+          cat = '4A'; tag = `Suspeita moderada (justapleural ${size} mm: 10 a < 15 mm)`; boxSt = 'danger';
+          cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica (PET-TC removido da conduta padrão da Cat. 4A na v2026).';
+        } else {
+          cat = '4B'; tag = `Alta suspeita (justapleural ${size} mm ≥ 15 mm)`; boxSt = 'danger';
+          cond = 'Investigação diagnóstica: TC diagnóstica, PET-TC, amostragem tecidual e/ou discussão multidisciplinar.';
+        }
       } else if (type === 'solid') {
         if (status === 'base') {
-          if (size < 6) { cat = '2'; tag = 'Benigno (< 6 mm)'; cond = 'TC de baixa dose anual (12 meses).'; }
-          else if (size < 8) { cat = '3'; tag = 'Provavelmente benigno (6 a < 8 mm)'; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
-          else if (size < 15) { cat = '4A'; tag = 'Suspeito (8 a < 15 mm)'; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses; PET-TC pode ser considerado se componente sólido ≥ 8 mm.'; }
-          else { cat = '4B'; tag = 'Muito suspeito (≥ 15 mm)'; boxSt = 'danger'; cond = 'TC diagnóstica com contraste, PET-TC e/ou amostragem tecidual.'; }
+          if (size < 6) { cat = '2'; tag = `Provavelmente benigno / Indolente (${size} mm < 6 mm)`; boxSt = 'ok'; cond = 'TC de baixa dose anual (12 meses).'; }
+          else if (size < 8) { cat = '3'; tag = `Baixa suspeita (${size} mm: 6 a < 8 mm)`; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
+          else if (size < 15) { cat = '4A'; tag = `Suspeita moderada (${size} mm: 8 a < 15 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica (PET-TC não é mais opção padrão na 4A na v2026).'; }
+          else { cat = '4B'; tag = `Alta suspeita (${size} mm ≥ 15 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC, amostragem tecidual e/ou encaminhamento clínico / discussão multidisciplinar.'; }
+        } else if (status === 'slow_grow') {
+          if (size < 8) { cat = '2'; tag = `Provavelmente benigno / Indolente (crescimento lento ${size} mm < 8 mm)`; boxSt = 'ok'; cond = 'TC de baixa dose anual (12 meses) — crescimento lento sem aumento ≥ 2 mm em 12 meses.'; }
+          else { cat = '4B'; tag = `Alta suspeita (crescimento lento ${size} mm ≥ 8 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC, amostragem tecidual e/ou discussão multidisciplinar.'; }
         } else if (status === 'new') {
-          if (size < 4) { cat = '2'; tag = 'Benigno (novo < 4 mm)'; cond = 'TC de baixa dose anual (12 meses).'; }
-          else if (size < 6) { cat = '3'; tag = 'Provavelmente benigno (novo 4 a < 6 mm)'; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
-          else if (size < 8) { cat = '4A'; tag = 'Suspeito (novo 6 a < 8 mm)'; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses.'; }
-          else { cat = '4B'; tag = 'Muito suspeito (novo ≥ 8 mm)'; boxSt = 'danger'; cond = 'Investigação diagnóstica (TC contraste / PET-TC / biópsia).'; }
+          if (size < 4) { cat = '2'; tag = `Provavelmente benigno / Indolente (novo ${size} mm < 4 mm)`; boxSt = 'ok'; cond = 'TC de baixa dose anual (12 meses).'; }
+          else if (size < 6) { cat = '3'; tag = `Baixa suspeita (novo ${size} mm: 4 a < 6 mm)`; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
+          else if (size < 8) { cat = '4A'; tag = `Suspeita moderada (novo ${size} mm: 6 a < 8 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica.'; }
+          else { cat = '4B'; tag = `Alta suspeita (novo ${size} mm ≥ 8 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC, amostragem tecidual e/ou discussão multidisciplinar.'; }
         } else {
-          if (size < 8) { cat = '4A'; tag = 'Suspeito (crescimento < 8 mm)'; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses.'; }
-          else { cat = '4B'; tag = 'Muito suspeito (crescimento ≥ 8 mm)'; boxSt = 'danger'; cond = 'Investigação diagnóstica (TC contraste / PET-TC / biópsia).'; }
+          // grow (>= 2 mm em 12 meses)
+          if (size < 8) { cat = '4A'; tag = `Suspeita moderada (crescimento ≥ 2 mm · ${size} mm < 8 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica.'; }
+          else { cat = '4B'; tag = `Alta suspeita (crescimento ≥ 2 mm · ${size} mm ≥ 8 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC, amostragem tecidual e/ou discussão multidisciplinar.'; }
         }
       } else if (type === 'ggn') {
-        if (size < 30 && status !== 'grow') {
-          cat = '2'; tag = 'Benigno (GGN < 30 mm)'; cond = 'TC de baixa dose anual (12 meses).';
+        if (size < 6) {
+          cat = '1'; tag = `Negativo (GGN ${size} mm < 6 mm)`; boxSt = 'ok';
+          cond = 'Na Lung-RADS v2026, nódulos não sólidos (GGN) < 6 mm são Categoria 1 (Negativo). Rastreamento anual (12 meses).';
+        } else if (size < 30) {
+          cat = '2'; tag = `Provavelmente benigno / Indolente (GGN ${size} mm: 6 a < 30 mm)`; boxSt = 'ok';
+          cond = 'GGN entre 6 e < 30 mm (baseline, estável ou em crescimento) é Categoria 2 na Lung-RADS v2026. Rastreamento anual (12 meses).';
+        } else if (status === 'grow') {
+          cat = '4B'; tag = `Alta suspeita (GGN ${size} mm ≥ 30 mm em crescimento ≥ 2 mm)`; boxSt = 'danger';
+          cond = 'Investigação diagnóstica: TC diagnóstica, amostragem tecidual e/ou discussão multidisciplinar.';
+        } else if (status === 'slow_grow') {
+          cat = '2'; tag = `Provavelmente benigno / Indolente (GGN ≥ 30 mm estável/lento)`; boxSt = 'ok';
+          cond = 'GGN ≥ 30 mm estável ou de crescimento muito lento sem aumento ≥ 2 mm em 12 meses. Rastreamento anual (12 meses).';
         } else {
-          cat = '3'; tag = 'Provavelmente benigno (GGN ≥ 30 mm ou em crescimento)'; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.';
+          cat = '3'; tag = `Baixa suspeita (GGN ${size} mm ≥ 30 mm baseline/novo)`; boxSt = 'warn';
+          cond = 'TC de baixa dose em 6 meses.';
         }
       } else if (type === 'part_solid') {
         const sp = Number.isFinite(solidPart) ? solidPart : 0;
-        if (size < 6) {
-          cat = '2'; tag = 'Benigno (< 6 mm total)'; cond = 'TC de baixa dose anual (12 meses).';
-        } else if (sp < 6 && status !== 'grow') {
-          cat = '3'; tag = 'Provavelmente benigno (parte sólida < 6 mm)'; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.';
-        } else if (sp < 8) {
-          cat = '4A'; tag = 'Suspeito (parte sólida 6 a < 8 mm)'; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses (ou PET-TC).';
+        if (status === 'base') {
+          if (size < 6) { cat = '2'; tag = `Provavelmente benigno / Indolente (${size} mm < 6 mm)`; boxSt = 'ok'; cond = 'TC de baixa dose anual (12 meses).'; }
+          else if (sp < 6) { cat = '3'; tag = `Baixa suspeita (total ${size} mm; sólido ${sp} mm < 6 mm)`; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
+          else if (sp < 8) { cat = '4A'; tag = `Suspeita moderada (sólido ${sp} mm: 6 a < 8 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica (sem PET-TC padrão na 4A na v2026).'; }
+          else { cat = '4B'; tag = `Alta suspeita (sólido ${sp} mm ≥ 8 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC (sólido ≥ 8 mm), amostragem tecidual e/ou discussão multidisciplinar.'; }
+        } else if (status === 'new') {
+          if (sp >= 4) { cat = '4B'; tag = `Alta suspeita (novo comp. sólido ${sp} mm ≥ 4 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC (se sólido ≥ 8 mm), amostragem tecidual e/ou discussão multidisciplinar.'; }
+          else if (sp > 0) { cat = '4A'; tag = `Suspeita moderada (novo comp. sólido ${sp} mm < 4 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica.'; }
+          else if (size < 6) { cat = '3'; tag = `Baixa suspeita (novo semissólido ${size} mm < 6 mm)`; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
+          else { cat = '3'; tag = `Baixa suspeita (novo semissólido ${size} mm; sólido < 6 mm)`; boxSt = 'warn'; cond = 'TC de baixa dose em 6 meses.'; }
         } else {
-          cat = '4B'; tag = 'Muito suspeito (parte sólida ≥ 8 mm)'; boxSt = 'danger'; cond = 'TC diagnóstica com contraste, PET-TC e/ou biópsia.';
+          // grow ou slow_grow
+          if (sp >= 4) { cat = '4B'; tag = `Alta suspeita (comp. sólido em crescimento ${sp} mm ≥ 4 mm)`; boxSt = 'danger'; cond = 'Investigação diagnóstica: PET-TC (se sólido ≥ 8 mm), amostragem tecidual e/ou discussão multidisciplinar.'; }
+          else { cat = '4A'; tag = `Suspeita moderada (comp. sólido em crescimento ${sp} mm < 4 mm)`; boxSt = 'danger'; cond = 'TC de baixa dose em 3 meses e/ou avaliação clínica.'; }
         }
       }
 
+      if (is4X && ['3', '4A', '4B'].includes(cat)) {
+        cat = '4X';
+        tag = 'Suspeita muito alta (achados adicionais suspeitos)';
+        boxSt = 'danger';
+        cond = 'Categoria 4X (v2026): achados suspeitos adicionais (espiculação, linfonodomegalia, retração pleural). Conduta diagnóstica equivalente a 4B: PET-TC (se sólido ≥ 8 mm), biópsia e discussão multidisciplinar.';
+      }
+
+      const roundNote = (Number.isFinite(rawSize) && rawSize > 0 && rawSize !== size)
+        ? ` [Medida arredondada p/ inteiro: ${size} mm — padrão v2026]` : '';
+
       document.getElementById('lrPulmVal').textContent = `Lung-RADS ${cat}`;
       document.getElementById('lrPulmTag').textContent = tag;
-      document.getElementById('lrPulmDesc').textContent = cond;
+      document.getElementById('lrPulmDesc').textContent = cond + roundNote;
       setBoxStatus('lrPulmRes', boxSt);
       document.getElementById('lrPulmReport').textContent = cat === '—'
-        ? 'Informe o diâmetro do nódulo para gerar a classificação ACR Lung-RADS v2022.'
-        : `Avaliação de rastreamento pulmonar (ACR Lung-RADS v2022): categoria ${cat} (${tag.toLowerCase()}). Conduta: ${cond}`;
+        ? 'Informe o diâmetro do nódulo em milímetros inteiros para gerar a classificação ACR Lung-RADS v2026.'
+        : `Avaliação de rastreamento pulmonar por TCBD (ACR Lung-RADS v2026): categoria ${cat} — ${tag.toLowerCase()}.${roundNote ? ` Diâmetro médio arredondado: ${size} mm.` : ''} Conduta: ${cond}`;
       renderAllScorePreviews();
     }
 
@@ -540,6 +651,7 @@
       document.getElementById('lrPulmStatus').value = 'base';
       document.getElementById('lrPulmSize').value = '';
       document.getElementById('lrPulmSolidPart').value = '';
+      const c4x = document.getElementById('lrPulm4X'); if (c4x) c4x.checked = false;
       calcLungrads();
     }
 
@@ -640,28 +752,31 @@
 
     const aastData = {
       figado: {
-        label: 'Fígado',
+        label: 'Fígado (AAST 2018)',
+        ver: 'AAST 2018',
         1: ['Hematoma subcapsular < 10% da área ou laceração parenquimatosa < 1 cm de profundidade.', 'ok'],
-        2: ['Hematoma subcapsular 10–50% da área (ou intraparenquimatoso < 10 cm) ou laceração 1–3 cm prof. e < 10 cm comp.', 'warn'],
-        3: ['Hematoma > 50% da área / expansivo / roto; laceração > 3 cm de profundidade; ou lesão vascular contida (pseudoaneurisma/FA).', 'danger'],
-        4: ['Ruptura parenquimatosa envolvendo 25–75% do lobo hepático ou lesão venosa/portal central com extravasamento.', 'danger'],
-        5: ['Ruptura parenquimatosa > 75% do lobo hepático ou avulsão de veias hepáticas / VCI retro-hepática.', 'danger']
+        2: ['Hematoma subcapsular 10–50% da área (ou intraparenquimatoso < 10 cm) ou laceração 1–3 cm prof. e ≤ 10 cm comp.', 'warn'],
+        3: ['Hematoma > 50% da área / expansivo / roto; laceração > 3 cm de profundidade; ou lesão vascular (pseudoaneurisma/FAV) / sangramento ativo confinado ao parênquima hepático.', 'danger'],
+        4: ['Ruptura parenquimatosa envolvendo 25–75% do lobo hepático (1–3 segmentos de Couinaud) ou sangramento ativo rompendo o parênquima hepático para o peritônio.', 'danger'],
+        5: ['Ruptura parenquimatosa > 75% do lobo hepático ou lesão venosa justa-hepática (veias hepáticas centrais / VCI retro-hepática).', 'danger']
       },
       baco: {
-        label: 'Baço',
+        label: 'Baço (AAST 2018)',
+        ver: 'AAST 2018',
         1: ['Hematoma subcapsular < 10% da área ou laceração < 1 cm de profundidade.', 'ok'],
-        2: ['Hematoma subcapsular 10–50% da área (ou < 5 cm) ou laceração 1–3 cm de profundidade (sem vasos trabeculares).', 'warn'],
-        3: ['Hematoma > 50% da área / roto; laceração > 3 cm ou envolvendo vasos trabeculares; ou pseudoaneurisma/FA esplênico.', 'danger'],
-        4: ['Laceração envolvendo vasos segmentares/hilares com > 25% de desvascularização esplênica.', 'danger'],
-        5: ['Baço completamente estilhaçado ou lesão do pedículo hilar com desvascularização completa.', 'danger']
+        2: ['Hematoma subcapsular 10–50% da área (ou intraparenquimatoso < 5 cm) ou laceração 1–3 cm de profundidade.', 'warn'],
+        3: ['Hematoma > 50% da área / expansivo / roto ou laceração > 3 cm de profundidade (sem lesão vascular ou sangramento ativo).', 'danger'],
+        4: ['Laceração envolvendo vasos segmentares/hilares com > 25% de desvascularização, ou qualquer lesão vascular esplênica (pseudoaneurisma/FAV) ou sangramento ativo confinado à cápsula.', 'danger'],
+        5: ['Baço estilhaçado, lesão vascular hilar com desvascularização completa ou sangramento ativo estendendo-se além da cápsula para o peritônio.', 'danger']
       },
       rim: {
-        label: 'Rim',
+        label: 'Rim (AAST 2025)',
+        ver: 'AAST 2025',
         1: ['Contusão renal ou hematoma subcapsular sem laceração parenquimatosa.', 'ok'],
-        2: ['Hematoma perirrenal confinado ao retroperitônio ou laceração cortical < 1 cm sem extravasamento urinário.', 'warn'],
-        3: ['Laceração parenquimatosa > 1 cm sem ruptura do sistema coletor/extravasamento urinário; ou lesão vascular contida.', 'danger'],
-        4: ['Laceração atingindo sistema coletor com extravasamento urinário ou lesão de artéria/veia segmentar.', 'danger'],
-        5: ['Rim estilhaçado ou trombose/avulsão do pedículo vascular renal principal.', 'danger']
+        2: ['Hematoma perirrenal confinado à fáscia de Gerota (HRD < 3,5 cm) ou laceração parenquimatosa < 2,5 cm sem envolvimento do sistema coletor ou sangramento ativo.', 'warn'],
+        3: ['Laceração parenquimatosa ≥ 2,5 cm, hematoma perirrenal com HRD ≥ 3,5 cm (sem sangramento ativo), infarto renal parcial, lesão vascular sem sangramento ativo ou laceração do sistema coletor / extravasamento urinário.', 'danger'],
+        4: ['Sangramento ativo renal (extravasamento vascular de contraste), extensão pararrenal do hematoma (cruzando aorta/VCI ou bifurcação), infarto completo sem sangramento ativo, rim multifragmentado (≥ 3 segmentos) sem sangramento ativo ou ruptura completa/quase completa da JUP.', 'danger'],
+        5: ['Laceração/transecção da artéria ou veia renal principal com sangramento ativo, infarto renal completo com sangramento ativo ou rim multifragmentado com sangramento ativo.', 'danger']
       }
     };
     function calcAast() {
@@ -671,16 +786,17 @@
       const info = aastData[org];
       const [desc, st] = info[g];
       const rom = ['', 'I', 'II', 'III', 'IV', 'V'][g];
+      const orgShort = org === 'figado' ? 'fígado' : (org === 'baco' ? 'baço' : 'rim');
       document.getElementById('aastVal').textContent = `AAST Grau ${rom}`;
       document.getElementById('aastTag').textContent = info.label;
       document.getElementById('aastDesc').textContent = desc;
       setBoxStatus('aastRes', st);
       const extTxt = ext ? `, associado a ${ext}` : '';
       document.getElementById('aastReport').textContent =
-        `Lesão traumática em ${info.label.toLowerCase()} caracterizada por ${desc.toLowerCase().replace(/\.$/, '')}${extTxt} — compatível com grau ${rom} da classificação AAST.`;
+        `Lesão traumática em ${orgShort} caracterizada por ${desc.toLowerCase().replace(/\.$/, '')}${extTxt} — compatível com grau ${rom} da classificação ${info.ver}.`;
       renderAllScorePreviews();
     }
-    function resetAast() { document.getElementById('aastOrg').value = 'figado'; document.getElementById('aastGrade').value = '2'; document.getElementById('aastExtra').value = ''; }
+    function resetAast() { document.getElementById('aastOrg').value = 'figado'; document.getElementById('aastGrade').value = '2'; document.getElementById('aastExtra').value = ''; calcAast(); }
 
     function calcHaller(){
       const t=num('halTrans'), ap=num('halAp');
@@ -699,6 +815,10 @@
       const micro = document.getElementById('cclsMicro').value === 'sim';
       const sei = document.getElementById('cclsSei').checked;
       const dwi = document.getElementById('cclsDwi').checked;
+      const aderEl = document.getElementById('cclsAder');
+      const ader = aderEl ? aderEl.value : 'na';
+      const aderWrap = document.getElementById('cclsAderWrap');
+      if (aderWrap) aderWrap.classList.toggle('hidden', !(t2 === 'hipo' && enh === 'intenso'));
 
       let score = 3, tag = 'Intermediário (~35–40%)', st = 'warn', desc = '';
 
@@ -709,10 +829,18 @@
         score = 2; tag = 'Improvável (~10–20%)'; st = 'ok';
         desc = 'Sinal T2 baixo com realce moderado: baixa probabilidade de células claras (considerar papilar, cromófobo ou AML pobre em gordura).';
       } else if (t2 === 'hipo' && enh === 'intenso') {
-        score = dwi ? 2 : 3;
-        tag = score === 2 ? 'Improvável (favorece AML pobre em gordura)' : 'Intermediário';
-        st = score === 2 ? 'ok' : 'warn';
-        desc = dwi ? 'T2 hipointenso + realce intenso + restrição DWI favorece angiomiolipoma pobre em gordura.' : 'T2 hipointenso com realce intenso: categoria intermediária (ccLS 3).';
+        if (dwi) {
+          score = 2; tag = 'Improvável (favorece AML pobre em gordura)'; st = 'ok';
+          desc = 'T2 hipointenso + realce intenso + restrição acentuada na DWI favorece angiomiolipoma pobre em gordura (ccLS 2).';
+        } else if (ader === 'lt15') {
+          score = 2; tag = 'Improvável (ADER < 1,5 — favorece não-ccRCC)'; st = 'ok';
+          desc = 'T2 hipointenso com realce intenso e razão ADER < 1,5 (sem washout precoce marcado): baixa probabilidade de células claras (ccLS 2; considerar cromófobo/oncocitoma).';
+        } else {
+          score = 3; tag = ader === 'ge15' ? 'Intermediário (ADER ≥ 1,5)' : 'Intermediário'; st = 'warn';
+          desc = ader === 'ge15'
+            ? 'T2 hipointenso com realce intenso e ADER ≥ 1,5 (lavagem arterial-tardia acentuada): categoria intermediária (ccLS 3).'
+            : 'T2 hipointenso com realce intenso: categoria intermediária (ccLS 3 — avaliar restrição DWI e ADER ≥ 1,5 vs. < 1,5).';
+        }
       } else if (t2 === 'hiper' && enh === 'intenso') {
         if (micro) {
           score = 5; tag = 'Muito provável (~85–90% CCR células claras)'; st = 'danger';
@@ -743,8 +871,10 @@
       setBoxStatus('cclsRes', st);
 
       const t2Txt = t2 === 'hiper' ? 'hiperintensa' : (t2 === 'iso' ? 'isointensa' : 'hipointensa');
+      const aderTxt = (t2 === 'hipo' && enh === 'intenso' && ader !== 'na') ? `, ADER ${ader === 'ge15' ? '≥ 1,5' : '< 1,5'}` : '';
       document.getElementById('cclsReport').textContent =
-        `Massa renal sólida (≤ 4 cm, sem gordura macroscópica) ${t2Txt} em T2, com realce corticomedular ${enh}${micro ? ' e queda de sinal fora de fase (gordura microscópica)' : ''} — escore ccLS v2.0 = ${score} (${tag.toLowerCase()}).`;
+        `Massa renal sólida (≥ 25% de componente com realce, sem gordura macroscópica) ${t2Txt} em T2, com realce corticomedular ${enh}${micro ? ' e queda de sinal fora de fase (gordura microscópica)' : ''}${aderTxt} — escore ccLS v2.0 = ${score} (${tag.toLowerCase()}).`;
+      renderAllScorePreviews();
     }
 
     function resetCcls() {
@@ -753,6 +883,7 @@
       document.getElementById('cclsMicro').value = 'nao';
       document.getElementById('cclsSei').checked = false;
       document.getElementById('cclsDwi').checked = false;
+      const aderEl = document.getElementById('cclsAder'); if (aderEl) aderEl.value = 'na';
       calcCcls();
     }
 
@@ -764,7 +895,8 @@
       const typeEl = document.getElementById('ormType');
       if (!typeEl) return;
       const tp = typeEl.value;
-      const curve = document.getElementById('ormCurve').value;
+      const curveEl = document.getElementById('ormCurve');
+      const curve = curveEl.value;
       const loc = (document.getElementById('ormLoc')?.value || '').trim();
 
       let cat = 'O-RADS MRI 2', tag = 'Quase certamente benigno (< 0,5%)', st = 'ok', desc = '';
@@ -779,20 +911,23 @@
         desc = 'Lesão sólida homogênea com baixo sinal em T2 e baixo sinal em DWI ("dark T2 / dark DWI"), típica de fibroma/tecoma.';
       } else if (tp === 'multiloc_sem_solido') {
         cat = 'O-RADS MRI 3'; tag = 'Baixo risco (~5%)'; st = 'warn';
-        desc = 'Cisto multilocular liso ou cisto unilocular com conteúdo proteico/hemorrágico sem tecido sólido com realce.';
+        desc = 'Cisto multilocular liso ou cisto unilocular com conteúdo proteico/hemorrágico (não endometrioma clássico) e parede lisa com realce, sem tecido sólido.';
       } else if (tp === 'peritoneal') {
         cat = 'O-RADS MRI 5'; tag = 'Alto risco (~90%)'; st = 'danger';
         desc = 'Presença de espessamento/implantes peritoneais, omentais ou mesentéricos (encaminhamento oncológico).';
       } else {
-        if (curve === 'tipo1') {
+        if (curve === 'na') {
+          cat = 'Selecione a Curva DCE'; tag = 'Curva obrigatória para tecido sólido'; st = 'warn';
+          desc = 'Para lesões com tecido sólido com realce (não dark T2/dark DWI), selecione a curva de realce dinâmico (Tipo 1, Tipo 2 ou Tipo 3 vs. miométrio externo) para definir O-RADS MRI 3, 4 ou 5.';
+        } else if (curve === 'tipo1') {
           cat = 'O-RADS MRI 3'; tag = 'Baixo risco (~5%)'; st = 'warn';
-          desc = 'Lesão com tecido sólido apresentando curva de realce de baixo risco (Tipo 1 — ascensão lenta e progressiva).';
+          desc = 'Lesão com tecido sólido apresentando curva de realce de baixo risco (Tipo 1 — ascensão lenta e progressiva, sem platô).';
         } else if (curve === 'tipo3') {
           cat = 'O-RADS MRI 5'; tag = 'Alto risco (~90%)'; st = 'danger';
-          desc = 'Lesão com tecido sólido apresentando curva de realce de alto risco (Tipo 3 — ascensão rápida > miométrio em 30–40s).';
+          desc = 'Lesão com tecido sólido apresentando curva de realce de alto risco (Tipo 3 — ascensão inicial mais rápida/intensa que o miométrio externo em 30–40s).';
         } else {
           cat = 'O-RADS MRI 4'; tag = 'Risco intermediário (~50%)'; st = 'danger';
-          desc = 'Lesão com tecido sólido apresentando curva de risco intermediário (Tipo 2 / realce ≤ miométrio em 30–40s).';
+          desc = 'Lesão com tecido sólido apresentando curva de risco intermediário (Tipo 2 — platô ou realce ≤ miométrio externo em 30–40s).';
         }
       }
       document.getElementById('ormVal').textContent = cat;
@@ -800,8 +935,9 @@
       document.getElementById('ormDesc').textContent = desc;
       setBoxStatus('ormRes', st);
       const locTxt = loc ? ` (${loc})` : '';
-      document.getElementById('ormReport').textContent =
-        `Lesão anexial avaliada por RM pélvica${locTxt}: ${desc} Classificação ACR O-RADS MRI: ${cat} (${tag.toLowerCase()}).`;
+      document.getElementById('ormReport').textContent = (tp === 'solido' && curve === 'na')
+        ? 'Selecione a curva de realce dinâmico (Tipo 1, 2 ou 3) do tecido sólido para gerar o laudo ACR O-RADS MRI.'
+        : `Lesão anexial avaliada por RM pélvica${locTxt}: ${desc} Classificação ACR O-RADS MRI: ${cat} (${tag.toLowerCase()}).`;
       if (typeof renderAllScorePreviews === 'function') renderAllScorePreviews();
     }
 
@@ -828,7 +964,7 @@
       if (dwi === 5 || dce === 5) finalScore = 5;
       else if (dwi === 4 || dce === 4) finalScore = 4;
       else if (sc === 1 && dwi === 1 && dce === 1) finalScore = 1;
-      else if (sc <= 3 && dwi <= 2 && dce <= 2) finalScore = 2;
+      else if (sc <= 3 && dwi <= 2 && dce <= 3) finalScore = 2;
       else finalScore = 3;
 
       const info = {
@@ -849,7 +985,9 @@
       document.getElementById('viReport').textContent =
         `Lesão vesical${locTxt} avaliada por RM multiparamétrica (T2W/SC: ${sc}; DWI: ${dwi}; DCE: ${dce}) — escore VI-RADS ${finalScore} (${tag.toLowerCase()}).`;
 
-      if (typeof setPacsSvg === 'function' && document.getElementById('viPreviewSvg')) {
+      if (typeof window.renderRealisticAbdomeExams === 'function') {
+        window.renderRealisticAbdomeExams();
+      } else if (typeof setPacsSvg === 'function' && document.getElementById('viPreviewSvg')) {
         const inv = finalScore >= 4;
         const ext = finalScore === 5;
         const wallCol = inv ? '#ef4444' : '#38bdf8';
@@ -972,7 +1110,6 @@
 
       if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
       else if (typeof renderPeRadsPreview === 'function') renderPeRadsPreview(prox, isRv, isT, isE, ratio);
-      if (typeof window.renderRealisticToraxExams === 'function') window.renderRealisticToraxExams();
     }
 
 

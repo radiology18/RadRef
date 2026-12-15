@@ -222,9 +222,11 @@
       const rpLine = toY(bVal * 0.70);
       const pdLine = toY(Math.max(nVal * 1.20, nVal + 5));
       const newL = document.getElementById('recNewLesion')?.checked || document.getElementById('recNonTargetPD')?.checked;
+      const crNodes = document.getElementById('recCrNodes')?.checked;
       const isPd = newL || (hasAll && ((nVal > 0 && ((cVal - nVal) / nVal) >= 0.20 && (cVal - nVal) >= 5) || (nVal === 0 && cVal >= 5)));
-      const isRp = hasAll && !isPd && ((cVal - bVal) / bVal) <= -0.30;
-      const cCol = !hasAll ? '#38bdf8' : (isPd ? '#ef4444' : (isRp || cVal === 0 ? '#10b981' : '#f59e0b'));
+      const isCr = hasAll && !isPd && (cVal === 0 || crNodes);
+      const isRp = hasAll && !isPd && !isCr && ((cVal - bVal) / bVal) <= -0.30;
+      const cCol = !hasAll ? '#38bdf8' : (isPd ? '#ef4444' : (isCr || isRp ? '#10b981' : '#f59e0b'));
 
       const bar = (x, v, lbl, col) => {
         const y = toY(v);
@@ -276,7 +278,8 @@
       const isVol = document.getElementById('vdtModeVol')?.classList.contains('active');
       const hasV = Number.isFinite(m1) && Number.isFinite(m2) && Number.isFinite(dt) && m1 > 0 && m2 > 0 && dt > 0;
       const vdt = (hasV && m2 > m1) ? (isVol ? (dt * Math.LN2) / Math.log(m2 / m1) : (dt * Math.LN2) / (3 * Math.log(m2 / m1))) : NaN;
-      const col = !hasV ? '#38bdf8' : (m2 <= m1 ? '#10b981' : (vdt < 400 ? '#ef4444' : (vdt <= 600 ? '#f59e0b' : '#10b981')));
+      const isInf = Number.isFinite(vdt) && vdt < 30;
+      const col = !hasV ? '#38bdf8' : (m2 <= m1 ? '#10b981' : (isInf ? '#f59e0b' : (vdt < 400 ? '#ef4444' : (vdt <= 600 ? '#f59e0b' : '#10b981'))));
 
       // Plot relative volume ratio V(t)/V0 over 0..600 days (y: 1x at y=132, 4x at y=34)
       const toX = (d) => 32 + clamp(d / 600, 0, 1) * 194;
@@ -295,7 +298,7 @@
           <line x1="32" y1="132" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="2.2"/>
           <circle cx="32" cy="132" r="3" fill="#cbd5e1"/>
           <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${col}" stroke="#ffffff" stroke-width="1.2"/>
-          ${tagPill(clamp(px, 64, 186), clamp(py - 12, 34, 120), Number.isFinite(vdt) ? `VDT ${Math.round(vdt)}d` : 'Estável / Redução', col, 'middle')}
+          ${tagPill(clamp(px, 64, 186), clamp(py - 12, 34, 120), Number.isFinite(vdt) ? (isInf ? `VDT ${Math.round(vdt)}d (Infec.?)` : `VDT ${Math.round(vdt)}d`) : 'Estável / Redução', col, 'middle')}
         `;
       }
 
@@ -316,11 +319,11 @@
       paintCardSvg('vdtPreview', 'SCHWARTZ / BTS · DUPLICAÇÃO VOLUMÉTRICA', body, ptOv,
         [
           `VDT: <b>${Number.isFinite(vdt) ? Math.round(vdt) + ' dias' : (hasV && m2 <= m1 ? 'Sem crescimento' : '—')}</b>`,
-          `Suspeito: <b>&lt; 400 dias</b>`
+          `Suspeito: <b>30–399d (&lt;30d: infec.?)</b>`
         ],
         [
-          '<strong>&lt; 400 dias (acima da curva vermelha):</strong> taxa de crescimento compatível com neoplasia maligna.',
-          '<strong>&gt; 600 dias (abaixo da curva verde):</strong> comportamento indolente ou benigno (atenção a sub-sólidos lentos).'
+          '<strong>&lt; 30 dias:</strong> crescimento extremamente rápido favorece etiologia infecciosa/inflamatória (reavaliar curto prazo).',
+          '<strong>30–399 dias (acima da curva vermelha):</strong> faixa típica de neoplasia maligna · <strong>&gt; 600 dias:</strong> indolente/benigno (atenção a sub-sólidos).'
         ]
       );
     }
@@ -345,7 +348,7 @@
           rec = Math.min(w * mlKg, cap);
           maxD = isPed ? Math.min(150, w * 3.0) : Math.min(250, Math.max(150, w * 3.0));
           if (Number.isFinite(egfr) && egfr > 0) giRatio = ((rec * conc) / 1000) / egfr;
-        } else if (agent === 'gd_eob') {
+        } else if (agent === 'gd_eob' || agent === 'gd_pico') {
           rec = w * 0.1; maxD = rec;
         } else {
           const mlKg = agent === 'gd_10' ? 0.1 : 0.2;
@@ -354,6 +357,7 @@
       }
       const pct = hasW && maxD > 0 ? clamp(rec / maxD, 0, 1) : 0;
       const col = (Number.isFinite(egfr) && egfr < 30) ? '#ef4444' : ((Number.isFinite(giRatio) && giRatio > 1.0) ? '#f59e0b' : '#10b981');
+      const gdDoseSub = agent === 'gd_eob' ? '0,025 mmol/kg' : (agent === 'gd_pico' ? '0,05 mmol/kg' : '0,1 mmol/kg');
 
       const body = `
         <text x="16" y="46" fill="#cbd5e1" font-size="6.8" font-family="monospace" font-weight="700">DOSE POR EXAME vs. LIMITE 24H</text>
@@ -364,12 +368,12 @@
         <rect x="16" y="92" width="100" height="54" rx="5" fill="#07101f" stroke="#1e293b"/>
         <text x="66" y="106" text-anchor="middle" fill="#94a3b8" font-size="6.1" font-family="monospace">RAZÃO gI / TFGe</text>
         <text x="66" y="126" text-anchor="middle" fill="${Number.isFinite(giRatio) ? (giRatio > 1 ? '#f59e0b' : '#10b981') : '#64748b'}" font-size="11" font-family="monospace" font-weight="700">${Number.isFinite(giRatio) ? fnum(giRatio, 2) : (isIodo ? '≤ 1,0' : 'Gd')}</text>
-        <text x="66" y="139" text-anchor="middle" fill="#64748b" font-size="5.6" font-family="monospace">${isIodo ? 'Ideal ≤ 1,0' : '0,1 mmol/kg'}</text>
+        <text x="66" y="139" text-anchor="middle" fill="#64748b" font-size="5.6" font-family="monospace">${isIodo ? 'Ideal ≤ 1,0' : gdDoseSub}</text>
 
         <rect x="128" y="92" width="100" height="54" rx="5" fill="#07101f" stroke="#1e293b"/>
         <text x="178" y="106" text-anchor="middle" fill="#94a3b8" font-size="6.1" font-family="monospace">INTERVALO 2ª DOSE</text>
         <text x="178" y="126" text-anchor="middle" fill="${Number.isFinite(egfr) && egfr < 30 ? '#ef4444' : '#38bdf8'}" font-size="10.5" font-family="monospace" font-weight="700">${Number.isFinite(egfr) && egfr < 30 ? (isIodo ? '≥ 48h' : '≥ 7 dias') : '≥ 4 horas'}</text>
-        <text x="178" y="139" text-anchor="middle" fill="#64748b" font-size="5.6" font-family="monospace">CBR / ESUR v10</text>
+        <text x="178" y="139" text-anchor="middle" fill="#64748b" font-size="5.6" font-family="monospace">CBR / ESUR 2025</text>
       `;
 
       paintCardSvg('cdPreview', `DOSAGEM · ${isIodo ? 'IODO (TC)' : 'GADOLÍNIO (RM)'}`, body, '',
@@ -432,8 +436,8 @@
           `Corte Iodo IV: <b>&lt; 30 mL/min</b>`
         ],
         [
-          '<strong>TFGe ≥ 45:</strong> baixo risco para iodo IV; sem necessidade de profilaxia ou suspensão de metformina.',
-          '<strong>TFGe &lt; 30:</strong> hidratar se iodo IV, suspender metformina por 48h e usar exclusivamente Gadolínio Grupo II (macrocíclico).'
+          '<strong>TFGe &gt; 30 (ESUR 2025 / ACR):</strong> sem necessidade de profilaxia para iodo IV ou suspensão de metformina.',
+          '<strong>TFGe ≤ 30:</strong> hidratar se iodo IV, suspender metformina por 48h e usar Gadolínio Grupo II (macrocíclico / Gadopiclenol).'
         ]
       );
     }
@@ -478,8 +482,8 @@
           `Conduta: <b>${alarm ? 'Parecer Cirúrgico' : 'Elevação + Compressa'}</b>`
         ],
         [
-          '<strong>Imediato:</strong> parar injeção, aspirar suavemente se possível, elevar membro acima do coração e aplicar compressa.',
-          '<strong>Alarme compartimental:</strong> bolhas, parestesia, dor intensa, déficit de perfusão ou grande volume (≥ 100 mL iodo / ≥ 20 mL Gd).'
+          '<strong>Imediato:</strong> parar injeção, elevar membro acima do coração e aplicar compressa; reavaliar dor/perfusão.',
+          '<strong>Critério ACR:</strong> a decisão por avaliação cirúrgica baseia-se prioritariamente em sinais clínicos (bolhas, parestesia, dor intensa, déficit de perfusão/tensão), mais do que no volume isolado.'
         ]
       );
     }

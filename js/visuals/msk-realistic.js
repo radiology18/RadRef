@@ -1171,8 +1171,11 @@
       const tab = stateTab('hip', 'alfa');
       if (tab === 'alfa') {
         const alfa = getNum('hipAlfa');
-        const high = Number.isFinite(alfa) && alfa >= 55;
-        const col = !Number.isFinite(alfa) ? '#f59e0b' : (high ? '#f59e0b' : '#10b981');
+        const isCam = Number.isFinite(alfa) && alfa > 60;
+        const isBorder = Number.isFinite(alfa) && alfa >= 55 && alfa <= 60;
+        const col = !Number.isFinite(alfa) ? '#38bdf8' : (isCam ? '#ef4444' : (isBorder ? '#f59e0b' : '#10b981'));
+        const statusLbl = !Number.isFinite(alfa) ? '<55° Norm · >60° CAM' : (isCam ? 'CAM (>60° · Lisboa)' : (isBorder ? 'Limítrofe (55–60°)' : 'Normal (<55°)'));
+        const chipLbl = !Number.isFinite(alfa) ? 'Normal <55° | Lim. 55–60° | CAM >60°' : (isCam ? 'Morfologia CAM (> 60°)' : (isBorder ? 'Faixa limítrofe (55°–60°)' : 'Normal (< 55°)'));
         // Femoral head in hip_cor_mri.jpg: center (120,72), r=16; neck axis down-left at ~142°
         const ang = Number.isFinite(alfa) ? clamp(alfa, 35, 85) : 50;
         const neckAngle = 142; // degrees in screen coords
@@ -1185,13 +1188,13 @@
           <line x1="120" y1="72" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#38bdf8" stroke-width="1.8"/>
           <line x1="120" y1="72" x2="${cx2.toFixed(1)}" y2="${cy2.toFixed(1)}" stroke="${col}" stroke-width="2.0"/>
           ${tagPill(192, 54, Number.isFinite(alfa) ? `Alfa ${fnum(alfa, 0)}°` : 'Alfa < 55°', col, 'middle')}
-          ${tagPill(192, 69, high ? 'Tipo CAM (≥55°)' : 'Normal (<55°)', '#cbd5e1', 'middle')}
+          ${tagPill(192, 69, statusLbl, '#cbd5e1', 'middle')}
         `;
-        paintMskSingle('mskHipNew', 'hipCor', 'RM QUADRIL · ÂNGULO ALFA (CAM)', '', ov,
-          [`Alfa: <b>${Number.isFinite(alfa) ? fnum(alfa, 0) + '°' : '< 55°'}</b>`, `IFA: <b>${high ? 'Morfologia CAM' : 'Normal'}</b>`],
+        paintMskSingle('mskHipNew', 'hipCor', 'RM QUADRIL · ÂNGULO ALFA (LISBOA)', '', ov,
+          [`Alfa: <b>${Number.isFinite(alfa) ? fnum(alfa, 0) + '°' : '< 55°'}</b>`, `IFA: <b>${chipLbl}</b>`],
           [
-            '<strong>Círculo (azul):</strong> melhor ajuste à cabeça femoral; reta 1 = eixo do colo femoral.',
-            '<strong>Reta 2 (âmbar):</strong> centro da cabeça ao ponto onde o contorno cortical sai da esfericidade (≥ 55° = CAM).'
+            '<strong>Círculo (azul):</strong> melhor ajuste à cabeça femoral; reta 1 = eixo do colo femoral (plano axial oblíquo / radial).',
+            '<strong>Acordo de Lisboa:</strong> &lt; 55° normal · <strong>55°–60° limítrofe</strong> (avaliar clínica/offset) · <strong>&gt; 60° morfologia CAM</strong>.'
           ]
         );
       } else {

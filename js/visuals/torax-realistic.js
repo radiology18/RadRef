@@ -137,11 +137,10 @@
     const margin = document.getElementById('biMassMargin').value;
     const dens = document.getElementById('biMassDensity').value;
 
-    const sMap = { oval: 'oval', round: 'redondo', irregular: 'irregular' };
+    const sMap = { oval: 'oval', round: 'redondo', lobulated: 'lobulado', irregular: 'irregular' };
     const mMap = {
       circumscribed: 'circunscritas',
       obscured: 'obscurecidas pelo parênquima adjacente',
-      microlobulated: 'microlobuladas',
       indistinct: 'indistintas',
       spiculated: 'espiculadas'
     };
@@ -154,12 +153,9 @@
     } else if (margin === 'spiculated') {
       cat = 'BI-RADS 5 (Altamente suspeito)'; vpp = 'VPP > 80–95%'; st = 'danger';
       note = 'Margens espiculadas (especialmente em nódulo irregular hiperdenso) constituem o descritor de maior valor preditivo positivo para carcinoma invasivo.';
-    } else if (margin === 'indistinct' || (shape === 'irregular' && margin === 'microlobulated')) {
+    } else if (margin === 'indistinct') {
       cat = 'BI-RADS 4B / 4C'; vpp = 'VPP 25–70%'; st = 'danger';
-      note = 'Margens indistintas ou forma irregular com microlobulação exigem prosseguimento com biópsia histopatológica.';
-    } else if (margin === 'microlobulated') {
-      cat = 'BI-RADS 4A / 4B'; vpp = 'VPP 10–25%'; st = 'warn';
-      note = 'Margens microlobuladas elevam a suspeita em relação a nódulo circunscrito — correlacionar com USG e considerar biópsia.';
+      note = 'Margens indistintas (mal definidas) exigem prosseguimento com biópsia histopatológica.';
     } else if (margin === 'obscured') {
       cat = 'BI-RADS 0 (Complementar)'; vpp = 'Avaliação incompleta'; st = 'warn';
       note = 'Quando > 25% das margens estão obscurecidas por tecido fibroglandular, complementar com USG dirigida ou compressão seletiva/tomossíntese.';
@@ -169,7 +165,7 @@
       st = shape === 'irregular' ? 'warn' : 'ok';
       note = shape === 'irregular'
         ? 'Forma irregular mesmo com margens parcialmente circunscritas merece avaliação ultrassonográfica/biópsia.'
-        : 'Nódulo oval/redondo com margens circunscritas (> 75% nítidas): confirmar cisto simples (BI-RADS 2) ou fibroadenoma estável (BI-RADS 3) na USG.';
+        : 'Nódulo oval, redondo ou lobulado (v2025) com margens circunscritas (> 75% nítidas): confirmar cisto simples (BI-RADS 2) ou fibroadenoma estável (BI-RADS 3) na USG.';
     }
 
     document.getElementById('biMassVal').textContent = cat;
@@ -177,7 +173,7 @@
     document.getElementById('biMassDesc').textContent = note;
     setBoxStatus('biMassRes', st);
     document.getElementById('biMassReport').textContent =
-      `Nódulo mamário de forma ${sMap[shape]}, margens ${mMap[margin]} e padrão ${dMap[dens]} — perfil morfológico compatível com ${cat.toLowerCase()} (${vpp.toLowerCase()}). ${note}`;
+      `Nódulo mamário de forma ${sMap[shape] || shape}, margens ${mMap[margin] || margin} e padrão ${dMap[dens]} (ACR BI-RADS v2025) — perfil morfológico compatível com ${cat.toLowerCase()} (${vpp.toLowerCase()}). ${note}`;
     renderRealisticToraxExams();
   }
   function resetBiradsMassDesc() {
@@ -191,13 +187,14 @@
     if (!document.getElementById('biCalcMorph')) return;
     const morph = document.getElementById('biCalcMorph').value;
     const dist = document.getElementById('biCalcDist').value;
-    const benignSet = new Set(['vascular', 'popcorn', 'rim', 'rod', 'milk']);
+    const benignSet = new Set(['vascular', 'popcorn', 'rim', 'rod', 'milk', 'round_benign']);
     const mLabels = {
       vascular: ['vasculares ("trilho de trem")', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Calcificações paralelas em paredes arteriais; achado tipicamente benigno.'],
-      popcorn: ['grosseiras em "pipoca"', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Calcificações grosseiras (> 2–3 mm) coalescentes típicas de fibroadenoma em involução.'],
+      popcorn: ['grosseiras / em "pipoca" (v2025)', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Calcificações grosseiras (> 2–3 mm) coalescentes típicas de fibroadenoma involuído; na v2025, antigas "distróficas" foram agrupadas sob grosseiras.'],
       rim: ['anelares ("casca de ovo")', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Calcificações periféricas finas de centro radiotransparente (esteatonecrose / cisto oleoso).'],
       rod: ['em bastonete (secretórias)', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Calcificações lineares grossas (> 0,5 mm), contínuas e bilaterais típicas de ectasia ductal benigna.'],
-      milk: ['leite de cálcio (sedimentadas)', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Amorfas na incidência CC e em crescente/menisco ("xícara de chá") no perfil absoluto — microcistos benignos.'],
+      milk: ['em camadas / layering (v2025 — ex-"leite de cálcio")', 'BI-RADS 2 (Benigno)', 'VPP ~0%', 'ok', 'Amorfas na incidência CC e sedimentadas em crescente/menisco no perfil absoluto (microcistos benignos); termo padronizado como "layering" na v2025.'],
+      round_benign: ['redondas (v2025 — inclui antigas "puntiformes")', 'BI-RADS 2 / 3', 'VPP ≤ 2%', 'ok', 'Calcificações redondas lisas (na v2025 as "puntiformes" foram incorporadas a "redondas"). Difusas = BI-RADS 2; agrupadas isoladas novas = avaliar BI-RADS 3/4A.'],
       amorphous: ['amorfas ("pó de giz")', 'BI-RADS 4B', 'VPP ~20%', 'warn', 'Microcalcificações muito pequenas/tênues sem forma definida; se agrupadas/lineares/segmentares, indicar biópsia (mamotomia).'],
       coarse_het: ['grosseiras heterogêneas', 'BI-RADS 4B', 'VPP ~15%', 'warn', 'Calcificações irregulares > 0,5 mm com tendência à coalescência (diferenciar fibroadenoma precoce vs. CDIS).'],
       pleomorphic: ['finas pleomórficas', 'BI-RADS 4B / 4C', 'VPP ~29%', 'danger', 'Microcalcificações < 0,5 mm de formas e tamanhos variados (mais suspeitas que amorfas; indicação formal de biópsia).'],
@@ -241,8 +238,8 @@
     const aMap = {
       none: ['Sem achados associados', 'Rastreamento de rotina', 'ok', 'Nenhuma distorção arquitetural ou assimetria suspeita caracterizada.'],
       distortion: ['Distorção Arquitetural', 'BI-RADS 4B / 4C', 'danger', 'Linhas radiadas convergindo para um foco central sem massa definida — sem história cirúrgica/trauma prévio, requer investigação histopatológica (carcinoma lobular/ductal vs. cicatriz radial).'],
-      focal: ['Assimetria Focal', 'BI-RADS 0 → 3/4', 'warn', 'Tecido fibroglandular assimétrico visível em duas incidências ocupando < 1 quadrante; complementar com compressão seletiva/tomossíntese e USG dirigida.'],
-      developing: ['Assimetria em Desenvolvimento', 'BI-RADS 4A / 4B', 'danger', 'Assimetria focal nova, maior ou mais conspícua em relação a exames anteriores — VPP de ~13–27% para malignidade; prosseguir investigação.'],
+      focal: ['Assimetria Focal', 'BI-RADS 0 → 3/4', 'warn', 'Tecido fibroglandular assimétrico visível em duas incidências ocupando < 1 quadrante; complementar com compressão seletiva/tomossíntese e USG dirigida (comparar com exames anteriores).'],
+      asymmetry_1v: ['Assimetria (1 Incidência)', 'BI-RADS 0 (Complementar)', 'warn', 'Achado visto em apenas uma incidência (frequentemente sobreposição de parênquima). Nota BI-RADS v2025: o termo "assimetria em desenvolvimento" foi removido do léxico; descrever mudança evolutiva de forma objetiva.'],
       global: ['Assimetria Global', 'Habitualmente variante', 'ok', 'Assimetria envolvendo > 1 quadrante sem massa, microcalcificações suspeitas ou distorção arquitetural; usualmente variante da normalidade (correlacionar com exame físico).']
     };
     const [aLbl, tag, st, desc] = aMap[assoc] || aMap.none;
@@ -266,13 +263,14 @@
     const mri = document.getElementById('biMriCurve').value;
     const uMap = {
       cyst: ['USG Cisto Simples (BI-RADS 2)', 'ok', 'Imagem cística oval, paralela à pele, circunscrita, anecoica com reforço acústico posterior (cisto simples — BI-RADS 2).'],
-      fibro: ['USG Prov. Benigno (BI-RADS 3)', 'warn', 'Nódulo sólido oval, paralelo à pele, circunscrito e hipoecoico homogêneo, sem sombra acústica posterior (provavelmente benigno — BI-RADS 3).'],
-      susp: ['USG Suspeito (BI-RADS 4C/5)', 'danger', 'Nódulo sólido irregular, orientação não paralela ("mais alto que largo"), hipoecoico com margens angulares/espiculadas, halo ecogênico e sombra acústica posterior (alta suspeita — BI-RADS 4C/5).']
+      fibro: ['USG Prov. Benigno (BI-RADS 3)', 'warn', 'Nódulo sólido oval/lobulado (v2025), paralelo à pele, circunscrito e hipoecoico homogêneo, sem sombra acústica posterior (provavelmente benigno — BI-RADS 3).'],
+      nml: ['USG Lesão Não-Massa — NML (BI-RADS 4)', 'danger', 'Novo descritor BI-RADS v2025: área hipoecoica indistinta sem contornos nodulares definidos em 2 planos (pesquisar calcificações associadas, distorção arquitetural e vascularização — correlacionar com MMG/RM e considerar biópsia).'],
+      susp: ['USG Suspeito (BI-RADS 4C/5)', 'danger', 'Nódulo sólido irregular, orientação não paralela ("mais alto que largo"), hipoecoico com margens angulares/espiculadas, halo ecogênico (echogenic rind — v2025) e sombra acústica posterior (alta suspeita — BI-RADS 4C/5).']
     };
     const mMap = {
-      type1: ['RM Curva Tipo I (Persistente)', 'ok', 'Curva cinética tipo I (realce progressivo persistente), padrão frequentemente observado em lesões benignas (~6% malignidade).'],
-      type2: ['RM Curva Tipo II (Platô)', 'warn', 'Curva cinética tipo II (platô após pico inicial rápido), achado de suspeita intermediária (~64% malignidade).'],
-      type3: ['RM Curva Tipo III (Washout)', 'danger', 'Nódulo irregular com realce heterogêneo/anelar e curva cinética tipo III (rápida captação seguida de washout), altamente suspeito para malignidade (~87%).'],
+      type1: ['RM Curva Tipo I (Persistente)', 'ok', 'Curva cinética tipo I (fase precoce lenta/média + fase tardia persistente — nomenclatura v2025), frequentemente observada em lesões benignas (~6%).'],
+      type2: ['RM Curva Tipo II (Platô)', 'warn', 'Curva cinética tipo II (fase precoce rápida + platô tardio — v2025), achado de suspeita intermediária (~64% malignidade).'],
+      type3: ['RM Curva Tipo III (Washout)', 'danger', 'Nódulo irregular com realce heterogêneo/anelar e curva cinética tipo III (fase precoce rápida + washout tardio — v2025; termo "foco" removido), altamente suspeito (~87%).'],
       nme_seg: ['RM NME Segmentar / Clumped', 'danger', 'Realce não-massa (NME) de distribuição segmentar com padrão interno agrupado ("clumped" / em anéis agrupados), altamente suspeito para CDIS (BI-RADS 4B/4C).']
     };
     const [uLbl, uSt, uDesc] = uMap[usg] || uMap.susp;
@@ -368,9 +366,9 @@
       const tp = document.getElementById('flTipo')?.value || 'solido_unico';
       const dm = document.getElementById('flDiam')?.value || 'lt6';
       const risk = document.getElementById('flRisco')?.value || 'baixo';
+      const flSp = document.getElementById('flSolidPart')?.value || 'lt6';
       const r = dm === 'lt6' ? 3.8 : (dm === '6_8' ? 6.0 : 9.2);
-      const col = dm === 'gt8' ? '#ef4444' : (dm === '6_8' ? '#f59e0b' : '#10b981');
-      // Right lung clear window at cx=74, cy=74
+      const col = (dm === 'gt8' || (tp === 'part_solid' && dm !== 'lt6' && flSp === 'ge6')) ? '#ef4444' : (dm === '6_8' || tp === 'subsolido_mult' ? '#f59e0b' : '#10b981');
       let nod = '';
       if (tp === 'solido_unico') {
         nod = `<circle cx="74" cy="74" r="${r}" fill="#e2e8f0" opacity="0.95" filter="url(#txMicro_flPreview)"/>`;
@@ -380,12 +378,18 @@
           <circle cx="88" cy="108" r="${Math.max(2.4, r * 0.48)}" fill="#cbd5e1" opacity="0.88" filter="url(#txMicro_flPreview)"/>`;
       } else if (tp === 'ggn') {
         nod = `<circle cx="74" cy="74" r="${r + 2.5}" fill="#94a3b8" opacity="0.48" filter="url(#txSoft_flPreview)"/>`;
+      } else if (tp === 'subsolido_mult') {
+        nod = `<circle cx="74" cy="74" r="${r + 2.5}" fill="#94a3b8" opacity="0.46" filter="url(#txSoft_flPreview)"/>
+          <circle cx="74" cy="74" r="${Math.max(2.4, r * 0.45)}" fill="#f8fafc" opacity="0.85" filter="url(#txMicro_flPreview)"/>
+          <circle cx="170" cy="68" r="${Math.max(4.5, r * 0.72)}" fill="#94a3b8" opacity="0.46" filter="url(#txSoft_flPreview)"/>
+          <circle cx="92" cy="112" r="${Math.max(4.0, r * 0.62)}" fill="#94a3b8" opacity="0.42" filter="url(#txSoft_flPreview)"/>`;
       } else {
+        const coreR = (dm !== 'lt6' && flSp === 'ge6') ? Math.max(4.6, r * 0.74) : Math.max(2.8, r * 0.52);
         nod = `<circle cx="74" cy="74" r="${r + 2.8}" fill="#94a3b8" opacity="0.46" filter="url(#txSoft_flPreview)"/>
-          <circle cx="74" cy="74" r="${Math.max(2.8, r * 0.54)}" fill="#f8fafc" opacity="0.94" filter="url(#txMicro_flPreview)"/>`;
+          <circle cx="74" cy="74" r="${coreR}" fill="#f8fafc" opacity="0.95" filter="url(#txMicro_flPreview)"/>`;
       }
       const dmLbl = dm === 'lt6' ? '< 6 mm' : (dm === '6_8' ? '6–8 mm' : '> 8 mm');
-      const tpLbl = { solido_unico: 'Sólido único', solido_mult: 'Sólidos múltiplos', ggn: 'Vidro fosco puro', part_solid: 'Semissólido' }[tp] || tp;
+      const tpLbl = { solido_unico: 'Sólido único', solido_mult: 'Sólidos múltiplos', ggn: 'Vidro fosco puro', part_solid: 'Semissólido', subsolido_mult: 'Subsólidos múltiplos' }[tp] || tp;
       const ov = `
         <circle cx="74" cy="74" r="${r + 6}" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2.5 2"/>
         <line x1="${(74 - r).toFixed(1)}" y1="${(74 + r + 10).toFixed(1)}" x2="${(74 + r).toFixed(1)}" y2="${(74 + r + 10).toFixed(1)}" stroke="${col}" stroke-width="1.5"/>
@@ -396,45 +400,60 @@
         [`Tipo: <b>${tpLbl}</b>`, `Diâmetro: <b>${dmLbl}</b>`, `Risco: <b>${risk === 'alto' ? 'Alto' : 'Baixo'}</b>`],
         [
           'Medir na <strong>janela pulmonar</strong> (média dos eixos longo e curto perpendiculares em corte fino ≤ 1,5 mm).',
-          '<strong>Corte-chave:</strong> &lt; 6 mm sólido (baixo risco) não exige seguimento; semissólido com parte sólida ≥ 6 mm = alta suspeita.'
+          '<strong>Cortes-chave:</strong> sólido &lt; 6 mm (baixo risco) sem seguimento; subsólidos múltiplos = TC 3–6m; semissólido com parte sólida ≥ 6 mm = alta suspeita.'
         ]
       );
     }
 
     // -------------------------------------------------------------------------
-    // 3. ACR LUNG-RADS v2022 — TC Tórax Baixa Dose
+    // 3. ACR LUNG-RADS v2026 — TC Tórax Baixa Dose (mm inteiros, ≥2mm, 4X, Cisto Atípico)
     // -------------------------------------------------------------------------
     if (document.getElementById('lrPulmPreviewSvg')) {
       const tp = document.getElementById('lrPulmType')?.value || 'solid';
       const st = document.getElementById('lrPulmStatus')?.value || 'base';
-      const sz = getNum('lrPulmSize');
-      const sp = getNum('lrPulmSolidPart');
+      const is4X = !!document.getElementById('lrPulm4X')?.checked;
+      const rawSz = getNum('lrPulmSize');
+      const rawSp = getNum('lrPulmSolidPart');
+      const sz = Number.isFinite(rawSz) && rawSz > 0 ? Math.round(rawSz) : NaN;
+      const sp = Number.isFinite(rawSp) && rawSp >= 0 ? Math.round(rawSp) : NaN;
       const r = Number.isFinite(sz) ? clamp(sz * 0.65, 3, 13) : 5.5;
-      const col = tp === 'none' ? '#10b981' : (st === 'grow' || (Number.isFinite(sz) && sz >= 8) ? '#ef4444' : (Number.isFinite(sz) && sz >= 6 ? '#f59e0b' : '#38bdf8'));
+      const col = is4X ? '#ef4444' : (tp === 'none' || (tp === 'ggn' && Number.isFinite(sz) && sz < 6) || (tp === 'juxtapleural' && Number.isFinite(sz) && sz < 10 && st !== 'grow')
+        ? '#10b981'
+        : (st === 'grow' || tp === 'atypical_cyst' || (Number.isFinite(sz) && sz >= 8 && tp !== 'ggn') ? '#ef4444' : (Number.isFinite(sz) && sz >= 6 ? '#f59e0b' : '#38bdf8')));
 
       let nod = '';
       if (tp === 'solid') {
         nod = `<circle cx="168" cy="76" r="${r}" fill="#e2e8f0" opacity="0.95" filter="url(#txMicro_lrPulmPreview)"/>`;
+      } else if (tp === 'juxtapleural') {
+        // Smooth triangular/oval perifissural or juxtapleural nodule abutting chest wall pleura
+        nod = `<polygon points="196,68 182,76 196,84" fill="#e2e8f0" opacity="0.95" filter="url(#txMicro_lrPulmPreview)"/>`;
       } else if (tp === 'ggn') {
         nod = `<circle cx="168" cy="76" r="${r + 2.5}" fill="#94a3b8" opacity="0.48" filter="url(#txSoft_lrPulmPreview)"/>`;
       } else if (tp === 'part_solid') {
         const rs = Number.isFinite(sp) ? clamp(sp * 0.65, 2.2, r) : r * 0.52;
         nod = `<circle cx="168" cy="76" r="${r + 2}" fill="#94a3b8" opacity="0.46" filter="url(#txSoft_lrPulmPreview)"/>
           <circle cx="168" cy="76" r="${rs}" fill="#f8fafc" opacity="0.95" filter="url(#txMicro_lrPulmPreview)"/>`;
+      } else if (tp === 'atypical_cyst') {
+        nod = `<circle cx="168" cy="76" r="11" fill="#060a12" stroke="#e2e8f0" stroke-width="${st === 'grow' ? 3.2 : 2.2}" opacity="0.95"/>
+          <path d="M161,76 L175,72" stroke="#cbd5e1" stroke-width="1.2"/>`;
       }
+      const ncx = tp === 'juxtapleural' ? 190 : 168;
+      const stBadge = st === 'grow' ? ' (↑ ≥2mm)' : (st === 'slow_grow' ? ' (Lento)' : (st === 'new' ? ' (Novo)' : ''));
+      const tpName = { none: 'Negativo', solid: 'Sólido', juxtapleural: 'Justapleural', ggn: 'GGN', part_solid: 'Semissólido', atypical_cyst: 'Cisto Atípico' }[tp] || tp;
       const ov = tp === 'none'
         ? tagPill(122, 146, 'Sem nódulo suspeito (Lung-RADS 1)', '#10b981', 'middle')
         : `
-          <circle cx="168" cy="76" r="${r + 5.5}" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-          ${st === 'grow' ? `<circle cx="168" cy="76" r="${r + 9.5}" fill="none" stroke="#ef4444" stroke-width="1.0" stroke-dasharray="2 2"/>` : ''}
-          ${tagPill(168, 46, `${Number.isFinite(sz) ? fnum(sz, 1) + ' mm' : 'Nódulo'}${st === 'grow' ? ' (↑ >1,5mm)' : (st === 'new' ? ' (Novo)' : '')}`, col, 'middle')}
-          ${tp === 'part_solid' && Number.isFinite(sp) ? tagPill(168, 112, `Parte sólida ${fnum(sp, 1)}mm`, '#fbbf24', 'middle') : ''}
+          <circle cx="${ncx}" cy="76" r="${r + 5.5}" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          ${st === 'grow' ? `<circle cx="${ncx}" cy="76" r="${r + 9.5}" fill="none" stroke="#ef4444" stroke-width="1.0" stroke-dasharray="2 2"/>` : ''}
+          ${is4X ? `<g stroke="#ef4444" stroke-width="1.1">${[[0,-14],[11,-10],[14,0],[10,11],[0,14],[-11,10],[-14,0],[-10,-11]].map(([dx,dy])=>`<line x1="${ncx}" y1="76" x2="${ncx+dx}" y2="${76+dy}"/>`).join('')}</g>` : ''}
+          ${tagPill(162, 44, `${Number.isFinite(sz) ? sz + ' mm' : tpName}${stBadge}${is4X ? ' · 4X' : ''}`, col, 'middle')}
+          ${tp === 'part_solid' && Number.isFinite(sp) ? tagPill(168, 112, `Parte sólida ${sp} mm`, '#fbbf24', 'middle') : ''}
         `;
-      paintSingle('lrPulmPreview', 'ctLung', 'TCBD · ACR LUNG-RADS v2022', nod, ov,
-        [`Tipo: <b>${tp === 'none' ? 'Negativo' : (tp === 'solid' ? 'Sólido' : (tp === 'ggn' ? 'GGN' : 'Semissólido'))}</b>`, `Status: <b>${st === 'base' ? 'Baseline' : (st === 'new' ? 'Novo' : 'Crescimento')}</b>`, `Diâm.: <b>${Number.isFinite(sz) ? fnum(sz, 1) + ' mm' : '—'}</b>`],
+      paintSingle('lrPulmPreview', 'ctLung', 'TCBD · ACR LUNG-RADS v2026', nod, ov,
+        [`Tipo: <b>${tpName}</b>`, `Status: <b>${st === 'base' ? 'Baseline' : (st === 'slow_grow' ? 'Lento' : (st === 'new' ? 'Novo' : '↑ ≥ 2 mm'))}</b>`, `Diâm.: <b>${Number.isFinite(sz) ? sz + ' mm' : '—'}</b>`],
         [
-          '<strong>Rastreamento TCBD:</strong> nódulo sólido baseline &lt;6 mm = Cat. 2; 6–&lt;8 mm = Cat. 3; 8–&lt;15 mm = Cat. 4A; ≥15 mm = Cat. 4B.',
-          '<strong>Crescimento</strong> definido como aumento &gt; 1,5 mm no diâmetro médio em 12 meses.'
+          '<strong>Padrão v2026:</strong> arredondar para <strong>mm inteiros</strong>; crescimento = aumento <strong>≥ 2 mm</strong> em 12 meses; GGN &lt; 6 mm = Cat. 1.',
+          '<strong>Conduta v2026:</strong> PET-TC removido da Cat. 4A (mantido na 4B/4X se parte sólida ≥ 8 mm); justapleural liso &lt; 10 mm = Cat. 2.'
         ]
       );
     }
@@ -646,7 +665,9 @@
             ? `<ellipse cx="${cx}" cy="${cy}" rx="22" ry="15" fill="${fillTone}" opacity="0.88" stroke="#1e293b" stroke-width="1.2" filter="url(#txMicro_biMassDesc)"/>`
             : (shape === 'round'
               ? `<circle cx="${cx}" cy="${cy}" r="18" fill="${fillTone}" opacity="0.88" stroke="#1e293b" stroke-width="1.2" filter="url(#txMicro_biMassDesc)"/>`
-              : `<path d="M98,84 Q112,72 130,78 Q138,94 126,106 Q106,110 96,98 Z" fill="${fillTone}" opacity="0.86" filter="url(#txMicro_biMassDesc)"/>`);
+              : (shape === 'lobulated'
+                ? `<path d="M98,92 C98,78 112,72 120,80 C128,72 138,82 136,94 C138,106 124,112 116,105 C106,112 96,104 98,92 Z" fill="${fillTone}" opacity="0.88" stroke="#1e293b" stroke-width="1.2" filter="url(#txMicro_biMassDesc)"/>`
+                : `<path d="M98,84 Q112,72 130,78 Q138,94 126,106 Q106,110 96,98 Z" fill="${fillTone}" opacity="0.86" filter="url(#txMicro_biMassDesc)"/>`));
           leftTissue = path;
           if (dens === 'fat') leftTissue += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="8" fill="#1e293b" opacity="0.72" filter="url(#txSoft_biMassDesc)"/>`;
         } else if (margin === 'obscured') {
@@ -693,11 +714,11 @@
       `;
       paintDual('biMassDesc', leftImg, null,
         `MMG · ${margin === 'spiculated' ? 'NÓDULO ESPICULADO' : 'PARÊNQUIMA + NÓDULO'}`,
-        'ZOOM MORFOLÓGICO · MARGENS BI-RADS',
+        'ZOOM MORFOLÓGICO · MARGENS BI-RADS v2025',
         leftTissue, ov,
         [`Forma: <b>${shape}</b>`, `Margem: <b>${margin}</b>`, `Densidade: <b>${dens}</b>`],
         [
-          '<strong>Margem é o preditor mais forte:</strong> circunscrita (benigna) &lt; microlobulada &lt; indistinta &lt; <strong>espiculada (&gt; 80–95% maligna)</strong>.',
+          '<strong>BI-RADS v2025:</strong> forma <em>lobulada</em> reintroduzida; margem <em>microlobulada</em> removida. Preditor mais forte: <strong>espiculada (&gt; 80–95%)</strong>.',
           'Nódulos com <strong>gordura macroscópica</strong> (lipoma, hamartoma, linfonodo, cisto oleoso) são BI-RADS 2.'
         ]
       );
@@ -709,7 +730,7 @@
     if (document.getElementById('biCalcDescSvg')) {
       const morph = document.getElementById('biCalcMorph')?.value || 'linear_branch';
       const dist = document.getElementById('biCalcDist')?.value || 'segmental';
-      const isBenign = ['vascular', 'popcorn', 'rim', 'rod', 'milk'].includes(morph);
+      const isBenign = ['vascular', 'popcorn', 'rim', 'rod', 'milk', 'round_benign'].includes(morph);
       const col = isBenign ? '#10b981' : (morph === 'linear_branch' || morph === 'pleomorphic' ? '#ef4444' : '#f59e0b');
       const leftImg = morph === 'vascular' ? 'mammoVasc' : ((morph === 'linear_branch' || morph === 'pleomorphic') ? 'mammoCalcS' : 'mammoParB');
 
@@ -731,6 +752,11 @@
         } else if (morph === 'milk') {
           leftTissue = `<g fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" opacity="0.92">
             <path d="M98,82 Q106,90 114,82"/><path d="M118,96 Q126,104 134,96"/><path d="M104,104 Q112,111 120,104"/>
+          </g>`;
+        } else if (morph === 'round_benign') {
+          leftTissue = `<g fill="#f8fafc" opacity="0.95">
+            <circle cx="104" cy="84" r="2.2"/><circle cx="116" cy="80" r="2.0"/><circle cx="122" cy="92" r="2.1"/>
+            <circle cx="108" cy="96" r="1.9"/><circle cx="114" cy="90" r="2.0"/>
           </g>`;
         } else if (morph === 'amorphous') {
           leftTissue = `<g fill="#e2e8f0" opacity="0.65" filter="url(#txSoft_biCalcDesc)">
@@ -808,10 +834,10 @@
         <circle cx="344" cy="92" r="4" fill="#0f172a" opacity="0.45" filter="url(#txSoft_biDensDesc)"/>`;
         rightOv = `<circle cx="344" cy="92" r="24" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="3 2"/>
           ${tagPill(344, 148, 'Raios convergentes SEM massa central', '#fca5a5', 'middle')}`;
-      } else if (assoc === 'focal' || assoc === 'developing') {
+      } else if (assoc === 'focal' || assoc === 'asymmetry_1v') {
         rightTissue = `<ellipse cx="346" cy="92" rx="28" ry="18" fill="#e2e8f0" opacity="0.46" filter="url(#txSoft_biDensDesc)"/>`;
         rightOv = `<ellipse cx="346" cy="92" rx="30" ry="20" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 2"/>
-          ${tagPill(344, 148, assoc === 'developing' ? 'Nova/Maior vs. exame prévio (4A/4B)' : 'Vista em 2 incidências (< 1 quadrante)', col, 'middle')}`;
+          ${tagPill(344, 148, assoc === 'asymmetry_1v' ? '1 incidência (v2025 — avaliar DBT/comp.)' : 'Vista em 2 incidências (< 1 quadrante)', col, 'middle')}`;
       } else if (assoc === 'global') {
         rightTissue = `<ellipse cx="346" cy="92" rx="52" ry="44" fill="#cbd5e1" opacity="0.32" filter="url(#txSoft_biDensDesc)"/>`;
         rightOv = tagPill(344, 148, '> 1 quadrante sem massa/distorção', '#34d399', 'middle');
@@ -842,26 +868,30 @@
     if (document.getElementById('biUsgMriDescSvg')) {
       const usg = document.getElementById('biUsgPattern')?.value || 'susp';
       const mri = document.getElementById('biMriCurve')?.value || 'type3';
-      const leftImg = usg === 'susp' ? 'usgSusp' : 'usgCyst';
-      const uCol = usg === 'susp' ? '#ef4444' : (usg === 'fibro' ? '#f59e0b' : '#10b981');
+      const leftImg = (usg === 'susp' || usg === 'nml') ? 'usgSusp' : 'usgCyst';
+      const uCol = (usg === 'susp' || usg === 'nml') ? '#ef4444' : (usg === 'fibro' ? '#f59e0b' : '#10b981');
       const mCol = mri === 'type1' ? '#10b981' : (mri === 'type2' ? '#f59e0b' : '#ef4444');
 
-      // For fibroadenoma on usgCyst, gently fill cyst interior with homogeneous low-level internal echoes
+      // For fibroadenoma on usgCyst or NML indistinct zone
       const leftTissue = usg === 'fibro'
         ? `<ellipse cx="144" cy="66" rx="23" ry="15" fill="#475569" opacity="0.68" filter="url(#txSoft_biUsgMriDesc)"/>`
-        : '';
+        : (usg === 'nml' ? `<ellipse cx="116" cy="72" rx="34" ry="18" fill="#1e293b" opacity="0.45" filter="url(#txSoft_biUsgMriDesc)"/>` : '');
 
-      const leftOv = usg === 'susp'
+      const leftOv = usg === 'nml'
+        ? `<ellipse cx="116" cy="72" rx="36" ry="20" fill="none" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4 3"/>
+           ${tagPill(116, 42, 'Lesão Não-Massa (NML · v2025)', '#fca5a5', 'middle')}
+           ${tagPill(116, 134, 'Sem contorno nodular definido', '#fbbf24', 'middle')}`
+        : (usg === 'susp'
         ? `<!-- Calipers: Altura > Largura (Nao paralelo) + Sombra posterior -->
            <line x1="115" y1="50" x2="115" y2="92" stroke="#ef4444" stroke-width="1.8"/>
            <line x1="101" y1="71" x2="129" y2="71" stroke="#38bdf8" stroke-width="1.5"/>
            ${tagPill(64, 52, 'Não paralelo (A > L)', '#ef4444', 'middle')}
-           ${tagPill(178, 134, 'Sombra Posterior', '#fca5a5', 'middle')}`
+           ${tagPill(178, 134, 'Halo Ecogênico + Sombra', '#fca5a5', 'middle')}`
         : `<!-- Calipers: Largura > Altura (Paralelo) + Reforco posterior -->
            <line x1="120" y1="66" x2="168" y2="66" stroke="#10b981" stroke-width="1.8"/>
            <line x1="144" y1="51" x2="144" y2="81" stroke="#38bdf8" stroke-width="1.5"/>
            ${tagPill(62, 54, 'Paralelo (L > A)', '#34d399', 'middle')}
-           ${tagPill(144, 126, usg === 'cyst' ? 'Reforço Acústico +' : 'Hipoecoico Homog.', '#38bdf8', 'middle')}`;
+           ${tagPill(144, 126, usg === 'cyst' ? 'Reforço Acústico +' : 'Hipoecoico Homog.', '#38bdf8', 'middle')}`);
 
       // Right plate (breast_mri_dce.jpg at x=232,y=6): lesion at (389,120) + clean Kinetic Curve Inset at top-right!
       const curvePath = mri === 'type1'
@@ -884,13 +914,13 @@
       `;
 
       paintDual('biUsgMriDesc', leftImg, 'mriDce',
-        `USG 14 MHz · ${usg === 'susp' ? 'SUSPEITO (4C/5)' : (usg === 'cyst' ? 'CISTO SIMPLES (2)' : 'PROV. BENIGNO (3)')}`,
-        `RM 3T DCE · ${mri === 'nme_seg' ? 'NME CLUMPED' : mri.toUpperCase()}`,
+        `USG 14 MHz · ${usg === 'nml' ? 'LESÃO NÃO-MASSA (v2025)' : (usg === 'susp' ? 'SUSPEITO (4C/5)' : (usg === 'cyst' ? 'CISTO SIMPLES (2)' : 'PROV. BENIGNO (3)'))}`,
+        `RM 3T DCE (v2025) · ${mri === 'nme_seg' ? 'NME CLUMPED' : mri.toUpperCase()}`,
         leftTissue + rightTissue, leftOv + rightOv,
-        [`USG: <b>${usg === 'susp' ? 'Não paralelo + Sombra' : (usg === 'cyst' ? 'Anecoico + Reforço' : 'Oval + Paralelo')}</b>`, `RM: <b>${mri === 'type1' ? 'Tipo I' : (mri === 'type2' ? 'Tipo II' : (mri === 'type3' ? 'Tipo III Washout' : 'NME Segmentar'))}</b>`],
+        [`USG: <b>${usg === 'nml' ? 'NML Indistinta (v2025)' : (usg === 'susp' ? 'Não paralelo + Halo/Sombra' : (usg === 'cyst' ? 'Anecoico + Reforço' : 'Oval + Paralelo'))}</b>`, `RM: <b>${mri === 'type1' ? 'Tipo I' : (mri === 'type2' ? 'Tipo II' : (mri === 'type3' ? 'Tipo III Washout' : 'NME Segmentar'))}</b>`],
         [
-          '<strong>USG:</strong> orientação <strong>não paralela ("mais alto que largo")</strong>, margens angulares/espiculadas e sombra posterior são os maiores sinais de malignidade.',
-          '<strong>RM DCE:</strong> morfologia sempre prevalece sobre cinética; <strong>Curva Tipo III (washout)</strong> e <strong>NME segmentar clumped</strong> apresentam alto VPP.'
+          '<strong>USG v2025:</strong> inclui <strong>lesão não-massa (NML)</strong> e <strong>halo ecogênico (echogenic rind)</strong>; orientação não paralela e sombra posterior mantêm alto VPP.',
+          '<strong>RM DCE v2025:</strong> termo <em>"foco"</em> removido (usar massa ou NME) e fase inicial renomeada para <strong>fase precoce</strong>; Curva Tipo III e NME clumped = alto VPP.'
         ]
       );
     }

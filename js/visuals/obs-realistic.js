@@ -365,8 +365,8 @@
       const ila = hasIla ? (q1 + q2 + q3 + q4) : NaN;
       const maxQ = hasIla ? Math.max(q1, q2, q3, q4) : (hasMbv ? mbv : 4.5);
 
-      const abnIla = hasIla && (ila < 5 || ila > 24);
-      const abnMbv = hasMbv && (mbv < 2 || mbv > 8);
+      const abnIla = hasIla && (ila < 5 || ila >= 24);
+      const abnMbv = hasMbv && (mbv < 2 || mbv >= 8);
       const col = (abnIla || abnMbv) ? '#ef4444' : '#10b981';
 
       const qBox = (x, y, lbl, val) => {
@@ -409,12 +409,12 @@
 
       attachControls(svgBox, 'ilaPreview',
         [
-          `ILA: <b>${hasIla ? fnum(ila, 1) + ' cm' : '5,0–24,0 cm'}</b>`,
-          `MBV: <b>${hasMbv ? fnum(mbv, 1) + ' cm' : '2,0–8,0 cm'}</b>`
+          `ILA: <b>${hasIla ? fnum(ila, 1) + ' cm' : '5,0–23,9 cm'}</b>`,
+          `MBV: <b>${hasMbv ? fnum(mbv, 1) + ' cm' : '2,0–7,9 cm'}</b>`
         ],
         [
           '<strong>Técnica:</strong> transdutor perpendicular ao solo, bolsões livres de cordão umbilical e partes fetais.',
-          '<strong>Oligoâmnio:</strong> ILA &lt; 5 cm ou MBV &lt; 2 cm · <strong>Polidrâmnio:</strong> ILA &gt; 24 cm ou MBV &gt; 8 cm (MBV é preferido para evitar sobrediagnóstico de oligoâmnio).'
+          '<strong>Oligoâmnio:</strong> ILA &lt; 5 cm ou MBV &lt; 2 cm · <strong>Polidrâmnio (ACOG/ISUOG):</strong> ILA ≥ 24 cm ou MBV ≥ 8 cm (MBV é preferido para evitar sobrediagnóstico de oligoâmnio).'
         ],
         false
       );
@@ -564,7 +564,7 @@
     }
 
     // =========================================================================
-    // 6A. 1º TRIMESTRE — VIABILIDADE PRECOCE (SRU 2013)
+    // 6A. 1º TRIMESTRE — GESTAÇÃO PRECOCE (LÉXICO SRU 2024)
     // =========================================================================
     if (document.getElementById('obsSruSvg')) {
       const sg = getNum('sruSg'), ccn = getNum('sruCcn');
@@ -593,21 +593,21 @@
       const ov = `
         <!-- Caliper SG medio -->
         <line x1="${(122 - sacRx).toFixed(1)}" y1="84" x2="${(122 + sacRx).toFixed(1)}" y2="84" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2"/>
-        ${tagPill(60, 38, hasSg ? `SG ${fnum(sg, 1)} mm` : 'SG ≥ 25mm (SRU)', hasSg && sg >= 25 && !hasCcn ? '#ef4444' : '#38bdf8', 'middle')}
+        ${tagPill(60, 38, hasSg ? `SG ${fnum(sg, 1)} mm` : 'SG ≥ 25mm (EPL)', hasSg && sg >= 25 && !hasCcn ? '#ef4444' : '#38bdf8', 'middle')}
         ${(hasCcn || bcf === 'presente') ? `<circle cx="${(122 + sacRx * 0.14).toFixed(1)}" cy="86" r="${(embLen / 2 + 4).toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="2.5 1.5"/>` : ''}
-        ${tagPill(182, 38, hasCcn ? `CCN ${fnum(ccn, 1)} mm` : 'CCN ≥ 7mm (SRU)', col, 'middle')}
-        ${tagPill(122, 148, bcf === 'presente' ? 'VIÁVEL · BCF PRESENTE' : (isDiag ? 'INVIÁVEL (CRITÉRIO SRU)' : (isSusp ? 'SUSPEITO · REPETIR 7–14d' : 'INDETERMINADO')), col, 'middle')}
+        ${tagPill(182, 38, hasCcn ? `CCN ${fnum(ccn, 1)} mm` : 'CCN ≥ 7mm (EPL)', col, 'middle')}
+        ${tagPill(122, 148, bcf === 'presente' ? 'ATV. CARDÍACA PRESENTE' : (isDiag ? 'PERDA GEST. PRECOCE (EPL)' : (isSusp ? 'SUSPEITA EPL · REPETIR 7–14d' : 'INDETERMINADO')), col, 'middle')}
       `;
 
-      paintBmodePlate('obsSru', 'USTV 1º TRIMESTRE · CRITÉRIOS SRU', anatomy, ov,
+      paintBmodePlate('obsSru', 'USTV 1º TRIMESTRE · LÉXICO SRU 2024', anatomy, ov,
         [
           `SG: <b>${hasSg ? fnum(sg, 1) + ' mm' : 'Corte ≥ 25 mm'}</b>`,
           `CCN: <b>${hasCcn ? fnum(ccn, 1) + ' mm' : 'Corte ≥ 7 mm'}</b>`,
-          `BCF: <b>${bcf === 'presente' ? 'Presente' : 'Ausente'}</b>`
+          `Atv. Cardíaca: <b>${bcf === 'presente' ? 'Presente' : 'Ausente'}</b>`
         ],
         [
-          '<strong>Diagnóstico definitivo SRU:</strong> CCN ≥ 7 mm sem BCF <em>ou</em> SG médio ≥ 25 mm sem embrião.',
-          '<strong>Critérios temporais:</strong> ausência de embrião com BCF ≥ 14 dias após SG sem VV, ou ≥ 11 dias após SG com VV.'
+          '<strong>Perda gestacional precoce (EPL — SRU 2024):</strong> CCN ≥ 7 mm sem atividade cardíaca <em>ou</em> SG médio ≥ 25 mm sem embrião.',
+          '<strong>Léxico SRU 2024:</strong> preferir "atividade cardíaca presente/ausente" e "perda gestacional precoce (EPL)" em vez de "viável/inviável/falha".'
         ]
       );
     }

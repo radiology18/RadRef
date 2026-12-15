@@ -136,8 +136,10 @@
       const diam = getNum('trDiam');
 
       const isSpong = compRaw === '0s';
-      const pts = isSpong ? 0 : (parseInt(compRaw, 10) + parseInt(ecoRaw, 10) + parseInt(formaRaw, 10) + parseInt(margRaw, 10) + (f1 ? 1 : 0) + (f2 ? 2 : 0) + (f3 ? 3 : 0));
-      const cat = (isSpong || pts === 0) ? 'TR1' : (pts <= 2 ? 'TR2' : (pts === 3 ? 'TR3' : (pts <= 6 ? 'TR4' : 'TR5')));
+      const isCystic = compRaw === '0';
+      const isAutoTr1 = isSpong || isCystic;
+      const pts = isAutoTr1 ? 0 : (parseInt(compRaw, 10) + parseInt(ecoRaw, 10) + parseInt(formaRaw, 10) + parseInt(margRaw, 10) + (f1 ? 1 : 0) + (f2 ? 2 : 0) + (f3 ? 3 : 0));
+      const cat = (isAutoTr1 || pts <= 1) ? 'TR1' : (pts === 2 ? 'TR2' : (pts === 3 ? 'TR3' : (pts <= 6 ? 'TR4' : 'TR5')));
       const col = (cat === 'TR1' || cat === 'TR2') ? '#10b981' : (cat === 'TR3' ? '#38bdf8' : (cat === 'TR4' ? '#f59e0b' : '#ef4444'));
 
       // Use real TR5 thyroid ultrasound photo when the classic TR5 papillary pattern is selected!
@@ -222,7 +224,7 @@
         [`Comp: <b>${compLbl}</b>`, `Eco: <b>${ecoLbl}</b>`, `Forma: <b>${isTall ? 'Mais alto que largo (+3)' : 'Mais largo que alto'}</b>`, `Margem: <b>${margLbl}</b>`, `Focos: <b>${focos.length ? focos.join(', ') : 'Nenhum'}</b>`],
         [
           '<strong>Limiares de PAAF:</strong> TR3 ≥ 2,5 cm · TR4 ≥ 1,5 cm · TR5 ≥ 1,0 cm.',
-          '<strong>Limiares de seguimento:</strong> TR3 ≥ 1,5 cm · TR4 ≥ 1,0 cm · TR5 ≥ 0,5 cm (TR1/TR2 não requerem PAAF).'
+          '<strong>Regra oficial:</strong> TR1 (0–1 pt) e TR2 (2 pts) não requerem PAAF/seguimento · Seg.: TR3 ≥ 1,5 | TR4 ≥ 1,0 | TR5 ≥ 0,5 cm.'
         ], defsExtra
       );
     }
@@ -234,18 +236,27 @@
       const tp = document.getElementById('orType').value;
       const meno = document.getElementById('orMeno')?.value || 'pre';
       const diam = getNum('orDiam');
+      const hasD = Number.isFinite(diam) && diam > 0;
       const usePapilPhoto = (tp === 'papilar_1_3' || tp === 'solido_liso' || tp === 'alto_risco');
-      const col = (tp === 'fisiologico' || tp === 'simples' || tp === 'tipico') ? '#10b981' : ((tp === 'uniloc_solido_liso' || tp === 'multiloc_liso') ? '#f59e0b' : '#ef4444');
+      const isLowBenign = ['fisiologico', 'simples', 'tipico', 'uniloc_naosimples_liso', 'uniloc_solido_liso', 'biloc_liso'].includes(tp) && (!hasD || diam < 10);
+      const isRisk3 = ['uniloc_irreg', 'solido_liso_cs1'].includes(tp) || (tp === 'multiloc_liso' && (!hasD || diam < 10)) || (['simples', 'tipico', 'uniloc_naosimples_liso', 'uniloc_solido_liso', 'biloc_liso'].includes(tp) && hasD && diam >= 10);
+      const col = isLowBenign ? '#10b981' : (isRisk3 ? '#f59e0b' : '#ef4444');
 
       // On usg_ovary_simple.jpg: cyst center cx=140, cy=78, r=25
       let tissue = '';
       if (!usePapilPhoto) {
         if (tp === 'tipico') {
-          // Classic endometrioma homogeneous ground-glass low-level internal echoes
           tissue = `<circle cx="140" cy="78" r="24" fill="#64748b" opacity="0.46" filter="url(#usgSoft_orPreview)"/>`;
-        } else if (tp === 'uniloc_solido_liso') {
+        } else if (tp === 'uniloc_naosimples_liso' || tp === 'uniloc_solido_liso') {
           tissue = `<circle cx="140" cy="78" r="24" fill="#475569" opacity="0.34" filter="url(#usgSoft_orPreview)"/>
             <path d="M122,92 Q140,86 158,92 A24,24 0 0,1 122,92 Z" fill="#94a3b8" opacity="0.38" filter="url(#usgSoft_orPreview)"/>`;
+        } else if (tp === 'biloc_liso') {
+          tissue = `<line x1="140" y1="54" x2="140" y2="102" stroke="#cbd5e1" stroke-width="1.8" opacity="0.9" filter="url(#usgMicro_orPreview)"/>`;
+        } else if (tp === 'uniloc_irreg') {
+          tissue = `<path d="M118,78 C119,66 128,58 140,56 C152,58 161,66 162,78 C160,92 152,98 140,100 C128,98 120,92 118,78 Z" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4 2" opacity="0.85"/>`;
+        } else if (tp === 'solido_liso_cs1') {
+          tissue = `<circle cx="140" cy="78" r="23" fill="#64748b" opacity="0.72" filter="url(#usgMicro_orPreview)"/>
+            <polygon points="122,98 158,98 164,148 116,148" fill="#02050a" opacity="0.58" filter="url(#usgSoft_orPreview)"/>`;
         } else if (tp === 'multiloc_liso') {
           tissue = `<path d="M117,76 Q140,84 163,74 M140,54 Q136,78 143,102" fill="none" stroke="#cbd5e1" stroke-width="1.8" opacity="0.88" filter="url(#usgMicro_orPreview)"/>`;
         }
@@ -267,8 +278,8 @@
       paintSingle('orPreview', usePapilPhoto ? 'ovPapil' : 'ovSimple', `USG TV ${usePapilPhoto ? 'COLOR DOPPLER' : 'MODO B'} · O-RADS`, tissue, ov,
         [`Padrão: <b>${tpLbl}</b>`, `Status: <b>${meno === 'pos' ? 'Pós-menopausa' : 'Pré-menopausa'}</b>`, `Ø: <b>${Number.isFinite(diam) && diam > 0 ? fnum(diam, 1) + ' cm' : '—'}</b>`],
         [
-          '<strong>O-RADS 2 (&lt; 1%):</strong> cisto simples ou lesão benigna clássica &lt; 10 cm (endometrioma, teratoma, cisto hemorrágico).',
-          '<strong>O-RADS 4–5 (10% a ≥ 50%):</strong> projeções papilares (especialmente ≥ 4), componente sólido irregular, Color Score 3–4 ou ascite.'
+          '<strong>O-RADS 2 v2022 (&lt; 1%):</strong> cisto simples (&gt;3 cm pré-meno / qualquer &lt;10 cm pós-meno), unilocular não-simples liso, bilocular liso ou lesão benigna clássica &lt; 10 cm.',
+          '<strong>O-RADS 3 vs. 4–5:</strong> sólido liso CS 1 (ou c/ sombra CS 2–3) = O-RADS 3; projeções papilares, sólido irregular ou CS 4 = O-RADS 4–5.'
         ]
       );
     }
@@ -352,9 +363,10 @@
       const placa = document.getElementById('carPlaca')?.value === 'sim';
       const ratio = (vpsIca >= 0 && vpsCca > 0) ? (vpsIca / vpsCca) : NaN;
       const isOccl = Number.isFinite(vpsIca) && vpsIca === 0;
-      const isHigh = Number.isFinite(vpsIca) && (vpsIca > 230 || (Number.isFinite(ratio) && ratio > 4.0) || (Number.isFinite(vdfIca) && vdfIca > 100));
-      const isMod  = !isHigh && Number.isFinite(vpsIca) && (vpsIca >= 125 || (Number.isFinite(ratio) && ratio >= 2.0) || (Number.isFinite(vdfIca) && vdfIca >= 40));
-      const col = (isOccl || isHigh) ? '#ef4444' : (isMod ? '#f59e0b' : '#10b981');
+      const isHigh = Number.isFinite(vpsIca) && placa && (vpsIca > 230 || (vpsIca >= 125 && Number.isFinite(ratio) && ratio > 4.0 && Number.isFinite(vdfIca) && vdfIca > 100));
+      const isMod  = !isHigh && Number.isFinite(vpsIca) && placa && vpsIca >= 125;
+      const isDisc = !isOccl && !isHigh && !isMod && Number.isFinite(vpsIca) && ((!placa && vpsIca >= 125) || (Number.isFinite(ratio) && ratio >= 2.0) || (Number.isFinite(vdfIca) && vdfIca >= 40));
+      const col = (isOccl || isHigh) ? '#ef4444' : ((isMod || isDisc) ? '#f59e0b' : '#10b981');
 
       const baseY = 150;
       const peakY = isOccl ? baseY : (isHigh ? 44 : (isMod ? 66 : 94));
@@ -370,7 +382,7 @@
       }
       const waveFill = isOccl ? '' : `<path d="${waveD} L444,${baseY} L246,${baseY} Z" fill="${col}" fill-opacity="${isHigh ? 0.36 : (isMod ? 0.28 : 0.16)}"/>`;
 
-      const sruLbl = isOccl ? 'OCLUSÃO TOTAL' : (isHigh ? 'ESTENOSE ≥ 70%' : (isMod ? 'ESTENOSE 50–69%' : (Number.isFinite(vpsIca) ? (placa ? 'ESTENOSE < 50%' : 'NORMAL') : 'SRU 2003 (ACI)')));
+      const sruLbl = isOccl ? 'OCLUSÃO TOTAL' : (isHigh ? 'ESTENOSE ≥ 70%' : (isMod ? 'ESTENOSE 50–69%' : (isDisc ? 'CRITÉRIOS DISCORDANTES' : (Number.isFinite(vpsIca) ? (placa ? 'ESTENOSE < 50%' : 'NORMAL') : 'SRU 2003 (ACI)'))));
       const ov = `
         <!-- Left plate (usg_doppler_carotid.jpg at x=4,y=6): Doppler beam & <=60 angle cursor at proximal ICA aliasing jet (142,84) -->
         <line x1="168" y1="24" x2="122" y2="124" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="3 2"/>
@@ -400,7 +412,7 @@
         [`VPS ACI: <b>${Number.isFinite(vpsIca) ? fnum(vpsIca, 0) + ' cm/s' : '< 125'}</b>`, `ACI/ACC: <b>${Number.isFinite(ratio) ? fnum(ratio, 2) : '< 2,0'}</b>`, `VDF ACI: <b>${Number.isFinite(vdfIca) ? fnum(vdfIca, 0) + ' cm/s' : '< 40'}</b>`],
         [
           '<strong>Ângulo Doppler obrigatório entre 45° e 60°</strong> paralelo ao eixo do jato na maior estenose (aliasing).',
-          '<strong>SRU 2003:</strong> &lt; 125 cm/s (&lt; 50%) · 125–230 cm/s (50–69%) · &gt; 230 cm/s ou ACI/ACC &gt; 4,0 ou VDF &gt; 100 cm/s (≥ 70%).'
+          '<strong>Primários SRU 2003 (VPS + placa):</strong> &lt;125 (&lt;50%) · 125–230 (50–69%) · &gt;230 cm/s (≥70%). ACI/ACC e VDF são parâmetros adicionais (IAC 2021: opção de 180 cm/s).'
         ]
       );
     }

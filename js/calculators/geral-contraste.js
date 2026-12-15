@@ -133,7 +133,7 @@
         if (perf) reasons.push('alteração de perfusão/tensão local');
         if (highVol) reasons.push(`volume estimado elevado (${fmt(vol, 0)} mL)`);
         desc = `Critério de alerta presente (${reasons.join(', ')}): manter elevação do membro, aplicar ${tempLabel}, registrar fotos/demarcação se protocolo institucional e acionar avaliação cirúrgica para afastar síndrome compartimental ou necrose tecidual.`;
-        note = 'Reavaliar seriamente a extremidade (pulso, enchimento capilar, dor passiva ao alongamento muscular e sensibilidade).';
+        note = 'ACR Manual on Contrast Media: a decisão de avaliação cirúrgica é guiada primariamente por SINAIS CLÍNICOS (dor progressiva, parestesia, perfusão distal, bolhas/tensão) — volumes elevados atuam como alerta institucional prático para monitorização rigorosa.';
       } else if (dorso || (hasVol && vol >= 30)) {
         title = 'Extravasamento Moderado — Observação Atenta';
         pill = 'Monitorização Local';
@@ -361,9 +361,12 @@
         : (dt * Math.LN2) / Math.log(m2 / m1);
 
       let tag, status, desc;
-      if (vdt < 400) {
-        tag = 'Suspeito (< 400 dias)'; status = 'danger';
-        desc = 'Tempo de duplicação volumétrica < 400 dias: taxa de crescimento compatível com lesão maligna.';
+      if (vdt < 30) {
+        tag = 'Muito rápido (< 30 dias — favorece infecção/inflamação)'; status = 'warn';
+        desc = 'Tempo de duplicação volumétrica muito curto (< 20–30 dias): mais sugestivo de processo infeccioso, inflamatório ou hemorrágico agudo do que de neoplasia maligna típica (correlacionar clinicamente e reavaliar em curto prazo).';
+      } else if (vdt < 400) {
+        tag = 'Suspeito (30–399 dias)'; status = 'danger';
+        desc = 'Tempo de duplicação volumétrica entre 30 e 399 dias: taxa de crescimento compatível com lesão maligna (BTS / NELSON).';
       } else if (vdt <= 600) {
         tag = 'Indeterminado (400–600 dias)'; status = 'warn';
         desc = 'Crescimento lento/indeterminado (pode ocorrer em adenocarcinomas indolentes ou lesões benignas).';
@@ -390,6 +393,7 @@
       const base = num('recBase'), nadir = num('recNadir'), curr = num('recCurr');
       const newLesion = document.getElementById('recNewLesion')?.checked;
       const nonTargetPD = document.getElementById('recNonTargetPD')?.checked;
+      const crNodes = document.getElementById('recCrNodes')?.checked;
       if (!Number.isFinite(base) || !Number.isFinite(nadir) || !Number.isFinite(curr) || base <= 0 || nadir < 0 || curr < 0) {
         document.getElementById('recVal').textContent = '—';
         document.getElementById('recTag').textContent = 'Aguardando somas';
@@ -398,6 +402,7 @@
         return;
       }
 
+      const nadirWarn = nadir > base ? ' ⚠️ Atenção: Nadir informado > Baseline (revisar soma mínima histórica).' : '';
       const varBase = ((curr - base) / base) * 100;
       const diffNadir = curr - nadir;
       const varNadir = nadir > 0 ? ((curr - nadir) / nadir) * 100 : (curr > 0 ? 100 : 0);
@@ -405,19 +410,21 @@
       let cat, status, desc;
       if (newLesion || nonTargetPD) {
         cat = 'Progressão de Doença (PD)'; status = 'danger';
-        desc = newLesion ? 'Nova lesão inequívoca: progressão segundo RECIST 1.1.' : 'Progressão inequívoca de doença não-alvo: progressão segundo RECIST 1.1.';
-      } else if (curr === 0) {
+        desc = (newLesion ? 'Nova lesão inequívoca: progressão segundo RECIST 1.1.' : 'Progressão inequívoca de doença não-alvo: progressão segundo RECIST 1.1.') + nadirWarn;
+      } else if (curr === 0 || crNodes) {
         cat = 'Resposta Completa (RC)'; status = 'ok';
-        desc = 'Desaparecimento de todas as lesões-alvo (linfonodos alvo devem ter eixo curto < 10 mm).';
+        desc = (crNodes && curr > 0
+          ? 'Desaparecimento de todas as lesões não-nodais e redução de todos os linfonodos-alvo para eixo curto < 10 mm (RECIST 1.1 permite soma > 0 mm nestes casos).'
+          : 'Desaparecimento de todas as lesões-alvo (linfonodos alvo devem ter eixo curto < 10 mm).') + nadirWarn;
       } else if ((nadir > 0 && varNadir >= 20 && diffNadir >= 5) || (nadir === 0 && curr >= 5)) {
         cat = 'Progressão de Doença (PD)'; status = 'danger';
-        desc = `Aumento de ${fmt(varNadir, 1)}% (+${fmt(diffNadir, 1)} mm) em relação ao nadir (critério ≥ 20% e ≥ 5 mm atingido).`;
+        desc = `Aumento de ${fmt(varNadir, 1)}% (+${fmt(diffNadir, 1)} mm) em relação ao nadir (critério ≥ 20% e ≥ 5 mm atingido).` + nadirWarn;
       } else if (varBase <= -30) {
         cat = 'Resposta Parcial (RP)'; status = 'ok';
-        desc = `Redução de ${fmt(Math.abs(varBase), 1)}% em relação ao exame baseline (critério ≥ 30% atingido).`;
+        desc = `Redução de ${fmt(Math.abs(varBase), 1)}% em relação ao exame baseline (critério ≥ 30% atingido).` + nadirWarn;
       } else {
         cat = 'Doença Estável (DE)'; status = 'warn';
-        desc = `Variação de ${varBase >= 0 ? '+' : ''}${fmt(varBase, 1)}% vs baseline e ${varNadir >= 0 ? '+' : ''}${fmt(varNadir, 1)}% (${diffNadir >= 0 ? '+' : ''}${fmt(diffNadir, 1)} mm) vs nadir.`;
+        desc = `Variação de ${varBase >= 0 ? '+' : ''}${fmt(varBase, 1)}% vs baseline e ${varNadir >= 0 ? '+' : ''}${fmt(varNadir, 1)}% (${diffNadir >= 0 ? '+' : ''}${fmt(diffNadir, 1)} mm) vs nadir.` + nadirWarn;
       }
 
       document.getElementById('recVal').textContent = cat;
@@ -431,7 +438,7 @@
 
     function resetRecist() {
       ['recBase', 'recNadir', 'recCurr'].forEach(id => document.getElementById(id).value = '');
-      ['recNewLesion','recNonTargetPD'].forEach(id=>{const e=document.getElementById(id);if(e)e.checked=false;});
+      ['recNewLesion','recNonTargetPD','recCrNodes'].forEach(id=>{const e=document.getElementById(id);if(e)e.checked=false;});
       calcRecist();
     }
 
@@ -455,13 +462,13 @@
       let tag, st, cond;
       if (egfr >= 45) {
         tag = 'Baixo risco (TFGe ≥ 45)'; st = 'ok';
-        cond = 'Sem necessidade de hidratação profilática ou suspensão de metformina para contraste iodado IV (ESUR).';
-      } else if (egfr >= 30) {
-        tag = 'Atenção (TFGe 30–44)'; st = 'warn';
-        cond = 'Seguro para contraste iodado IV de rotina; considerar hidratação se múltiplos fatores de risco ou exposição intra-arterial.';
+        cond = 'Sem necessidade de hidratação profilática ou suspensão de metformina para contraste iodado IV (ESUR 2025 / ACR).';
+      } else if (egfr > 30) {
+        tag = 'Atenção (TFGe 31–44)'; st = 'warn';
+        cond = 'Seguro para contraste iodado IV de rotina (manter metformina se TFGe > 30 e sem IRA); considerar hidratação se exposição intra-arterial com 1ª passagem renal ou múltiplos fatores de risco.';
       } else {
-        tag = 'Alto risco renal (TFGe < 30)'; st = 'danger';
-        cond = 'Risco aumentado de nefropatia associada ao contraste iodado: avaliar método alternativo, hidratar antes/após, usar menor volume de agente hipo/isosmolar e suspender metformina por 48h.';
+        tag = 'Alto risco renal (TFGe ≤ 30)'; st = 'danger';
+        cond = 'Risco aumentado de LRA pós-contraste iodado (ESUR 2025): avaliar método alternativo, hidratar antes/após, usar menor volume de agente hipo/isosmolar e suspender metformina por 48h com reavaliação renal.';
       }
 
       document.getElementById('ckdVal').textContent = `${fmt(egfr, 1)} mL/min/1,73m²`;
@@ -483,10 +490,10 @@
       const sc = document.getElementById('pmScenario').value;
       const ag = document.getElementById('pmAgent').value;
       const map = {
-        eletiva:  ['Protocolo Eletivo (13h)', 'ACR / CBR', 'warn', 'Prednisona 50 mg VO 13h, 7h e 1h antes do exame + Difenidramina 50 mg VO/IV 1h antes. Avaliar troca do agente de contraste.', `Indicado preparo antialérgico eletivo para administração de ${ag}: prednisona 50 mg VO (13h, 7h e 1h antes) e difenidramina 50 mg VO/IV (1h antes), considerando troca do agente.`],
-        urgencia: ['Protocolo Urgência (5h)', 'ACR / ESUR', 'danger', 'Hidrocortisona 200 mg IV 5h e 1h antes (ou Metilprednisolona 40 mg IV) + Difenidramina 50 mg IV 1h antes. Manter suporte de emergência.', `Para exame de urgência com ${ag}: hidrocortisona 200 mg IV (5h e 1h antes) associada a difenidramina 50 mg IV (1h antes), sob monitorização.`],
-        met_ok:   ['Manter Metformina', 'ESUR v10 — TFGe ≥ 30', 'ok', 'Com TFGe ≥ 30 mL/min/1,73m² e sem injúria renal aguda, manter metformina normalmente sem necessidade de suspensão.', 'Paciente com TFGe ≥ 30 mL/min/1,73m²: não há necessidade de suspender a metformina para contraste iodado intravenoso (diretriz ESUR).'],
-        met_low:  ['Suspender Metformina (48h)', 'ESUR v10 — TFGe < 30 / IRA', 'danger', 'Suspender metformina no momento do exame e reavaliar função renal (creatinina/TFGe) após 48h antes de reintroduzir.', 'Paciente com TFGe < 30 mL/min/1,73m², IRA ou exposição intra-arterial: recomendada suspensão da metformina no exame e reavaliação renal em 48h antes do retorno.']
+        eletiva:  ['Protocolo Eletivo (13h)', 'ACR / ESUR 2025 / CBR', 'warn', 'Priorizar a TROCA do agente culpado por outro contraste de cadeia lateral diferente (medida isolada mais eficaz). Pré-medicação ACR: Prednisona 50 mg VO 13h, 7h e 1h antes + Difenidramina 50 mg VO/IV 1h antes.', `Indicado preparo antialérgico eletivo para administração de ${ag}: priorizar troca do agente de contraste, associado a prednisona 50 mg VO (13h, 7h e 1h antes) e difenidramina 50 mg VO/IV (1h antes).`],
+        urgencia: ['Protocolo Urgência (4–5h)', 'ACR / ESUR 2025', 'danger', 'Trocar o agente culpado se conhecido. Esquema ACR IV: Hidrocortisona 200 mg IV imediatamente e a cada 4h até o exame (ou 5h e 1h antes; alternativa Metilprednisolona 40 mg IV) + Difenidramina 50 mg IV 1h antes. Manter suporte de emergência.', `Para exame de urgência com ${ag}: troca do agente culpado (se conhecido), hidrocortisona 200 mg IV (imediatamente e q4h / 5h e 1h antes) associada a difenidramina 50 mg IV (1h antes), sob monitorização.`],
+        met_ok:   ['Manter Metformina', 'ESUR 2025 — TFGe > 30', 'ok', 'Com TFGe > 30 mL/min/1,73m² e sem injúria renal aguda (IRA), manter metformina normalmente sem necessidade de suspensão ou coleta pós-exame.', 'Paciente com TFGe > 30 mL/min/1,73m² e sem IRA: não há necessidade de suspender a metformina para contraste iodado intravenoso (ESUR 2025 / ACR).'],
+        met_low:  ['Suspender Metformina (48h)', 'ESUR 2025 — TFGe ≤ 30 / IRA', 'danger', 'Suspender metformina no momento do exame (ou antes) e reavaliar função renal (creatinina/TFGe) após 48h antes de reintroduzir.', 'Paciente com TFGe ≤ 30 mL/min/1,73m², IRA ou exposição intra-arterial com 1ª passagem renal: recomendada suspensão da metformina no exame e reavaliação renal em 48h antes do retorno (ESUR 2025).']
       };
       const [val, tag, st, desc, rep] = map[sc];
       document.getElementById('pmVal').textContent = val;
@@ -503,7 +510,7 @@
        ========================================================================== */
     const tnmCatalog = {
       pulmao: {
-        label: 'Pulmão (CPNPC — AJCC 8ª/9ª)',
+        label: 'Pulmão (CPNPC — AJCC / IASLC 9ª Ed.)',
         T: [
           ['T1a', 'T1a — ≤ 1 cm'],
           ['T1b', 'T1b — > 1 a ≤ 2 cm'],
@@ -514,23 +521,44 @@
           ['T4',  'T4 — > 7 cm, mediastino, coração, grandes vasos, carina ou nódulo em lobo ipsilateral diferente']
         ],
         N: [
-          ['N0', 'N0 — Sem metástase linfonodal regional'],
-          ['N1', 'N1 — Peribrônquico e/ou hilar ipsilateral'],
-          ['N2', 'N2 — Mediastinal ipsilateral e/ou subcarinal (N2a única / N2b múltipla)'],
-          ['N3', 'N3 — Mediastinal/hilar contralateral ou supraclavicular']
+          ['N0',  'N0 — Sem metástase linfonodal regional'],
+          ['N1',  'N1 — Peribrônquico e/ou hilar ipsilateral'],
+          ['N2a', 'N2a — Mediastinal ipsilateral e/ou subcarinal (estação única — 9ª Ed.)'],
+          ['N2b', 'N2b — Mediastinal ipsilateral e/ou subcarinal (múltiplas estações — 9ª Ed.)'],
+          ['N3',  'N3 — Mediastinal/hilar contralateral ou supraclavicular']
         ],
         M: [
-          ['M0',  'M0 — Sem metástase à distância'],
-          ['M1a', 'M1a — Nódulo contralateral, derrame pleural/pericárdico maligno'],
-          ['M1b', 'M1b — Metástase extratorácica única em órgão único'],
-          ['M1c', 'M1c — Múltiplas metástases extratorácicas']
+          ['M0',   'M0 — Sem metástase à distância'],
+          ['M1a',  'M1a — Nódulo contralateral, derrame pleural/pericárdico maligno'],
+          ['M1b',  'M1b — Metástase extratorácica única em órgão único'],
+          ['M1c1', 'M1c1 — Múltiplas metástases extratorácicas em 1 sistema orgânico (9ª Ed.)'],
+          ['M1c2', 'M1c2 — Múltiplas metástases extratorácicas em múltiplos sistemas orgânicos (9ª Ed.)']
         ],
         stage: (t, n, m) => {
-          if (m !== 'M0') return ['Estádio IV', 'danger'];
-          if (n === 'N3' || (n === 'N2' && (t === 'T3' || t === 'T4'))) return ['Estádio IIIB / IIIC', 'danger'];
-          if (n === 'N2' || (t === 'T4') || (t === 'T3' && n === 'N1')) return ['Estádio IIIA', 'danger'];
-          if (n === 'N1' || t === 'T2b' || t === 'T3') return ['Estádio II', 'warn'];
-          return ['Estádio I', 'ok'];
+          if (m === 'M1a' || m === 'M1b') return ['Estádio IVA', 'danger'];
+          if (m === 'M1c1' || m === 'M1c2') return ['Estádio IVB', 'danger'];
+          const isT1 = t === 'T1a' || t === 'T1b' || t === 'T1c';
+          const isT2 = t === 'T2a' || t === 'T2b';
+          if (n === 'N3') return (t === 'T3' || t === 'T4') ? ['Estádio IIIC', 'danger'] : ['Estádio IIIB', 'danger'];
+          if (n === 'N2b') return isT1 ? ['Estádio IIIA', 'danger'] : ['Estádio IIIB', 'danger'];
+          if (n === 'N2a') {
+            if (isT1) return ['Estádio IIB (9ª Ed.)', 'warn'];
+            if (t === 'T4') return ['Estádio IIIB', 'danger'];
+            return ['Estádio IIIA', 'danger'];
+          }
+          if (n === 'N1') {
+            if (isT1) return ['Estádio IIA (9ª Ed.)', 'warn'];
+            if (isT2) return ['Estádio IIB', 'warn'];
+            return ['Estádio IIIA', 'danger'];
+          }
+          // N0
+          if (t === 'T4') return ['Estádio IIIA', 'danger'];
+          if (t === 'T3') return ['Estádio IIB', 'warn'];
+          if (t === 'T2b') return ['Estádio IIA', 'warn'];
+          if (t === 'T2a') return ['Estádio IB', 'ok'];
+          if (t === 'T1c') return ['Estádio IA3', 'ok'];
+          if (t === 'T1b') return ['Estádio IA2', 'ok'];
+          return ['Estádio IA1', 'ok'];
         }
       },
       colorretal: {
@@ -842,6 +870,13 @@
           unitDetail = `${fmt(mmol, 2)} mmol (0,025 mmol/kg)`;
           tag = `Dose única/24h: ${fmt(maxDay, 1)} mL`;
           desc = `Ácido Gadoxético (0,25 mmol/mL): ${fmt(recVol, 1)} mL (${unitDetail}). Não repetir no mesmo dia (dose máxima diária = 0,1 mL/kg).`;
+        } else if (agent === 'gd_pico') {
+          recVol = w * 0.1; // 0,05 mmol/kg a 0,5 mmol/mL = 0,1 mL/kg (alta relaxividade)
+          const mmol = w * 0.05;
+          maxDay = recVol; // dose unica padrao de bula (0,05 mmol/kg)
+          unitDetail = `${fmt(mmol, 2)} mmol (0,05 mmol/kg — alta relaxividade)`;
+          tag = `Dose padrão/24h (0,05 mmol/kg): ${fmt(maxDay, 1)} mL`;
+          desc = `Gadopiclenol (0,5 mmol/mL — macrocíclico Grupo II / menor risco FSN): ${fmt(recVol, 1)} mL (${unitDetail}). Metade da carga de gadolínio dos macrocíclicos convencionais com eficácia diagnóstica equivalente.`;
         } else {
           const is1M = agent === 'gd_10';
           const mlKg = is1M ? 0.1 : 0.2; // 0,1 mmol/kg
@@ -853,11 +888,11 @@
           desc = `Dose padrão (0,1 mmol/kg = ${fmt(mlKg, 1)} mL/kg): ${fmt(recVol, 1)} mL (${unitDetail}). Dose máxima diária de bula: até ${fmt(maxDay, 1)} mL (0,3 mmol/kg — usar apenas em indicações específicas e evitar > 0,1 mmol/kg em DRC).`;
         }
 
-        if (Number.isFinite(egfr) && egfr > 0 && egfr < 30) {
+        if (Number.isFinite(egfr) && egfr > 0 && egfr <= 30) {
           st = 'warn';
-          note = `TFGe ${fmt(egfr, 0)} (< 30): utilizar exclusivamente agente macrocíclico (Grupo II) na menor dose diagnóstica (${fmt(recVol, 1)} mL), sem exceder 0,1 mmol/kg; intervalo mínimo de 7 dias se nova injeção.`;
+          note = `TFGe ${fmt(egfr, 0)} (≤ 30): utilizar exclusivamente agente macrocíclico (Grupo II ACR / menor risco FSN ESUR 2025) na menor dose diagnóstica (${fmt(recVol, 1)} mL); intervalo mínimo de 7 dias se nova injeção.`;
         } else {
-          note = 'Preferir agentes macrocíclicos. Intervalo CBR/ESUR entre 2 injeções de gadolínio: ≥ 4h (se TFGe > 30) ou ≥ 7 dias (se TFGe < 30).';
+          note = 'Preferir agentes macrocíclicos (Grupo II ACR / ESUR 2025). Intervalo entre 2 injeções de gadolínio: ≥ 4h (TFGe > 30) ou ≥ 7 dias (TFGe ≤ 30).';
         }
       }
 

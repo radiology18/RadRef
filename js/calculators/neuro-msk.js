@@ -339,15 +339,17 @@
 
       const alfa = num('hipAlfa');
       if (Number.isFinite(alfa) && alfa > 0) {
-        const high = alfa >= 55;
-        const cls = high ? 'Aumentado (≥ 55° — morfologia tipo CAM)' : 'Normal (< 55°)';
+        let cls, stAlfa;
+        if (alfa > 60) { cls = 'Aumentado (> 60° — morfologia CAM, Consenso de Lisboa)'; stAlfa = 'danger'; }
+        else if (alfa >= 55) { cls = 'Limítrofe (55°–60° — correlacionar clinicamente para CAM)'; stAlfa = 'warn'; }
+        else { cls = 'Normal (< 55°)'; stAlfa = 'ok'; }
         document.getElementById('alfaVal').textContent = `${fmt(alfa, 1)}°`;
         document.getElementById('alfaTag').textContent = cls;
-        setBoxStatus('alfaRes', high ? 'warn' : 'ok');
+        setBoxStatus('alfaRes', stAlfa);
         phrases.push(`Ângulo alfa medindo ${fmt(alfa, 1)}° (${cls.toLowerCase()}).`);
       } else {
         document.getElementById('alfaVal').textContent = '— °';
-        document.getElementById('alfaTag').textContent = 'Normal < 55°';
+        document.getElementById('alfaTag').textContent = 'Normal < 55° | Limítrofe 55–60° | CAM > 60°';
         setBoxStatus('alfaRes', null);
       }
 
@@ -504,7 +506,8 @@
     function calcMskSpine() {
       const lvl = (document.getElementById('spLevel')?.value || '').trim();
       const [scG, scD, scSt] = document.getElementById('spSchizas').value.split('|');
-      const [leG, leD, leSt] = document.getElementById('spLee').value.split('|');
+      const [leG, leD, leStRaw] = document.getElementById('spLee').value.split('|');
+      const leSt = leStRaw || (leG === '3' ? 'danger' : (leG === '2' ? 'warn' : 'ok'));
       const st = (scSt === 'danger' || leSt === 'danger') ? 'danger' : ((scSt === 'warn' || leSt === 'warn') ? 'warn' : 'ok');
       document.getElementById('spVal').textContent = `Schizas ${scG} | Lee ${leG}`;
       document.getElementById('spTag').textContent = st === 'danger' ? 'Estenose grave' : (st === 'warn' ? 'Estenose moderada' : 'Sem estenose grave');
@@ -595,14 +598,14 @@
       const lt = num('isLt'), lp = num('isLp');
       if (Number.isFinite(lt) && Number.isFinite(lp) && lt > 0 && lp > 0) {
         const idx = lt / lp;
-        const cls = idx > 1.2 ? 'Patela alta (> 1,2)' : (idx < 0.8 ? 'Patela baixa (< 0,8)' : 'Normal (0,8–1,2)');
+        const cls = idx > 1.2 ? 'Patela alta (> 1,2 RX / > 1,3 RM)' : (idx < 0.8 ? 'Patela baixa (< 0,8)' : 'Normal (0,8–1,2 RX · até 1,3 RM)');
         document.getElementById('isVal').textContent = fmt(idx, 2);
         document.getElementById('isTag').textContent = cls;
         setBoxStatus('isRes', (idx >= 0.8 && idx <= 1.2) ? 'ok' : 'warn');
         parts.push(`Índice de Insall-Salvati de ${fmt(idx, 2)} (LT ${fmt(lt, 1)} mm / LP ${fmt(lp, 1)} mm — ${cls.toLowerCase()}).`);
       } else {
         document.getElementById('isVal').textContent = '—';
-        document.getElementById('isTag').textContent = 'Normal: 0,8 – 1,2';
+        document.getElementById('isTag').textContent = 'Normal: 0,8–1,2 (RX) · até 1,3 (RM)';
         setBoxStatus('isRes', null);
       }
       const at = num('cdAt'), ap = num('cdAp');
@@ -676,10 +679,11 @@
       const parts = [], vals = [];
       let st = 'ok';
       if (Number.isFinite(alfa) && alfa > 0) {
-        const high = alfa >= 55;
-        if (high) st = 'warn';
+        let alfaCls = 'normal (< 55°)';
+        if (alfa > 60) { alfaCls = 'aumentado (> 60° — morfologia CAM, Consenso de Lisboa)'; st = 'danger'; }
+        else if (alfa >= 55) { alfaCls = 'limítrofe (55°–60° — correlacionar clinicamente para CAM)'; if (st === 'ok') st = 'warn'; }
         vals.push(`Alfa ${fmt(alfa, 0)}°`);
-        parts.push(`Ângulo alfa de ${fmt(alfa, 0)}° (${high ? 'aumentado, ≥ 55° — morfologia tipo CAM' : 'normal, < 55°'}).`);
+        parts.push(`Ângulo alfa de ${fmt(alfa, 0)}° (${alfaCls}).`);
       }
       if (Number.isFinite(wib)) {
         let cls = 'normal (25°–40°)';
@@ -690,10 +694,11 @@
         parts.push(`Ângulo centro-borda lateral de Wiberg de ${fmt(wib, 0)}° (${cls}).`);
       }
       document.getElementById('hipOnlyVal').textContent = vals.length ? vals.join(' · ') : '—';
-      document.getElementById('hipOnlyTag').textContent = vals.length ? (st === 'danger' ? 'Displasia' : (st === 'warn' ? 'Alterado (IFA/Limítrofe)' : 'Normal')) : 'Alfa <55° | Wiberg 25–40°';
-      document.getElementById('hipOnlyDesc').textContent = parts.length ? parts.join(' ') : 'Informe o ângulo alfa e/ou Wiberg (LCE) para classificação.';
+      document.getElementById('hipOnlyTag').textContent = vals.length ? (st === 'danger' ? 'Alterado (CAM >60° / Displasia)' : (st === 'warn' ? 'Limítrofe / Atenção' : 'Normal')) : 'Alfa <55° (55–60° lim.) | Wiberg 25–40°';
+      document.getElementById('hipOnlyDesc').textContent = parts.length ? parts.join(' ') : 'Informe o ângulo alfa (Consenso de Lisboa: <55° normal · 55–60° limítrofe · >60° CAM) e/ou Wiberg (LCE) para classificação.';
       setBoxStatus('hipOnlyRes', vals.length ? st : null);
-      document.getElementById('mskHipReport').textContent = parts.length ? parts.join(' ') : 'Preencha os ângulos do quadril para gerar o texto.';
+      const hipRep = document.getElementById('hipOnlyReport') || document.getElementById('mskHipReport');
+      if (hipRep) hipRep.textContent = parts.length ? parts.join(' ') : 'Preencha os ângulos do quadril para gerar o texto.';
       renderAllMskGuides();
     }
     function resetMskHipOnly() { ['hipAlfa','hipWib'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; }); calcMskHipOnly(); }
