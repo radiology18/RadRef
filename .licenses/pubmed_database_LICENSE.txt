@@ -1,0 +1,5 @@
+PubMed / NCBI Database Notice
+Notified user on 2026-12-14T22:53:00-03:00 to review NCBI terms at:
+- https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- https://www.ncbi.nlm.nih.gov/home/about/policies/
+and to verify the license of each paper retrieved.

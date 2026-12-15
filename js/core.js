@@ -1172,8 +1172,9 @@ function initRadRefApp() {
     }
   } catch (e) {}
 
-  // 2. Decoração de cards, containers PACS e controles
+  // 2. Decoração de cards, referências científicas, containers PACS e controles
   lpDecorateCards();
+  if (window.RadRefReferences && typeof window.RadRefReferences.injectAll === 'function') window.RadRefReferences.injectAll();
   renderLifeHome();
   if (typeof cleanupAndInjectPacsContainers === 'function') cleanupAndInjectPacsContainers();
 
