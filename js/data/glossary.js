@@ -761,7 +761,7 @@
         <article class="gloss-card">
           <div class="gloss-top">
             <div>
-              <h4>${item.name}</h4>
+              <h3>${item.name}</h3>
               <div class="gloss-tags" style="margin-top:6px;">
                 ${item.findings.map(f => `<span class="gloss-tag ${selectedFindings.has(f) ? 'hit' : ''}">${f}</span>`).join('')}
               </div>
@@ -1365,7 +1365,7 @@
           <article class="gloss-card">
             <div class="gloss-top">
               <div>
-                <h4>${item.name}</h4>
+                <h3>${item.name}</h3>
                 <div class="gloss-tags" style="margin-top:6px;">
                   ${(item.findings || []).map(f => `<span class="gloss-tag ${selectedFindings.has(f) ? 'hit' : ''}">${f}</span>`).join('')}
                 </div>
@@ -2556,7 +2556,7 @@
         if (!grid) return;
         grid.querySelectorAll('.gloss-card').forEach(card => {
           if (card.querySelector('.btn-radiopaedia')) return;
-          const h4 = card.querySelector('.gloss-top h4');
+          const h4 = card.querySelector('.gloss-top h3, .gloss-top h4');
           const top = card.querySelector('.gloss-top');
           if (!h4 || !top) return;
 

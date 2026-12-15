@@ -229,7 +229,21 @@
     function escapeLife(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
     function showLifeHome(){ clearSearch(false); document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active')); document.getElementById('refCalcSubbar')?.classList.remove('active'); document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active', x.dataset.sec==='home')); syncMobileNav('home'); const h=document.getElementById('lpHome'); if(h)h.classList.add('active'); renderLifeHome(); window.scrollTo({top:0,behavior:'smooth'}); }
     function focusGlobalSearch(){ const i=document.getElementById('globalSearch'); if(i){i.focus();i.select();} }
-    document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusGlobalSearch()} if(e.key==='Escape'&&document.activeElement===document.getElementById('globalSearch')){clearSearch(false);document.activeElement.blur();} });
+    document.addEventListener('keydown',e=>{
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusGlobalSearch();return;}
+      if(e.key==='Escape'){
+        const sb=document.getElementById('sidebar');
+        if(sb && sb.classList.contains('open')){
+          toggleSidebar(false);
+          document.querySelector('.menu-toggle')?.focus();
+          return;
+        }
+        if(document.activeElement===document.getElementById('globalSearch')){
+          clearSearch(false);
+          document.activeElement.blur();
+        }
+      }
+    });
     window.addEventListener('online',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Online · cache offline ativo'}); window.addEventListener('offline',()=>{const e=document.getElementById('lpOfflineText');if(e)e.textContent='Offline'});
 
 
@@ -452,6 +466,27 @@
 
     // Conecta busca unificada ao handleGlobalSearch
 
+    function syncCardAriaExpanded(card) {
+      const head = card?.querySelector('.card-head, .protocol-card-head, .gloss-top');
+      if (head) head.setAttribute('aria-expanded', card.classList.contains('card-collapsed') ? 'false' : 'true');
+    }
+
+    function bindAccordionHeader(card, headEl) {
+      if (!card || !headEl || headEl.dataset.kbdBound) return;
+      headEl.dataset.kbdBound = '1';
+      headEl.setAttribute('role', 'button');
+      headEl.setAttribute('tabindex', '0');
+      syncCardAriaExpanded(card);
+      headEl.addEventListener('keydown', (e) => {
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('card-collapsed');
+          syncCardAriaExpanded(card);
+        }
+      });
+    }
+
     /* === CARD ACCORDION & TABLES TOP JS === */
     function initTablesTopAndCollapsibleCards() {
       // 1. Ordenacao em todas as abas: Tabelas de referencia no topo (A-Z) + demais cards em ordem alfabetica (A-Z)
@@ -467,7 +502,7 @@
         [...tableCards, ...otherCards].forEach(c => grid.appendChild(c));
       });
 
-      // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha
+      // 2. Deixa todos os cards recolhidos inicialmente e corrige abrir/fechar ao clicar no cabecalho/setinha + teclado
       document.querySelectorAll('.section-block .card').forEach(card => {
         if (card.closest('#sec-arquivo, #sec-favoritos, #sec-plantao, #sec-mascaras, #sec-estudo')) return;
         if (card.dataset.accordionReady) return;
@@ -486,18 +521,21 @@
         }
 
         if (head) {
+          bindAccordionHeader(card, head);
           head.addEventListener('click', (e) => {
-            if (e.target.closest('button')) return;
+            if (e.target.closest('button, a')) return;
             e.stopPropagation();
             card.classList.toggle('card-collapsed');
+            syncCardAriaExpanded(card);
           });
         }
 
         card.addEventListener('click', (e) => {
           if (e.target.closest('.card-head')) return;
           if (!card.classList.contains('card-collapsed')) return;
-          if (e.target.closest('button')) return;
+          if (e.target.closest('button, a')) return;
           card.classList.remove('card-collapsed');
+          syncCardAriaExpanded(card);
         });
       });
 
@@ -523,6 +561,7 @@
           pill.textContent = shortTitle;
           pill.onclick = () => {
             card.classList.remove('card-collapsed');
+            syncCardAriaExpanded(card);
             card.scrollIntoView({ behavior: 'smooth', block: 'start' });
           };
           bar.appendChild(pill);
@@ -535,7 +574,10 @@
         toggleAllBtn.onclick = () => {
           const anyCollapsed = cards.some(c => !c.classList.contains('hidden') && c.classList.contains('card-collapsed'));
           cards.forEach(c => {
-            if (!c.classList.contains('hidden')) c.classList.toggle('card-collapsed', !anyCollapsed);
+            if (!c.classList.contains('hidden')) {
+              c.classList.toggle('card-collapsed', !anyCollapsed);
+              syncCardAriaExpanded(c);
+            }
           });
           toggleAllBtn.textContent = anyCollapsed ? 'Recolher todos' : 'Expandir todos';
         };
@@ -550,13 +592,22 @@
       handleGlobalSearch = function() {
         _prevSearchAcc();
         const q = (document.getElementById('globalSearch')?.value || '').trim();
+        const visibleSecs = new Set();
         document.querySelectorAll('.section-block .searchable-card').forEach(c => {
           if (q) {
-            if (!c.classList.contains('hidden')) c.classList.remove('card-collapsed');
+            if (!c.classList.contains('hidden')) {
+              c.classList.remove('card-collapsed');
+              const sec = c.closest('.section-block');
+              if (sec) visibleSecs.add(sec.id);
+            }
           } else {
             c.classList.add('card-collapsed');
           }
+          syncCardAriaExpanded(c);
         });
+        if (q && window.RadRefVisuals) {
+          visibleSecs.forEach(secId => window.RadRefVisuals.renderForSection(secId));
+        }
       };
     }
 
@@ -580,12 +631,15 @@
             head.appendChild(h3);
             const chev = document.createElement('span');
             chev.className = 'card-chevron';
+            chev.setAttribute('aria-hidden', 'true');
             chev.textContent = '▾';
             head.appendChild(chev);
+            bindAccordionHeader(card, head);
             head.addEventListener('click', (e) => {
-              if (e.target.closest('button')) return;
+              if (e.target.closest('button, a')) return;
               e.stopPropagation();
               card.classList.toggle('card-collapsed');
+              syncCardAriaExpanded(card);
             });
           }
         } else {
@@ -598,21 +652,25 @@
             const rightCol = top.children[1] || top;
             const chev = document.createElement('span');
             chev.className = 'card-chevron';
+            chev.setAttribute('aria-hidden', 'true');
             chev.textContent = '▾';
             rightCol.appendChild(chev);
+            bindAccordionHeader(card, top);
             top.addEventListener('click', (e) => {
-              if (e.target.closest('button')) return;
+              if (e.target.closest('button, a')) return;
               e.stopPropagation();
               card.classList.toggle('card-collapsed');
+              syncCardAriaExpanded(card);
             });
           }
         }
 
         card.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
+          if (e.target.closest('button, a')) return;
           if (e.target.closest('.protocol-card-head') || e.target.closest('.gloss-top')) return;
           if (card.classList.contains('card-collapsed')) {
             card.classList.remove('card-collapsed');
+            syncCardAriaExpanded(card);
           }
         });
       });
@@ -630,7 +688,10 @@
         if (!grid) return;
         const cards = Array.from(grid.querySelectorAll(cardSel));
         const anyCol = cards.some(c => c.classList.contains('card-collapsed'));
-        cards.forEach(c => c.classList.toggle('card-collapsed', !anyCol));
+        cards.forEach(c => {
+          c.classList.toggle('card-collapsed', !anyCol);
+          syncCardAriaExpanded(c);
+        });
         btn.textContent = anyCol ? 'Recolher todos' : 'Expandir todos';
       };
       const metrics = box.querySelector('.result-metrics') || box;
@@ -751,6 +812,7 @@
 
         target.classList.remove('hidden');
         target.classList.remove('card-collapsed');
+        syncCardAriaExpanded(target);
         registerRecent(target);
 
         setTimeout(() => {
@@ -1138,8 +1200,20 @@ function initRadRefApp() {
   const refEl = document.getElementById('igRefDate');
   if (refEl && !refEl.value) refEl.value = new Date().toISOString().slice(0, 10);
 
-  // 5. Inicialização de todas as calculadoras (suprimindo re-renders intermediários durante o boot)
+  // 5. Inicialização de todas as calculadoras (suprimindo re-renders visuais intermediários durante o boot)
   window.__radrefBooting = true;
+  const _visualRenderNames = [
+    'renderRealisticNeuroExams', 'renderRealisticAbdomeExams', 'renderRealisticMskExams',
+    'renderRealisticToraxExams', 'renderRealisticUsgExams', 'renderRealisticPedExams',
+    'renderRealisticObsExams', 'renderRealisticGeralContraste', 'renderRealisticPacsPreviews'
+  ];
+  const _savedVisualRenders = {};
+  _visualRenderNames.forEach((name) => {
+    if (typeof window[name] === 'function') {
+      _savedVisualRenders[name] = window[name];
+      window[name] = function() {};
+    }
+  });
   const initialCalcs = [
     'calcHaller', 'calcMeyerding', 'calcPremed', 'calcAast', 'initOrtClass',
     'calcPapile', 'calcUtd', 'calcPedInvag', 'calcPedScrotum', 'calcPedHipUrg',
@@ -1164,6 +1238,9 @@ function initRadRefApp() {
       try { window[fn](); } catch (err) { console.warn('[RadRef init]', fn, err); }
     }
   });
+  _visualRenderNames.forEach((name) => {
+    if (_savedVisualRenders[name]) window[name] = _savedVisualRenders[name];
+  });
   window.__radrefBooting = false;
 
   // 6. Glossário, Protocolos, Radiopaedia, Meu Arquivo, Máscaras & Modo Estudo
@@ -1174,8 +1251,9 @@ function initRadRefApp() {
   if (window.RadRefTemplates && typeof window.RadRefTemplates.init === 'function') window.RadRefTemplates.init();
   if (window.RadRefStudy && typeof window.RadRefStudy.init === 'function') window.RadRefStudy.init();
 
-  // 7. Renderização visual única completa
-  if (window.RadRefVisuals) window.RadRefVisuals.renderAll();
+  // 7. Renderização visual sob demanda por seção (evita baixar ~50 imagens de exames ocultos no boot da Home)
+  const activeSec = document.querySelector('.section-block.active');
+  if (activeSec && window.RadRefVisuals) window.RadRefVisuals.renderForSection(activeSec.id);
 
   // 8. UI Polish: recolhimento, filtros, tabelas no topo, favoritos e animações
   if (typeof initCollapsibleSchemes === 'function') initCollapsibleSchemes();

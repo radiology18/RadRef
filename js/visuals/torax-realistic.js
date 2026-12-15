@@ -302,6 +302,7 @@
   // RENDERIZADOR PRINCIPAL DE TODAS AS PLACAS DE TÓRAX & MAMA (12 VIEWPORTS)
   // ===========================================================================
   function renderRealisticToraxExams() {
+    if (window.__radrefBooting) return;
     // -------------------------------------------------------------------------
     // 1. ACR PE-RADS v2026 — Placa Dupla AngioTC Bifurcação AP + 4 Câmaras VD/VE
     // -------------------------------------------------------------------------

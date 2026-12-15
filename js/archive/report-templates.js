@@ -585,7 +585,7 @@ Ausência de sinais ultrassonográficos de trombose venosa profunda (TVP) no(s) 
             }
           </div>
         </div>
-        <textarea id="tpl_ta_${esc(t.id)}" class="tpl-editor-box" rows="7" spellcheck="false">${esc(t.body)}</textarea>
+        <textarea id="tpl_ta_${esc(t.id)}" class="tpl-editor-box" rows="7" spellcheck="false" aria-label="Texto editável da máscara ${esc(t.title)}">${esc(t.body)}</textarea>
       </article>
     `).join('');
   }

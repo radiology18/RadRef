@@ -2179,10 +2179,7 @@ window.RadRefVisuals = (function() {
   }
 
   function renderForSection(secId) {
-    if (!secId) {
-      renderFullPipeline();
-      return;
-    }
+    if (!secId) return;
     switch (secId) {
       case 'sec-msk':
         renderAllMskUnified();
@@ -2210,8 +2207,8 @@ window.RadRefVisuals = (function() {
         if (typeof window.renderRealisticObsExams === 'function') window.renderRealisticObsExams();
         break;
       default:
-        renderFullPipeline();
-        break;
+        // Abas sem placas PACS realistas (Favoritos, Plantão, Protocolos, Glossário, Meu Arquivo, Máscaras, Estudo)
+        return;
     }
     renderVisualFallbacks();
   }
@@ -2247,6 +2244,7 @@ window.RadRefVisuals = (function() {
 })();
 
 window.renderAllMskGuides = function() {
+  if (window.__radrefBooting) return;
   window.RadRefVisuals.renderAllMsk();
 };
 
@@ -2255,7 +2253,5 @@ window.renderAllScorePreviews = function(scopeEl) {
   const target = scopeEl || document.querySelector('.section-block.active');
   if (target) {
     window.RadRefVisuals.scheduleRender(target);
-  } else {
-    window.RadRefVisuals.renderAll();
   }
 };

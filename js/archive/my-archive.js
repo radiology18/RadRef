@@ -355,7 +355,7 @@
           <button type="button" class="arch-btn-ghost" onclick="window.RadRefArchive.exportBackup()" title="Exportar backup portátil .JSON">⬇ Backup</button>
           <label class="arch-btn-ghost arch-import-lbl" title="Importar backup .JSON">
             ⬆ Importar
-            <input type="file" accept=".json,application/json" style="display:none;" onchange="window.RadRefArchive.importBackup(this)"/>
+            <input type="file" accept=".json,application/json" aria-label="Importar backup JSON da casoteca" style="display:none;" onchange="window.RadRefArchive.importBackup(this)"/>
           </label>
           <button type="button" class="arch-btn-danger" onclick="window.RadRefArchive.logout()">Sair</button>
         </div>
@@ -594,7 +594,7 @@
         <form id="archCaseForm" onsubmit="window.RadRefArchive.submitCaseForm(event)">
           <!-- Zona de Upload Drag & Drop -->
           <div id="archDropzone" class="arch-dropzone">
-            <input id="archFileInput" type="file" accept="image/*" multiple style="display:none;"/>
+            <input id="archFileInput" type="file" accept="image/*" multiple aria-label="Selecionar imagens de exames para o caso" style="display:none;"/>
             <div class="arch-dropzone-icon">🖼️</div>
             <div><strong>Arraste e solte imagens aqui</strong> ou <button type="button" class="arch-link-btn" onclick="document.getElementById('archFileInput').click()">clique para escolher arquivos</button></div>
             <div class="arch-dropzone-hint">JPG, PNG ou WebP · Múltiplas imagens por caso · Otimização automática HD · Remova dados identificáveis do paciente</div>
@@ -647,7 +647,7 @@
               `).join('')}
             </div>
             <div class="arch-custom-finding-row">
-              <input id="customFindingInput" class="input" type="text" placeholder="Adicionar achado personalizado (ex.: Sinal do alvo, Bankart ósseo)..."/>
+              <input id="customFindingInput" class="input" type="text" aria-label="Adicionar achado de imagem personalizado" placeholder="Adicionar achado personalizado (ex.: Sinal do alvo, Bankart ósseo)..."/>
               <button type="button" class="arch-btn-ghost" onclick="window.RadRefArchive.addCustomFinding()">+ Achado</button>
             </div>
           </div>
@@ -678,7 +678,7 @@
           <span class="arch-draft-dim">${im.width}×${im.height}</span>
         </div>
         <button type="button" class="btn-mini arch-anon-btn" onclick="window.RadRefArchive.editDraftImage(${idx})" title="Aplicar tarja preta (LGPD), recortar ou marcar seta">⬛ Anonimizar / Marcar</button>
-        <input type="text" class="input arch-draft-cap" value="${escHtml(im.caption || '')}" placeholder="Legenda (ex.: TC portal, RM T2...)" oninput="window.RadRefArchive.updateDraftCaption(${idx}, this.value)"/>
+        <input type="text" class="input arch-draft-cap" aria-label="Legenda da imagem ${idx + 1}" value="${escHtml(im.caption || '')}" placeholder="Legenda (ex.: TC portal, RM T2...)" oninput="window.RadRefArchive.updateDraftCaption(${idx}, this.value)"/>
       </div>
     `).join('');
   }
@@ -1048,7 +1048,7 @@
     }
 
     grid.querySelectorAll('.gloss-card').forEach(card => {
-      const h4 = card.querySelector('.gloss-top h4');
+      const h4 = card.querySelector('.gloss-top h3, .gloss-top h4');
       if (!h4) return;
       const dName = h4.textContent.trim();
       const dKey = norm(dName);
