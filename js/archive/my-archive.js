@@ -420,7 +420,7 @@
     return `
       <div class="arch-gate-grid">
         <article class="card arch-gate-info">
-          <span class="ref-badge">Casoteca Pessoal · LIFE PACS</span>
+          <span class="ref-badge">Casoteca Pessoal · RadRef</span>
           <h3 style="margin:10px 0 8px;">Seu Arquivo Pessoal de Imagens &amp; Casos</h3>
           <p class="arch-gate-lead">Salve imagens radiológicas de plantão e estudo (RX, TC, RM, USG, Doppler) e vincule cada caso diretamente às <strong>${getGlossaryList().length} patologias</strong> e aos <strong>achados de busca reversa</strong> do Glossário.</p>
           <ul class="arch-feature-list">
@@ -1307,7 +1307,7 @@
       </style></head><body>
       <header>
         <div>
-          <div class="brand">LIFE PACS · RADREF · LÂMINA DE CASO CLÍNICO</div>
+          <div class="brand">RADREF · LÂMINA DE CASO CLÍNICO</div>
           <h1>${escHtml(c.title)}</h1>
         </div>
         <div class="meta">

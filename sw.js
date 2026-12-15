@@ -1,8 +1,9 @@
-const CACHE_NAME = "radref-pwa-v43";
+const CACHE_NAME = "radref-pwa-v44";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./assets/radref-logo.svg",
   "./css/styles.css",
   "./js/core.js",
   "./js/data/glossary.js",

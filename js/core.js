@@ -104,7 +104,7 @@
       if (icon) icon.innerHTML = theme === 'dark' ? THEME_ICO_SUN : THEME_ICO_MOON;
       if (lbl) lbl.textContent = theme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0f1a' : '#f1f5f9');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0e11' : '#f5f7f8');
     }
 
     function syncRefSubbar(sec) {
@@ -220,7 +220,7 @@
     }
 
 
-    /* ================== LIFE PACS PRODUCT LAYER ================== */
+    /* ================== RADREF HOME & PRODUCT LAYER ================== */
     const LP_FAV_KEY='lifepacs_radref_favorites', LP_RECENT_KEY='lifepacs_radref_recents';
     function lpCardTitle(card){
       const h=card?.querySelector('h2,h3,h4');
