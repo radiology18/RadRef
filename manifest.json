@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/RadRef/",
   "name": "RadRef – Calculadoras e Referências em Radiologia",
   "short_name": "RadRef",
   "description": "Calculadoras, escores e valores de referência em radiologia diagnóstica.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/RadRef/",
+  "scope": "/RadRef/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0e11",

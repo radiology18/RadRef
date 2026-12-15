@@ -1,4 +1,5 @@
-const CACHE_NAME = "radref-pwa-v44";
+const CACHE_PREFIX = "radref-pwa-";
+const CACHE_NAME = "radref-pwa-v45";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -51,7 +52,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
